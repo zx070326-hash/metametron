@@ -1,0 +1,271 @@
+{
+  "paper": "Fernandes, Aizenberg, Weaver & Bertoldi, Nature Materials 2021 (DOI 10.1038/s41563-020-0798-1)",
+  "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c",
+  "reproduction_table": {
+    "A": {
+      "oracle_critical_buckling_load": 0.3541910094721767,
+      "oracle_norm_critical_stress": 0.013373126170246675,
+      "published_fig2_fea_peak": 0.014752,
+      "rel_diff_vs_fig2": 0.09347029757004639,
+      "published_fig3d_linear_buckling": 0.012199,
+      "rel_diff_vs_fig3d": 0.09624773917916842,
+      "oracle_norm_effective_modulus": 0.40523680810993906,
+      "published_fig3a_modulus": 0.380734,
+      "oracle_axial_stiffness": 1.7888018143316768,
+      "mode_gap_ratio": 1.2279100239500913,
+      "total_volume": 158.91168824543144,
+      "worst_case_norm_critical_stress": 0.012404016675392558
+    },
+    "B": {
+      "oracle_critical_buckling_load": 0.18919041425092653,
+      "oracle_norm_critical_stress": 0.007882933927112316,
+      "published_fig2_fea_peak": 0.011572,
+      "rel_diff_vs_fig2": 0.3187924363020813,
+      "published_fig3d_linear_buckling": 0.008674,
+      "rel_diff_vs_fig3d": 0.09119968559922571,
+      "oracle_norm_effective_modulus": 0.42884973790803155,
+      "published_fig3a_modulus": 0.380176,
+      "oracle_axial_stiffness": 1.7153989516342203,
+      "mode_gap_ratio": 1.0503310691680805,
+      "total_volume": 144.0000000001758
+    },
+    "C": {
+      "oracle_critical_buckling_load": 0.18073350592463117,
+      "oracle_norm_critical_stress": 0.00682392244095338,
+      "published_fig2_fea_peak": 0.010677,
+      "rel_diff_vs_fig2": 0.3608764221266854,
+      "published_fig3d_linear_buckling": 0.007611,
+      "rel_diff_vs_fig3d": 0.10341315977488102,
+      "oracle_norm_effective_modulus": 0.40610629692535055,
+      "published_fig3a_modulus": 0.379189,
+      "oracle_axial_stiffness": 1.7926399236529977,
+      "mode_gap_ratio": 1.0163426492592593,
+      "total_volume": 158.91168824543144
+    },
+    "D": {
+      "oracle_critical_buckling_load": 0.18316341658921748,
+      "oracle_norm_critical_stress": 0.0073057684644081584,
+      "published_fig2_fea_peak": 0.008384,
+      "rel_diff_vs_fig2": 0.12860586063833995,
+      "published_fig3d_linear_buckling": 0.008025,
+      "rel_diff_vs_fig3d": 0.08962386736346925,
+      "oracle_norm_effective_modulus": 0.5000000000000003,
+      "published_fig3a_modulus": 0.512132,
+      "oracle_axial_stiffness": 2.089255650991668,
+      "mode_gap_ratio": 1.1585142394307315,
+      "total_volume": 150.4264068714
+    }
+  },
+  "design_a_ratios": {
+    "oracle_A_over_B_stress": 1.6964655918593412,
+    "oracle_A_over_C_stress": 1.9597418179885258,
+    "oracle_A_over_D_stress": 1.8304886385870476,
+    "published_fig2_A_over_B": 1.2748012443829932,
+    "published_fig2_A_over_C": 1.3816615154069494,
+    "published_fig2_A_over_D": 1.7595419847328242
+  },
+  "qualification": {
+    "tool_digest": "tool:33c965c95ffe96cef44d2bb1c0b790127acffd75b9ac5cb6641c9f23626919bb",
+    "status": "TIER1_CALIBRATED",
+    "n_calibration_points": 6,
+    "max_error": 4.544905176376953e-15,
+    "q95_error": 2.415478823990572e-15,
+    "signed_bias": 2.2087766662995414e-16,
+    "speedup": 0.9821574378071402,
+    "tier0_checks": {
+      "analytical_euler_pinned_column": {
+        "passed": true,
+        "exact": 0.0003179988151162563,
+        "got": 0.0003180092346926469,
+        "rel_error": 3.2766085580533e-05
+      },
+      "analytical_euler_clamped_column": {
+        "passed": true,
+        "exact": 0.0012719952604650251,
+        "got": 0.0012726467008077258,
+        "rel_error": 0.0005121405424596179
+      },
+      "positive_definite_axial_stiffness": {
+        "passed": true,
+        "exact": 0.0704625449543901,
+        "got": 0.07046254495439018,
+        "rel_error": 1.1817161429633957e-15
+      },
+      "dimensional_scale_invariance": {
+        "passed": true,
+        "expected": 0.002562056429093695,
+        "got": 0.0025620564290936994,
+        "rel_error": 1.6927061561544628e-15
+      },
+      "rotation_invariance": {
+        "passed": true,
+        "base": 7.950230867316255e-05,
+        "rotated": 7.950230867311871e-05,
+        "rel_error": 5.514610340451961e-13
+      },
+      "buckling_sensitivity_fd": {
+        "passed": true,
+        "rel_error": 3.8366334441159687e-10
+      },
+      "tier0_meta": {
+        "passed": true,
+        "tier0_seed_mode": "zone_c_salted",
+        "pack_accepts_seed": true,
+        "dispatch_kind": "differentiable_solver"
+      },
+      "tier1_calibration": {
+        "passed": true,
+        "dispatch_kind": "differentiable_solver",
+        "effective_seed": 163671783,
+        "n_requested": 6,
+        "n_valid_points": 6,
+        "n_invalid_ref_points": 0,
+        "n_tool_failures": 0,
+        "primary_max_error": 2.4755085963312017e-15,
+        "secondary_max_abs_rel_error": 4.544905176376953e-15,
+        "secondary_metric_errors": {
+          "critical_buckling_load": 2.3489737689097083e-15,
+          "mode_gap_ratio": 4.544905176376953e-15
+        },
+        "max_abs_error": 4.544905176376953e-15
+      }
+    }
+  },
+  "rsi_resolution": {
+    "revision_id": "rev:5d6e6cc156b2d4cc221d1fd50d44d5c5cacd0df247b59a9b44fd5a77c5ba3ae4",
+    "disposition": "adopt",
+    "declared_scope": {
+      "domain": "sponge_lattice_nm2021",
+      "max_width_range": [
+        0.04,
+        0.25
+      ],
+      "min_width_range": [
+        0.04,
+        0.25
+      ]
+    },
+    "base_ref": "derivative_free_random_search_16",
+    "candidate_ref": "tool:33c965c95ffe96cef44d2bb1c0b790127acffd75b9ac5cb6641c9f23626919bb",
+    "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c",
+    "n_trials": 1,
+    "base_exact_admission_rate": 1.0,
+    "candidate_exact_admission_rate": 1.0,
+    "base_oracle_calls": 16,
+    "candidate_oracle_calls": 6,
+    "upfront_forge_and_qual_oracle_calls": 6,
+    "upfront_forge_and_qual_compute_sec": 0.12355604022741318,
+    "marginal_oracle_saved": 10,
+    "marginal_oracle_reduction_frac": 0.625,
+    "net_oracle_saved_including_qual": 4,
+    "amortization_break_even_tasks": 1,
+    "amortization_status": "amortized_efficiency_gain",
+    "mean_primary_delta": 0.0009552990162312244,
+    "statistical_significance": {
+      "is_stochastic": false,
+      "significance_z": 1.96,
+      "mean_combined_stderr": 0.0,
+      "required_delta": 0.0,
+      "mean_primary_delta": 0.0009552990162312244,
+      "statistically_significant": true,
+      "unquantified_stochastic_single_draw": false,
+      "per_task_combined_stderr": {
+        "nm2021_design_a_track_s": 0.0
+      }
+    },
+    "base_compute_sec": 0.31093433289788663,
+    "candidate_compute_sec": 1.114664333872497,
+    "adoption_blockers": [],
+    "per_task_summary": [
+      {
+        "task_id": "nm2021_design_a_track_s",
+        "base_status": "ADMITTED",
+        "cand_status": "ADMITTED",
+        "base_exact_admitted": true,
+        "cand_exact_admitted": true,
+        "cand_post_freeze": true,
+        "base_oracle_calls": 16,
+        "cand_oracle_calls": 6,
+        "base_primary": 0.019748449560500873,
+        "cand_primary": 0.020703748576732097,
+        "primary_gain": 0.0009552990162312244,
+        "base_stderr": 0.0,
+        "cand_stderr": 0.0,
+        "combined_stderr": 0.0,
+        "failed": false
+      }
+    ],
+    "notes": "Adjoint multi-mode optimizer achieved higher buckling stress & lower oracle calls.",
+    "resolved_at": "2026-11-29T04:13:19.329210+00:00"
+  },
+  "design_a_eval": {
+    "metrics": {
+      "critical_buckling_load": 0.3541910094721767,
+      "norm_critical_stress": 0.013373126170246675,
+      "axial_stiffness": 1.7888018143316768,
+      "norm_effective_modulus": 0.40523680810993906,
+      "mode_gap_ratio": 1.2279100239500913,
+      "total_volume": 158.91168824543144,
+      "total_mass": 158.91168824543144,
+      "equilibrium_residual": 2.05344491526771e-15,
+      "eigenpair_residual": 9.067996642639848e-14
+    },
+    "worst_case_metrics": {
+      "norm_critical_stress": 0.012404016675392558
+    },
+    "admission_status": "ADMITTED"
+  },
+  "track_s_opt_eval": {
+    "record_id": "eval:30d14140b164e2dc7dc052bb421e1ba337c01107e57fab24011b9672b2954b53",
+    "metrics": {
+      "critical_buckling_load": 0.5483446060081351,
+      "norm_critical_stress": 0.020703748576732097,
+      "axial_stiffness": 1.8421307659666493,
+      "norm_effective_modulus": 0.4173179982750184,
+      "mode_gap_ratio": 1.0583544374734466,
+      "total_volume": 158.91168808658892,
+      "total_mass": 158.91168808658892,
+      "equilibrium_residual": 1.955562128393143e-15,
+      "eigenpair_residual": 8.986182133592298e-14
+    },
+    "worst_case_metrics": {
+      "norm_critical_stress": 0.01913836667451285
+    },
+    "admission_status": "ADMITTED",
+    "exact_rsi_admitted": true,
+    "min_width": 0.05,
+    "max_width": 0.24,
+    "n_opt_steps": 20,
+    "opt_compute_sec": 0.9341995420400053
+  },
+  "beat_the_paper": {
+    "passed": true,
+    "track": "Track_S",
+    "paper_id": "fernandes_nature_materials_2021_design_a",
+    "task_kind": "paper_original",
+    "anchor_id": null,
+    "fidelity_tier": "reference",
+    "claim_scope": "reduced_order_reference_beat",
+    "generalization_scope": "same_oracle_dry_lab_design_beat_only",
+    "primary_gain": 0.007330622406485422,
+    "worst_case_gain": 0.0067343499991202906,
+    "n_replicates": 1,
+    "combined_stderr": 0.0,
+    "significance_z": 1.96,
+    "required_margin": 0.0,
+    "statistically_significant": true,
+    "admission_status": "ADMITTED",
+    "blocking_reasons": []
+  },
+  "budget": {
+    "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c",
+    "domain_pack_id": "sponge_lattice_nm2021",
+    "total_oracle_calls": 37,
+    "max_reference_oracle_calls": 100,
+    "remaining_oracle_calls": 63,
+    "total_compute_sec": 0.7761216652579606,
+    "total_wall_sec": 1.0475429580546916,
+    "forge_and_qual_oracle_calls": 6,
+    "forge_and_qual_compute_sec": 0.12355604022741318
+  }
+}

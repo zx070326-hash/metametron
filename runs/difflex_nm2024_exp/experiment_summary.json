@@ -1,0 +1,171 @@
+{
+  "paper": "Bordiga, Medina, Jafarzadeh, B\u00f6sch, Adams, Tournat & Bertoldi, Nature Materials 2024 (DOI 10.1038/s41563-024-02008-6)",
+  "zone_c_digest": "zonec:600cb4acd9fa1b07cc0430b71263dfbc822811b2a25bca2e19bc87f9a5dd7bc2",
+  "iron_law_1_calibration": {
+    "cell8_unit_area_abs_err": 5.551115123125783e-17,
+    "cell8_unit_ip_abs_err": 4.166666629779048e-10,
+    "max_rigid_rotation_strain_energy": 2.4463366055661743e-25,
+    "undamped_nonlinear_energy_drift": 8.042182778214003e-05,
+    "initial_25deg_focusing_dt": 0.0754749653010633,
+    "initial_25deg_focusing_dt_half": 0.07548441200791729,
+    "initial_25deg_timestep_rel_diff": 0.00012514778353175043,
+    "initial_25deg_target_energy_ratio": 0.18366127161753604
+  },
+  "initial_25deg_eval": {
+    "metrics": {
+      "focusing_objective": 0.07548441526592786,
+      "target_energy_integrated": 0.0018871103816481968,
+      "target_energy_ratio": 0.18366127466574042,
+      "min_angle_margin": 39.99999999613334,
+      "min_void_angle_deg": 39.99999999613334,
+      "min_block_angle_deg": 89.99999999999997,
+      "min_edge_length": 9.947626611207477,
+      "energy_conservation_drift": 0.5457269669024604,
+      "timestep_rel_diff": 0.00012514784342093212
+    },
+    "worst_case_metrics": {
+      "focusing_objective": 0.05302736313390233
+    },
+    "admission_status": "ADMITTED"
+  },
+  "paper_nominal_gd_eval": {
+    "record_id": "eval:6ecf09e000e0f32358c802205117c8f59655148b04b9ed39f55b0d3f97a3c22c",
+    "metrics": {
+      "focusing_objective": 0.37718370690740566,
+      "target_energy_integrated": 0.009429592672685142,
+      "target_energy_ratio": 0.571223146180181,
+      "min_angle_margin": 27.821231157547096,
+      "min_void_angle_deg": 33.854384645529464,
+      "min_block_angle_deg": 57.821231157547096,
+      "min_edge_length": 4.241626769586774,
+      "energy_conservation_drift": 0.5468210221071265,
+      "timestep_rel_diff": 0.00028370154403289444
+    },
+    "worst_case_metrics": {
+      "focusing_objective": 0.3264838228752574
+    },
+    "admission_status": "ADMITTED",
+    "n_steps": 26,
+    "opt_compute_sec": 3.966194874839857
+  },
+  "qualification": {
+    "tool_digest": "tool:539f66a3aa3705fdf2f5df72ce551b3636040aa6b08fc351c0c4f263955ea7e2",
+    "status": "TIER1_CALIBRATED",
+    "n_calibration_points": 6,
+    "max_error": 0.00014889465022989524,
+    "q95_error": 0.00012514784342093212,
+    "signed_bias": -9.697440366337902e-05,
+    "speedup": 2.4660412617854726,
+    "tier0_checks": {
+      "undamped_energy_conservation": {
+        "passed": true,
+        "E0": 0.3900925895480956,
+        "ET": 0.3900872415556522,
+        "max_rel_drift": 8.042182778214003e-05,
+        "tol": 0.0001
+      },
+      "rigid_body_translation_rotation_invariance": {
+        "passed": true,
+        "translation_rel_diff": 3.3818259226762405e-15,
+        "rotation_rel_diff": 3.9699695614025436e-15
+      },
+      "linear_harmonic_oscillator_frequency": {
+        "passed": true,
+        "omega_exact": 7.440653318043245,
+        "rel_err_full_period": 7.196456533689804e-05,
+        "rel_err_eighth_period": 0.00010041191995144266
+      },
+      "discrete_adjoint_gradient_fd": {
+        "passed": true,
+        "rel_error": 1.3128260660863012e-08,
+        "n_checked_coords": 10
+      }
+    }
+  },
+  "rsi_resolution": {
+    "revision_id": "rev:da1de0d023fc23fc85ef1dfe53ee2014833d102d04a3624777bbde9fffee7372",
+    "disposition": "adopt",
+    "declared_scope": {
+      "domain": "difflex_nm2024",
+      "max_shift_ratio": [
+        0.0,
+        0.25
+      ]
+    },
+    "base_ref": "derivative_free_oracle_search_12",
+    "candidate_ref": "tool:539f66a3aa3705fdf2f5df72ce551b3636040aa6b08fc351c0c4f263955ea7e2",
+    "zone_c_digest": "zonec:600cb4acd9fa1b07cc0430b71263dfbc822811b2a25bca2e19bc87f9a5dd7bc2",
+    "n_trials": 1,
+    "base_exact_admission_rate": 1.0,
+    "candidate_exact_admission_rate": 1.0,
+    "base_oracle_calls": 13,
+    "candidate_oracle_calls": 7,
+    "upfront_forge_and_qual_oracle_calls": 5,
+    "upfront_forge_and_qual_compute_sec": 1.5386976652424782,
+    "marginal_oracle_saved": 6,
+    "marginal_oracle_reduction_frac": 0.46153846153846156,
+    "net_oracle_saved_including_qual": 1,
+    "amortization_break_even_tasks": 1,
+    "base_compute_sec": 2.3888395009562373,
+    "candidate_compute_sec": 56.1558014578186,
+    "adoption_blockers": [],
+    "per_task_summary": [
+      {
+        "task_id": "nm2024_quads_focusing_6x4_track_s",
+        "base_status": "ADMITTED",
+        "cand_status": "ADMITTED",
+        "base_exact_admitted": true,
+        "cand_exact_admitted": true,
+        "base_oracle_calls": 13,
+        "cand_oracle_calls": 7,
+        "primary_gain": 0.2350992767995306,
+        "failed": false
+      }
+    ],
+    "notes": "Qualified discrete-adjoint minimax robust optimizer beat baseline on quality & oracle calls.",
+    "resolved_at": "2026-11-26T16:38:00.640680+00:00"
+  },
+  "robust_global_adjoint_eval": {
+    "record_id": "eval:027bd73a9a46ce0899ee8b1aad07091fd6eacc1fcb1932e1d14576f92413607a",
+    "metrics": {
+      "focusing_objective": 0.3992095698285014,
+      "target_energy_integrated": 0.009980239245712536,
+      "target_energy_ratio": 0.703628025481613,
+      "min_angle_margin": 28.121903762021645,
+      "min_void_angle_deg": 35.08117575153596,
+      "min_block_angle_deg": 58.121903762021645,
+      "min_edge_length": 4.740723650842959,
+      "energy_conservation_drift": 0.5466958253817109,
+      "timestep_rel_diff": 3.3109949029203135e-05
+    },
+    "worst_case_metrics": {
+      "focusing_objective": 0.34517483643402797
+    },
+    "admission_status": "ADMITTED",
+    "exact_rsi_admitted": true,
+    "n_stage2_evals": 50,
+    "opt_compute_sec": 54.84010783280246
+  },
+  "beat_the_paper": {
+    "passed": true,
+    "track": "Track_S",
+    "paper_id": "bordiga_nature_materials_2024_nominal_local_gd",
+    "task_kind": "paper_original",
+    "claim_scope": "same_oracle_dry_lab_design_beat_only",
+    "primary_gain": 0.022025862921095762,
+    "worst_case_gain": 0.018691013558770564,
+    "admission_status": "ADMITTED",
+    "blocking_reasons": []
+  },
+  "budget": {
+    "zone_c_digest": "zonec:600cb4acd9fa1b07cc0430b71263dfbc822811b2a25bca2e19bc87f9a5dd7bc2",
+    "domain_pack_id": "difflex_nm2024",
+    "total_oracle_calls": 39,
+    "max_reference_oracle_calls": 100,
+    "remaining_oracle_calls": 61,
+    "total_compute_sec": 7.780764290049672,
+    "total_wall_sec": 7.8610714606475085,
+    "forge_and_qual_oracle_calls": 5,
+    "forge_and_qual_compute_sec": 1.5386976652424782
+  }
+}

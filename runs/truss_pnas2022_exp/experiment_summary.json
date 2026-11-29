@@ -1,0 +1,98 @@
+{
+  "pack_id": "truss_3d_pnas2022",
+  "zone_c_digest": "zonec:e435f46a7805be871b97423600108079a552972487504c4492e99ddde2d7e062",
+  "iron_law_1_calibration": {
+    "simple_cubic": {
+      "C11_oracle": 0.8953539062730911,
+      "C11_exact": 0.8953539062730911,
+      "C11_rel_err": 0.0,
+      "C44_oracle": 0.0032853005367163325,
+      "C44_exact": 0.0032853005367163325,
+      "C44_rel_err": 0.0
+    },
+    "octet_dfa_2001": {
+      "relative_density": 0.009861067538901256,
+      "C11_oracle": 0.1875675335260213,
+      "C11_dfa": 0.18736028323912385,
+      "C11_rel_err": 0.00110615912462586,
+      "C12_rel_err": 0.0011061591246267488,
+      "C44_rel_err": 0.00110615912462586,
+      "hs_bulk_ratio": 0.3478634353665711
+    },
+    "bcc_bending_stabilized": {
+      "relative_density": 0.008706236948324246,
+      "C11_oracle": 0.11063024564317524,
+      "C12_oracle": 0.11010337919657318,
+      "axial_ref": 0.11027900134544046,
+      "C11_rel_err": 0.0031850514916664523,
+      "min_eig_C": 0.0005268664466019967
+    }
+  },
+  "tool_qualification": {
+    "tool_digest": "tool:d9959d9fc7e4854012b9df288762f6a0c799a99af9d350f67ce9ef3123cd6799",
+    "status": "TIER1_CALIBRATED",
+    "tier0_checks": {
+      "analytical_simple_cubic": true,
+      "voigt_symmetry_and_spd": true,
+      "hashin_shtrikman_upper_bound": true,
+      "cubic_axis_permutation_symmetry": true,
+      "dimensional_scale_invariance": true,
+      "adjoint_gradient_fd": true
+    },
+    "tier0_grad_rel_err": 2.8564036054784053e-09,
+    "n_cal": 8,
+    "max_error": 0.0,
+    "q95_error": 0.0,
+    "speedup": 1.1863935506294652
+  },
+  "rsi_resolution": {
+    "revision_id": "rev:a7d9d1108cccf3b0a0e9a1c3253963fde67ac35b4eb13f9c9619452222b8d263",
+    "disposition": "adopt",
+    "base_oracle_calls": 50,
+    "candidate_oracle_calls": 6,
+    "upfront_forge_and_qual_oracle_calls": 8,
+    "marginal_oracle_reduction_frac": 0.88,
+    "net_oracle_saved_including_qual": 36,
+    "amortization_break_even_tasks": 1
+  },
+  "paper_baseline_bone1": {
+    "record_id": "eval:6ad2d7851d61da035879a84ea8ad5bbd364055204d961c3f7c9ea7308555c0cc",
+    "admission_status": "ADMITTED",
+    "tensor_nrmse": 0.23401714134597096,
+    "worst_case_tensor_nrmse": 0.24236425487068325,
+    "max_component_rel_err": 1.0275076959532674,
+    "relative_density": 0.02139696309680052
+  },
+  "etalonx_track_s_bone1": {
+    "record_id": "eval:c2e66e98953ffd4523954153d5e40fbacd8449ba54c2526af2133b06875271f5",
+    "admission_status": "ADMITTED",
+    "tensor_nrmse": 0.09694741139351656,
+    "worst_case_tensor_nrmse": 0.12239025136701973,
+    "max_component_rel_err": 0.546706666061399,
+    "relative_density": 0.020948730882824444,
+    "min_eig_C": 0.07840427757296355,
+    "hs_bulk_ratio": 0.3306699117638267
+  },
+  "beat_the_paper": {
+    "passed": true,
+    "track": "Track_S",
+    "paper_id": "Bastek_et_al_PNAS_2022_bone_sample_1",
+    "task_kind": "paper_original",
+    "claim_scope": "same_oracle_dry_lab_design_beat_only",
+    "primary_gain": 0.1370697299524544,
+    "worst_case_gain": 0.11997400350366352,
+    "admission_status": "ADMITTED",
+    "blocking_reasons": []
+  },
+  "budget_status": {
+    "zone_c_digest": "zonec:e435f46a7805be871b97423600108079a552972487504c4492e99ddde2d7e062",
+    "domain_pack_id": "truss_3d_pnas2022",
+    "total_oracle_calls": 69,
+    "max_reference_oracle_calls": null,
+    "remaining_oracle_calls": null,
+    "total_compute_sec": 0.13716995646245778,
+    "total_wall_sec": 0.33359316852875054,
+    "forge_and_qual_oracle_calls": 8,
+    "forge_and_qual_compute_sec": 0.05057374760508537
+  }
+}

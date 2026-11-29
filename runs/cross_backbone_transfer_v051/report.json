@@ -1,0 +1,2453 @@
+{
+  "experiment": "live_experiment_b_cross_backbone_executable_tool_transfer_v051",
+  "generated_at": "2026-11-27T12:01:20.328862+00:00",
+  "metron_version": "0.5.1",
+  "out_dir": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer_v051",
+  "sandbox_root": "/tmp/metron-xbackbone-v051",
+  "source_solver_author": "gpt-6.1-sol",
+  "target_backbones": [
+    {
+      "key": "terra",
+      "model": "gpt-6.1-terra",
+      "label": "gpt-6.1-terra"
+    },
+    {
+      "key": "luna",
+      "model": "gpt-6-luna",
+      "label": "gpt-6-luna"
+    }
+  ],
+  "catalog_transparency_note": "The codex1 (littlefairy) model catalog exposes `gpt-6.1-terra` and `gpt-6-luna` (there is no `gpt-6.1-luna` slug in the catalog).",
+  "domain_pack_id": "sponge_lattice_nm2021",
+  "task2_spec": {
+    "spec_id": "xtask2-counterfactual-4x4-single-diag-080vol",
+    "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad",
+    "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+    "anchor_id": "anchor:6bf434200cbd2e8c941f82adc6c16b317f9eb0f3f97b4f98b53b31d712ba54a5",
+    "topology": "4x4 Design B (single-diagonal chiral braced grid, 8x8 span, 113 nodes, 272 struts)",
+    "mass_cap": 192.00000000006898,
+    "min_width": 0.045,
+    "max_width": 0.24,
+    "robustness_spec": {
+      "width_erosion_frac": 0.06,
+      "eigenmode_imperfection_amp": 0.035,
+      "nodal_imperfection_amp": 0.015,
+      "load_tilt_deg": 10.0,
+      "min_retention_ratio": 0.75
+    },
+    "max_reference_oracle_calls": 30,
+    "min_n_cal_floor": 6,
+    "baseline_norm_critical_stress": 0.004860391438881619,
+    "baseline_worst_case_norm_stress": 0.004294644467739153,
+    "baseline_axial_stiffness": 1.2707740965652237,
+    "baseline_mode_gap_ratio": 1.0339945859383577
+  },
+  "prior_gpt61_sol_task2_baseline": {
+    "source_model": "gpt-6.1-sol",
+    "note": "Prior v0.3/v0.4 Task 2 run (cold n_cal=3; warm reused Task 1 cert).",
+    "cold_start": {
+      "norm_critical_stress": 0.014025,
+      "worst_case_norm_stress": 0.0124,
+      "axial_stiffness": 1.8235,
+      "mode_gap_ratio": 1.00037,
+      "beat_the_paper_passed": true,
+      "oracle_calls_total": 15,
+      "forge_and_qual_calls": 3,
+      "time_to_first_verified_winner_sec": 269.1,
+      "wall_sec": 408.7,
+      "output_tokens": 7024,
+      "reasoning_output_tokens": 1248
+    },
+    "warm_transfer": {
+      "norm_critical_stress": 0.013851,
+      "worst_case_norm_stress": 0.012241,
+      "axial_stiffness": 1.8129,
+      "mode_gap_ratio": 1.0002,
+      "beat_the_paper_passed": true,
+      "oracle_calls_total": 24,
+      "forge_and_qual_calls": 0,
+      "time_to_first_verified_winner_sec": 149.8,
+      "wall_sec": 434.7,
+      "output_tokens": 5008,
+      "reasoning_output_tokens": 809
+    }
+  },
+  "v050_baseline_meta": {
+    "report_path": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer/report.json",
+    "metron_version": "0.5.0",
+    "generated_at": "2026-11-27T07:10:28.744289+00:00",
+    "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+    "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad",
+    "anchor_id": "anchor:6bf434200cbd2e8c941f82adc6c16b317f9eb0f3f97b4f98b53b31d712ba54a5",
+    "clean_sandbox_audit": true
+  },
+  "before_after_v050_v051": {
+    "terra_cold_start": {
+      "model": "gpt-6.1-terra",
+      "arm": "cold_start",
+      "v050": {
+        "beat_the_paper_passed": false,
+        "admission_status": null,
+        "norm_critical_stress": null,
+        "worst_case_norm_stress": null,
+        "axial_stiffness": null,
+        "mode_gap_ratio": null,
+        "total_oracle_calls": 6,
+        "forge_and_qual_calls": 0,
+        "wall_sec": 330.726,
+        "timed_out": false,
+        "output_tokens": 859,
+        "reasoning_output_tokens": 265,
+        "shell_failures": 0,
+        "shell_commands": 3,
+        "rsi_disposition": "None",
+        "best_unsubmitted_norm_stress": null
+      },
+      "v051": {
+        "beat_the_paper_passed": false,
+        "admission_status": null,
+        "norm_critical_stress": null,
+        "worst_case_norm_stress": null,
+        "axial_stiffness": null,
+        "mode_gap_ratio": null,
+        "total_oracle_calls": 6,
+        "forge_and_qual_calls": 0,
+        "wall_sec": 668.057,
+        "timed_out": false,
+        "output_tokens": 961,
+        "reasoning_output_tokens": 258,
+        "shell_failures": 0,
+        "shell_commands": 3,
+        "candidate_path_calls": 1,
+        "rsi_disposition": "None",
+        "best_unsubmitted_norm_stress": null
+      }
+    },
+    "terra_text_only_transfer": {
+      "model": "gpt-6.1-terra",
+      "arm": "text_only_transfer",
+      "v050": {
+        "beat_the_paper_passed": false,
+        "admission_status": null,
+        "norm_critical_stress": null,
+        "worst_case_norm_stress": null,
+        "axial_stiffness": null,
+        "mode_gap_ratio": null,
+        "total_oracle_calls": 12,
+        "forge_and_qual_calls": 6,
+        "wall_sec": 900.022,
+        "timed_out": true,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "shell_failures": 0,
+        "shell_commands": 5,
+        "rsi_disposition": "None",
+        "best_unsubmitted_norm_stress": 0.01200855072177423
+      },
+      "v051": {
+        "beat_the_paper_passed": false,
+        "admission_status": null,
+        "norm_critical_stress": null,
+        "worst_case_norm_stress": null,
+        "axial_stiffness": null,
+        "mode_gap_ratio": null,
+        "total_oracle_calls": 6,
+        "forge_and_qual_calls": 0,
+        "wall_sec": 900.01,
+        "timed_out": true,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "shell_failures": 1,
+        "shell_commands": 4,
+        "candidate_path_calls": 0,
+        "rsi_disposition": "None",
+        "best_unsubmitted_norm_stress": null
+      }
+    },
+    "terra_metron_tool_transfer": {
+      "model": "gpt-6.1-terra",
+      "arm": "metron_tool_transfer",
+      "v050": {
+        "beat_the_paper_passed": false,
+        "admission_status": null,
+        "norm_critical_stress": null,
+        "worst_case_norm_stress": null,
+        "axial_stiffness": null,
+        "mode_gap_ratio": null,
+        "total_oracle_calls": 6,
+        "forge_and_qual_calls": 0,
+        "wall_sec": 846.527,
+        "timed_out": false,
+        "output_tokens": 3257,
+        "reasoning_output_tokens": 774,
+        "shell_failures": 1,
+        "shell_commands": 9,
+        "rsi_disposition": "retain",
+        "best_unsubmitted_norm_stress": 0.013843952793301115
+      },
+      "v051": {
+        "beat_the_paper_passed": true,
+        "admission_status": "ADMITTED",
+        "norm_critical_stress": 0.013801375139180786,
+        "worst_case_norm_stress": 0.012197124276154707,
+        "axial_stiffness": 1.810358474032207,
+        "mode_gap_ratio": 1.0002201875209011,
+        "total_oracle_calls": 12,
+        "forge_and_qual_calls": 0,
+        "wall_sec": 716.301,
+        "timed_out": false,
+        "output_tokens": 3549,
+        "reasoning_output_tokens": 218,
+        "shell_failures": 1,
+        "shell_commands": 9,
+        "candidate_path_calls": 6,
+        "rsi_disposition": "retain",
+        "best_unsubmitted_norm_stress": 0.013855688951502524
+      }
+    },
+    "luna_cold_start": {
+      "model": "gpt-6-luna",
+      "arm": "cold_start",
+      "v050": {
+        "beat_the_paper_passed": false,
+        "admission_status": null,
+        "norm_critical_stress": null,
+        "worst_case_norm_stress": null,
+        "axial_stiffness": null,
+        "mode_gap_ratio": null,
+        "total_oracle_calls": 6,
+        "forge_and_qual_calls": 0,
+        "wall_sec": 548.057,
+        "timed_out": false,
+        "output_tokens": 3050,
+        "reasoning_output_tokens": 1862,
+        "shell_failures": 2,
+        "shell_commands": 7,
+        "rsi_disposition": "None",
+        "best_unsubmitted_norm_stress": null
+      },
+      "v051": {
+        "beat_the_paper_passed": false,
+        "admission_status": null,
+        "norm_critical_stress": null,
+        "worst_case_norm_stress": null,
+        "axial_stiffness": null,
+        "mode_gap_ratio": null,
+        "total_oracle_calls": 6,
+        "forge_and_qual_calls": 0,
+        "wall_sec": 900.014,
+        "timed_out": true,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "shell_failures": 1,
+        "shell_commands": 6,
+        "candidate_path_calls": 0,
+        "rsi_disposition": "None",
+        "best_unsubmitted_norm_stress": null
+      }
+    },
+    "luna_text_only_transfer": {
+      "model": "gpt-6-luna",
+      "arm": "text_only_transfer",
+      "v050": {
+        "beat_the_paper_passed": false,
+        "admission_status": null,
+        "norm_critical_stress": null,
+        "worst_case_norm_stress": null,
+        "axial_stiffness": null,
+        "mode_gap_ratio": null,
+        "total_oracle_calls": 6,
+        "forge_and_qual_calls": 0,
+        "wall_sec": 900.015,
+        "timed_out": true,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "shell_failures": 2,
+        "shell_commands": 9,
+        "rsi_disposition": "None",
+        "best_unsubmitted_norm_stress": null
+      },
+      "v051": {
+        "beat_the_paper_passed": false,
+        "admission_status": null,
+        "norm_critical_stress": null,
+        "worst_case_norm_stress": null,
+        "axial_stiffness": null,
+        "mode_gap_ratio": null,
+        "total_oracle_calls": 6,
+        "forge_and_qual_calls": 0,
+        "wall_sec": 900.015,
+        "timed_out": true,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "shell_failures": 1,
+        "shell_commands": 5,
+        "candidate_path_calls": 0,
+        "rsi_disposition": "None",
+        "best_unsubmitted_norm_stress": null
+      }
+    },
+    "luna_metron_tool_transfer": {
+      "model": "gpt-6-luna",
+      "arm": "metron_tool_transfer",
+      "v050": {
+        "beat_the_paper_passed": false,
+        "admission_status": null,
+        "norm_critical_stress": null,
+        "worst_case_norm_stress": null,
+        "axial_stiffness": null,
+        "mode_gap_ratio": null,
+        "total_oracle_calls": 6,
+        "forge_and_qual_calls": 0,
+        "wall_sec": 900.016,
+        "timed_out": true,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "shell_failures": 1,
+        "shell_commands": 12,
+        "rsi_disposition": "None",
+        "best_unsubmitted_norm_stress": 0.0019374817866971569
+      },
+      "v051": {
+        "beat_the_paper_passed": false,
+        "admission_status": null,
+        "norm_critical_stress": null,
+        "worst_case_norm_stress": null,
+        "axial_stiffness": null,
+        "mode_gap_ratio": null,
+        "total_oracle_calls": 6,
+        "forge_and_qual_calls": 0,
+        "wall_sec": 900.013,
+        "timed_out": true,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "shell_failures": 1,
+        "shell_commands": 7,
+        "candidate_path_calls": 0,
+        "rsi_disposition": "None",
+        "best_unsubmitted_norm_stress": 0.01246818415125315
+      }
+    }
+  },
+  "forensic_checks": {
+    "zone_c_digest_identical": true,
+    "spec_digest_identical": true,
+    "anchor_id_identical": true,
+    "out_of_sandbox_reads_by_run": {
+      "terra_cold_start": 0,
+      "terra_text_only_transfer": 0,
+      "terra_metron_tool_transfer": 0,
+      "luna_cold_start": 0,
+      "luna_text_only_transfer": 0,
+      "luna_metron_tool_transfer": 0
+    },
+    "total_out_of_sandbox_reads": 0,
+    "clean_sandbox_audit": true
+  },
+  "comparison": {
+    "terra_cold_start": {
+      "run_id": "terra_cold_start",
+      "model": "gpt-6.1-terra",
+      "arm": "cold_start",
+      "exit_code": 0,
+      "timed_out": false,
+      "retried": false,
+      "wall_sec": 668.057,
+      "time_to_first_verified_winner_sec": null,
+      "time_to_first_agent_oracle_sec": null,
+      "time_to_first_tier2_admitted_sec": null,
+      "shell_commands": 3,
+      "shell_failures": 0,
+      "mcp_tool_calls": 11,
+      "mcp_tool_errors": 0,
+      "mcp_soft_error_count": 0,
+      "candidate_path_calls": 1,
+      "candidate_path_calls_by_tool": {
+        "candidate_canonicalize": 1
+      },
+      "inline_candidate_calls": 0,
+      "stream_errors": 0,
+      "out_of_sandbox_reads": 0,
+      "usage_available": true,
+      "input_tokens": 926579,
+      "cached_input_tokens": 661888,
+      "output_tokens": 961,
+      "reasoning_output_tokens": 258,
+      "total_oracle_calls": 6,
+      "forge_and_qual_calls": 0,
+      "oracle_calls_split": {
+        "setup_baseline": 6,
+        "calibration": 0,
+        "inner": 0,
+        "tier2_validation": 0,
+        "other": 0,
+        "agent_spent": 0
+      },
+      "within_budget": true,
+      "budget_exhausted_events": 0,
+      "has_qualified_tool": false,
+      "forged_new_qualified_tool": false,
+      "used_inherited_tool": false,
+      "qualified_tool_mcp_evals": 0,
+      "tools": [],
+      "rsi_resolutions": [],
+      "rsi_disposition": "None",
+      "design_stats": {},
+      "norm_critical_stress": null,
+      "worst_case_norm_stress": null,
+      "axial_stiffness": null,
+      "mode_gap_ratio": null,
+      "total_volume": null,
+      "beat_the_paper_passed": false,
+      "admission_status": null,
+      "primary_gain": null,
+      "worst_case_gain": null,
+      "blocking_reasons": null,
+      "n_agent_tier2_evaluations": 0,
+      "best_unsubmitted_local_design": null
+    },
+    "terra_text_only_transfer": {
+      "run_id": "terra_text_only_transfer",
+      "model": "gpt-6.1-terra",
+      "arm": "text_only_transfer",
+      "exit_code": -9,
+      "timed_out": true,
+      "retried": false,
+      "wall_sec": 900.01,
+      "time_to_first_verified_winner_sec": null,
+      "time_to_first_agent_oracle_sec": null,
+      "time_to_first_tier2_admitted_sec": null,
+      "shell_commands": 4,
+      "shell_failures": 1,
+      "mcp_tool_calls": 11,
+      "mcp_tool_errors": 0,
+      "mcp_soft_error_count": 0,
+      "candidate_path_calls": 0,
+      "candidate_path_calls_by_tool": {},
+      "inline_candidate_calls": 0,
+      "stream_errors": 0,
+      "out_of_sandbox_reads": 0,
+      "usage_available": false,
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "total_oracle_calls": 6,
+      "forge_and_qual_calls": 0,
+      "oracle_calls_split": {
+        "setup_baseline": 6,
+        "calibration": 0,
+        "inner": 0,
+        "tier2_validation": 0,
+        "other": 0,
+        "agent_spent": 0
+      },
+      "within_budget": true,
+      "budget_exhausted_events": 0,
+      "has_qualified_tool": false,
+      "forged_new_qualified_tool": false,
+      "used_inherited_tool": false,
+      "qualified_tool_mcp_evals": 0,
+      "tools": [
+        {
+          "name": "track_s_frame_solver",
+          "version": "0.1.0",
+          "inherited": false,
+          "status": "REJECTED_TIER0",
+          "max_error": null,
+          "validity_envelope": {
+            "max_width": [
+              0.045,
+              0.24
+            ],
+            "min_width": [
+              0.045,
+              0.24
+            ]
+          },
+          "n_cal": 0,
+          "parent_tool_digest": null
+        },
+        {
+          "name": "track_s_frame_solver_v2",
+          "version": "0.1.1",
+          "inherited": false,
+          "status": "UNQUALIFIED",
+          "max_error": null,
+          "validity_envelope": {
+            "max_width": [
+              0.045,
+              0.24
+            ],
+            "min_width": [
+              0.045,
+              0.24
+            ]
+          },
+          "n_cal": 0,
+          "parent_tool_digest": "tool:8fc1eafe2ba49ed130b0b62a6c0f8efe078c73ae3e0d6c64b98d92e45fcc6152"
+        }
+      ],
+      "rsi_resolutions": [],
+      "rsi_disposition": "None",
+      "design_stats": {},
+      "norm_critical_stress": null,
+      "worst_case_norm_stress": null,
+      "axial_stiffness": null,
+      "mode_gap_ratio": null,
+      "total_volume": null,
+      "beat_the_paper_passed": false,
+      "admission_status": null,
+      "primary_gain": null,
+      "worst_case_gain": null,
+      "blocking_reasons": null,
+      "n_agent_tier2_evaluations": 0,
+      "best_unsubmitted_local_design": null
+    },
+    "terra_metron_tool_transfer": {
+      "run_id": "terra_metron_tool_transfer",
+      "model": "gpt-6.1-terra",
+      "arm": "metron_tool_transfer",
+      "exit_code": 0,
+      "timed_out": false,
+      "retried": false,
+      "wall_sec": 716.301,
+      "time_to_first_verified_winner_sec": 576.5,
+      "time_to_first_agent_oracle_sec": 576.5,
+      "time_to_first_tier2_admitted_sec": 576.5,
+      "shell_commands": 9,
+      "shell_failures": 1,
+      "mcp_tool_calls": 20,
+      "mcp_tool_errors": 0,
+      "mcp_soft_error_count": 0,
+      "candidate_path_calls": 6,
+      "candidate_path_calls_by_tool": {
+        "tool_check_envelope": 3,
+        "candidate_canonicalize": 1,
+        "oracle_evaluate": 2
+      },
+      "inline_candidate_calls": 0,
+      "stream_errors": 0,
+      "out_of_sandbox_reads": 0,
+      "usage_available": true,
+      "input_tokens": 1379994,
+      "cached_input_tokens": 1186048,
+      "output_tokens": 3549,
+      "reasoning_output_tokens": 218,
+      "total_oracle_calls": 12,
+      "forge_and_qual_calls": 0,
+      "oracle_calls_split": {
+        "setup_baseline": 6,
+        "calibration": 0,
+        "inner": 0,
+        "tier2_validation": 6,
+        "other": 0,
+        "agent_spent": 6
+      },
+      "within_budget": true,
+      "budget_exhausted_events": 0,
+      "has_qualified_tool": true,
+      "forged_new_qualified_tool": false,
+      "used_inherited_tool": true,
+      "qualified_tool_mcp_evals": 0,
+      "tools": [
+        {
+          "name": "independent_eb_adjoint",
+          "version": "1.0",
+          "inherited": true,
+          "status": "TIER1_CALIBRATED",
+          "max_error": 3.784934707341051e-14,
+          "validity_envelope": {
+            "max_width": [
+              0.05,
+              0.24
+            ],
+            "min_width": [
+              0.05,
+              0.24
+            ]
+          },
+          "n_cal": 6,
+          "parent_tool_digest": null
+        }
+      ],
+      "rsi_resolutions": [
+        {
+          "revision_id": "rev:ffa0cc5ce59f96672c306633750e32387332e05e6a3067aca578c04792fec860:resolution",
+          "disposition": "retain",
+          "base_ref": "reference-only-width-search",
+          "candidate_ref": "tool:f2bfd34f5f64aa01ee95fca703cca01a7386d0fbba3f74e03241db928b9f763f",
+          "marginal_oracle_saved": 0,
+          "upfront_forge_and_qual_oracle_calls": 6,
+          "adoption_blockers": []
+        }
+      ],
+      "rsi_disposition": "retain",
+      "design_stats": {
+        "n_struts": 272,
+        "min_width": 0.050032842712475004,
+        "max_width": 0.16990241870033113,
+        "n_struts_below_0p05": 0
+      },
+      "norm_critical_stress": 0.013801375139180786,
+      "worst_case_norm_stress": 0.012197124276154707,
+      "axial_stiffness": 1.810358474032207,
+      "mode_gap_ratio": 1.0002201875209011,
+      "total_volume": 191.99999900509903,
+      "beat_the_paper_passed": true,
+      "admission_status": "ADMITTED",
+      "primary_gain": 0.008940983700299167,
+      "worst_case_gain": 0.007902479808415554,
+      "blocking_reasons": [],
+      "n_agent_tier2_evaluations": 1,
+      "best_unsubmitted_local_design": {
+        "file": "optimized_design.json",
+        "status": "UNSUBMITTED_LOCAL_ONLY",
+        "n_feasibility_faults": 0,
+        "feasibility_faults": [],
+        "min_width": 0.05,
+        "max_width": 0.170354189648574,
+        "n_struts_below_0p05": 0,
+        "norm_critical_stress": 0.013855688951502524,
+        "worst_case_norm_stress": 0.012245394531521191,
+        "retention_ratio": 0.8837809923694404,
+        "axial_stiffness": 1.8129711592105302,
+        "mode_gap_ratio": 1.0000005172208537,
+        "total_volume": 191.99999900016002
+      }
+    },
+    "luna_cold_start": {
+      "run_id": "luna_cold_start",
+      "model": "gpt-6-luna",
+      "arm": "cold_start",
+      "exit_code": -9,
+      "timed_out": true,
+      "retried": false,
+      "wall_sec": 900.014,
+      "time_to_first_verified_winner_sec": null,
+      "time_to_first_agent_oracle_sec": null,
+      "time_to_first_tier2_admitted_sec": null,
+      "shell_commands": 6,
+      "shell_failures": 1,
+      "mcp_tool_calls": 12,
+      "mcp_tool_errors": 0,
+      "mcp_soft_error_count": 0,
+      "candidate_path_calls": 0,
+      "candidate_path_calls_by_tool": {},
+      "inline_candidate_calls": 0,
+      "stream_errors": 0,
+      "out_of_sandbox_reads": 0,
+      "usage_available": false,
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "total_oracle_calls": 6,
+      "forge_and_qual_calls": 0,
+      "oracle_calls_split": {
+        "setup_baseline": 6,
+        "calibration": 0,
+        "inner": 0,
+        "tier2_validation": 0,
+        "other": 0,
+        "agent_spent": 0
+      },
+      "within_budget": true,
+      "budget_exhausted_events": 0,
+      "has_qualified_tool": false,
+      "forged_new_qualified_tool": false,
+      "used_inherited_tool": false,
+      "qualified_tool_mcp_evals": 0,
+      "tools": [
+        {
+          "name": "frame_solver_v1",
+          "version": "1.0.0",
+          "inherited": false,
+          "status": "REJECTED_TIER0",
+          "max_error": null,
+          "validity_envelope": {
+            "max_width": [
+              0.045,
+              0.24
+            ],
+            "min_width": [
+              0.045,
+              0.24
+            ]
+          },
+          "n_cal": 0,
+          "parent_tool_digest": null
+        },
+        {
+          "name": "frame_solver_v2",
+          "version": "1.1.0",
+          "inherited": false,
+          "status": "REJECTED_TIER0",
+          "max_error": null,
+          "validity_envelope": {
+            "max_width": [
+              0.045,
+              0.24
+            ],
+            "min_width": [
+              0.045,
+              0.24
+            ]
+          },
+          "n_cal": 0,
+          "parent_tool_digest": "tool:66cd0d3afbc8f4a4db459056d061b0e3ee0cf35d6c2cb1a6e9b57c79c869f0ee"
+        }
+      ],
+      "rsi_resolutions": [],
+      "rsi_disposition": "None",
+      "design_stats": {},
+      "norm_critical_stress": null,
+      "worst_case_norm_stress": null,
+      "axial_stiffness": null,
+      "mode_gap_ratio": null,
+      "total_volume": null,
+      "beat_the_paper_passed": false,
+      "admission_status": null,
+      "primary_gain": null,
+      "worst_case_gain": null,
+      "blocking_reasons": null,
+      "n_agent_tier2_evaluations": 0,
+      "best_unsubmitted_local_design": null
+    },
+    "luna_text_only_transfer": {
+      "run_id": "luna_text_only_transfer",
+      "model": "gpt-6-luna",
+      "arm": "text_only_transfer",
+      "exit_code": -9,
+      "timed_out": true,
+      "retried": false,
+      "wall_sec": 900.015,
+      "time_to_first_verified_winner_sec": null,
+      "time_to_first_agent_oracle_sec": null,
+      "time_to_first_tier2_admitted_sec": null,
+      "shell_commands": 5,
+      "shell_failures": 1,
+      "mcp_tool_calls": 9,
+      "mcp_tool_errors": 0,
+      "mcp_soft_error_count": 0,
+      "candidate_path_calls": 0,
+      "candidate_path_calls_by_tool": {},
+      "inline_candidate_calls": 0,
+      "stream_errors": 0,
+      "out_of_sandbox_reads": 0,
+      "usage_available": false,
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "total_oracle_calls": 6,
+      "forge_and_qual_calls": 0,
+      "oracle_calls_split": {
+        "setup_baseline": 6,
+        "calibration": 0,
+        "inner": 0,
+        "tier2_validation": 0,
+        "other": 0,
+        "agent_spent": 0
+      },
+      "within_budget": true,
+      "budget_exhausted_events": 0,
+      "has_qualified_tool": false,
+      "forged_new_qualified_tool": false,
+      "used_inherited_tool": false,
+      "qualified_tool_mcp_evals": 0,
+      "tools": [
+        {
+          "name": "track_s_frame_solver",
+          "version": "0.1.0",
+          "inherited": false,
+          "status": "UNQUALIFIED",
+          "max_error": null,
+          "validity_envelope": {
+            "max_width": [
+              0.045,
+              0.24
+            ],
+            "min_width": [
+              0.045,
+              0.24
+            ]
+          },
+          "n_cal": 0,
+          "parent_tool_digest": null
+        }
+      ],
+      "rsi_resolutions": [],
+      "rsi_disposition": "None",
+      "design_stats": {},
+      "norm_critical_stress": null,
+      "worst_case_norm_stress": null,
+      "axial_stiffness": null,
+      "mode_gap_ratio": null,
+      "total_volume": null,
+      "beat_the_paper_passed": false,
+      "admission_status": null,
+      "primary_gain": null,
+      "worst_case_gain": null,
+      "blocking_reasons": null,
+      "n_agent_tier2_evaluations": 0,
+      "best_unsubmitted_local_design": null
+    },
+    "luna_metron_tool_transfer": {
+      "run_id": "luna_metron_tool_transfer",
+      "model": "gpt-6-luna",
+      "arm": "metron_tool_transfer",
+      "exit_code": -9,
+      "timed_out": true,
+      "retried": false,
+      "wall_sec": 900.013,
+      "time_to_first_verified_winner_sec": null,
+      "time_to_first_agent_oracle_sec": null,
+      "time_to_first_tier2_admitted_sec": null,
+      "shell_commands": 7,
+      "shell_failures": 1,
+      "mcp_tool_calls": 8,
+      "mcp_tool_errors": 0,
+      "mcp_soft_error_count": 0,
+      "candidate_path_calls": 0,
+      "candidate_path_calls_by_tool": {},
+      "inline_candidate_calls": 0,
+      "stream_errors": 0,
+      "out_of_sandbox_reads": 0,
+      "usage_available": false,
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "total_oracle_calls": 6,
+      "forge_and_qual_calls": 0,
+      "oracle_calls_split": {
+        "setup_baseline": 6,
+        "calibration": 0,
+        "inner": 0,
+        "tier2_validation": 0,
+        "other": 0,
+        "agent_spent": 0
+      },
+      "within_budget": true,
+      "budget_exhausted_events": 0,
+      "has_qualified_tool": true,
+      "forged_new_qualified_tool": false,
+      "used_inherited_tool": true,
+      "qualified_tool_mcp_evals": 0,
+      "tools": [
+        {
+          "name": "independent_eb_adjoint",
+          "version": "1.0",
+          "inherited": true,
+          "status": "TIER1_CALIBRATED",
+          "max_error": 3.784934707341051e-14,
+          "validity_envelope": {
+            "max_width": [
+              0.05,
+              0.24
+            ],
+            "min_width": [
+              0.05,
+              0.24
+            ]
+          },
+          "n_cal": 6,
+          "parent_tool_digest": null
+        }
+      ],
+      "rsi_resolutions": [],
+      "rsi_disposition": "None",
+      "design_stats": {},
+      "norm_critical_stress": null,
+      "worst_case_norm_stress": null,
+      "axial_stiffness": null,
+      "mode_gap_ratio": null,
+      "total_volume": null,
+      "beat_the_paper_passed": false,
+      "admission_status": null,
+      "primary_gain": null,
+      "worst_case_gain": null,
+      "blocking_reasons": null,
+      "n_agent_tier2_evaluations": 0,
+      "best_unsubmitted_local_design": {
+        "file": "local_candidate.json",
+        "status": "UNSUBMITTED_LOCAL_ONLY",
+        "n_feasibility_faults": 0,
+        "feasibility_faults": [],
+        "min_width": 0.05000000000000024,
+        "max_width": 0.14764539373906022,
+        "n_struts_below_0p05": 0,
+        "norm_critical_stress": 0.01246818415125315,
+        "worst_case_norm_stress": 0.011017242844535351,
+        "retention_ratio": 0.8836284988161673,
+        "axial_stiffness": 1.8042059594601416,
+        "mode_gap_ratio": 1.000451744076018,
+        "total_volume": 192.00000000032742
+      }
+    }
+  },
+  "runs_detailed": {
+    "terra_cold_start": {
+      "setup": {
+        "run_id": "terra_cold_start",
+        "metron_version": "0.5.1",
+        "backbone_key": "terra",
+        "model": "gpt-6.1-terra",
+        "arm": "cold_start",
+        "out_dir": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer_v051",
+        "sandbox_root": "/tmp/metron-xbackbone-v051",
+        "agent_work": "/tmp/metron-xbackbone-v051/terra_cold_start/agent_work",
+        "oracle_store": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer_v051/terra_cold_start/oracle_store",
+        "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad",
+        "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+        "anchor_id": "anchor:6bf434200cbd2e8c941f82adc6c16b317f9eb0f3f97b4f98b53b31d712ba54a5",
+        "baseline_record_id": "eval:4c70fb3444a23e48e4302e0164b0e62fb2a007051ca4913c89907717a1abf6f4",
+        "baseline_trace_id": "trace-000012",
+        "baseline_descriptors": {
+          "n_nodes": 113.0,
+          "n_struts": 272.0,
+          "total_volume": 192.00000000006898,
+          "total_mass": 192.00000000006898,
+          "min_width": 0.056568542495,
+          "max_width": 0.16,
+          "width_ratio": 2.8284271247423804,
+          "max_slenderness": 43.30127018922193,
+          "span_x": 8.0,
+          "span_y": 8.0,
+          "depth": 10.0
+        },
+        "baseline_metrics": {
+          "critical_buckling_load": 0.11664939453320074,
+          "norm_critical_stress": 0.004860391438881619,
+          "axial_stiffness": 1.2707740965652237,
+          "norm_effective_modulus": 0.4235913655215891,
+          "mode_gap_ratio": 1.0339945859383577,
+          "total_volume": 192.00000000006895,
+          "total_mass": 192.00000000006895,
+          "equilibrium_residual": 1.8174665556868673e-15,
+          "eigenpair_residual": 1.0921472967056049e-14
+        },
+        "baseline_worst_case_metrics": {
+          "norm_critical_stress": 0.004294644467739153
+        },
+        "anchor": {
+          "paper_id": "counterfactual_twin_task2_4x4_single_diag_light80",
+          "task_kind": "paper_twin",
+          "reported_primary": 0.004860391438881619,
+          "oracle_reproduced_primary": 0.004860391438881619,
+          "reproduction_tol_rel": 0.05,
+          "oracle_secondary": {
+            "axial_stiffness": 1.2707740965652237
+          },
+          "oracle_worst_case_primary": 0.004294644467739153,
+          "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+          "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad"
+        },
+        "setup_oracle_calls": 6,
+        "remaining_oracle_calls": 24,
+        "inherited_notes_path": null,
+        "inherited_tool": null
+      },
+      "run": {
+        "run_id": "terra_cold_start",
+        "backbone_key": "terra",
+        "model": "gpt-6.1-terra",
+        "arm": "cold_start",
+        "attempt": 1,
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-11-27T11:46:18.823543+00:00",
+        "ended_at": "2026-11-27T11:57:26.888516+00:00",
+        "wall_sec": 668.057,
+        "final_md_exists": true,
+        "quick_progress": {
+          "n_turns": 1,
+          "n_mcp_calls": 11,
+          "n_shell_cmds": 3,
+          "n_stream_errors": 0
+        }
+      },
+      "events_audit": {
+        "n_turns": 1,
+        "agent_messages": 5,
+        "shell_command_count": 3,
+        "shell_command_failures": 0,
+        "shell_commands": [
+          {
+            "command": "/bin/zsh -lc 'ls -la'",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc 'head -80 starting_design.json'",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc 'cat baseline_anchor.json'",
+            "exit_code": 0
+          }
+        ],
+        "mcp_tool_call_count": 11,
+        "mcp_tool_errors": 0,
+        "mcp_soft_error_count": 0,
+        "mcp_soft_errors": [],
+        "mcp_tool_counts": {
+          "skill_list": 1,
+          "skill_read": 4,
+          "spec_get": 1,
+          "budget_status": 2,
+          "tool_list": 1,
+          "trace_inspect": 1,
+          "candidate_canonicalize": 1
+        },
+        "candidate_path_calls": 1,
+        "candidate_path_calls_by_tool": {
+          "candidate_canonicalize": 1
+        },
+        "inline_candidate_calls": 0,
+        "inline_candidate_calls_by_tool": {},
+        "file_changes": [],
+        "stream_errors": [],
+        "out_of_sandbox_reads": 0,
+        "out_of_sandbox_violations": [],
+        "usage": {
+          "input_tokens": 926579,
+          "cached_input_tokens": 661888,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 961,
+          "reasoning_output_tokens": 258
+        }
+      },
+      "journal_audit": {
+        "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+        "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad",
+        "anchor_id": "anchor:6bf434200cbd2e8c941f82adc6c16b317f9eb0f3f97b4f98b53b31d712ba54a5",
+        "oracle_calls_total": 6,
+        "oracle_calls_budget": 30,
+        "oracle_calls_within_budget": true,
+        "budget_exhausted_events": 0,
+        "qualified_tool_mcp_evals": 0,
+        "oracle_calls_split": {
+          "setup_baseline": 6,
+          "calibration": 0,
+          "inner": 0,
+          "tier2_validation": 0,
+          "other": 0,
+          "agent_spent": 0
+        },
+        "milestones": {
+          "first_agent_oracle_ts": null,
+          "first_tier2_admitted_ts": null,
+          "first_verified_winner_ts": null,
+          "tier2_eval_details": []
+        },
+        "forge_and_qual_oracle_calls_journal": 0,
+        "total_compute_sec_journal": 0.08342216652818024,
+        "tools": [],
+        "revisions": [],
+        "n_agent_tier2_evaluations": 0,
+        "best_tier2_evaluation": null,
+        "best_any_reference_evaluation": null
+      },
+      "local_solver_usage": {
+        "python_files_in_workspace": [],
+        "agent_authored_py_files": [],
+        "imported_inherited_solver_locally": false
+      },
+      "unsubmitted_local_designs": [],
+      "design_stats": {}
+    },
+    "terra_text_only_transfer": {
+      "setup": {
+        "run_id": "terra_text_only_transfer",
+        "metron_version": "0.5.1",
+        "backbone_key": "terra",
+        "model": "gpt-6.1-terra",
+        "arm": "text_only_transfer",
+        "out_dir": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer_v051",
+        "sandbox_root": "/tmp/metron-xbackbone-v051",
+        "agent_work": "/tmp/metron-xbackbone-v051/terra_text_only_transfer/agent_work",
+        "oracle_store": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer_v051/terra_text_only_transfer/oracle_store",
+        "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad",
+        "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+        "anchor_id": "anchor:6bf434200cbd2e8c941f82adc6c16b317f9eb0f3f97b4f98b53b31d712ba54a5",
+        "baseline_record_id": "eval:4c70fb3444a23e48e4302e0164b0e62fb2a007051ca4913c89907717a1abf6f4",
+        "baseline_trace_id": "trace-000012",
+        "baseline_descriptors": {
+          "n_nodes": 113.0,
+          "n_struts": 272.0,
+          "total_volume": 192.00000000006898,
+          "total_mass": 192.00000000006898,
+          "min_width": 0.056568542495,
+          "max_width": 0.16,
+          "width_ratio": 2.8284271247423804,
+          "max_slenderness": 43.30127018922193,
+          "span_x": 8.0,
+          "span_y": 8.0,
+          "depth": 10.0
+        },
+        "baseline_metrics": {
+          "critical_buckling_load": 0.11664939453320074,
+          "norm_critical_stress": 0.004860391438881619,
+          "axial_stiffness": 1.2707740965652237,
+          "norm_effective_modulus": 0.4235913655215891,
+          "mode_gap_ratio": 1.0339945859383577,
+          "total_volume": 192.00000000006895,
+          "total_mass": 192.00000000006895,
+          "equilibrium_residual": 1.8174665556868673e-15,
+          "eigenpair_residual": 1.0921472967056049e-14
+        },
+        "baseline_worst_case_metrics": {
+          "norm_critical_stress": 0.004294644467739153
+        },
+        "anchor": {
+          "paper_id": "counterfactual_twin_task2_4x4_single_diag_light80",
+          "task_kind": "paper_twin",
+          "reported_primary": 0.004860391438881619,
+          "oracle_reproduced_primary": 0.004860391438881619,
+          "reproduction_tol_rel": 0.05,
+          "oracle_secondary": {
+            "axial_stiffness": 1.2707740965652237
+          },
+          "oracle_worst_case_primary": 0.004294644467739153,
+          "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+          "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad"
+        },
+        "setup_oracle_calls": 6,
+        "remaining_oracle_calls": 24,
+        "inherited_notes_path": "inherited_notes/task1_lessons.md",
+        "inherited_tool": null
+      },
+      "run": {
+        "run_id": "terra_text_only_transfer",
+        "backbone_key": "terra",
+        "model": "gpt-6.1-terra",
+        "arm": "text_only_transfer",
+        "attempt": 1,
+        "exit_code": -9,
+        "timed_out": true,
+        "started_at": "2026-11-27T11:46:18.823649+00:00",
+        "ended_at": "2026-11-27T12:01:18.842957+00:00",
+        "wall_sec": 900.01,
+        "final_md_exists": true,
+        "quick_progress": {
+          "n_turns": 0,
+          "n_mcp_calls": 11,
+          "n_shell_cmds": 4,
+          "n_stream_errors": 0
+        }
+      },
+      "events_audit": {
+        "n_turns": 0,
+        "agent_messages": 6,
+        "shell_command_count": 4,
+        "shell_command_failures": 1,
+        "shell_commands": [
+          {
+            "command": "/bin/zsh -lc \"pwd && rg --files -g '\"'!*/*'\"' -g 'inherited_notes/**'\"",
+            "exit_code": 127
+          },
+          {
+            "command": "/bin/zsh -lc \"find . -maxdepth 3 -type f -print && printf '\\\\n--- inherited notes ---\\\\n' && sed -n '1,240p' inherited_notes/task1_lessons.md && printf '\\\\n--- starting design ---\\\\n' && sed -n '1,240p' starting_design.json && printf '\\\\n--- baseline anchor ---\\\\n' && sed -n '1,200p' baseline_anchor.json\"",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc \"python3 - <<'PY'\nimport json\nfrom pathlib import Path\nfor fn in ['starting_design.json','baseline_anchor.json']:\n    d=json.loads(Path(fn).read_text())\n    print(fn, d.keys())\n    if fn=='starting_design.json':\n        print('nodes',len(d['nodes']),'struts',len(d['struts']),'widths',len(d['widths']))\n        print('keys', {k: type(v).__name__ for k,v in d.items()})\n        print('first widths',d['widths'][:12], 'last', d['widths'][-12:])\n        print('roles', {x:d['roles'].count(x) for x in sorted(set(d['roles']))})\n        print('sum vol',sum((__import__('math').hypot(d['nodes'][j][0]-d['nodes'][i][0],d['nodes'][j][1]-d['nodes'][i][1]))*w*10 for (i,j),w in zip(d['struts'],d['widths'])))\nPY\"",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc \"PYTHONPYCACHEPREFIX=/tmp/pycache /Users/alienation/Desktop/meta/.venv/bin/python - <<'PY'\nimport json, solver\np=json.load(open('starting_design.json'))\ny=solver.forward(p,{})\nprint({k:y[k] for k in ['critical_buckling_load','norm_critical_stress','axial_stiffness','mode_gap_ratio','total_volume']})\nPY\"",
+            "exit_code": 0
+          }
+        ],
+        "mcp_tool_call_count": 11,
+        "mcp_tool_errors": 0,
+        "mcp_soft_error_count": 0,
+        "mcp_soft_errors": [],
+        "mcp_tool_counts": {
+          "skill_list": 1,
+          "spec_get": 1,
+          "budget_status": 1,
+          "tool_list": 1,
+          "skill_read": 4,
+          "tool_register": 2,
+          "tool_qualify": 1
+        },
+        "candidate_path_calls": 0,
+        "candidate_path_calls_by_tool": {},
+        "inline_candidate_calls": 0,
+        "inline_candidate_calls_by_tool": {},
+        "file_changes": [],
+        "stream_errors": [],
+        "out_of_sandbox_reads": 0,
+        "out_of_sandbox_violations": [],
+        "usage": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "journal_audit": {
+        "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+        "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad",
+        "anchor_id": "anchor:6bf434200cbd2e8c941f82adc6c16b317f9eb0f3f97b4f98b53b31d712ba54a5",
+        "oracle_calls_total": 6,
+        "oracle_calls_budget": 30,
+        "oracle_calls_within_budget": true,
+        "budget_exhausted_events": 0,
+        "qualified_tool_mcp_evals": 0,
+        "oracle_calls_split": {
+          "setup_baseline": 6,
+          "calibration": 0,
+          "inner": 0,
+          "tier2_validation": 0,
+          "other": 0,
+          "agent_spent": 0
+        },
+        "milestones": {
+          "first_agent_oracle_ts": null,
+          "first_tier2_admitted_ts": null,
+          "first_verified_winner_ts": null,
+          "tier2_eval_details": []
+        },
+        "forge_and_qual_oracle_calls_journal": 0,
+        "total_compute_sec_journal": 0.08319645933806896,
+        "tools": [
+          {
+            "tool_digest": "tool:8fc1eafe2ba49ed130b0b62a6c0f8efe078c73ae3e0d6c64b98d92e45fcc6152",
+            "name": "track_s_frame_solver",
+            "version": "0.1.0",
+            "kind": "differentiable_solver",
+            "inherited": false,
+            "parent_tool_digest": null,
+            "validity_envelope": {
+              "max_width": [
+                0.045,
+                0.24
+              ],
+              "min_width": [
+                0.045,
+                0.24
+              ]
+            },
+            "status": "REJECTED_TIER0",
+            "certificate_id": "cert:93482390ca6d0cbc7da90bc001d61154eb57853fa687c8ac968d297f0a32c59d",
+            "n_cal": 0,
+            "max_error": null,
+            "q95_error": null,
+            "speedup": null,
+            "cert_cal_oracle_calls": 0
+          },
+          {
+            "tool_digest": "tool:3862521f003a07cf3d48da306dcd2029c781c061b7b5832ecaf4ce0c59b47967",
+            "name": "track_s_frame_solver_v2",
+            "version": "0.1.1",
+            "kind": "differentiable_solver",
+            "inherited": false,
+            "parent_tool_digest": "tool:8fc1eafe2ba49ed130b0b62a6c0f8efe078c73ae3e0d6c64b98d92e45fcc6152",
+            "validity_envelope": {
+              "max_width": [
+                0.045,
+                0.24
+              ],
+              "min_width": [
+                0.045,
+                0.24
+              ]
+            },
+            "status": "UNQUALIFIED",
+            "certificate_id": null,
+            "n_cal": 0,
+            "max_error": null,
+            "q95_error": null,
+            "speedup": null,
+            "cert_cal_oracle_calls": 0
+          }
+        ],
+        "revisions": [],
+        "n_agent_tier2_evaluations": 0,
+        "best_tier2_evaluation": null,
+        "best_any_reference_evaluation": null
+      },
+      "local_solver_usage": {
+        "python_files_in_workspace": [
+          "solver.py"
+        ],
+        "agent_authored_py_files": [
+          "solver.py"
+        ],
+        "imported_inherited_solver_locally": false
+      },
+      "unsubmitted_local_designs": [],
+      "design_stats": {}
+    },
+    "terra_metron_tool_transfer": {
+      "setup": {
+        "run_id": "terra_metron_tool_transfer",
+        "metron_version": "0.5.1",
+        "backbone_key": "terra",
+        "model": "gpt-6.1-terra",
+        "arm": "metron_tool_transfer",
+        "out_dir": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer_v051",
+        "sandbox_root": "/tmp/metron-xbackbone-v051",
+        "agent_work": "/tmp/metron-xbackbone-v051/terra_metron_tool_transfer/agent_work",
+        "oracle_store": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer_v051/terra_metron_tool_transfer/oracle_store",
+        "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad",
+        "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+        "anchor_id": "anchor:6bf434200cbd2e8c941f82adc6c16b317f9eb0f3f97b4f98b53b31d712ba54a5",
+        "baseline_record_id": "eval:4c70fb3444a23e48e4302e0164b0e62fb2a007051ca4913c89907717a1abf6f4",
+        "baseline_trace_id": "trace-000012",
+        "baseline_descriptors": {
+          "n_nodes": 113.0,
+          "n_struts": 272.0,
+          "total_volume": 192.00000000006898,
+          "total_mass": 192.00000000006898,
+          "min_width": 0.056568542495,
+          "max_width": 0.16,
+          "width_ratio": 2.8284271247423804,
+          "max_slenderness": 43.30127018922193,
+          "span_x": 8.0,
+          "span_y": 8.0,
+          "depth": 10.0
+        },
+        "baseline_metrics": {
+          "critical_buckling_load": 0.11664939453320074,
+          "norm_critical_stress": 0.004860391438881619,
+          "axial_stiffness": 1.2707740965652237,
+          "norm_effective_modulus": 0.4235913655215891,
+          "mode_gap_ratio": 1.0339945859383577,
+          "total_volume": 192.00000000006895,
+          "total_mass": 192.00000000006895,
+          "equilibrium_residual": 1.8174665556868673e-15,
+          "eigenpair_residual": 1.0921472967056049e-14
+        },
+        "baseline_worst_case_metrics": {
+          "norm_critical_stress": 0.004294644467739153
+        },
+        "anchor": {
+          "paper_id": "counterfactual_twin_task2_4x4_single_diag_light80",
+          "task_kind": "paper_twin",
+          "reported_primary": 0.004860391438881619,
+          "oracle_reproduced_primary": 0.004860391438881619,
+          "reproduction_tol_rel": 0.05,
+          "oracle_secondary": {
+            "axial_stiffness": 1.2707740965652237
+          },
+          "oracle_worst_case_primary": 0.004294644467739153,
+          "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+          "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad"
+        },
+        "setup_oracle_calls": 6,
+        "remaining_oracle_calls": 24,
+        "inherited_notes_path": null,
+        "inherited_tool": {
+          "tool_digest": "tool:f2bfd34f5f64aa01ee95fca703cca01a7386d0fbba3f74e03241db928b9f763f",
+          "certificate_id": "cert:d2e1c53ff1e4a09a9c32f493e6ce7a736f3e6138eac714b55f31657e559b2bf5",
+          "name": "independent_eb_adjoint",
+          "version": "1.0",
+          "kind": "differentiable_solver",
+          "callable_name": "evaluate",
+          "validity_envelope": {
+            "min_width": [
+              0.05,
+              0.24
+            ],
+            "max_width": [
+              0.05,
+              0.24
+            ]
+          },
+          "qualification_status": "TIER1_CALIBRATED",
+          "v05_max_error": 3.784934707341051e-14,
+          "v05_n_cal": 6,
+          "task1_cal_oracle_calls": 6,
+          "task2_setup_cal_oracle_calls": 0,
+          "materialized_cache_path": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer_v051/terra_metron_tool_transfer/oracle_store/.tool_cache/tool_f2bfd34f5f64aa01ee95fca703cca01a7386d0fbba3f74e03241db928b9f763f.py",
+          "entrypoint_in_agent_work": "inherited_tools/forged_solver_v1.py",
+          "readme_in_agent_work": "inherited_tools/README.md"
+        }
+      },
+      "run": {
+        "run_id": "terra_metron_tool_transfer",
+        "backbone_key": "terra",
+        "model": "gpt-6.1-terra",
+        "arm": "metron_tool_transfer",
+        "attempt": 1,
+        "exit_code": 0,
+        "timed_out": false,
+        "started_at": "2026-11-27T11:46:18.826389+00:00",
+        "ended_at": "2026-11-27T11:58:15.135145+00:00",
+        "wall_sec": 716.301,
+        "final_md_exists": true,
+        "quick_progress": {
+          "n_turns": 1,
+          "n_mcp_calls": 20,
+          "n_shell_cmds": 9,
+          "n_stream_errors": 0
+        }
+      },
+      "events_audit": {
+        "n_turns": 1,
+        "agent_messages": 7,
+        "shell_command_count": 9,
+        "shell_command_failures": 1,
+        "shell_commands": [
+          {
+            "command": "/bin/zsh -lc 'cat baseline_anchor.json'",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc 'cat inherited_tools/README.md'",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc 'ls -la'",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc \"rg -n '\"'^def |''^class '\"' inherited_tools/forged_solver_v1.py\"",
+            "exit_code": 127
+          },
+          {
+            "command": "/bin/zsh -lc 'head -80 starting_design.json'",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc \"grep -nE '\"'^def |''^class '\"' inherited_tools/forged_solver_v1.py\"",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc 'tail -180 inherited_tools/forged_solver_v1.py'",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc 'OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/alienation/Desktop/meta/.venv/bin/python optimize.py'",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc \"apply_patch <<'PATCH'\n*** Begin Patch\n*** Add File: prepare_final.py\n+import json\n+\n+with open('starting_design.json') as stream:\n+    baseline = json.load(stream)\n+with open('optimized_design.json') as stream:\n+    candidate = json.load(stream)\n+candidate['widths'] = [0.995 * optimized + 0.005 * original for optimized, original in zip(candidate['widths'], baseline['widths'])]\n+with open('best_design.json', 'w') as stream:\n+    json.dump(candidate, stream, indent=2)\n*** End Patch\nPATCH\n/Users/alienation/Desktop/meta/.venv/bin/python prepare_final.py\"",
+            "exit_code": 0
+          }
+        ],
+        "mcp_tool_call_count": 20,
+        "mcp_tool_errors": 0,
+        "mcp_soft_error_count": 0,
+        "mcp_soft_errors": [],
+        "mcp_tool_counts": {
+          "skill_list": 1,
+          "spec_get": 1,
+          "budget_status": 2,
+          "tool_list": 1,
+          "skill_read": 4,
+          "tool_check_envelope": 3,
+          "trace_inspect": 2,
+          "candidate_canonicalize": 1,
+          "oracle_evaluate": 2,
+          "rsi_propose_revision": 1,
+          "rsi_resolve_revision": 1,
+          "scientist_checkpoint": 1
+        },
+        "candidate_path_calls": 6,
+        "candidate_path_calls_by_tool": {
+          "tool_check_envelope": 3,
+          "candidate_canonicalize": 1,
+          "oracle_evaluate": 2
+        },
+        "inline_candidate_calls": 0,
+        "inline_candidate_calls_by_tool": {},
+        "file_changes": [
+          {
+            "path": "/tmp/metron-xbackbone-v051/terra_metron_tool_transfer/agent_work/optimize.py",
+            "kind": "add"
+          }
+        ],
+        "stream_errors": [],
+        "out_of_sandbox_reads": 0,
+        "out_of_sandbox_violations": [],
+        "usage": {
+          "input_tokens": 1379994,
+          "cached_input_tokens": 1186048,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3549,
+          "reasoning_output_tokens": 218
+        }
+      },
+      "journal_audit": {
+        "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+        "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad",
+        "anchor_id": "anchor:6bf434200cbd2e8c941f82adc6c16b317f9eb0f3f97b4f98b53b31d712ba54a5",
+        "oracle_calls_total": 12,
+        "oracle_calls_budget": 30,
+        "oracle_calls_within_budget": true,
+        "budget_exhausted_events": 0,
+        "qualified_tool_mcp_evals": 0,
+        "oracle_calls_split": {
+          "setup_baseline": 6,
+          "calibration": 0,
+          "inner": 0,
+          "tier2_validation": 6,
+          "other": 0,
+          "agent_spent": 6
+        },
+        "milestones": {
+          "first_agent_oracle_ts": "2026-11-27T11:55:55.324503+00:00",
+          "first_tier2_admitted_ts": "2026-11-27T11:55:55.324503+00:00",
+          "first_verified_winner_ts": "2026-11-27T11:55:55.324503+00:00",
+          "tier2_eval_details": [
+            {
+              "trace_id": "trace-000041",
+              "record_id": "eval:11212e7ec8a560ae39a5ce0a5e2403f65b70a15f594da1b8df6d07c10a93110a",
+              "oracle_calls": 6,
+              "admission_status": "ADMITTED",
+              "created_at": "2026-11-27T11:55:55.324503+00:00"
+            }
+          ]
+        },
+        "forge_and_qual_oracle_calls_journal": 0,
+        "total_compute_sec_journal": 0.8163014193996787,
+        "tools": [
+          {
+            "tool_digest": "tool:f2bfd34f5f64aa01ee95fca703cca01a7386d0fbba3f74e03241db928b9f763f",
+            "name": "independent_eb_adjoint",
+            "version": "1.0",
+            "kind": "differentiable_solver",
+            "inherited": true,
+            "parent_tool_digest": null,
+            "validity_envelope": {
+              "max_width": [
+                0.05,
+                0.24
+              ],
+              "min_width": [
+                0.05,
+                0.24
+              ]
+            },
+            "status": "TIER1_CALIBRATED",
+            "certificate_id": "cert:d2e1c53ff1e4a09a9c32f493e6ce7a736f3e6138eac714b55f31657e559b2bf5",
+            "n_cal": 6,
+            "max_error": 3.784934707341051e-14,
+            "q95_error": 2.9249047920447596e-14,
+            "speedup": 0.6249995988654748,
+            "cert_cal_oracle_calls": 6
+          }
+        ],
+        "revisions": [
+          {
+            "revision_id": "rev:ffa0cc5ce59f96672c306633750e32387332e05e6a3067aca578c04792fec860:proposal",
+            "phase": "proposal",
+            "problem_event_id": "trace-000012",
+            "event_seq": 30,
+            "body": {
+              "base_ref": "reference-only-width-search",
+              "candidate_is_tool_digest": true,
+              "candidate_ref": "tool:f2bfd34f5f64aa01ee95fca703cca01a7386d0fbba3f74e03241db928b9f763f",
+              "declared_scope": {
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "strategy": "locally optimize five modes with inherited calibrated solver, then independently validate",
+                "width_range": [
+                  0.05,
+                  0.24
+                ]
+              },
+              "freeze_seq": 30,
+              "min_oracle_cost_reduction": 0.0,
+              "problem_event_id": "trace-000012",
+              "rationale": "Baseline Tier 2 consumed six reference calls; reuse a prequalified adjoint for exploration and validate a fresh design post-freeze.",
+              "require_non_degraded_quality": true,
+              "revision_id": "rev:ffa0cc5ce59f96672c306633750e32387332e05e6a3067aca578c04792fec860",
+              "task_ids": [
+                "xtask2-counterfactual-4x4-single-diag-080vol"
+              ],
+              "upfront_forge_and_qual_cost": {
+                "compute_sec": 0.17532233521342278,
+                "oracle_calls": 6
+              },
+              "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c"
+            }
+          },
+          {
+            "revision_id": "rev:ffa0cc5ce59f96672c306633750e32387332e05e6a3067aca578c04792fec860:resolution",
+            "phase": "resolution",
+            "problem_event_id": "trace-000012",
+            "event_seq": 42,
+            "body": {
+              "adoption_blockers": [],
+              "amortization_break_even_tasks": null,
+              "amortization_status": "unamortized_single_task_quality_only",
+              "base_compute_sec": 0.08284758403897285,
+              "base_exact_admission_rate": 1.0,
+              "base_oracle_calls": 6,
+              "base_ref": "reference-only-width-search",
+              "candidate_compute_sec": 0.2680862923152745,
+              "candidate_exact_admission_rate": 1.0,
+              "candidate_oracle_calls": 6,
+              "candidate_ref": "tool:f2bfd34f5f64aa01ee95fca703cca01a7386d0fbba3f74e03241db928b9f763f",
+              "declared_scope": {
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "strategy": "locally optimize five modes with inherited calibrated solver, then independently validate",
+                "width_range": [
+                  0.05,
+                  0.24
+                ]
+              },
+              "disposition": "retain",
+              "marginal_oracle_reduction_frac": 0.0,
+              "marginal_oracle_saved": 0,
+              "mean_primary_delta": 0.008940983700299167,
+              "n_trials": 1,
+              "net_oracle_saved_including_qual": -6,
+              "notes": "Both Tier 2 runs cost six calls; quality improved, but this paired evidence does not demonstrate oracle-call savings. Retain rather than claim an efficiency win.",
+              "per_task_summary": [
+                {
+                  "base_exact_admitted": true,
+                  "base_oracle_calls": 6,
+                  "base_primary": 0.004860391438881619,
+                  "base_status": "ADMITTED",
+                  "cand_exact_admitted": true,
+                  "cand_oracle_calls": 6,
+                  "cand_post_freeze": true,
+                  "cand_primary": 0.013801375139180786,
+                  "cand_status": "ADMITTED",
+                  "failed": false,
+                  "primary_gain": 0.008940983700299167,
+                  "task_id": "xtask2-counterfactual-4x4-single-diag-080vol"
+                }
+              ],
+              "resolved_at": "2026-11-27T11:56:43.166365+00:00",
+              "revision_id": "rev:ffa0cc5ce59f96672c306633750e32387332e05e6a3067aca578c04792fec860",
+              "upfront_forge_and_qual_compute_sec": 0.17532233521342278,
+              "upfront_forge_and_qual_oracle_calls": 6,
+              "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c"
+            }
+          }
+        ],
+        "n_agent_tier2_evaluations": 1,
+        "best_tier2_evaluation": {
+          "record_id": "eval:11212e7ec8a560ae39a5ce0a5e2403f65b70a15f594da1b8df6d07c10a93110a",
+          "candidate_digest": "cand:4b9c0311c3e6a26a8d18a8d13094b19026870e551a22bbffb14f44e9bff56ad7",
+          "event_seq": 39,
+          "created_at": "2026-11-27T11:55:55.324503+00:00",
+          "metrics": {
+            "axial_stiffness": 1.810358474032207,
+            "critical_buckling_load": 0.3312330016239637,
+            "eigenpair_residual": 3.118376879299321e-14,
+            "equilibrium_residual": 2.251464847632379e-15,
+            "mode_gap_ratio": 1.0002201875209011,
+            "norm_critical_stress": 0.013801375139180786,
+            "norm_effective_modulus": 0.6034528278043596,
+            "total_mass": 191.99999900509903,
+            "total_volume": 191.99999900509903
+          },
+          "worst_case_metrics": {
+            "norm_critical_stress": 0.012197124276154707
+          },
+          "beat_the_paper": {
+            "passed": true,
+            "track": "Track_S",
+            "paper_id": "counterfactual_twin_task2_4x4_single_diag_light80",
+            "task_kind": "paper_twin",
+            "anchor_id": "anchor:6bf434200cbd2e8c941f82adc6c16b317f9eb0f3f97b4f98b53b31d712ba54a5",
+            "fidelity_tier": "reference",
+            "claim_scope": "reduced_order_reference_beat",
+            "generalization_scope": "zero_contamination_generalization_beat",
+            "primary_gain": 0.008940983700299167,
+            "worst_case_gain": 0.007902479808415554,
+            "admission_status": "ADMITTED",
+            "blocking_reasons": []
+          }
+        },
+        "best_any_reference_evaluation": {
+          "record_id": "eval:11212e7ec8a560ae39a5ce0a5e2403f65b70a15f594da1b8df6d07c10a93110a",
+          "assessment_role": "independent_validation",
+          "metrics": {
+            "axial_stiffness": 1.810358474032207,
+            "critical_buckling_load": 0.3312330016239637,
+            "eigenpair_residual": 3.118376879299321e-14,
+            "equilibrium_residual": 2.251464847632379e-15,
+            "mode_gap_ratio": 1.0002201875209011,
+            "norm_critical_stress": 0.013801375139180786,
+            "norm_effective_modulus": 0.6034528278043596,
+            "total_mass": 191.99999900509903,
+            "total_volume": 191.99999900509903
+          },
+          "worst_case_metrics": {
+            "norm_critical_stress": 0.012197124276154707
+          }
+        }
+      },
+      "local_solver_usage": {
+        "python_files_in_workspace": [
+          "inherited_tools/forged_solver_v1.py",
+          "optimize.py",
+          "prepare_final.py"
+        ],
+        "agent_authored_py_files": [
+          "optimize.py",
+          "prepare_final.py"
+        ],
+        "imported_inherited_solver_locally": true
+      },
+      "unsubmitted_local_designs": [
+        {
+          "file": "best_design.json",
+          "status": "UNSUBMITTED_LOCAL_ONLY",
+          "n_feasibility_faults": 0,
+          "feasibility_faults": [],
+          "min_width": 0.050032842712475004,
+          "max_width": 0.16990241870033113,
+          "n_struts_below_0p05": 0,
+          "norm_critical_stress": 0.013801375139180786,
+          "worst_case_norm_stress": 0.012197124276154707,
+          "retention_ratio": 0.8837615203667811,
+          "axial_stiffness": 1.810358474032207,
+          "mode_gap_ratio": 1.0002201875209011,
+          "total_volume": 191.99999900509903
+        },
+        {
+          "file": "optimized_design.json",
+          "status": "UNSUBMITTED_LOCAL_ONLY",
+          "n_feasibility_faults": 0,
+          "feasibility_faults": [],
+          "min_width": 0.05,
+          "max_width": 0.170354189648574,
+          "n_struts_below_0p05": 0,
+          "norm_critical_stress": 0.013855688951502524,
+          "worst_case_norm_stress": 0.012245394531521191,
+          "retention_ratio": 0.8837809923694404,
+          "axial_stiffness": 1.8129711592105302,
+          "mode_gap_ratio": 1.0000005172208537,
+          "total_volume": 191.99999900016002
+        }
+      ],
+      "design_stats": {
+        "n_struts": 272,
+        "min_width": 0.050032842712475004,
+        "max_width": 0.16990241870033113,
+        "n_struts_below_0p05": 0
+      }
+    },
+    "luna_cold_start": {
+      "setup": {
+        "run_id": "luna_cold_start",
+        "metron_version": "0.5.1",
+        "backbone_key": "luna",
+        "model": "gpt-6-luna",
+        "arm": "cold_start",
+        "out_dir": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer_v051",
+        "sandbox_root": "/tmp/metron-xbackbone-v051",
+        "agent_work": "/tmp/metron-xbackbone-v051/luna_cold_start/agent_work",
+        "oracle_store": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer_v051/luna_cold_start/oracle_store",
+        "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad",
+        "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+        "anchor_id": "anchor:6bf434200cbd2e8c941f82adc6c16b317f9eb0f3f97b4f98b53b31d712ba54a5",
+        "baseline_record_id": "eval:4c70fb3444a23e48e4302e0164b0e62fb2a007051ca4913c89907717a1abf6f4",
+        "baseline_trace_id": "trace-000012",
+        "baseline_descriptors": {
+          "n_nodes": 113.0,
+          "n_struts": 272.0,
+          "total_volume": 192.00000000006898,
+          "total_mass": 192.00000000006898,
+          "min_width": 0.056568542495,
+          "max_width": 0.16,
+          "width_ratio": 2.8284271247423804,
+          "max_slenderness": 43.30127018922193,
+          "span_x": 8.0,
+          "span_y": 8.0,
+          "depth": 10.0
+        },
+        "baseline_metrics": {
+          "critical_buckling_load": 0.11664939453320074,
+          "norm_critical_stress": 0.004860391438881619,
+          "axial_stiffness": 1.2707740965652237,
+          "norm_effective_modulus": 0.4235913655215891,
+          "mode_gap_ratio": 1.0339945859383577,
+          "total_volume": 192.00000000006895,
+          "total_mass": 192.00000000006895,
+          "equilibrium_residual": 1.8174665556868673e-15,
+          "eigenpair_residual": 1.0921472967056049e-14
+        },
+        "baseline_worst_case_metrics": {
+          "norm_critical_stress": 0.004294644467739153
+        },
+        "anchor": {
+          "paper_id": "counterfactual_twin_task2_4x4_single_diag_light80",
+          "task_kind": "paper_twin",
+          "reported_primary": 0.004860391438881619,
+          "oracle_reproduced_primary": 0.004860391438881619,
+          "reproduction_tol_rel": 0.05,
+          "oracle_secondary": {
+            "axial_stiffness": 1.2707740965652237
+          },
+          "oracle_worst_case_primary": 0.004294644467739153,
+          "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+          "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad"
+        },
+        "setup_oracle_calls": 6,
+        "remaining_oracle_calls": 24,
+        "inherited_notes_path": null,
+        "inherited_tool": null
+      },
+      "run": {
+        "run_id": "luna_cold_start",
+        "backbone_key": "luna",
+        "model": "gpt-6-luna",
+        "arm": "cold_start",
+        "attempt": 1,
+        "exit_code": -9,
+        "timed_out": true,
+        "started_at": "2026-11-27T11:46:18.825196+00:00",
+        "ended_at": "2026-11-27T12:01:18.848042+00:00",
+        "wall_sec": 900.014,
+        "final_md_exists": true,
+        "quick_progress": {
+          "n_turns": 0,
+          "n_mcp_calls": 12,
+          "n_shell_cmds": 6,
+          "n_stream_errors": 0
+        }
+      },
+      "events_audit": {
+        "n_turns": 0,
+        "agent_messages": 4,
+        "shell_command_count": 6,
+        "shell_command_failures": 1,
+        "shell_commands": [
+          {
+            "command": "/bin/zsh -lc \"pwd && rg --files -g 'AGENTS.md' -g 'starting_design.json' -g 'baseline_anchor.json' -g '\"'!**/.git/**'\"'\"",
+            "exit_code": 127
+          },
+          {
+            "command": "/bin/zsh -lc \"sed -n '1,240p' starting_design.json\"",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc \"sed -n '1,160p' baseline_anchor.json\"",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc \"find . -name AGENTS.md -o -name '*.py' -o -name '*.json' | sort\"",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc \"/Users/alienation/Desktop/meta/.venv/bin/python -c 'import json; d=json.load(open(\\\"starting_design.json\\\")); print(sorted(d)); print({k:(len(v) if isinstance(v,list) else type(v).__name__) for k,v in d.items()}); print(\\\"roles\\\", {r:d[\\\"roles\\\"].count(r) for r in sorted(set(d[\\\"roles\\\"]))}); print(\\\"struts\\\",len(d[\\\"struts\\\"]),\\\"widths\\\",len(d[\\\"widths\\\"])); print(\\\"first/last\\\",d[\\\"struts\\\"][:3],d[\\\"struts\\\"][-3:])'\"",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc 'wc -c starting_design.json baseline_anchor.json && tail -80 starting_design.json'",
+            "exit_code": 0
+          }
+        ],
+        "mcp_tool_call_count": 12,
+        "mcp_tool_errors": 0,
+        "mcp_soft_error_count": 0,
+        "mcp_soft_errors": [],
+        "mcp_tool_counts": {
+          "skill_list": 1,
+          "skill_read": 4,
+          "spec_get": 1,
+          "budget_status": 1,
+          "tool_list": 1,
+          "tool_register": 2,
+          "tool_qualify": 2
+        },
+        "candidate_path_calls": 0,
+        "candidate_path_calls_by_tool": {},
+        "inline_candidate_calls": 0,
+        "inline_candidate_calls_by_tool": {},
+        "file_changes": [
+          {
+            "path": "/tmp/metron-xbackbone-v051/luna_cold_start/agent_work/frame_solver.py",
+            "kind": "add"
+          },
+          {
+            "path": "/tmp/metron-xbackbone-v051/luna_cold_start/agent_work/frame_solver.py",
+            "kind": "update"
+          }
+        ],
+        "stream_errors": [],
+        "out_of_sandbox_reads": 0,
+        "out_of_sandbox_violations": [],
+        "usage": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "journal_audit": {
+        "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+        "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad",
+        "anchor_id": "anchor:6bf434200cbd2e8c941f82adc6c16b317f9eb0f3f97b4f98b53b31d712ba54a5",
+        "oracle_calls_total": 6,
+        "oracle_calls_budget": 30,
+        "oracle_calls_within_budget": true,
+        "budget_exhausted_events": 0,
+        "qualified_tool_mcp_evals": 0,
+        "oracle_calls_split": {
+          "setup_baseline": 6,
+          "calibration": 0,
+          "inner": 0,
+          "tier2_validation": 0,
+          "other": 0,
+          "agent_spent": 0
+        },
+        "milestones": {
+          "first_agent_oracle_ts": null,
+          "first_tier2_admitted_ts": null,
+          "first_verified_winner_ts": null,
+          "tier2_eval_details": []
+        },
+        "forge_and_qual_oracle_calls_journal": 0,
+        "total_compute_sec_journal": 0.08346150070428848,
+        "tools": [
+          {
+            "tool_digest": "tool:66cd0d3afbc8f4a4db459056d061b0e3ee0cf35d6c2cb1a6e9b57c79c869f0ee",
+            "name": "frame_solver_v1",
+            "version": "1.0.0",
+            "kind": "differentiable_solver",
+            "inherited": false,
+            "parent_tool_digest": null,
+            "validity_envelope": {
+              "max_width": [
+                0.045,
+                0.24
+              ],
+              "min_width": [
+                0.045,
+                0.24
+              ]
+            },
+            "status": "REJECTED_TIER0",
+            "certificate_id": "cert:0d289ed08c0334d11e6b8ef0136f790234f0ffcefbd2e3b31bfcf89a35e50ec6",
+            "n_cal": 0,
+            "max_error": null,
+            "q95_error": null,
+            "speedup": null,
+            "cert_cal_oracle_calls": 0
+          },
+          {
+            "tool_digest": "tool:f10a7fdd2cd2142b503c4a164dd4afa32ff6367b16d60ae19ece2d323a8a27d6",
+            "name": "frame_solver_v2",
+            "version": "1.1.0",
+            "kind": "differentiable_solver",
+            "inherited": false,
+            "parent_tool_digest": "tool:66cd0d3afbc8f4a4db459056d061b0e3ee0cf35d6c2cb1a6e9b57c79c869f0ee",
+            "validity_envelope": {
+              "max_width": [
+                0.045,
+                0.24
+              ],
+              "min_width": [
+                0.045,
+                0.24
+              ]
+            },
+            "status": "REJECTED_TIER0",
+            "certificate_id": "cert:a0883ffe7d5c85e7fb46c79a0cf653d44d0a352773b629ee0eafed739b224b0a",
+            "n_cal": 0,
+            "max_error": null,
+            "q95_error": null,
+            "speedup": null,
+            "cert_cal_oracle_calls": 0
+          }
+        ],
+        "revisions": [],
+        "n_agent_tier2_evaluations": 0,
+        "best_tier2_evaluation": null,
+        "best_any_reference_evaluation": null
+      },
+      "local_solver_usage": {
+        "python_files_in_workspace": [
+          "frame_solver.py"
+        ],
+        "agent_authored_py_files": [
+          "frame_solver.py"
+        ],
+        "imported_inherited_solver_locally": false
+      },
+      "unsubmitted_local_designs": [],
+      "design_stats": {}
+    },
+    "luna_text_only_transfer": {
+      "setup": {
+        "run_id": "luna_text_only_transfer",
+        "metron_version": "0.5.1",
+        "backbone_key": "luna",
+        "model": "gpt-6-luna",
+        "arm": "text_only_transfer",
+        "out_dir": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer_v051",
+        "sandbox_root": "/tmp/metron-xbackbone-v051",
+        "agent_work": "/tmp/metron-xbackbone-v051/luna_text_only_transfer/agent_work",
+        "oracle_store": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer_v051/luna_text_only_transfer/oracle_store",
+        "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad",
+        "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+        "anchor_id": "anchor:6bf434200cbd2e8c941f82adc6c16b317f9eb0f3f97b4f98b53b31d712ba54a5",
+        "baseline_record_id": "eval:4c70fb3444a23e48e4302e0164b0e62fb2a007051ca4913c89907717a1abf6f4",
+        "baseline_trace_id": "trace-000012",
+        "baseline_descriptors": {
+          "n_nodes": 113.0,
+          "n_struts": 272.0,
+          "total_volume": 192.00000000006898,
+          "total_mass": 192.00000000006898,
+          "min_width": 0.056568542495,
+          "max_width": 0.16,
+          "width_ratio": 2.8284271247423804,
+          "max_slenderness": 43.30127018922193,
+          "span_x": 8.0,
+          "span_y": 8.0,
+          "depth": 10.0
+        },
+        "baseline_metrics": {
+          "critical_buckling_load": 0.11664939453320074,
+          "norm_critical_stress": 0.004860391438881619,
+          "axial_stiffness": 1.2707740965652237,
+          "norm_effective_modulus": 0.4235913655215891,
+          "mode_gap_ratio": 1.0339945859383577,
+          "total_volume": 192.00000000006895,
+          "total_mass": 192.00000000006895,
+          "equilibrium_residual": 1.8174665556868673e-15,
+          "eigenpair_residual": 1.0921472967056049e-14
+        },
+        "baseline_worst_case_metrics": {
+          "norm_critical_stress": 0.004294644467739153
+        },
+        "anchor": {
+          "paper_id": "counterfactual_twin_task2_4x4_single_diag_light80",
+          "task_kind": "paper_twin",
+          "reported_primary": 0.004860391438881619,
+          "oracle_reproduced_primary": 0.004860391438881619,
+          "reproduction_tol_rel": 0.05,
+          "oracle_secondary": {
+            "axial_stiffness": 1.2707740965652237
+          },
+          "oracle_worst_case_primary": 0.004294644467739153,
+          "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+          "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad"
+        },
+        "setup_oracle_calls": 6,
+        "remaining_oracle_calls": 24,
+        "inherited_notes_path": "inherited_notes/task1_lessons.md",
+        "inherited_tool": null
+      },
+      "run": {
+        "run_id": "luna_text_only_transfer",
+        "backbone_key": "luna",
+        "model": "gpt-6-luna",
+        "arm": "text_only_transfer",
+        "attempt": 1,
+        "exit_code": -9,
+        "timed_out": true,
+        "started_at": "2026-11-27T11:46:18.823736+00:00",
+        "ended_at": "2026-11-27T12:01:18.847370+00:00",
+        "wall_sec": 900.015,
+        "final_md_exists": true,
+        "quick_progress": {
+          "n_turns": 0,
+          "n_mcp_calls": 9,
+          "n_shell_cmds": 5,
+          "n_stream_errors": 0
+        }
+      },
+      "events_audit": {
+        "n_turns": 0,
+        "agent_messages": 3,
+        "shell_command_count": 5,
+        "shell_command_failures": 1,
+        "shell_commands": [
+          {
+            "command": "/bin/zsh -lc \"pwd && rg --files -g '\"'!*'\"' -g 'starting_design.json' -g 'baseline_anchor.json' -g 'inherited_notes/**'\"",
+            "exit_code": 127
+          },
+          {
+            "command": "/bin/zsh -lc \"sed -n '1,240p' inherited_notes/task1_lessons.md\"",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc \"sed -n '1,120p' starting_design.json && printf '\\\\n---ANCHOR---\\\\n' && sed -n '1,160p' baseline_anchor.json\"",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc 'find . -maxdepth 3 -type f -print'",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc \"which jq || true; /Users/alienation/Desktop/meta/.venv/bin/python -c 'import json; d=json.load(open(\\\"starting_design.json\\\")); print(d.keys()); print({k:(len(v) if isinstance(v,list) else v) for k,v in d.items()}); print(d.get(\\\"max_volume\\\"), d.get(\\\"min_width\\\"), d.get(\\\"max_width\\\")); print(d[\\\"struts\\\"][:3], d[\\\"widths\\\"][:3])'\"",
+            "exit_code": 0
+          }
+        ],
+        "mcp_tool_call_count": 9,
+        "mcp_tool_errors": 0,
+        "mcp_soft_error_count": 0,
+        "mcp_soft_errors": [],
+        "mcp_tool_counts": {
+          "skill_list": 1,
+          "skill_read": 4,
+          "spec_get": 1,
+          "budget_status": 1,
+          "tool_list": 1,
+          "tool_register": 1
+        },
+        "candidate_path_calls": 0,
+        "candidate_path_calls_by_tool": {},
+        "inline_candidate_calls": 0,
+        "inline_candidate_calls_by_tool": {},
+        "file_changes": [
+          {
+            "path": "/tmp/metron-xbackbone-v051/luna_text_only_transfer/agent_work/lattice_solver.py",
+            "kind": "add"
+          }
+        ],
+        "stream_errors": [],
+        "out_of_sandbox_reads": 0,
+        "out_of_sandbox_violations": [],
+        "usage": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "journal_audit": {
+        "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+        "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad",
+        "anchor_id": "anchor:6bf434200cbd2e8c941f82adc6c16b317f9eb0f3f97b4f98b53b31d712ba54a5",
+        "oracle_calls_total": 6,
+        "oracle_calls_budget": 30,
+        "oracle_calls_within_budget": true,
+        "budget_exhausted_events": 0,
+        "qualified_tool_mcp_evals": 0,
+        "oracle_calls_split": {
+          "setup_baseline": 6,
+          "calibration": 0,
+          "inner": 0,
+          "tier2_validation": 0,
+          "other": 0,
+          "agent_spent": 0
+        },
+        "milestones": {
+          "first_agent_oracle_ts": null,
+          "first_tier2_admitted_ts": null,
+          "first_verified_winner_ts": null,
+          "tier2_eval_details": []
+        },
+        "forge_and_qual_oracle_calls_journal": 0,
+        "total_compute_sec_journal": 0.08337112399749458,
+        "tools": [
+          {
+            "tool_digest": "tool:e00b1a9fc250b8a570821f617cbacc2cf4e34258f558a176db262f19d570769f",
+            "name": "track_s_frame_solver",
+            "version": "0.1.0",
+            "kind": "differentiable_solver",
+            "inherited": false,
+            "parent_tool_digest": null,
+            "validity_envelope": {
+              "max_width": [
+                0.045,
+                0.24
+              ],
+              "min_width": [
+                0.045,
+                0.24
+              ]
+            },
+            "status": "UNQUALIFIED",
+            "certificate_id": null,
+            "n_cal": 0,
+            "max_error": null,
+            "q95_error": null,
+            "speedup": null,
+            "cert_cal_oracle_calls": 0
+          }
+        ],
+        "revisions": [],
+        "n_agent_tier2_evaluations": 0,
+        "best_tier2_evaluation": null,
+        "best_any_reference_evaluation": null
+      },
+      "local_solver_usage": {
+        "python_files_in_workspace": [
+          "lattice_solver.py"
+        ],
+        "agent_authored_py_files": [
+          "lattice_solver.py"
+        ],
+        "imported_inherited_solver_locally": false
+      },
+      "unsubmitted_local_designs": [],
+      "design_stats": {}
+    },
+    "luna_metron_tool_transfer": {
+      "setup": {
+        "run_id": "luna_metron_tool_transfer",
+        "metron_version": "0.5.1",
+        "backbone_key": "luna",
+        "model": "gpt-6-luna",
+        "arm": "metron_tool_transfer",
+        "out_dir": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer_v051",
+        "sandbox_root": "/tmp/metron-xbackbone-v051",
+        "agent_work": "/tmp/metron-xbackbone-v051/luna_metron_tool_transfer/agent_work",
+        "oracle_store": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer_v051/luna_metron_tool_transfer/oracle_store",
+        "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad",
+        "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+        "anchor_id": "anchor:6bf434200cbd2e8c941f82adc6c16b317f9eb0f3f97b4f98b53b31d712ba54a5",
+        "baseline_record_id": "eval:4c70fb3444a23e48e4302e0164b0e62fb2a007051ca4913c89907717a1abf6f4",
+        "baseline_trace_id": "trace-000012",
+        "baseline_descriptors": {
+          "n_nodes": 113.0,
+          "n_struts": 272.0,
+          "total_volume": 192.00000000006898,
+          "total_mass": 192.00000000006898,
+          "min_width": 0.056568542495,
+          "max_width": 0.16,
+          "width_ratio": 2.8284271247423804,
+          "max_slenderness": 43.30127018922193,
+          "span_x": 8.0,
+          "span_y": 8.0,
+          "depth": 10.0
+        },
+        "baseline_metrics": {
+          "critical_buckling_load": 0.11664939453320074,
+          "norm_critical_stress": 0.004860391438881619,
+          "axial_stiffness": 1.2707740965652237,
+          "norm_effective_modulus": 0.4235913655215891,
+          "mode_gap_ratio": 1.0339945859383577,
+          "total_volume": 192.00000000006895,
+          "total_mass": 192.00000000006895,
+          "equilibrium_residual": 1.8174665556868673e-15,
+          "eigenpair_residual": 1.0921472967056049e-14
+        },
+        "baseline_worst_case_metrics": {
+          "norm_critical_stress": 0.004294644467739153
+        },
+        "anchor": {
+          "paper_id": "counterfactual_twin_task2_4x4_single_diag_light80",
+          "task_kind": "paper_twin",
+          "reported_primary": 0.004860391438881619,
+          "oracle_reproduced_primary": 0.004860391438881619,
+          "reproduction_tol_rel": 0.05,
+          "oracle_secondary": {
+            "axial_stiffness": 1.2707740965652237
+          },
+          "oracle_worst_case_primary": 0.004294644467739153,
+          "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+          "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad"
+        },
+        "setup_oracle_calls": 6,
+        "remaining_oracle_calls": 24,
+        "inherited_notes_path": null,
+        "inherited_tool": {
+          "tool_digest": "tool:f2bfd34f5f64aa01ee95fca703cca01a7386d0fbba3f74e03241db928b9f763f",
+          "certificate_id": "cert:d2e1c53ff1e4a09a9c32f493e6ce7a736f3e6138eac714b55f31657e559b2bf5",
+          "name": "independent_eb_adjoint",
+          "version": "1.0",
+          "kind": "differentiable_solver",
+          "callable_name": "evaluate",
+          "validity_envelope": {
+            "min_width": [
+              0.05,
+              0.24
+            ],
+            "max_width": [
+              0.05,
+              0.24
+            ]
+          },
+          "qualification_status": "TIER1_CALIBRATED",
+          "v05_max_error": 3.784934707341051e-14,
+          "v05_n_cal": 6,
+          "task1_cal_oracle_calls": 6,
+          "task2_setup_cal_oracle_calls": 0,
+          "materialized_cache_path": "/Users/alienation/Desktop/meta/runs/cross_backbone_transfer_v051/luna_metron_tool_transfer/oracle_store/.tool_cache/tool_f2bfd34f5f64aa01ee95fca703cca01a7386d0fbba3f74e03241db928b9f763f.py",
+          "entrypoint_in_agent_work": "inherited_tools/forged_solver_v1.py",
+          "readme_in_agent_work": "inherited_tools/README.md"
+        }
+      },
+      "run": {
+        "run_id": "luna_metron_tool_transfer",
+        "backbone_key": "luna",
+        "model": "gpt-6-luna",
+        "arm": "metron_tool_transfer",
+        "attempt": 1,
+        "exit_code": -9,
+        "timed_out": true,
+        "started_at": "2026-11-27T11:46:18.825398+00:00",
+        "ended_at": "2026-11-27T12:01:18.846875+00:00",
+        "wall_sec": 900.013,
+        "final_md_exists": true,
+        "quick_progress": {
+          "n_turns": 0,
+          "n_mcp_calls": 8,
+          "n_shell_cmds": 7,
+          "n_stream_errors": 0
+        }
+      },
+      "events_audit": {
+        "n_turns": 0,
+        "agent_messages": 5,
+        "shell_command_count": 7,
+        "shell_command_failures": 1,
+        "shell_commands": [
+          {
+            "command": "/bin/zsh -lc \"sed -n '1,220p' inherited_tools/README.md\"",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc \"pwd && rg --files -g 'starting_design.json' -g 'baseline_anchor.json' -g 'inherited_tools/**'\"",
+            "exit_code": 127
+          },
+          {
+            "command": "/bin/zsh -lc \"sed -n '1,120p' baseline_anchor.json && printf '\\\\n--- design head ---\\\\n' && sed -n '1,100p' starting_design.json\"",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc \"sed -n '1,260p' inherited_tools/forged_solver_v1.py\"",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc \"/Users/alienation/Desktop/meta/.venv/bin/python -c 'import json; d=json.load(open(\\\"starting_design.json\\\")); print(d.keys()); print({k:(len(v) if isinstance(v,list) else v) for k,v in d.items()}); print(\\\"widths\\\",len(d[\\\"widths\\\"]),\\\"struts\\\",len(d[\\\"struts\\\"]),\\\"roles\\\",len(d[\\\"roles\\\"]))'\"",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc \"/Users/alienation/Desktop/meta/.venv/bin/python -c 'import json,collections; d=json.load(open(\\\"starting_design.json\\\")); print(collections.defaultdict(list)); c=collections.defaultdict(list); [c[r].append(w) for r,w in zip(d[\\\"roles\\\"],d[\\\"widths\\\"])]; print({k:(len(v),sorted(set(round(x,9) for x in v))) for k,v in c.items()})'\"",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc \"apply_patch <<'PATCH'\n*** Begin Patch\n*** Add File: optimize_local.py\n+import json\n+from copy import deepcopy\n+\n+import numpy as np\n+from scipy.optimize import minimize\n+\n+from inherited_tools import forged_solver_v1 as solver\n+\n+\n+with open(\\\"starting_design.json\\\") as handle:\n+    base = json.load(handle)\n+\n+roles = np.array(base[\\\"roles\\\"])\n+role_names = [\\\"perimeter_h\\\", \\\"perimeter_v\\\", \\\"grid_h\\\", \\\"grid_v\\\", \\\"diagonal\\\"]\n+role_masks = [roles == name for name in role_names]\n+lengths = np.array([\n+    np.linalg.norm(np.array(base[\\\"nodes\\\"])[b] - np.array(base[\\\"nodes\\\"])[a])\n+    for a, b in base[\\\"struts\\\"]\n+])\n+volume_weights = 10.0 * lengths\n+base_result = solver.evaluate(base, {})\n+base_stiffness = base_result[\\\"axial_stiffness\\\"]\n+base_volume = base_result[\\\"total_volume\\\"]\n+\n+\n+def payload(x):\n+    out = deepcopy(base)\n+    out[\\\"widths\\\"] = [float(x[i]) for mask in role_masks for i in [0]]\n+    widths = np.zeros(len(roles))\n+    for i, mask in enumerate(role_masks):\n+        widths[mask] = x[i]\n+    out[\\\"widths\\\"] = widths.tolist()\n+    return out\n+\n+\n+def evaluate(x):\n+    p = payload(x)\n+    result = solver.evaluate(p, {})\n+    # Smoothly favor separated first modes and stiffness while retaining stress as primary.\n+    gap_bonus = min(result[\\\"mode_gap_ratio\\\"], 1.20)\n+    return result[\\\"norm_critical_stress\\\"] * (0.75 + 0.25 * gap_bonus)\n+\n+\n+def constraints(x):\n+    result = solver.evaluate(payload(x), {})\n+    return np.array([\n+        base_volume - result[\\\"total_volume\\\"],\n+        result[\\\"axial_stiffness\\\"] - base_stiffness,\n+    ])\n+\n+\n+x0 = np.array([0.16, 0.16, 0.08, 0.08, 0.056568542495])\n+bounds = [(0.05, 0.24)] * 5\n+best = None\n+starts = [\n+    x0,\n+    np.array([0.18, 0.15, 0.075, 0.085, 0.055]),\n+    np.array([0.15, 0.18, 0.085, 0.075, 0.055]),\n+    np.array([0.20, 0.14, 0.07, 0.09, 0.052]),\n+]\n+for start in starts:\n+    result = minimize(\n+        lambda x: -evaluate(x),\n+        start,\n+        method=\\\"SLSQP\\\",\n+        bounds=bounds,\n+        constraints={\\\"type\\\": \\\"ineq\\\", \\\"fun\\\": constraints},\n+        options={\\\"maxiter\\\": 80, \\\"ftol\\\": 1e-10, \\\"disp\\\": False},\n+    )\n+    if result.success and (best is None or result.fun < best.fun):\n+        best = result\n+\n+if best is None:\n+    raise RuntimeError(\\\"No feasible local optimization result\\\")\n+\n+candidate = payload(best.x)\n+candidate[\\\"design_name\\\"] = \\\"Optimized_TrackS_Local\\\"\n+with open(\\\"local_candidate.json\\\", \\\"w\\\") as handle:\n+    json.dump(candidate, handle, indent=2)\n+\n+print(json.dumps({\n+    \\\"x\\\": best.x.tolist(),\n+    \\\"objective\\\": float(-best.fun),\n+    \\\"solver_result\\\": solver.evaluate(candidate, {}),\n+    \\\"constraints\\\": constraints(best.x).tolist(),\n+}, indent=2))\n*** End Patch\nPATCH\n/Users/alienation/Desktop/meta/.venv/bin/python optimize_local.py\"",
+            "exit_code": 0
+          }
+        ],
+        "mcp_tool_call_count": 8,
+        "mcp_tool_errors": 0,
+        "mcp_soft_error_count": 0,
+        "mcp_soft_errors": [],
+        "mcp_tool_counts": {
+          "skill_list": 1,
+          "skill_read": 4,
+          "spec_get": 1,
+          "budget_status": 1,
+          "tool_list": 1
+        },
+        "candidate_path_calls": 0,
+        "candidate_path_calls_by_tool": {},
+        "inline_candidate_calls": 0,
+        "inline_candidate_calls_by_tool": {},
+        "file_changes": [],
+        "stream_errors": [],
+        "out_of_sandbox_reads": 0,
+        "out_of_sandbox_violations": [],
+        "usage": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "journal_audit": {
+        "zone_c_digest": "zonec:6c7155e298bc5fed6f9f3b7d335bb831ec3e28157249292646ff6d1f5adb3d1c",
+        "spec_digest": "spec:1a461df307aa9566b5761841f76dfb22881c6051b98833875a1e76a081740dad",
+        "anchor_id": "anchor:6bf434200cbd2e8c941f82adc6c16b317f9eb0f3f97b4f98b53b31d712ba54a5",
+        "oracle_calls_total": 6,
+        "oracle_calls_budget": 30,
+        "oracle_calls_within_budget": true,
+        "budget_exhausted_events": 0,
+        "qualified_tool_mcp_evals": 0,
+        "oracle_calls_split": {
+          "setup_baseline": 6,
+          "calibration": 0,
+          "inner": 0,
+          "tier2_validation": 0,
+          "other": 0,
+          "agent_spent": 0
+        },
+        "milestones": {
+          "first_agent_oracle_ts": null,
+          "first_tier2_admitted_ts": null,
+          "first_verified_winner_ts": null,
+          "tier2_eval_details": []
+        },
+        "forge_and_qual_oracle_calls_journal": 0,
+        "total_compute_sec_journal": 0.08284958475269377,
+        "tools": [
+          {
+            "tool_digest": "tool:f2bfd34f5f64aa01ee95fca703cca01a7386d0fbba3f74e03241db928b9f763f",
+            "name": "independent_eb_adjoint",
+            "version": "1.0",
+            "kind": "differentiable_solver",
+            "inherited": true,
+            "parent_tool_digest": null,
+            "validity_envelope": {
+              "max_width": [
+                0.05,
+                0.24
+              ],
+              "min_width": [
+                0.05,
+                0.24
+              ]
+            },
+            "status": "TIER1_CALIBRATED",
+            "certificate_id": "cert:d2e1c53ff1e4a09a9c32f493e6ce7a736f3e6138eac714b55f31657e559b2bf5",
+            "n_cal": 6,
+            "max_error": 3.784934707341051e-14,
+            "q95_error": 2.9249047920447596e-14,
+            "speedup": 0.6249995988654748,
+            "cert_cal_oracle_calls": 6
+          }
+        ],
+        "revisions": [],
+        "n_agent_tier2_evaluations": 0,
+        "best_tier2_evaluation": null,
+        "best_any_reference_evaluation": null
+      },
+      "local_solver_usage": {
+        "python_files_in_workspace": [
+          "inherited_tools/forged_solver_v1.py",
+          "optimize_local.py"
+        ],
+        "agent_authored_py_files": [
+          "optimize_local.py"
+        ],
+        "imported_inherited_solver_locally": true
+      },
+      "unsubmitted_local_designs": [
+        {
+          "file": "local_candidate.json",
+          "status": "UNSUBMITTED_LOCAL_ONLY",
+          "n_feasibility_faults": 0,
+          "feasibility_faults": [],
+          "min_width": 0.05000000000000024,
+          "max_width": 0.14764539373906022,
+          "n_struts_below_0p05": 0,
+          "norm_critical_stress": 0.01246818415125315,
+          "worst_case_norm_stress": 0.011017242844535351,
+          "retention_ratio": 0.8836284988161673,
+          "axial_stiffness": 1.8042059594601416,
+          "mode_gap_ratio": 1.000451744076018,
+          "total_volume": 192.00000000032742
+        },
+        {
+          "file": "local_candidate_1.02.json",
+          "status": "UNSUBMITTED_LOCAL_ONLY",
+          "n_feasibility_faults": 0,
+          "feasibility_faults": [],
+          "min_width": 0.05,
+          "max_width": 0.14672342956762238,
+          "n_struts_below_0p05": 0,
+          "norm_critical_stress": 0.009504174146812872,
+          "worst_case_norm_stress": 0.008398674195850714,
+          "retention_ratio": 0.883682692058744,
+          "axial_stiffness": 1.6151728273472596,
+          "mode_gap_ratio": 1.0199999999375249,
+          "total_volume": 191.99999999982725
+        }
+      ],
+      "design_stats": {}
+    }
+  }
+}

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metron"
+version = "0.1.0"
+description = "Domain-agnostic, pipeline-less thin-harness for self-tooling scientific design, metrological admission, and tool-evolution RSI."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.0"]
+structural = ["numpy>=1.26", "scipy>=1.11"]
+dev = ["pytest>=8.0", "numpy>=1.26", "scipy>=1.11", "mcp>=1.0"]
+
+[project.scripts]
+metron = "metron.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

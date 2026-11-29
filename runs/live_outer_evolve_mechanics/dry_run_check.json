@@ -1,0 +1,31 @@
+{
+  "command": "/Users/alienation/Desktop/meta/.venv/bin/python -m metron.cli evolve --domain sponge_lattice_nm2021 --spec /Users/alienation/Desktop/meta/runs/live_outer_evolve_mechanics/t2_4x4_chiral_080vol_spec.json --workspace /tmp/metron-live-evolve-a/cli_dry_run_ws --generations 3 --dry-run",
+  "output": {
+    "domain_pack_id": "sponge_lattice_nm2021",
+    "dry_run": true,
+    "execution_plan": {
+      "agent_cmd": "codex (default)",
+      "generations": 3,
+      "meta_cmd": "codex (default)",
+      "pareto_archive_path": "/private/tmp/metron-live-evolve-a/cli_dry_run_ws/pareto_archive.json",
+      "run_robustness": true,
+      "sdpo_export_path": "/private/tmp/metron-live-evolve-a/cli_dry_run_ws/sdpo_privileged_feedback.jsonl",
+      "unified_journal_path": "/private/tmp/metron-live-evolve-a/cli_dry_run_ws/metron_outer_journal.sqlite"
+    },
+    "initial_bundle": {
+      "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+      "bundle_dir": "/private/tmp/metron-live-evolve-a/cli_dry_run_ws/bundles/gen_0000_f10d9c6df2ff",
+      "gen_id": "gen_0000",
+      "integrity_ok": true
+    },
+    "ok": true,
+    "spec_digest": "spec:51286ced582a7c3e69a3126f1efb7900482e48c83120b69f561a04b3d5ceb103",
+    "spec_id": "t2_4x4_chiral_080vol",
+    "synced_library_tools": [],
+    "tool_library": null,
+    "workspace": "/private/tmp/metron-live-evolve-a/cli_dry_run_ws",
+    "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+  },
+  "returncode": 0,
+  "spec_file": "/Users/alienation/Desktop/meta/runs/live_outer_evolve_mechanics/t2_4x4_chiral_080vol_spec.json"
+}

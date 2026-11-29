@@ -1,0 +1,165 @@
+{
+  "audit": "Audit 1: Independent Full-Wave Planar Cross-Check & 2.5 nm Al2O3 Barrier Quantification",
+  "device": "Tesla T4",
+  "solvers_verified": [
+    "metron_zone_c_tmm_reference",
+    "byrnes_tmm",
+    "torcwa_3d_rcwa_complex128",
+    "grcwa_3d_rcwa_complex128"
+  ],
+  "sign_conventions": {
+    "torcwa": "eps_plus",
+    "grcwa": "eps_plus",
+    "torcwa_probe": {
+      "eps_plus": {
+        "R_te": 0.8866512756449187,
+        "T_te": 0.09500834833937835,
+        "R_tm": 0.8287138552432622,
+        "T_tm": 0.14903344741765792,
+        "err": 1.1632617091805741e-10
+      },
+      "eps_minus": {
+        "R_te": 0.8866512756449187,
+        "T_te": 0.09500834833937835,
+        "R_tm": 0.8298826178394957,
+        "T_tm": 0.14924200984609293,
+        "err": 0.0011687624799072704
+      }
+    },
+    "grcwa_probe": {
+      "eps_plus": {
+        "R_te": 0.886651275725427,
+        "T_te": 0.09500834826215133,
+        "R_tm": 0.8287138553595884,
+        "T_tm": 0.14903344730390425,
+        "err": 2.7755575615628914e-17
+      },
+      "eps_minus": {
+        "R_te": 0.9203683059467863,
+        "T_te": 0.09862126738530434,
+        "R_tm": 0.8672311117775394,
+        "T_tm": 0.15596027671254836,
+        "err": 0.03851725641795101
+      }
+    }
+  },
+  "full_angle_crosscheck_0p28_to_25um": {
+    "angles_deg": [
+      0.0,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      85.0
+    ],
+    "n_wavelengths": 110,
+    "by_angle": {
+      "0": {
+        "max_abs_diff_vs_byrnes_tmm": 1.1934897514720433e-14,
+        "max_abs_diff_vs_torcwa_3d": 2.8363968035405307e-08,
+        "max_abs_diff_vs_grcwa_3d": 1.099120794378905e-14
+      },
+      "15": {
+        "max_abs_diff_vs_byrnes_tmm": 1.5765166949677223e-14,
+        "max_abs_diff_vs_torcwa_3d": 4.273162751422532e-08,
+        "max_abs_diff_vs_grcwa_3d": 1.5765166949677223e-14
+      },
+      "30": {
+        "max_abs_diff_vs_byrnes_tmm": 2.398081733190338e-14,
+        "max_abs_diff_vs_torcwa_3d": 2.461391046537642e-08,
+        "max_abs_diff_vs_grcwa_3d": 2.298161660974074e-14
+      },
+      "45": {
+        "max_abs_diff_vs_byrnes_tmm": 1.815214645262131e-14,
+        "max_abs_diff_vs_torcwa_3d": 5.939747499406067e-08,
+        "max_abs_diff_vs_grcwa_3d": 5.0459636469213365e-14
+      },
+      "60": {
+        "max_abs_diff_vs_byrnes_tmm": 2.3647750424515834e-14,
+        "max_abs_diff_vs_torcwa_3d": 4.864990676978209e-08,
+        "max_abs_diff_vs_grcwa_3d": 2.353672812205332e-14
+      },
+      "75": {
+        "max_abs_diff_vs_byrnes_tmm": 3.7692071686024065e-14,
+        "max_abs_diff_vs_torcwa_3d": 6.388045892258276e-08,
+        "max_abs_diff_vs_grcwa_3d": 5.2707838094079307e-14
+      },
+      "85": {
+        "max_abs_diff_vs_byrnes_tmm": 1.1801670751765414e-13,
+        "max_abs_diff_vs_torcwa_3d": 1.9010902962968146e-07,
+        "max_abs_diff_vs_grcwa_3d": 1.1890488593735427e-13
+      }
+    },
+    "global_max_abs_diff_vs_byrnes_tmm": 1.1801670751765414e-13,
+    "global_max_abs_diff_vs_torcwa_3d": 1.9010902962968146e-07,
+    "global_max_abs_diff_vs_grcwa_3d": 1.1890488593735427e-13,
+    "pass_lt_0p1_pct_target": true
+  },
+  "bare_bimetal_stack": {
+    "label": "v2_4L_bare_Ag60_Al100",
+    "zone_c_ref": {
+      "R_solar": 0.9754808300409588,
+      "R_uv": 0.7930477643455737,
+      "R_vis": 0.978941774796,
+      "R_nir": 0.9856764022577602,
+      "eps_tir_normal": 0.9440784157137166,
+      "eps_tir_hemi": 0.9110784641003724,
+      "SE_min_dB": 60.315645183272224
+    },
+    "independent_tmm": {
+      "R_solar": 0.9754808300409588,
+      "R_uv": 0.7930477643455733,
+      "R_vis": 0.978941774796,
+      "R_nir": 0.9856764022577602,
+      "eps_tir_normal": 0.9440784157137166,
+      "eps_tir_hemi": 0.9110784641003724
+    },
+    "independent_torcwa": {
+      "R_solar": 0.9754808301214237,
+      "R_uv": 0.7930477668207035,
+      "R_vis": 0.9789417747930967,
+      "R_nir": 0.9856764022536142
+    },
+    "max_spectral_diff_ref_vs_tmm_sol": 1.50712775592865e-14,
+    "max_spectral_diff_ref_vs_torcwa_sol": 3.879885210333889e-08
+  },
+  "alox_barrier_stack": {
+    "label": "v3_5L_Ag60_Al2O3_2p5nm_Al100",
+    "zone_c_ref": {
+      "R_solar": 0.9753067423004913,
+      "R_uv": 0.7878710404188036,
+      "R_vis": 0.978933698218548,
+      "R_nir": 0.9856896479655338,
+      "eps_tir_normal": 0.9440804739123291,
+      "eps_tir_hemi": 0.9110800198885363,
+      "SE_min_dB": 60.31564518416821
+    },
+    "independent_tmm": {
+      "R_solar": 0.9753067423004913,
+      "R_uv": 0.7878710404188035,
+      "R_vis": 0.978933698218548,
+      "R_nir": 0.9856896479655339,
+      "eps_tir_normal": 0.9440804739123291,
+      "eps_tir_hemi": 0.9110800198885363
+    },
+    "independent_torcwa": {
+      "R_solar": 0.9753067423874495,
+      "R_uv": 0.7878710430835236,
+      "R_vis": 0.9789336982157435,
+      "R_nir": 0.9856896479614379
+    },
+    "max_spectral_diff_ref_vs_tmm_sol": 1.50712775592865e-14,
+    "max_spectral_diff_ref_vs_torcwa_sol": 3.8744125602230284e-08
+  },
+  "alox_2p5nm_optical_delta": {
+    "delta_R_solar": -0.00017408774046745457,
+    "delta_R_uv": -0.005176723926770044,
+    "delta_R_vis": -8.076577451943123e-06,
+    "delta_R_nir": 1.3245707773612558e-05,
+    "delta_eps_tir_normal": 2.0581986124312834e-06,
+    "delta_eps_tir_hemi": 1.5557881638539328e-06,
+    "delta_SE_min_dB": 8.959872843661287e-10
+  },
+  "elapsed_sec": 56.64
+}

@@ -1,0 +1,35 @@
+{
+  "entries": [
+    {
+      "avg_pass_rate": 0.5,
+      "avg_primary_score": 0.014664791145275205,
+      "bundle_digest": "a37c9746303e2faf030768e80cf12c040e665c526e062540ab304b47ccbf6576",
+      "bundle_dir": "/private/tmp/metron-live-evolve-b/arm3_metron_full_f06/bundles/gen_0001_a37c9746303e",
+      "created_at": "2026-11-28T13:24:47.650790+00:00",
+      "domain_tags": [
+        "calculix_mirage_f06"
+      ],
+      "gen_id": "gen_0001",
+      "mean_cost_units": 225.87448302169517,
+      "mutation_axis": "code_lib",
+      "reality_retention": 1.0,
+      "selections": 0
+    },
+    {
+      "avg_pass_rate": 0.0,
+      "avg_primary_score": 0.010619323814820534,
+      "bundle_digest": "7dc20ff9ef11f9a5b35a580d0da2525c18da2527acbbcfc4e808d1da4df74a1a",
+      "bundle_dir": "/private/tmp/metron-live-evolve-b/arm3_metron_full_f06/bundles/gen_0002_7dc20ff9ef11",
+      "created_at": "2026-11-28T13:47:19.576418+00:00",
+      "domain_tags": [
+        "calculix_mirage_f06"
+      ],
+      "gen_id": "gen_0002",
+      "mean_cost_units": 6.779023312963545,
+      "mutation_axis": "code_lib",
+      "reality_retention": 1.0,
+      "selections": 0
+    }
+  ],
+  "max_size": 5
+}

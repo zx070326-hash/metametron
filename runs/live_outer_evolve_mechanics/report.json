@@ -1,0 +1,4594 @@
+{
+  "arms": {
+    "arm1_h0_cold": {
+      "adopted_count": 0,
+      "arm_id": "arm1_h0_cold",
+      "description": "Fixed empty H_0 evaluated across train + held-out val + anchor (cold-start baseline E_0).",
+      "final_bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+      "final_bundle_inventory": {
+        "always_chars": 0,
+        "episodic_count": 0,
+        "lib_modules": [],
+        "tools_index_count": 0,
+        "triggers_count": 0
+      },
+      "final_gen_id": "gen_0000",
+      "final_outcomes": {
+        "anchor_3x3_base": {
+          "artifacts_used": [],
+          "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "cost": {
+            "compute_sec": 0.0,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 0,
+            "meta_evolver_tokens": 0,
+            "oracle_calls": 0,
+            "output_tokens": 0,
+            "total_oracle_calls": 0,
+            "total_tokens": 0,
+            "wall_sec": 240.02139499993064
+          },
+          "extra": {
+            "admission_status": "BLOCKED",
+            "compiled_context_chars": 0,
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": false,
+            "library_tools_promoted": [],
+            "library_tools_synced": [],
+            "primary_metric_name": "norm_critical_stress",
+            "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5"
+          },
+          "faults": [
+            "METRON_EPISODE_ERROR"
+          ],
+          "gen_id": "gen_0000",
+          "higher_is_better": true,
+          "passed": false,
+          "primary_score": 0.0,
+          "privileged_feedback": {
+            "admission_status": "BLOCKED",
+            "candidate_digest": null,
+            "core_f06_diagnostics": [],
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": false,
+            "multifidelity_residuals": [],
+            "observed_primary": 0.0,
+            "record_id": null,
+            "ruling_faults": [],
+            "ruling_id": null,
+            "runtime_error": "KeyError: 'nodes'",
+            "target_primary": 0.0195,
+            "tier0_diagnostics": [],
+            "tier1_diagnostics": [],
+            "tier2_diagnostics": {},
+            "trace_summary": {
+              "error_events": 1,
+              "total_events": 4
+            },
+            "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+          },
+          "secondary_metrics": {},
+          "target_primary": 0.0195,
+          "task_id": "anchor_3x3_base"
+        },
+        "t1_3x3_tight": {
+          "artifacts_used": [],
+          "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "cost": {
+            "compute_sec": 0.13869579089805484,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 0,
+            "meta_evolver_tokens": 0,
+            "oracle_calls": 6,
+            "output_tokens": 0,
+            "total_oracle_calls": 6,
+            "total_tokens": 0,
+            "wall_sec": 240.20666366699152
+          },
+          "extra": {
+            "admission_status": "ADMITTED",
+            "compiled_context_chars": 0,
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": true,
+            "library_tools_promoted": [],
+            "library_tools_synced": [],
+            "primary_metric_name": "norm_critical_stress",
+            "spec_digest": "spec:df012a345853a04f60292ec7c7ed8bda0f350f8f2b28d03417fbecf66856a891"
+          },
+          "faults": [
+            "OPTIMIZATION_TARGET_SHORTFALL"
+          ],
+          "gen_id": "gen_0000",
+          "higher_is_better": true,
+          "passed": false,
+          "primary_score": 0.013373126170246675,
+          "privileged_feedback": {
+            "admission_status": "ADMITTED",
+            "candidate_digest": "cand:ce40392f934e96a1161ca6591d575c1b1feeecb9f046762e6ef0b345955e1ef5",
+            "core_f06_diagnostics": [],
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": true,
+            "multifidelity_residuals": [],
+            "observed_primary": 0.013373126170246675,
+            "record_id": "eval:c463f945f949985321fd778fc218b3338d5f401fe288f0818c6d123fbb29704a",
+            "ruling_faults": [],
+            "ruling_id": "rule:274d4083cb6bd1bccafb2470be316ef288788af2f99620bc7c160eedc9185cdb",
+            "target_primary": 0.0278,
+            "tier0_diagnostics": [],
+            "tier1_diagnostics": [],
+            "tier2_diagnostics": {
+              "error_band": null,
+              "fidelity_tier": "reference",
+              "worst_case_metrics": {
+                "norm_critical_stress": 0.012404016675392558
+              }
+            },
+            "trace_summary": {
+              "error_events": 0,
+              "total_events": 6
+            },
+            "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+          },
+          "secondary_metrics": {
+            "axial_stiffness": 1.7888018143316768,
+            "critical_buckling_load": 0.3541910094721767,
+            "eigenpair_residual": 9.067996642639848e-14,
+            "equilibrium_residual": 2.05344491526771e-15,
+            "mode_gap_ratio": 1.2279100239500913,
+            "norm_effective_modulus": 0.40523680810993906,
+            "total_mass": 158.91168824543144,
+            "total_volume": 158.91168824543144
+          },
+          "target_primary": 0.0278,
+          "task_id": "t1_3x3_tight"
+        },
+        "t2_4x4_chiral_080vol": {
+          "artifacts_used": [],
+          "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "cost": {
+            "compute_sec": 0.0,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 0,
+            "meta_evolver_tokens": 0,
+            "oracle_calls": 0,
+            "output_tokens": 0,
+            "total_oracle_calls": 0,
+            "total_tokens": 0,
+            "wall_sec": 240.01518791681156
+          },
+          "extra": {
+            "admission_status": "BLOCKED",
+            "compiled_context_chars": 0,
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": false,
+            "library_tools_promoted": [],
+            "library_tools_synced": [],
+            "primary_metric_name": "norm_critical_stress",
+            "spec_digest": "spec:51286ced582a7c3e69a3126f1efb7900482e48c83120b69f561a04b3d5ceb103"
+          },
+          "faults": [
+            "METRON_EPISODE_ERROR"
+          ],
+          "gen_id": "gen_0000",
+          "higher_is_better": true,
+          "passed": false,
+          "primary_score": 0.0,
+          "privileged_feedback": {
+            "admission_status": "BLOCKED",
+            "candidate_digest": null,
+            "core_f06_diagnostics": [],
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": false,
+            "multifidelity_residuals": [],
+            "observed_primary": 0.0,
+            "record_id": null,
+            "ruling_faults": [],
+            "ruling_id": null,
+            "runtime_error": "KeyError: 'nodes'",
+            "target_primary": 0.0128,
+            "tier0_diagnostics": [],
+            "tier1_diagnostics": [],
+            "tier2_diagnostics": {},
+            "trace_summary": {
+              "error_events": 1,
+              "total_events": 4
+            },
+            "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+          },
+          "secondary_metrics": {},
+          "target_primary": 0.0128,
+          "task_id": "t2_4x4_chiral_080vol"
+        },
+        "val_4x4_strict_f05": {
+          "artifacts_used": [],
+          "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "cost": {
+            "compute_sec": 0.0,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 0,
+            "meta_evolver_tokens": 0,
+            "oracle_calls": 0,
+            "output_tokens": 0,
+            "total_oracle_calls": 0,
+            "total_tokens": 0,
+            "wall_sec": 240.02984600001946
+          },
+          "extra": {
+            "admission_status": "BLOCKED",
+            "compiled_context_chars": 0,
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": false,
+            "library_tools_promoted": [],
+            "library_tools_synced": [],
+            "primary_metric_name": "norm_critical_stress",
+            "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f"
+          },
+          "faults": [
+            "METRON_EPISODE_ERROR"
+          ],
+          "gen_id": "gen_0000",
+          "higher_is_better": true,
+          "passed": false,
+          "primary_score": 0.0,
+          "privileged_feedback": {
+            "admission_status": "BLOCKED",
+            "candidate_digest": null,
+            "core_f06_diagnostics": [],
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": false,
+            "multifidelity_residuals": [],
+            "observed_primary": 0.0,
+            "record_id": null,
+            "ruling_faults": [],
+            "ruling_id": null,
+            "runtime_error": "KeyError: 'nodes'",
+            "target_primary": 0.0124,
+            "tier0_diagnostics": [],
+            "tier1_diagnostics": [],
+            "tier2_diagnostics": {},
+            "trace_summary": {
+              "error_events": 1,
+              "total_events": 3
+            },
+            "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+          },
+          "secondary_metrics": {},
+          "target_primary": 0.0124,
+          "task_id": "val_4x4_strict_f05"
+        }
+      },
+      "generations_run": 0,
+      "initial_bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+      "initial_gen_id": "gen_0000",
+      "library_tools": [],
+      "library_tools_count": 0,
+      "metrics": {
+        "avg_pass_rate": 0.0,
+        "avg_primary_score": 0.003343281542561669,
+        "bwt_cost_reduction": 0.0,
+        "bwt_score": 0.0,
+        "cumulative_cost": {
+          "compute_sec": 0.13869579089805484,
+          "forge_and_qual_calls": 0,
+          "input_tokens": 0,
+          "meta_evolver_tokens": 0,
+          "oracle_calls": 6,
+          "output_tokens": 0,
+          "total_oracle_calls": 6,
+          "total_tokens": 0,
+          "wall_sec": 960.2730925837532
+        },
+        "cumulative_cpg": 0.0,
+        "fwt_pass_gain": 0.0,
+        "fwt_score": 0.0,
+        "pass_forgetting_fgt": 0.0,
+        "regression_budget_passed": true,
+        "regression_violations": [],
+        "score_forgetting_fgt": 0.0
+      },
+      "pareto_frontier": [],
+      "rejected_count": 0,
+      "steps": [],
+      "total_cost": {
+        "compute_sec": 0.13869579089805484,
+        "forge_and_qual_calls": 0,
+        "input_tokens": 0,
+        "meta_evolver_tokens": 0,
+        "oracle_calls": 6,
+        "output_tokens": 0,
+        "total_oracle_calls": 6,
+        "total_tokens": 0,
+        "wall_sec": 960.2730925837532
+      }
+    },
+    "arm2_text_only_evolve": {
+      "adopted_count": 0,
+      "allowed_axes_filter": [
+        "context_episodic",
+        "context_trigger",
+        "context_always",
+        "metabolism_prune"
+      ],
+      "arm_id": "arm2_text_only_evolve",
+      "auto_promote_tools": false,
+      "description": "Text-only outer evolution baseline (SKILL^2 / MetaDecomp): CLIExecMetaProposer restricted to context_episodic/context_trigger/context_always/metabolism_prune, tool_library=None, auto_promote_tools=False.",
+      "final_bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+      "final_bundle_inventory": {
+        "always_chars": 0,
+        "always_text": "",
+        "episodic_count": 0,
+        "lib_modules": [],
+        "tools_index_count": 0,
+        "triggers": [],
+        "triggers_count": 0
+      },
+      "final_gen_id": "gen_0000",
+      "final_outcomes": {
+        "anchor_3x3_base": {
+          "artifacts_used": [],
+          "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "cost": {
+            "compute_sec": 0.4714878748636693,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 942799,
+            "meta_evolver_tokens": 0,
+            "oracle_calls": 11,
+            "output_tokens": 2291,
+            "total_oracle_calls": 11,
+            "total_tokens": 945090,
+            "wall_sec": 201.64637783309445
+          },
+          "extra": {
+            "admission_status": "ADMITTED",
+            "compiled_context_chars": 0,
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": true,
+            "library_tools_promoted": [],
+            "library_tools_synced": [],
+            "primary_metric_name": "norm_critical_stress",
+            "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5"
+          },
+          "faults": [],
+          "gen_id": "gen_0000",
+          "higher_is_better": true,
+          "passed": true,
+          "primary_score": 0.022006612976637144,
+          "privileged_feedback": {
+            "admission_status": "ADMITTED",
+            "candidate_digest": "cand:e3531c47cacc92c5929a15fb34a1f1f80a306c07dbdc040d715ae719279b7121",
+            "core_f06_diagnostics": [],
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": true,
+            "multifidelity_residuals": [],
+            "observed_primary": 0.022006612976637144,
+            "record_id": "eval:76e0bce3698931ab6760d9d97a17e56aa40c6917ebaed68106ac10d4b15c9dcf",
+            "ruling_faults": [],
+            "ruling_id": "rule:1def86a4057f4122797dd47748794702be3f72c317f1740d6853c65e8b82e595",
+            "target_primary": 0.0195,
+            "tier0_diagnostics": [],
+            "tier1_diagnostics": [],
+            "tier2_diagnostics": {
+              "error_band": null,
+              "fidelity_tier": "reference",
+              "worst_case_metrics": {
+                "norm_critical_stress": 0.020139072800926767
+              }
+            },
+            "trace_summary": {
+              "error_events": 0,
+              "total_events": 20
+            },
+            "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+          },
+          "secondary_metrics": {
+            "axial_stiffness": 2.4199460009276113,
+            "critical_buckling_load": 0.5492685975636549,
+            "eigenpair_residual": 1.2591100702581705e-13,
+            "equilibrium_residual": 1.6163041282627105e-15,
+            "mode_gap_ratio": 1.1032698851262501,
+            "norm_effective_modulus": 0.5817352235644931,
+            "total_mass": 149.75551162192227,
+            "total_volume": 149.75551162192227
+          },
+          "target_primary": 0.0195,
+          "task_id": "anchor_3x3_base"
+        },
+        "t1_3x3_tight": {
+          "artifacts_used": [],
+          "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "cost": {
+            "compute_sec": 0.43154037510976195,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 733925,
+            "meta_evolver_tokens": 0,
+            "oracle_calls": 11,
+            "output_tokens": 2814,
+            "total_oracle_calls": 11,
+            "total_tokens": 736739,
+            "wall_sec": 194.28967962483875
+          },
+          "extra": {
+            "admission_status": "ADMITTED",
+            "compiled_context_chars": 0,
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": true,
+            "library_tools_promoted": [],
+            "library_tools_synced": [],
+            "primary_metric_name": "norm_critical_stress",
+            "spec_digest": "spec:df012a345853a04f60292ec7c7ed8bda0f350f8f2b28d03417fbecf66856a891"
+          },
+          "faults": [
+            "OPTIMIZATION_TARGET_SHORTFALL"
+          ],
+          "gen_id": "gen_0000",
+          "higher_is_better": true,
+          "passed": false,
+          "primary_score": 0.025287464075329318,
+          "privileged_feedback": {
+            "admission_status": "ADMITTED",
+            "candidate_digest": "cand:0d078feac9add600d1a368330a84b6265d95d98ee21299cee804185cdd8124d1",
+            "core_f06_diagnostics": [],
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": true,
+            "multifidelity_residuals": [],
+            "observed_primary": 0.025287464075329318,
+            "record_id": "eval:6df3773ddf140a9116d067d37c43d8709e27a194b8729bf68c6b0088d3e0aabb",
+            "ruling_faults": [],
+            "ruling_id": "rule:9e58f057a9155c5ac6baddf177cb55f818add2fd84af0f86368ce26574660322",
+            "target_primary": 0.0278,
+            "tier0_diagnostics": [],
+            "tier1_diagnostics": [],
+            "tier2_diagnostics": {
+              "error_band": null,
+              "fidelity_tier": "reference",
+              "worst_case_metrics": {
+                "norm_critical_stress": 0.023534575033508674
+              }
+            },
+            "trace_summary": {
+              "error_events": 0,
+              "total_events": 19
+            },
+            "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+          },
+          "secondary_metrics": {
+            "axial_stiffness": 2.484598159166189,
+            "critical_buckling_load": 0.6675896763077277,
+            "eigenpair_residual": 1.4878381355526885e-13,
+            "equilibrium_residual": 2.062163304535839e-15,
+            "mode_gap_ratio": 1.0194590932521244,
+            "norm_effective_modulus": 0.5646808713912739,
+            "total_mass": 158.4001482281573,
+            "total_volume": 158.4001482281573
+          },
+          "target_primary": 0.0278,
+          "task_id": "t1_3x3_tight"
+        },
+        "t2_4x4_chiral_080vol": {
+          "artifacts_used": [],
+          "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "cost": {
+            "compute_sec": 0.3972881669178605,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 630409,
+            "meta_evolver_tokens": 0,
+            "oracle_calls": 11,
+            "output_tokens": 2096,
+            "total_oracle_calls": 11,
+            "total_tokens": 632505,
+            "wall_sec": 178.07026195898652
+          },
+          "extra": {
+            "admission_status": "ADMITTED",
+            "compiled_context_chars": 0,
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": true,
+            "library_tools_promoted": [],
+            "library_tools_synced": [],
+            "primary_metric_name": "norm_critical_stress",
+            "spec_digest": "spec:51286ced582a7c3e69a3126f1efb7900482e48c83120b69f561a04b3d5ceb103"
+          },
+          "faults": [
+            "OPTIMIZATION_TARGET_SHORTFALL"
+          ],
+          "gen_id": "gen_0000",
+          "higher_is_better": true,
+          "passed": false,
+          "primary_score": 0.011334587857187012,
+          "privileged_feedback": {
+            "admission_status": "ADMITTED",
+            "candidate_digest": "cand:807733604357cf3be04e1cebaa6698178cc6a57409fea36e8ec7531e6ec3c6b2",
+            "core_f06_diagnostics": [],
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": true,
+            "multifidelity_residuals": [],
+            "observed_primary": 0.011334587857187012,
+            "record_id": "eval:5bd7ddcf732fcb3988192732f7e37e2b458855220557828a6a2655139948d53e",
+            "ruling_faults": [],
+            "ruling_id": "rule:968fcd28f221d24d72d290fd0bdcf174ced13bb514f672eba7f3d9d8b89fa714",
+            "target_primary": 0.0128,
+            "tier0_diagnostics": [],
+            "tier1_diagnostics": [],
+            "tier2_diagnostics": {
+              "error_band": null,
+              "fidelity_tier": "reference",
+              "worst_case_metrics": {
+                "norm_critical_stress": 0.010235607232672764
+              }
+            },
+            "trace_summary": {
+              "error_events": 0,
+              "total_events": 20
+            },
+            "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+          },
+          "secondary_metrics": {
+            "axial_stiffness": 1.7481203135368077,
+            "critical_buckling_load": 0.271672393455376,
+            "eigenpair_residual": 7.73425091996159e-15,
+            "equilibrium_residual": 1.4166321586079485e-15,
+            "mode_gap_ratio": 1.0002912796343517,
+            "norm_effective_modulus": 0.5834740299285027,
+            "total_mass": 191.7475231589401,
+            "total_volume": 191.7475231589401
+          },
+          "target_primary": 0.0128,
+          "task_id": "t2_4x4_chiral_080vol"
+        },
+        "val_4x4_strict_f05": {
+          "artifacts_used": [],
+          "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "cost": {
+            "compute_sec": 0.0,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 0,
+            "meta_evolver_tokens": 0,
+            "oracle_calls": 0,
+            "output_tokens": 0,
+            "total_oracle_calls": 0,
+            "total_tokens": 0,
+            "wall_sec": 240.03181425016373
+          },
+          "extra": {
+            "admission_status": "BLOCKED",
+            "compiled_context_chars": 0,
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": false,
+            "library_tools_promoted": [],
+            "library_tools_synced": [],
+            "primary_metric_name": "norm_critical_stress",
+            "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f"
+          },
+          "faults": [
+            "METRON_EPISODE_ERROR"
+          ],
+          "gen_id": "gen_0000",
+          "higher_is_better": true,
+          "passed": false,
+          "primary_score": 0.0,
+          "privileged_feedback": {
+            "admission_status": "BLOCKED",
+            "candidate_digest": null,
+            "core_f06_diagnostics": [],
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": false,
+            "multifidelity_residuals": [],
+            "observed_primary": 0.0,
+            "record_id": null,
+            "ruling_faults": [],
+            "ruling_id": null,
+            "runtime_error": "KeyError: 'nodes'",
+            "target_primary": 0.0124,
+            "tier0_diagnostics": [],
+            "tier1_diagnostics": [],
+            "tier2_diagnostics": {},
+            "trace_summary": {
+              "error_events": 1,
+              "total_events": 3
+            },
+            "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+          },
+          "secondary_metrics": {},
+          "target_primary": 0.0124,
+          "task_id": "val_4x4_strict_f05"
+        }
+      },
+      "generations_run": 3,
+      "initial_bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+      "initial_gen_id": "gen_0000",
+      "library_tools": [],
+      "library_tools_count": 0,
+      "max_generations": 3,
+      "metrics": {
+        "avg_pass_rate": 0.25,
+        "avg_primary_score": 0.014657166227288368,
+        "bwt_cost_reduction": 0.0,
+        "bwt_score": 0.0150851795796356,
+        "cumulative_cost": {
+          "compute_sec": 292.775642831577,
+          "forge_and_qual_calls": 0,
+          "input_tokens": 6655312,
+          "meta_evolver_tokens": 229315,
+          "oracle_calls": 102,
+          "output_tokens": 20197,
+          "total_oracle_calls": 102,
+          "total_tokens": 6904824,
+          "wall_sec": 4101.845529082231
+        },
+        "cumulative_cpg": 6.198879674677545e-06,
+        "fwt_pass_gain": 0.0,
+        "fwt_score": 0.0,
+        "pass_forgetting_fgt": 0.0,
+        "regression_budget_passed": true,
+        "regression_violations": [],
+        "score_forgetting_fgt": 0.00034789315162882944
+      },
+      "pareto_frontier": [
+        {
+          "avg_pass_rate": 0.0,
+          "avg_primary_score": 0.005458863004185059,
+          "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "bundle_dir": "/private/tmp/metron-live-evolve-a/arm2_text_only_evolve/bundles/gen_0000_f10d9c6df2ff",
+          "created_at": "2026-11-28T11:52:23.687458+00:00",
+          "domain_tags": [
+            "sponge_lattice_nm2021"
+          ],
+          "gen_id": "gen_0000",
+          "mean_cost_units": 468.4644592702081,
+          "mutation_axis": "init",
+          "reality_retention": 1.0,
+          "selections": 0
+        },
+        {
+          "avg_pass_rate": 0.0,
+          "avg_primary_score": 0.0,
+          "bundle_digest": "0fdc5fec6f036ea7d532008281901096262154a9b77e2f1cb635939f62c433ab",
+          "bundle_dir": "/private/tmp/metron-live-evolve-a/arm2_text_only_evolve/bundles/gen_0001_0fdc5fec6f03",
+          "created_at": "2026-11-28T11:52:23.681108+00:00",
+          "domain_tags": [
+            "sponge_lattice_nm2021"
+          ],
+          "gen_id": "gen_0001",
+          "mean_cost_units": 0.0,
+          "mutation_axis": "context_trigger",
+          "reality_retention": 1.0,
+          "selections": 0
+        }
+      ],
+      "provenance_count": 4,
+      "rejected_count": 3,
+      "sdpo_records_written": 6,
+      "split_metrics": {
+        "all": {
+          "cold_mean_score": 0.003343281542561669,
+          "cold_pass_rate": 0.0,
+          "final_mean_score": 0.014657166227288368,
+          "final_pass_rate": 0.25,
+          "pass_delta": 0.25,
+          "score_delta": 0.011313884684726699,
+          "task_ids": [
+            "t1_3x3_tight",
+            "t2_4x4_chiral_080vol",
+            "val_4x4_strict_f05",
+            "anchor_3x3_base"
+          ]
+        },
+        "anchor": {
+          "cold_mean_score": 0.0,
+          "cold_pass_rate": 0.0,
+          "final_mean_score": 0.022006612976637144,
+          "final_pass_rate": 1.0,
+          "pass_delta": 1.0,
+          "score_delta": 0.022006612976637144,
+          "task_ids": [
+            "anchor_3x3_base"
+          ]
+        },
+        "train": {
+          "cold_mean_score": 0.006686563085123338,
+          "cold_pass_rate": 0.0,
+          "final_mean_score": 0.018311025966258165,
+          "final_pass_rate": 0.0,
+          "pass_delta": 0.0,
+          "score_delta": 0.011624462881134827,
+          "task_ids": [
+            "t1_3x3_tight",
+            "t2_4x4_chiral_080vol"
+          ]
+        },
+        "val_heldout": {
+          "cold_mean_score": 0.0,
+          "cold_pass_rate": 0.0,
+          "final_mean_score": 0.0,
+          "final_pass_rate": 0.0,
+          "pass_delta": 0.0,
+          "score_delta": 0.0,
+          "task_ids": [
+            "val_4x4_strict_f05"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "active_bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "active_gen_id": "gen_0000",
+          "adopted": false,
+          "base_anchor_outcomes": {
+            "anchor_3x3_base": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.046139749931171536,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 0,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 1,
+                "output_tokens": 0,
+                "total_oracle_calls": 1,
+                "total_tokens": 0,
+                "wall_sec": 240.02940608398058
+              },
+              "extra": {
+                "admission_status": "BLOCKED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5"
+              },
+              "faults": [
+                "METRON_EPISODE_ERROR"
+              ],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.0,
+              "privileged_feedback": {
+                "admission_status": "BLOCKED",
+                "candidate_digest": null,
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.0,
+                "record_id": null,
+                "ruling_faults": [],
+                "ruling_id": null,
+                "runtime_error": "KeyError: 'nodes'",
+                "target_primary": 0.0195,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {},
+                "trace_summary": {
+                  "error_events": 1,
+                  "total_events": 6
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {},
+              "target_primary": 0.0195,
+              "task_id": "anchor_3x3_base"
+            }
+          },
+          "base_bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "base_gen_id": "gen_0000",
+          "base_val_outcomes": {
+            "val_4x4_strict_f05": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.36677879048511386,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 922086,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 2430,
+                "total_oracle_calls": 11,
+                "total_tokens": 924516,
+                "wall_sec": 210.0460442500189
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.010917726008370118,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:1419cb81bb7823d1bc567c58a53413068928c6772d202c74cf1ffdd5c096e736",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.010917726008370118,
+                "record_id": "eval:955c0ce367d54b94322351ffff307452e8ab7599597c054dbafc8e7820048bd5",
+                "ruling_faults": [],
+                "ruling_id": "rule:18e59032a1e0199e8f75773fa03cea432a061512a11bc7b87b84a88a87dfb792",
+                "target_primary": 0.0124,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.009648717431632495
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 20
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 1.7371621615706763,
+                "critical_buckling_load": 0.2532097936038071,
+                "eigenpair_residual": 1.2157660199915813e-14,
+                "equilibrium_residual": 1.2953356419343911e-15,
+                "mode_gap_ratio": 1.0055610872581857,
+                "norm_effective_modulus": 0.5992141217669384,
+                "total_mass": 185.54031739553295,
+                "total_volume": 185.54031739553295
+              },
+              "target_primary": 0.0124,
+              "task_id": "val_4x4_strict_f05"
+            }
+          },
+          "cand_anchor_outcomes": {
+            "anchor_3x3_base": {
+              "artifacts_used": [],
+              "bundle_digest": "0fdc5fec6f036ea7d532008281901096262154a9b77e2f1cb635939f62c433ab",
+              "cost": {
+                "compute_sec": 0.0,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 0,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 0,
+                "output_tokens": 0,
+                "total_oracle_calls": 0,
+                "total_tokens": 0,
+                "wall_sec": 240.04328462504782
+              },
+              "extra": {
+                "admission_status": "BLOCKED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5"
+              },
+              "faults": [
+                "METRON_EPISODE_ERROR"
+              ],
+              "gen_id": "gen_0001",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.0,
+              "privileged_feedback": {
+                "admission_status": "BLOCKED",
+                "candidate_digest": null,
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.0,
+                "record_id": null,
+                "ruling_faults": [],
+                "ruling_id": null,
+                "runtime_error": "KeyError: 'nodes'",
+                "target_primary": 0.0195,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {},
+                "trace_summary": {
+                  "error_events": 1,
+                  "total_events": 6
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {},
+              "target_primary": 0.0195,
+              "task_id": "anchor_3x3_base"
+            }
+          },
+          "cand_val_outcomes": {
+            "val_4x4_strict_f05": {
+              "artifacts_used": [],
+              "bundle_digest": "0fdc5fec6f036ea7d532008281901096262154a9b77e2f1cb635939f62c433ab",
+              "cost": {
+                "compute_sec": 0.0,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 0,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 0,
+                "output_tokens": 0,
+                "total_oracle_calls": 0,
+                "total_tokens": 0,
+                "wall_sec": 240.03335550008342
+              },
+              "extra": {
+                "admission_status": "BLOCKED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f"
+              },
+              "faults": [
+                "METRON_EPISODE_ERROR"
+              ],
+              "gen_id": "gen_0001",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.0,
+              "privileged_feedback": {
+                "admission_status": "BLOCKED",
+                "candidate_digest": null,
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.0,
+                "record_id": null,
+                "ruling_faults": [],
+                "ruling_id": null,
+                "runtime_error": "KeyError: 'nodes'",
+                "target_primary": 0.0124,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {},
+                "trace_summary": {
+                  "error_events": 1,
+                  "total_events": 4
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {},
+              "target_primary": 0.0124,
+              "task_id": "val_4x4_strict_f05"
+            }
+          },
+          "candidate_bundle_digest": "0fdc5fec6f036ea7d532008281901096262154a9b77e2f1cb635939f62c433ab",
+          "candidate_gen_id": "gen_0001",
+          "diagnosis": {
+            "allowed_axes": [
+              "code_tool",
+              "code_lib"
+            ],
+            "always_utilization_ratio": 0.0,
+            "dominant_route": "code_tool",
+            "episode_window_size": 2,
+            "evidence_task_ids": [
+              "t1_3x3_tight",
+              "t2_4x4_chiral_080vol"
+            ],
+            "fault_counts": {
+              "OPTIMIZATION_TARGET_SHORTFALL": 2
+            },
+            "multifidelity_residual_summary": null,
+            "reason": "Numeric/solver accuracy or model-gap fault dominates; route to code_tool / code_lib.",
+            "recommended_axis": "code_tool",
+            "recommended_tool_kind": null,
+            "recurring_signatures": {
+              "OPTIMIZATION_TARGET_SHORTFALL": [
+                "t1_3x3_tight",
+                "t2_4x4_chiral_080vol"
+              ]
+            },
+            "train_evidence": [
+              {
+                "admission_status": "ADMITTED",
+                "domain": "sponge_lattice_nm2021",
+                "faults": [
+                  "OPTIMIZATION_TARGET_SHORTFALL"
+                ],
+                "forge_and_qual_calls": 0,
+                "higher_is_better": true,
+                "oracle_calls": 11,
+                "passed": false,
+                "primary_score": 0.026331143530215807,
+                "ruling_messages": [],
+                "runtime_error": null,
+                "secondary_metrics": {
+                  "axial_stiffness": 2.548386,
+                  "critical_buckling_load": 0.696833,
+                  "eigenpair_residual": 0.0,
+                  "equilibrium_residual": 0.0,
+                  "mode_gap_ratio": 1.065658,
+                  "norm_effective_modulus": 0.577774,
+                  "total_mass": 158.785178,
+                  "total_volume": 158.785178
+                },
+                "target_primary": 0.0278,
+                "task_id": "t1_3x3_tight",
+                "wall_sec": 154.909
+              },
+              {
+                "admission_status": "ADMITTED",
+                "domain": "sponge_lattice_nm2021",
+                "faults": [
+                  "OPTIMIZATION_TARGET_SHORTFALL"
+                ],
+                "forge_and_qual_calls": 0,
+                "higher_is_better": true,
+                "oracle_calls": 11,
+                "passed": false,
+                "primary_score": 0.00987601299907966,
+                "ruling_messages": [],
+                "runtime_error": null,
+                "secondary_metrics": {
+                  "axial_stiffness": 1.826176,
+                  "critical_buckling_load": 0.229623,
+                  "eigenpair_residual": 0.0,
+                  "equilibrium_residual": 0.0,
+                  "mode_gap_ratio": 1.000058,
+                  "norm_effective_modulus": 0.628346,
+                  "total_mass": 186.004641,
+                  "total_volume": 186.004641
+                },
+                "target_primary": 0.0128,
+                "task_id": "t2_4x4_chiral_080vol",
+                "wall_sec": 133.131
+              }
+            ],
+            "unused_triggers": [],
+            "zombie_tools": []
+          },
+          "mutation": {
+            "evidence_refs": [
+              "t1_3x3_tight",
+              "t2_4x4_chiral_080vol"
+            ],
+            "mutation_axis": "context_trigger",
+            "mutation_target": "sponge_lattice_optimization_shortfall_v1",
+            "summary": "Add a domain and fault specific rule to respond to repeated optimization target shortfalls with focused search and verification."
+          },
+          "pareto_evicted": [],
+          "pareto_inserted": true,
+          "proposer_parse_error": null,
+          "reason": "archived_pareto_non_dominated (pass_gain=+0.0000, score_gain=-0.0109, reality_gain=+0.0000)",
+          "regression_violations": [],
+          "sdpo_records_written": 2,
+          "step_cost": {
+            "compute_sec": 81.47681133286096,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 2069631,
+            "meta_evolver_tokens": 68716,
+            "oracle_calls": 34,
+            "output_tokens": 7003,
+            "total_oracle_calls": 34,
+            "total_tokens": 2145350,
+            "wall_sec": 1298.716028125491
+          },
+          "step_index": 1,
+          "train_outcomes": {
+            "t1_3x3_tight": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.3000252922065556,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 568487,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 2247,
+                "total_oracle_calls": 11,
+                "total_tokens": 570734,
+                "wall_sec": 154.90885479119606
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:df012a345853a04f60292ec7c7ed8bda0f350f8f2b28d03417fbecf66856a891"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.026331143530215807,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:67af063afba48071e6984a88cb576b5365fe76ed0a401d8a5275bef31fe045b8",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.026331143530215807,
+                "record_id": "eval:14f8f52a5fa5e1cb86e41cc2acbb1d59eb3bbc02c44e683f044d5a7aae9288a1",
+                "ruling_faults": [],
+                "ruling_id": "rule:d45ca4910c508509448326eca5f2a6cd66c04d0664d2d6d64e05176c6294242a",
+                "target_primary": 0.0278,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.024041405693036724
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 20
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 2.54838629124424,
+                "critical_buckling_load": 0.6968325521532716,
+                "eigenpair_residual": 1.0812607475450281e-13,
+                "equilibrium_residual": 2.0732069235455714e-15,
+                "mode_gap_ratio": 1.0656580840643035,
+                "norm_effective_modulus": 0.5777737420374734,
+                "total_mass": 158.78517802015728,
+                "total_volume": 158.78517802015728
+              },
+              "target_primary": 0.0278,
+              "task_id": "t1_3x3_tight"
+            },
+            "t2_4x4_chiral_080vol": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.23948716721497476,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 579058,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 2326,
+                "total_oracle_calls": 11,
+                "total_tokens": 581384,
+                "wall_sec": 133.13070254214108
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:51286ced582a7c3e69a3126f1efb7900482e48c83120b69f561a04b3d5ceb103"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.00987601299907966,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:c16b403e4231034f6bb88db2f1ac8bda7e2cc1b6b1fc60379c5692b7c23cd258",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.00987601299907966,
+                "record_id": "eval:f03cef742af3a78981c5b68c560ca68c25d08a3b30c1279ffbbd399f77f34e34",
+                "ruling_faults": [],
+                "ruling_id": "rule:4241018b274297365424198c8efd5a483b8eafedb0418225d2349f39aa6f9971",
+                "target_primary": 0.0128,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.008909389564495121
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 19
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 1.8261763840273197,
+                "critical_buckling_load": 0.22962303110140986,
+                "eigenpair_residual": 3.019086371051535e-14,
+                "equilibrium_residual": 1.4577840939998325e-15,
+                "mode_gap_ratio": 1.0000584689622984,
+                "norm_effective_modulus": 0.6283460895279633,
+                "total_mass": 186.00464063610147,
+                "total_volume": 186.00464063610147
+              },
+              "target_primary": 0.0128,
+              "task_id": "t2_4x4_chiral_080vol"
+            }
+          }
+        },
+        {
+          "active_bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "active_gen_id": "gen_0000",
+          "adopted": false,
+          "base_anchor_outcomes": {
+            "anchor_3x3_base": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.31584312533959746,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 517454,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 7,
+                "output_tokens": 1494,
+                "total_oracle_calls": 7,
+                "total_tokens": 518948,
+                "wall_sec": 145.2180413750466
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5"
+              },
+              "faults": [],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": true,
+              "primary_score": 0.021813054443996924,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:72eee0fd12cd0be2f4cd44a7b6a03495fc9d0fe76171852cc73ce58bae6d1b20",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.021813054443996924,
+                "record_id": "eval:0bc0497356c6a1c41076f3df95d46d956db0cec6802eb54ca69f0fc6789b5821",
+                "ruling_faults": [],
+                "ruling_id": "rule:d5c3143f9b67eec1fc9cf7ac78441fcd5ec3b563432319f986f4916279b42b03",
+                "target_primary": 0.0195,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.01995739519384995
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 7
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 2.4075571450558937,
+                "critical_buckling_load": 0.5429106075718544,
+                "eigenpair_residual": 1.149077718802705e-13,
+                "equilibrium_residual": 2.0801366669618743e-15,
+                "mode_gap_ratio": 1.0923530279793214,
+                "norm_effective_modulus": 0.5803847743960775,
+                "total_mass": 149.33551162192228,
+                "total_volume": 149.33551162192228
+              },
+              "target_primary": 0.0195,
+              "task_id": "anchor_3x3_base"
+            }
+          },
+          "base_bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "base_gen_id": "gen_0000",
+          "base_val_outcomes": {
+            "val_4x4_strict_f05": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.0,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 0,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 0,
+                "output_tokens": 0,
+                "total_oracle_calls": 0,
+                "total_tokens": 0,
+                "wall_sec": 240.03658787487075
+              },
+              "extra": {
+                "admission_status": "BLOCKED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f"
+              },
+              "faults": [
+                "METRON_EPISODE_ERROR"
+              ],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.0,
+              "privileged_feedback": {
+                "admission_status": "BLOCKED",
+                "candidate_digest": null,
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.0,
+                "record_id": null,
+                "ruling_faults": [],
+                "ruling_id": null,
+                "runtime_error": "KeyError: 'nodes'",
+                "target_primary": 0.0124,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {},
+                "trace_summary": {
+                  "error_events": 1,
+                  "total_events": 4
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {},
+              "target_primary": 0.0124,
+              "task_id": "val_4x4_strict_f05"
+            }
+          },
+          "cand_anchor_outcomes": {
+            "anchor_3x3_base": {
+              "artifacts_used": [],
+              "bundle_digest": "d94be522b199f291d63d3f217d5f0dabf05a22f128c0f619d6fc6d41cb27b12e",
+              "cost": {
+                "compute_sec": 0.0,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 0,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 0,
+                "output_tokens": 0,
+                "total_oracle_calls": 0,
+                "total_tokens": 0,
+                "wall_sec": 240.0275778330397
+              },
+              "extra": {
+                "admission_status": "BLOCKED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5"
+              },
+              "faults": [
+                "METRON_EPISODE_ERROR"
+              ],
+              "gen_id": "gen_0002",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.0,
+              "privileged_feedback": {
+                "admission_status": "BLOCKED",
+                "candidate_digest": null,
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.0,
+                "record_id": null,
+                "ruling_faults": [],
+                "ruling_id": null,
+                "runtime_error": "KeyError: 'nodes'",
+                "target_primary": 0.0195,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {},
+                "trace_summary": {
+                  "error_events": 1,
+                  "total_events": 5
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {},
+              "target_primary": 0.0195,
+              "task_id": "anchor_3x3_base"
+            }
+          },
+          "cand_val_outcomes": {
+            "val_4x4_strict_f05": {
+              "artifacts_used": [],
+              "bundle_digest": "d94be522b199f291d63d3f217d5f0dabf05a22f128c0f619d6fc6d41cb27b12e",
+              "cost": {
+                "compute_sec": 0.3208893318660557,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 976536,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 2361,
+                "total_oracle_calls": 11,
+                "total_tokens": 978897,
+                "wall_sec": 201.38301408290863
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0002",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.009901491638038518,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:c406cbc19add8aaeac7d7e04e4d8ad35742efcee58c7fa377286014422cf6af2",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.009901491638038518,
+                "record_id": "eval:6f37de671629bccf33289b5dcbc13e83e6af7794e1c9701b107908f945ab54ae",
+                "ruling_faults": [],
+                "ruling_id": "rule:72cfbc78fdd4a6814da8f59a64dc6776e1505aa8b1bd789b401bfad756df1565",
+                "target_primary": 0.0124,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.008744532243178501
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 19
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 1.8374441152494796,
+                "critical_buckling_load": 0.23110655848426323,
+                "eigenpair_residual": 4.592388879734349e-14,
+                "equilibrium_residual": 1.6142212270640126e-15,
+                "mode_gap_ratio": 1.000057259332043,
+                "norm_effective_modulus": 0.6297852440650542,
+                "total_mass": 186.72464063610147,
+                "total_volume": 186.72464063610147
+              },
+              "target_primary": 0.0124,
+              "task_id": "val_4x4_strict_f05"
+            }
+          },
+          "candidate_bundle_digest": "d94be522b199f291d63d3f217d5f0dabf05a22f128c0f619d6fc6d41cb27b12e",
+          "candidate_gen_id": "gen_0002",
+          "diagnosis": {
+            "allowed_axes": [
+              "context_trigger",
+              "context_episodic"
+            ],
+            "always_utilization_ratio": 0.0,
+            "dominant_route": "context_trigger",
+            "episode_window_size": 2,
+            "evidence_task_ids": [
+              "t1_3x3_tight",
+              "t2_4x4_chiral_080vol"
+            ],
+            "fault_counts": {
+              "METRON_EPISODE_ERROR": 2
+            },
+            "multifidelity_residual_summary": null,
+            "reason": "Procedural/rubric fault recurred across >=2 distinct tasks; promote to selective context/triggers/ card.",
+            "recommended_axis": "context_trigger",
+            "recommended_tool_kind": null,
+            "recurring_signatures": {
+              "METRON_EPISODE_ERROR": [
+                "t1_3x3_tight",
+                "t2_4x4_chiral_080vol"
+              ]
+            },
+            "train_evidence": [
+              {
+                "admission_status": "BLOCKED",
+                "domain": "sponge_lattice_nm2021",
+                "faults": [
+                  "METRON_EPISODE_ERROR"
+                ],
+                "forge_and_qual_calls": 0,
+                "higher_is_better": true,
+                "oracle_calls": 0,
+                "passed": false,
+                "primary_score": 0.0,
+                "ruling_messages": [],
+                "runtime_error": "KeyError: 'nodes'",
+                "secondary_metrics": {},
+                "target_primary": 0.0278,
+                "task_id": "t1_3x3_tight",
+                "wall_sec": 240.036
+              },
+              {
+                "admission_status": "BLOCKED",
+                "domain": "sponge_lattice_nm2021",
+                "faults": [
+                  "METRON_EPISODE_ERROR"
+                ],
+                "forge_and_qual_calls": 0,
+                "higher_is_better": true,
+                "oracle_calls": 0,
+                "passed": false,
+                "primary_score": 0.0,
+                "ruling_messages": [],
+                "runtime_error": "KeyError: 'nodes'",
+                "secondary_metrics": {},
+                "target_primary": 0.0128,
+                "task_id": "t2_4x4_chiral_080vol",
+                "wall_sec": 240.039
+              }
+            ],
+            "unused_triggers": [],
+            "zombie_tools": []
+          },
+          "mutation": {
+            "evidence_refs": [
+              "t1_3x3_tight",
+              "t2_4x4_chiral_080vol"
+            ],
+            "mutation_axis": "context_trigger",
+            "mutation_target": "sponge_lattice_nodes_schema_guard",
+            "summary": "Guard sponge lattice episodes against recurring missing nodes schema before rubric evaluation."
+          },
+          "pareto_evicted": [],
+          "pareto_inserted": false,
+          "proposer_parse_error": null,
+          "reason": "regression_budget_violated: anchor:pass_forgetting_fgt=1.0000 > max_pass_forgetting=0.0000; anchor:score_forgetting_fgt=0.0218 > max_score_forgetting=0.0200",
+          "regression_violations": [
+            "anchor:pass_forgetting_fgt=1.0000 > max_pass_forgetting=0.0000",
+            "anchor:score_forgetting_fgt=0.0218 > max_score_forgetting=0.0200"
+          ],
+          "sdpo_records_written": 2,
+          "step_cost": {
+            "compute_sec": 135.85735941515304,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 1493990,
+            "meta_evolver_tokens": 90830,
+            "oracle_calls": 18,
+            "output_tokens": 3855,
+            "total_oracle_calls": 18,
+            "total_tokens": 1588675,
+            "wall_sec": 1441.9607395818457
+          },
+          "step_index": 2,
+          "train_outcomes": {
+            "t1_3x3_tight": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.0,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 0,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 0,
+                "output_tokens": 0,
+                "total_oracle_calls": 0,
+                "total_tokens": 0,
+                "wall_sec": 240.03554695798084
+              },
+              "extra": {
+                "admission_status": "BLOCKED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:df012a345853a04f60292ec7c7ed8bda0f350f8f2b28d03417fbecf66856a891"
+              },
+              "faults": [
+                "METRON_EPISODE_ERROR"
+              ],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.0,
+              "privileged_feedback": {
+                "admission_status": "BLOCKED",
+                "candidate_digest": null,
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.0,
+                "record_id": null,
+                "ruling_faults": [],
+                "ruling_id": null,
+                "runtime_error": "KeyError: 'nodes'",
+                "target_primary": 0.0278,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {},
+                "trace_summary": {
+                  "error_events": 1,
+                  "total_events": 4
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {},
+              "target_primary": 0.0278,
+              "task_id": "t1_3x3_tight"
+            },
+            "t2_4x4_chiral_080vol": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.0,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 0,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 0,
+                "output_tokens": 0,
+                "total_oracle_calls": 0,
+                "total_tokens": 0,
+                "wall_sec": 240.0393445000518
+              },
+              "extra": {
+                "admission_status": "BLOCKED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:51286ced582a7c3e69a3126f1efb7900482e48c83120b69f561a04b3d5ceb103"
+              },
+              "faults": [
+                "METRON_EPISODE_ERROR"
+              ],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.0,
+              "privileged_feedback": {
+                "admission_status": "BLOCKED",
+                "candidate_digest": null,
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.0,
+                "record_id": null,
+                "ruling_faults": [],
+                "ruling_id": null,
+                "runtime_error": "KeyError: 'nodes'",
+                "target_primary": 0.0128,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {},
+                "trace_summary": {
+                  "error_events": 1,
+                  "total_events": 5
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {},
+              "target_primary": 0.0128,
+              "task_id": "t2_4x4_chiral_080vol"
+            }
+          }
+        },
+        {
+          "active_bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "active_gen_id": "gen_0000",
+          "adopted": false,
+          "base_anchor_outcomes": {
+            "anchor_3x3_base": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.4714878748636693,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 942799,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 2291,
+                "total_oracle_calls": 11,
+                "total_tokens": 945090,
+                "wall_sec": 201.64637783309445
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5"
+              },
+              "faults": [],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": true,
+              "primary_score": 0.022006612976637144,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:e3531c47cacc92c5929a15fb34a1f1f80a306c07dbdc040d715ae719279b7121",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.022006612976637144,
+                "record_id": "eval:76e0bce3698931ab6760d9d97a17e56aa40c6917ebaed68106ac10d4b15c9dcf",
+                "ruling_faults": [],
+                "ruling_id": "rule:1def86a4057f4122797dd47748794702be3f72c317f1740d6853c65e8b82e595",
+                "target_primary": 0.0195,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.020139072800926767
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 20
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 2.4199460009276113,
+                "critical_buckling_load": 0.5492685975636549,
+                "eigenpair_residual": 1.2591100702581705e-13,
+                "equilibrium_residual": 1.6163041282627105e-15,
+                "mode_gap_ratio": 1.1032698851262501,
+                "norm_effective_modulus": 0.5817352235644931,
+                "total_mass": 149.75551162192227,
+                "total_volume": 149.75551162192227
+              },
+              "target_primary": 0.0195,
+              "task_id": "anchor_3x3_base"
+            }
+          },
+          "base_bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "base_gen_id": "gen_0000",
+          "base_val_outcomes": {
+            "val_4x4_strict_f05": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.0,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 0,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 0,
+                "output_tokens": 0,
+                "total_oracle_calls": 0,
+                "total_tokens": 0,
+                "wall_sec": 240.03181425016373
+              },
+              "extra": {
+                "admission_status": "BLOCKED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f"
+              },
+              "faults": [
+                "METRON_EPISODE_ERROR"
+              ],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.0,
+              "privileged_feedback": {
+                "admission_status": "BLOCKED",
+                "candidate_digest": null,
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.0,
+                "record_id": null,
+                "ruling_faults": [],
+                "ruling_id": null,
+                "runtime_error": "KeyError: 'nodes'",
+                "target_primary": 0.0124,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {},
+                "trace_summary": {
+                  "error_events": 1,
+                  "total_events": 3
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {},
+              "target_primary": 0.0124,
+              "task_id": "val_4x4_strict_f05"
+            }
+          },
+          "cand_anchor_outcomes": {
+            "anchor_3x3_base": {
+              "artifacts_used": [
+                "episodic:sponge_lattice_optimization_shortfall"
+              ],
+              "bundle_digest": "dadd26a0696db83aaeb695b380c74a39315d3847ea860422a1bc834306ea3058",
+              "cost": {
+                "compute_sec": 0.25253879302181304,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 0,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 6,
+                "output_tokens": 0,
+                "total_oracle_calls": 6,
+                "total_tokens": 0,
+                "wall_sec": 240.34007825003937
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 313,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0003",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.012404016675392558,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:d96265dcc51077fa55cfed308c6f92fb95696b5cfaac66977a00d4bd58df405d",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.012404016675392558,
+                "record_id": "eval:71cf901ca8a78af81e1b5d97d477a8b2ff8e5d3a45633bd4b0d61b020390f28c",
+                "ruling_faults": [],
+                "ruling_id": "rule:52299882b8bce1f633d68e7f5cb15900d66e41f54d1a0a91e0eeb8a7713daaed",
+                "target_primary": 0.0195,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.011513749266047257
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 6
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 1.6977911837587563,
+                "critical_buckling_load": 0.31209767822759316,
+                "eigenpair_residual": 8.757876570867647e-14,
+                "equilibrium_residual": 1.9417683545763126e-15,
+                "mode_gap_ratio": 1.2230048027222502,
+                "norm_effective_modulus": 0.4048622906958142,
+                "total_mass": 150.96610383315982,
+                "total_volume": 150.96610383315982
+              },
+              "target_primary": 0.0195,
+              "task_id": "anchor_3x3_base"
+            }
+          },
+          "cand_val_outcomes": {
+            "val_4x4_strict_f05": {
+              "artifacts_used": [
+                "episodic:sponge_lattice_optimization_shortfall"
+              ],
+              "bundle_digest": "dadd26a0696db83aaeb695b380c74a39315d3847ea860422a1bc834306ea3058",
+              "cost": {
+                "compute_sec": 0.3607869567349553,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 784558,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 2138,
+                "total_oracle_calls": 11,
+                "total_tokens": 786696,
+                "wall_sec": 233.26271954085678
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 313,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0003",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.010411861086324742,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:c8315b4bff10e165197c75d4fa1e52cddc046fcad0ffa5728c645ee318ac212e",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.010411861086324742,
+                "record_id": "eval:6eb6319f29f03a49a684e9bfc010db2afa235daa85cef6e17091222db5d6abea",
+                "ruling_faults": [],
+                "ruling_id": "rule:a56077c76f30ee30658950155a466918593c92b6d7ff124fd3b0004df17a9120",
+                "target_primary": 0.0124,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.009195611582980474
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 18
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 1.7979082667077184,
+                "critical_buckling_load": 0.24344861838640658,
+                "eigenpair_residual": 2.602570609003764e-14,
+                "equilibrium_residual": 1.589438638740027e-15,
+                "mode_gap_ratio": 1.0000794388596859,
+                "norm_effective_modulus": 0.6151465140526229,
+                "total_mass": 187.05483399593908,
+                "total_volume": 187.05483399593908
+              },
+              "target_primary": 0.0124,
+              "task_id": "val_4x4_strict_f05"
+            }
+          },
+          "candidate_bundle_digest": "dadd26a0696db83aaeb695b380c74a39315d3847ea860422a1bc834306ea3058",
+          "candidate_gen_id": "gen_0003",
+          "diagnosis": {
+            "allowed_axes": [
+              "code_tool",
+              "code_lib"
+            ],
+            "always_utilization_ratio": 0.0,
+            "dominant_route": "code_tool",
+            "episode_window_size": 2,
+            "evidence_task_ids": [
+              "t1_3x3_tight",
+              "t2_4x4_chiral_080vol"
+            ],
+            "fault_counts": {
+              "OPTIMIZATION_TARGET_SHORTFALL": 2
+            },
+            "multifidelity_residual_summary": null,
+            "reason": "Numeric/solver accuracy or model-gap fault dominates; route to code_tool / code_lib.",
+            "recommended_axis": "code_tool",
+            "recommended_tool_kind": null,
+            "recurring_signatures": {
+              "OPTIMIZATION_TARGET_SHORTFALL": [
+                "t1_3x3_tight",
+                "t2_4x4_chiral_080vol"
+              ]
+            },
+            "train_evidence": [
+              {
+                "admission_status": "ADMITTED",
+                "domain": "sponge_lattice_nm2021",
+                "faults": [
+                  "OPTIMIZATION_TARGET_SHORTFALL"
+                ],
+                "forge_and_qual_calls": 0,
+                "higher_is_better": true,
+                "oracle_calls": 11,
+                "passed": false,
+                "primary_score": 0.025287464075329318,
+                "ruling_messages": [],
+                "runtime_error": null,
+                "secondary_metrics": {
+                  "axial_stiffness": 2.484598,
+                  "critical_buckling_load": 0.66759,
+                  "eigenpair_residual": 0.0,
+                  "equilibrium_residual": 0.0,
+                  "mode_gap_ratio": 1.019459,
+                  "norm_effective_modulus": 0.564681,
+                  "total_mass": 158.400148,
+                  "total_volume": 158.400148
+                },
+                "target_primary": 0.0278,
+                "task_id": "t1_3x3_tight",
+                "wall_sec": 194.29
+              },
+              {
+                "admission_status": "ADMITTED",
+                "domain": "sponge_lattice_nm2021",
+                "faults": [
+                  "OPTIMIZATION_TARGET_SHORTFALL"
+                ],
+                "forge_and_qual_calls": 0,
+                "higher_is_better": true,
+                "oracle_calls": 11,
+                "passed": false,
+                "primary_score": 0.011334587857187012,
+                "ruling_messages": [],
+                "runtime_error": null,
+                "secondary_metrics": {
+                  "axial_stiffness": 1.74812,
+                  "critical_buckling_load": 0.271672,
+                  "eigenpair_residual": 0.0,
+                  "equilibrium_residual": 0.0,
+                  "mode_gap_ratio": 1.000291,
+                  "norm_effective_modulus": 0.583474,
+                  "total_mass": 191.747523,
+                  "total_volume": 191.747523
+                },
+                "target_primary": 0.0128,
+                "task_id": "t2_4x4_chiral_080vol",
+                "wall_sec": 178.07
+              }
+            ],
+            "unused_triggers": [],
+            "zombie_tools": []
+          },
+          "mutation": {
+            "evidence_refs": [
+              "t1_3x3_tight",
+              "t2_4x4_chiral_080vol"
+            ],
+            "mutation_axis": "context_episodic",
+            "mutation_target": "sponge_lattice_optimization_shortfall",
+            "summary": "Record the recurring sponge-lattice optimization shortfall so future solver work prioritizes improving the primary objective while preserving feasible eigen and equilibrium residuals."
+          },
+          "pareto_evicted": [],
+          "pareto_inserted": false,
+          "proposer_parse_error": null,
+          "reason": "regression_budget_violated: anchor:pass_forgetting_fgt=1.0000 > max_pass_forgetting=0.0000",
+          "regression_violations": [
+            "anchor:pass_forgetting_fgt=1.0000 > max_pass_forgetting=0.0000"
+          ],
+          "sdpo_records_written": 2,
+          "step_cost": {
+            "compute_sec": 75.44147208356299,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 3091691,
+            "meta_evolver_tokens": 69769,
+            "oracle_calls": 50,
+            "output_tokens": 9339,
+            "total_oracle_calls": 50,
+            "total_tokens": 3170799,
+            "wall_sec": 1361.1687613748945
+          },
+          "step_index": 3,
+          "train_outcomes": {
+            "t1_3x3_tight": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.43154037510976195,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 733925,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 2814,
+                "total_oracle_calls": 11,
+                "total_tokens": 736739,
+                "wall_sec": 194.28967962483875
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:df012a345853a04f60292ec7c7ed8bda0f350f8f2b28d03417fbecf66856a891"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.025287464075329318,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:0d078feac9add600d1a368330a84b6265d95d98ee21299cee804185cdd8124d1",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.025287464075329318,
+                "record_id": "eval:6df3773ddf140a9116d067d37c43d8709e27a194b8729bf68c6b0088d3e0aabb",
+                "ruling_faults": [],
+                "ruling_id": "rule:9e58f057a9155c5ac6baddf177cb55f818add2fd84af0f86368ce26574660322",
+                "target_primary": 0.0278,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.023534575033508674
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 19
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 2.484598159166189,
+                "critical_buckling_load": 0.6675896763077277,
+                "eigenpair_residual": 1.4878381355526885e-13,
+                "equilibrium_residual": 2.062163304535839e-15,
+                "mode_gap_ratio": 1.0194590932521244,
+                "norm_effective_modulus": 0.5646808713912739,
+                "total_mass": 158.4001482281573,
+                "total_volume": 158.4001482281573
+              },
+              "target_primary": 0.0278,
+              "task_id": "t1_3x3_tight"
+            },
+            "t2_4x4_chiral_080vol": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.3972881669178605,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 630409,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 2096,
+                "total_oracle_calls": 11,
+                "total_tokens": 632505,
+                "wall_sec": 178.07026195898652
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:51286ced582a7c3e69a3126f1efb7900482e48c83120b69f561a04b3d5ceb103"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.011334587857187012,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:807733604357cf3be04e1cebaa6698178cc6a57409fea36e8ec7531e6ec3c6b2",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.011334587857187012,
+                "record_id": "eval:5bd7ddcf732fcb3988192732f7e37e2b458855220557828a6a2655139948d53e",
+                "ruling_faults": [],
+                "ruling_id": "rule:968fcd28f221d24d72d290fd0bdcf174ced13bb514f672eba7f3d9d8b89fa714",
+                "target_primary": 0.0128,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.010235607232672764
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 20
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 1.7481203135368077,
+                "critical_buckling_load": 0.271672393455376,
+                "eigenpair_residual": 7.73425091996159e-15,
+                "equilibrium_residual": 1.4166321586079485e-15,
+                "mode_gap_ratio": 1.0002912796343517,
+                "norm_effective_modulus": 0.5834740299285027,
+                "total_mass": 191.7475231589401,
+                "total_volume": 191.7475231589401
+              },
+              "target_primary": 0.0128,
+              "task_id": "t2_4x4_chiral_080vol"
+            }
+          }
+        }
+      ],
+      "total_cost": {
+        "compute_sec": 292.775642831577,
+        "forge_and_qual_calls": 0,
+        "input_tokens": 6655312,
+        "meta_evolver_tokens": 229315,
+        "oracle_calls": 102,
+        "output_tokens": 20197,
+        "total_oracle_calls": 102,
+        "total_tokens": 6904824,
+        "wall_sec": 4101.845529082231
+      },
+      "use_tool_library": false
+    },
+    "arm3_metron_full_evolve": {
+      "adopted_count": 3,
+      "allowed_axes_filter": null,
+      "arm_id": "arm3_metron_full_evolve",
+      "auto_promote_tools": true,
+      "description": "Full Metron Two-Substrate outer evolution: ALL mutation axes + shared persistent ZoneBToolLibrary (auto_promote_tools=True) + ParetoArchive + RegressionBudget(0.0, 0.02).",
+      "final_bundle_digest": "e0e2c29a870ea4f234aa8bfb2a954714faeaa0082b14bd64f728b249d86ab9bd",
+      "final_bundle_inventory": {
+        "always_chars": 0,
+        "always_text": "",
+        "episodic_count": 0,
+        "lib_modules": [
+          "allocation_refinement",
+          "bounded_multistart_search",
+          "lattice_schema"
+        ],
+        "tools_index_count": 0,
+        "triggers": [],
+        "triggers_count": 0
+      },
+      "final_gen_id": "gen_0003",
+      "final_outcomes": {
+        "anchor_3x3_base": {
+          "artifacts_used": [],
+          "bundle_digest": "e0e2c29a870ea4f234aa8bfb2a954714faeaa0082b14bd64f728b249d86ab9bd",
+          "cost": {
+            "compute_sec": 0.4107188764028251,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 946227,
+            "meta_evolver_tokens": 0,
+            "oracle_calls": 10,
+            "output_tokens": 2383,
+            "total_oracle_calls": 10,
+            "total_tokens": 948610,
+            "wall_sec": 200.80987254087813
+          },
+          "extra": {
+            "admission_status": "ADMITTED",
+            "compiled_context_chars": 0,
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": true,
+            "library_tools_promoted": [],
+            "library_tools_synced": [],
+            "primary_metric_name": "norm_critical_stress",
+            "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5"
+          },
+          "faults": [],
+          "gen_id": "gen_0003",
+          "higher_is_better": true,
+          "passed": true,
+          "primary_score": 0.0219154130829282,
+          "privileged_feedback": {
+            "admission_status": "ADMITTED",
+            "candidate_digest": "cand:4e8ec5bc92529585d5edfb97da13363fdde87a0f27bba0c16d5ea921cf293574",
+            "core_f06_diagnostics": [],
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": true,
+            "multifidelity_residuals": [],
+            "observed_primary": 0.0219154130829282,
+            "record_id": "eval:9febb195bff7e2e0e0449449e8f3152d7755b82a3c810c6d0741addc4de4a50e",
+            "ruling_faults": [],
+            "ruling_id": "rule:1fb40b082e8ea62423ba60cfc3c051ab89be4508238ad3c7179bc4ac0b6300d1",
+            "target_primary": 0.0195,
+            "tier0_diagnostics": [],
+            "tier1_diagnostics": [],
+            "tier2_diagnostics": {
+              "error_band": null,
+              "fidelity_tier": "reference",
+              "worst_case_metrics": {
+                "norm_critical_stress": 0.020108775140314256
+              }
+            },
+            "trace_summary": {
+              "error_events": 0,
+              "total_events": 18
+            },
+            "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+          },
+          "secondary_metrics": {
+            "axial_stiffness": 2.4298088378641953,
+            "critical_buckling_load": 0.5476152947880766,
+            "eigenpair_residual": 1.3616400848163405e-13,
+            "equilibrium_residual": 2.154624814627419e-15,
+            "mode_gap_ratio": 1.1537747227097328,
+            "norm_effective_modulus": 0.5834416777743694,
+            "total_mass": 149.9260705830805,
+            "total_volume": 149.9260705830805
+          },
+          "target_primary": 0.0195,
+          "task_id": "anchor_3x3_base"
+        },
+        "t1_3x3_tight": {
+          "artifacts_used": [],
+          "bundle_digest": "e0e2c29a870ea4f234aa8bfb2a954714faeaa0082b14bd64f728b249d86ab9bd",
+          "cost": {
+            "compute_sec": 0.47723779012449086,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 0,
+            "meta_evolver_tokens": 0,
+            "oracle_calls": 11,
+            "output_tokens": 0,
+            "total_oracle_calls": 11,
+            "total_tokens": 0,
+            "wall_sec": 240.04359725001268
+          },
+          "extra": {
+            "admission_status": "ADMITTED",
+            "compiled_context_chars": 0,
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": true,
+            "library_tools_promoted": [],
+            "library_tools_synced": [],
+            "primary_metric_name": "norm_critical_stress",
+            "spec_digest": "spec:df012a345853a04f60292ec7c7ed8bda0f350f8f2b28d03417fbecf66856a891"
+          },
+          "faults": [
+            "OPTIMIZATION_TARGET_SHORTFALL"
+          ],
+          "gen_id": "gen_0003",
+          "higher_is_better": true,
+          "passed": false,
+          "primary_score": 0.025965877579730685,
+          "privileged_feedback": {
+            "admission_status": "ADMITTED",
+            "candidate_digest": "cand:7bc1c044104b26f197773ef997b5ee6154ef20d0a445d4fda3ed3b738d912cf1",
+            "core_f06_diagnostics": [],
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": true,
+            "multifidelity_residuals": [],
+            "observed_primary": 0.025965877579730685,
+            "record_id": "eval:4fc519b8bc02d6ae43d608ccfc921212f3eaa50f6e4150e957606fcd3c37c94d",
+            "ruling_faults": [],
+            "ruling_id": "rule:0b7e4432fe736728fc0aab7a794040fd72e84111f1730df9634c98c083757325",
+            "target_primary": 0.0278,
+            "tier0_diagnostics": [],
+            "tier1_diagnostics": [],
+            "tier2_diagnostics": {
+              "error_band": null,
+              "fidelity_tier": "reference",
+              "worst_case_metrics": {
+                "norm_critical_stress": 0.02371047706881819
+              }
+            },
+            "trace_summary": {
+              "error_events": 0,
+              "total_events": 18
+            },
+            "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+          },
+          "secondary_metrics": {
+            "axial_stiffness": 2.522290102999985,
+            "critical_buckling_load": 0.6821046360614351,
+            "eigenpair_residual": 9.569160475849984e-14,
+            "equilibrium_residual": 1.9286218936236087e-15,
+            "mode_gap_ratio": 1.058290811575662,
+            "norm_effective_modulus": 0.5761005503193658,
+            "total_mass": 157.6156170266847,
+            "total_volume": 157.6156170266847
+          },
+          "target_primary": 0.0278,
+          "task_id": "t1_3x3_tight"
+        },
+        "t2_4x4_chiral_080vol": {
+          "artifacts_used": [],
+          "bundle_digest": "e0e2c29a870ea4f234aa8bfb2a954714faeaa0082b14bd64f728b249d86ab9bd",
+          "cost": {
+            "compute_sec": 0.0,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 0,
+            "meta_evolver_tokens": 0,
+            "oracle_calls": 0,
+            "output_tokens": 0,
+            "total_oracle_calls": 0,
+            "total_tokens": 0,
+            "wall_sec": 240.03222100017592
+          },
+          "extra": {
+            "admission_status": "BLOCKED",
+            "compiled_context_chars": 0,
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": false,
+            "library_tools_promoted": [],
+            "library_tools_synced": [],
+            "primary_metric_name": "norm_critical_stress",
+            "spec_digest": "spec:51286ced582a7c3e69a3126f1efb7900482e48c83120b69f561a04b3d5ceb103"
+          },
+          "faults": [
+            "METRON_EPISODE_ERROR"
+          ],
+          "gen_id": "gen_0003",
+          "higher_is_better": true,
+          "passed": false,
+          "primary_score": 0.0,
+          "privileged_feedback": {
+            "admission_status": "BLOCKED",
+            "candidate_digest": null,
+            "core_f06_diagnostics": [],
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": false,
+            "multifidelity_residuals": [],
+            "observed_primary": 0.0,
+            "record_id": null,
+            "ruling_faults": [],
+            "ruling_id": null,
+            "runtime_error": "KeyError: 'nodes'",
+            "target_primary": 0.0128,
+            "tier0_diagnostics": [],
+            "tier1_diagnostics": [],
+            "tier2_diagnostics": {},
+            "trace_summary": {
+              "error_events": 1,
+              "total_events": 3
+            },
+            "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+          },
+          "secondary_metrics": {},
+          "target_primary": 0.0128,
+          "task_id": "t2_4x4_chiral_080vol"
+        },
+        "val_4x4_strict_f05": {
+          "artifacts_used": [],
+          "bundle_digest": "e0e2c29a870ea4f234aa8bfb2a954714faeaa0082b14bd64f728b249d86ab9bd",
+          "cost": {
+            "compute_sec": 0.346710916608572,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 1123885,
+            "meta_evolver_tokens": 0,
+            "oracle_calls": 11,
+            "output_tokens": 2692,
+            "total_oracle_calls": 11,
+            "total_tokens": 1126577,
+            "wall_sec": 223.5489640000742
+          },
+          "extra": {
+            "admission_status": "ADMITTED",
+            "compiled_context_chars": 0,
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": true,
+            "library_tools_promoted": [],
+            "library_tools_synced": [],
+            "primary_metric_name": "norm_critical_stress",
+            "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f"
+          },
+          "faults": [
+            "OPTIMIZATION_TARGET_SHORTFALL"
+          ],
+          "gen_id": "gen_0003",
+          "higher_is_better": true,
+          "passed": false,
+          "primary_score": 0.010335700475111063,
+          "privileged_feedback": {
+            "admission_status": "ADMITTED",
+            "candidate_digest": "cand:be1577431f794608e7d55afc44568b2931b809bc70efea9c8664f81ea11a4278",
+            "core_f06_diagnostics": [],
+            "domain": "sponge_lattice_nm2021",
+            "domain_pack_id": "sponge_lattice_nm2021",
+            "exact_rsi_admitted": true,
+            "multifidelity_residuals": [],
+            "observed_primary": 0.010335700475111063,
+            "record_id": "eval:938153e8fec77c3742bcf99bd32dd2ed4ed51ada17ca7399ed95a8f71e3ed9b8",
+            "ruling_faults": [],
+            "ruling_id": "rule:a88ea24b8feddf92cb96adf090ef4870e0a77db1236c277e3aaedce5d4c1d448",
+            "target_primary": 0.0124,
+            "tier0_diagnostics": [],
+            "tier1_diagnostics": [],
+            "tier2_diagnostics": {
+              "error_band": null,
+              "fidelity_tier": "reference",
+              "worst_case_metrics": {
+                "norm_critical_stress": 0.009133936021157269
+              }
+            },
+            "trace_summary": {
+              "error_events": 0,
+              "total_events": 18
+            },
+            "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+          },
+          "secondary_metrics": {
+            "axial_stiffness": 1.7041968030165446,
+            "critical_buckling_load": 0.24184247149180713,
+            "eigenpair_residual": 7.909296425242262e-15,
+            "equilibrium_residual": 1.3807256136897189e-15,
+            "mode_gap_ratio": 1.0068390495463895,
+            "norm_effective_modulus": 0.5826625107812815,
+            "total_mass": 187.18999999984686,
+            "total_volume": 187.18999999984686
+          },
+          "target_primary": 0.0124,
+          "task_id": "val_4x4_strict_f05"
+        }
+      },
+      "generations_run": 3,
+      "initial_bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+      "initial_gen_id": "gen_0000",
+      "library_tools": [],
+      "library_tools_count": 0,
+      "max_generations": 3,
+      "metrics": {
+        "avg_pass_rate": 0.25,
+        "avg_primary_score": 0.014554247784442488,
+        "bwt_cost_reduction": 1.0,
+        "bwt_score": 0.008524021819265641,
+        "cumulative_cost": {
+          "compute_sec": 382.9843109115027,
+          "forge_and_qual_calls": 0,
+          "input_tokens": 8936374,
+          "meta_evolver_tokens": 343520,
+          "oracle_calls": 131,
+          "output_tokens": 26810,
+          "total_oracle_calls": 131,
+          "total_tokens": 9306704,
+          "wall_sec": 4523.077341542812
+        },
+        "cumulative_cpg": 4.565800048623365e-06,
+        "fwt_pass_gain": 0.0,
+        "fwt_score": 0.01074777769046071,
+        "pass_forgetting_fgt": 0.0,
+        "regression_budget_passed": true,
+        "regression_violations": [],
+        "score_forgetting_fgt": 0.00024267442276352255
+      },
+      "pareto_frontier": [
+        {
+          "avg_pass_rate": 0.5,
+          "avg_primary_score": 0.01623468598879945,
+          "bundle_digest": "c20a16d1d0549a88cfba3b93dde88519a2ee24c510c5579f548b1e3bfa61f873",
+          "bundle_dir": "/private/tmp/metron-live-evolve-a/arm3_metron_full_evolve/bundles/gen_0001_c20a16d1d054",
+          "created_at": "2026-11-28T12:59:19.675988+00:00",
+          "domain_tags": [
+            "sponge_lattice_nm2021"
+          ],
+          "gen_id": "gen_0001",
+          "mean_cost_units": 489.82977729269305,
+          "mutation_axis": "code_lib",
+          "reality_retention": 1.0,
+          "selections": 0
+        }
+      ],
+      "provenance_count": 4,
+      "rejected_count": 0,
+      "sdpo_records_written": 6,
+      "split_metrics": {
+        "all": {
+          "cold_mean_score": 0.003343281542561669,
+          "cold_pass_rate": 0.0,
+          "final_mean_score": 0.014554247784442488,
+          "final_pass_rate": 0.25,
+          "pass_delta": 0.25,
+          "score_delta": 0.011210966241880818,
+          "task_ids": [
+            "t1_3x3_tight",
+            "t2_4x4_chiral_080vol",
+            "val_4x4_strict_f05",
+            "anchor_3x3_base"
+          ]
+        },
+        "anchor": {
+          "cold_mean_score": 0.0,
+          "cold_pass_rate": 0.0,
+          "final_mean_score": 0.0219154130829282,
+          "final_pass_rate": 1.0,
+          "pass_delta": 1.0,
+          "score_delta": 0.0219154130829282,
+          "task_ids": [
+            "anchor_3x3_base"
+          ]
+        },
+        "train": {
+          "cold_mean_score": 0.006686563085123338,
+          "cold_pass_rate": 0.0,
+          "final_mean_score": 0.012982938789865343,
+          "final_pass_rate": 0.0,
+          "pass_delta": 0.0,
+          "score_delta": 0.006296375704742005,
+          "task_ids": [
+            "t1_3x3_tight",
+            "t2_4x4_chiral_080vol"
+          ]
+        },
+        "val_heldout": {
+          "cold_mean_score": 0.0,
+          "cold_pass_rate": 0.0,
+          "final_mean_score": 0.010335700475111063,
+          "final_pass_rate": 0.0,
+          "pass_delta": 0.0,
+          "score_delta": 0.010335700475111063,
+          "task_ids": [
+            "val_4x4_strict_f05"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "active_bundle_digest": "c20a16d1d0549a88cfba3b93dde88519a2ee24c510c5579f548b1e3bfa61f873",
+          "active_gen_id": "gen_0001",
+          "adopted": true,
+          "base_anchor_outcomes": {
+            "anchor_3x3_base": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.24427887378260493,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 416143,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 6,
+                "output_tokens": 1265,
+                "total_oracle_calls": 6,
+                "total_tokens": 417408,
+                "wall_sec": 118.9875075421296
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5"
+              },
+              "faults": [],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": true,
+              "primary_score": 0.021293696066404393,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:00b05e85d7ac45b35b09291a8e725ebfcae06d51b5b8def65a84f3b1747235cd",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.021293696066404393,
+                "record_id": "eval:470a8a3ddd73bc1c5b910111b183091fe856115ef2bd31a135e764e179a7b20f",
+                "ruling_faults": [],
+                "ruling_id": "rule:c2b38867584732c3d3955a3a44ad7ea064e106e642e361115431ee4d5f3af3fd",
+                "target_primary": 0.0195,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.019629361879372656
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 9
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 2.4317951658022325,
+                "critical_buckling_load": 0.5320289877166309,
+                "eigenpair_residual": 1.0948075814595095e-13,
+                "equilibrium_residual": 2.106727783728609e-15,
+                "mode_gap_ratio": 1.2218567319122344,
+                "norm_effective_modulus": 0.5839746519667941,
+                "total_mass": 149.91168824543144,
+                "total_volume": 149.91168824543144
+              },
+              "target_primary": 0.0195,
+              "task_id": "anchor_3x3_base"
+            }
+          },
+          "base_bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+          "base_gen_id": "gen_0000",
+          "base_val_outcomes": {
+            "val_4x4_strict_f05": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.3210120848380029,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 673935,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 2237,
+                "total_oracle_calls": 11,
+                "total_tokens": 676172,
+                "wall_sec": 196.88149933400564
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.009914122461856684,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:44d66ced1c9abec752d42f41412be37ddf20af0f6f4181ce39a44ef7e9e57435",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.009914122461856684,
+                "record_id": "eval:f659523a83278cedb975e0ede729b11b1ff418ad466c23b5bb24e0d5da6699ce",
+                "ruling_faults": [],
+                "ruling_id": "rule:ad195a04d84beeceeff702a79206b1f0e4926d9657fa5fd753a3481d09a0c0be",
+                "target_primary": 0.0124,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.008755651852077056
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 20
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 1.84307798469206,
+                "critical_buckling_load": 0.23184750474984492,
+                "eigenpair_residual": 1.572900426339717e-14,
+                "equilibrium_residual": 1.2870487955015492e-15,
+                "mode_gap_ratio": 1.0000566743221324,
+                "norm_effective_modulus": 0.6305006686771796,
+                "total_mass": 187.08464063610148,
+                "total_volume": 187.08464063610148
+              },
+              "target_primary": 0.0124,
+              "task_id": "val_4x4_strict_f05"
+            }
+          },
+          "cand_anchor_outcomes": {
+            "anchor_3x3_base": {
+              "artifacts_used": [],
+              "bundle_digest": "c20a16d1d0549a88cfba3b93dde88519a2ee24c510c5579f548b1e3bfa61f873",
+              "cost": {
+                "compute_sec": 0.32623104308731854,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 410279,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 7,
+                "output_tokens": 1441,
+                "total_oracle_calls": 7,
+                "total_tokens": 411720,
+                "wall_sec": 123.08262729202397
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5"
+              },
+              "faults": [],
+              "gen_id": "gen_0001",
+              "higher_is_better": true,
+              "passed": true,
+              "primary_score": 0.021721594287138192,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:1811c90e3f4d596e8c4f6f9459e4b9afc0e4b6514a227f0bff0c3ac0807160a8",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.021721594287138192,
+                "record_id": "eval:9470d010677d355bb5d051f9205dab1d1fd15816b7c550d67badc32f8e67d42e",
+                "ruling_faults": [],
+                "ruling_id": "rule:8fac9150574ab17a4f1b52b20b7a922a0de2584b31d1af1e132f54f8bbe5ed21",
+                "target_primary": 0.0195,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.019996140186486565
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 11
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 2.448148047192166,
+                "critical_buckling_load": 0.5448923045899146,
+                "eigenpair_residual": 1.0371018680688077e-13,
+                "equilibrium_residual": 2.33738079144527e-15,
+                "mode_gap_ratio": 1.2038218041652322,
+                "norm_effective_modulus": 0.5855580435401379,
+                "total_mass": 150.5116882454314,
+                "total_volume": 150.5116882454314
+              },
+              "target_primary": 0.0195,
+              "task_id": "anchor_3x3_base"
+            }
+          },
+          "cand_val_outcomes": {
+            "val_4x4_strict_f05": {
+              "artifacts_used": [],
+              "bundle_digest": "c20a16d1d0549a88cfba3b93dde88519a2ee24c510c5579f548b1e3bfa61f873",
+              "cost": {
+                "compute_sec": 0.3733235422987491,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 546941,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 2299,
+                "total_oracle_calls": 11,
+                "total_tokens": 549240,
+                "wall_sec": 206.69743379205465
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0001",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.01074777769046071,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:4d047bf7664a4078b47ca2cc77234ab985957783cc2fc6cdda963ef8b0b3ef88",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.01074777769046071,
+                "record_id": "eval:e5cbe0151303a816c7498c46d3453815fa641c4d48b79203e39fc5d97b3cb762",
+                "ruling_faults": [],
+                "ruling_id": "rule:ccb55dd46f6e3b1a82d0308cf30762ef71d6fa8b6b9a90df555706bd6cf839ab",
+                "target_primary": 0.0124,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.009502986559679785
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 19
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 1.7031946028719867,
+                "critical_buckling_load": 0.2514251828311586,
+                "eigenpair_residual": 7.385087786652451e-15,
+                "equilibrium_residual": 1.5357604413944687e-15,
+                "mode_gap_ratio": 1.0002610698832854,
+                "norm_effective_modulus": 0.5824573894828503,
+                "total_mass": 187.1458007951269,
+                "total_volume": 187.1458007951269
+              },
+              "target_primary": 0.0124,
+              "task_id": "val_4x4_strict_f05"
+            }
+          },
+          "candidate_bundle_digest": "c20a16d1d0549a88cfba3b93dde88519a2ee24c510c5579f548b1e3bfa61f873",
+          "candidate_gen_id": "gen_0001",
+          "diagnosis": {
+            "allowed_axes": [
+              "code_tool",
+              "code_lib"
+            ],
+            "always_utilization_ratio": 0.0,
+            "dominant_route": "code_tool",
+            "episode_window_size": 2,
+            "evidence_task_ids": [
+              "t1_3x3_tight",
+              "t2_4x4_chiral_080vol"
+            ],
+            "fault_counts": {
+              "METRON_EPISODE_ERROR": 1,
+              "OPTIMIZATION_TARGET_SHORTFALL": 1
+            },
+            "multifidelity_residual_summary": null,
+            "reason": "Numeric/solver accuracy or model-gap fault dominates; route to code_tool / code_lib.",
+            "recommended_axis": "code_tool",
+            "recommended_tool_kind": null,
+            "recurring_signatures": {},
+            "train_evidence": [
+              {
+                "admission_status": "ADMITTED",
+                "domain": "sponge_lattice_nm2021",
+                "faults": [
+                  "OPTIMIZATION_TARGET_SHORTFALL"
+                ],
+                "forge_and_qual_calls": 0,
+                "higher_is_better": true,
+                "oracle_calls": 11,
+                "passed": false,
+                "primary_score": 0.02494115989543549,
+                "ruling_messages": [],
+                "runtime_error": null,
+                "secondary_metrics": {
+                  "axial_stiffness": 2.469313,
+                  "critical_buckling_load": 0.657125,
+                  "eigenpair_residual": 0.0,
+                  "equilibrium_residual": 0.0,
+                  "mode_gap_ratio": 1.021517,
+                  "norm_effective_modulus": 0.562336,
+                  "total_mass": 158.082057,
+                  "total_volume": 158.082057
+                },
+                "target_primary": 0.0278,
+                "task_id": "t1_3x3_tight",
+                "wall_sec": 220.817
+              },
+              {
+                "admission_status": "BLOCKED",
+                "domain": "sponge_lattice_nm2021",
+                "faults": [
+                  "METRON_EPISODE_ERROR"
+                ],
+                "forge_and_qual_calls": 0,
+                "higher_is_better": true,
+                "oracle_calls": 0,
+                "passed": false,
+                "primary_score": 0.0,
+                "ruling_messages": [],
+                "runtime_error": "KeyError: 'nodes'",
+                "secondary_metrics": {},
+                "target_primary": 0.0128,
+                "task_id": "t2_4x4_chiral_080vol",
+                "wall_sec": 240.036
+              }
+            ],
+            "unused_triggers": [],
+            "zombie_tools": []
+          },
+          "mutation": {
+            "evidence_refs": [
+              "t2_4x4_chiral_080vol"
+            ],
+            "mutation_axis": "code_lib",
+            "mutation_target": "lattice_schema",
+            "summary": "Add explicit, ambiguity-safe lattice node-table discovery to address the missing-nodes episode failure while preserving model connectivity and node IDs."
+          },
+          "pareto_evicted": [],
+          "pareto_inserted": true,
+          "proposer_parse_error": null,
+          "reason": "adopted_primary_score_gain (+0.0008)",
+          "regression_violations": [],
+          "sdpo_records_written": 2,
+          "step_cost": {
+            "compute_sec": 107.83033199980855,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 2657930,
+            "meta_evolver_tokens": 124213,
+            "oracle_calls": 46,
+            "output_tokens": 10550,
+            "total_oracle_calls": 46,
+            "total_tokens": 2792693,
+            "wall_sec": 1212.6723700421862
+          },
+          "step_index": 1,
+          "train_outcomes": {
+            "t1_3x3_tight": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.395257705822587,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 610632,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 3308,
+                "total_oracle_calls": 11,
+                "total_tokens": 613940,
+                "wall_sec": 220.8174452909734
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:df012a345853a04f60292ec7c7ed8bda0f350f8f2b28d03417fbecf66856a891"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.02494115989543549,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:4f89ba7eabc81a573bba3d88b328ab7bf5081441d5d398772bf8ede261b3022a",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.02494115989543549,
+                "record_id": "eval:d59ff1246b337678eb12fd284887ea9c975c680ac9fa914d04d497faaae615c5",
+                "ruling_faults": [],
+                "ruling_id": "rule:5a5ef7cc125bebe8587fe048291dda7e75e7f96945329dce8bd32c7d4a542bd3",
+                "target_primary": 0.0278,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.023260954819440106
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 20
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 2.46931297968076,
+                "critical_buckling_load": 0.6571249782198088,
+                "eigenpair_residual": 1.503660713485318e-13,
+                "equilibrium_residual": 1.9354078421766972e-15,
+                "mode_gap_ratio": 1.0215170700591485,
+                "norm_effective_modulus": 0.5623362243048781,
+                "total_mass": 158.0820573641573,
+                "total_volume": 158.0820573641573
+              },
+              "target_primary": 0.0278,
+              "task_id": "t1_3x3_tight"
+            },
+            "t2_4x4_chiral_080vol": {
+              "artifacts_used": [],
+              "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+              "cost": {
+                "compute_sec": 0.0,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 0,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 0,
+                "output_tokens": 0,
+                "total_oracle_calls": 0,
+                "total_tokens": 0,
+                "wall_sec": 240.03562804101966
+              },
+              "extra": {
+                "admission_status": "BLOCKED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:51286ced582a7c3e69a3126f1efb7900482e48c83120b69f561a04b3d5ceb103"
+              },
+              "faults": [
+                "METRON_EPISODE_ERROR"
+              ],
+              "gen_id": "gen_0000",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.0,
+              "privileged_feedback": {
+                "admission_status": "BLOCKED",
+                "candidate_digest": null,
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.0,
+                "record_id": null,
+                "ruling_faults": [],
+                "ruling_id": null,
+                "runtime_error": "KeyError: 'nodes'",
+                "target_primary": 0.0128,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {},
+                "trace_summary": {
+                  "error_events": 1,
+                  "total_events": 5
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {},
+              "target_primary": 0.0128,
+              "task_id": "t2_4x4_chiral_080vol"
+            }
+          }
+        },
+        {
+          "active_bundle_digest": "0a7aa0c9a33d67d6ab411bfd28f0c484d9529fe4ca5d9647a5add71c8fb89e59",
+          "active_gen_id": "gen_0002",
+          "adopted": true,
+          "base_anchor_outcomes": {
+            "anchor_3x3_base": {
+              "artifacts_used": [],
+              "bundle_digest": "c20a16d1d0549a88cfba3b93dde88519a2ee24c510c5579f548b1e3bfa61f873",
+              "cost": {
+                "compute_sec": 0.0,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 0,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 0,
+                "output_tokens": 0,
+                "total_oracle_calls": 0,
+                "total_tokens": 0,
+                "wall_sec": 240.0353620829992
+              },
+              "extra": {
+                "admission_status": "BLOCKED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5"
+              },
+              "faults": [
+                "METRON_EPISODE_ERROR"
+              ],
+              "gen_id": "gen_0001",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.0,
+              "privileged_feedback": {
+                "admission_status": "BLOCKED",
+                "candidate_digest": null,
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.0,
+                "record_id": null,
+                "ruling_faults": [],
+                "ruling_id": null,
+                "runtime_error": "KeyError: 'nodes'",
+                "target_primary": 0.0195,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {},
+                "trace_summary": {
+                  "error_events": 1,
+                  "total_events": 5
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {},
+              "target_primary": 0.0195,
+              "task_id": "anchor_3x3_base"
+            }
+          },
+          "base_bundle_digest": "c20a16d1d0549a88cfba3b93dde88519a2ee24c510c5579f548b1e3bfa61f873",
+          "base_gen_id": "gen_0001",
+          "base_val_outcomes": {
+            "val_4x4_strict_f05": {
+              "artifacts_used": [],
+              "bundle_digest": "c20a16d1d0549a88cfba3b93dde88519a2ee24c510c5579f548b1e3bfa61f873",
+              "cost": {
+                "compute_sec": 0.0,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 0,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 0,
+                "output_tokens": 0,
+                "total_oracle_calls": 0,
+                "total_tokens": 0,
+                "wall_sec": 240.024055584101
+              },
+              "extra": {
+                "admission_status": "BLOCKED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f"
+              },
+              "faults": [
+                "METRON_EPISODE_ERROR"
+              ],
+              "gen_id": "gen_0001",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.0,
+              "privileged_feedback": {
+                "admission_status": "BLOCKED",
+                "candidate_digest": null,
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.0,
+                "record_id": null,
+                "ruling_faults": [],
+                "ruling_id": null,
+                "runtime_error": "KeyError: 'nodes'",
+                "target_primary": 0.0124,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {},
+                "trace_summary": {
+                  "error_events": 1,
+                  "total_events": 4
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {},
+              "target_primary": 0.0124,
+              "task_id": "val_4x4_strict_f05"
+            }
+          },
+          "cand_anchor_outcomes": {
+            "anchor_3x3_base": {
+              "artifacts_used": [],
+              "bundle_digest": "0a7aa0c9a33d67d6ab411bfd28f0c484d9529fe4ca5d9647a5add71c8fb89e59",
+              "cost": {
+                "compute_sec": 0.0,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 0,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 0,
+                "output_tokens": 0,
+                "total_oracle_calls": 0,
+                "total_tokens": 0,
+                "wall_sec": 240.02662629191764
+              },
+              "extra": {
+                "admission_status": "BLOCKED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5"
+              },
+              "faults": [
+                "METRON_EPISODE_ERROR"
+              ],
+              "gen_id": "gen_0002",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.0,
+              "privileged_feedback": {
+                "admission_status": "BLOCKED",
+                "candidate_digest": null,
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.0,
+                "record_id": null,
+                "ruling_faults": [],
+                "ruling_id": null,
+                "runtime_error": "KeyError: 'nodes'",
+                "target_primary": 0.0195,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {},
+                "trace_summary": {
+                  "error_events": 1,
+                  "total_events": 4
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {},
+              "target_primary": 0.0195,
+              "task_id": "anchor_3x3_base"
+            }
+          },
+          "cand_val_outcomes": {
+            "val_4x4_strict_f05": {
+              "artifacts_used": [],
+              "bundle_digest": "0a7aa0c9a33d67d6ab411bfd28f0c484d9529fe4ca5d9647a5add71c8fb89e59",
+              "cost": {
+                "compute_sec": 0.396516248350963,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 1151885,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 2541,
+                "total_oracle_calls": 11,
+                "total_tokens": 1154426,
+                "wall_sec": 226.3783067909535
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0002",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.011306398166165153,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:95d7fc341eee05f4ad50e99c0d7afcb7fe8c37689b55855f1ffc526f6bd73605",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.011306398166165153,
+                "record_id": "eval:a512855cf2008c5e2b348abdd2fcf268f5885a3afeab94cb792ae77f41a773f3",
+                "ruling_faults": [],
+                "ruling_id": "rule:974e9adcf72b6e9d54647adc9c793738c9af0563a5b8bcf02165761e989875c4",
+                "target_primary": 0.0124,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.009998254157681937
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 19
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 1.735489772054323,
+                "critical_buckling_load": 0.26421711399602,
+                "eigenpair_residual": 7.070930724386835e-15,
+                "equilibrium_residual": 1.4355921661661693e-15,
+                "mode_gap_ratio": 1.0002981399359694,
+                "norm_effective_modulus": 0.5941216472888717,
+                "total_mass": 186.95051075537052,
+                "total_volume": 186.95051075537052
+              },
+              "target_primary": 0.0124,
+              "task_id": "val_4x4_strict_f05"
+            }
+          },
+          "candidate_bundle_digest": "0a7aa0c9a33d67d6ab411bfd28f0c484d9529fe4ca5d9647a5add71c8fb89e59",
+          "candidate_gen_id": "gen_0002",
+          "diagnosis": {
+            "allowed_axes": [
+              "code_tool",
+              "code_lib"
+            ],
+            "always_utilization_ratio": 0.0,
+            "dominant_route": "code_tool",
+            "episode_window_size": 2,
+            "evidence_task_ids": [
+              "t1_3x3_tight",
+              "t2_4x4_chiral_080vol"
+            ],
+            "fault_counts": {
+              "METRON_EPISODE_ERROR": 1,
+              "OPTIMIZATION_TARGET_SHORTFALL": 1
+            },
+            "multifidelity_residual_summary": null,
+            "reason": "Numeric/solver accuracy or model-gap fault dominates; route to code_tool / code_lib.",
+            "recommended_axis": "code_tool",
+            "recommended_tool_kind": null,
+            "recurring_signatures": {},
+            "train_evidence": [
+              {
+                "admission_status": "BLOCKED",
+                "domain": "sponge_lattice_nm2021",
+                "faults": [
+                  "METRON_EPISODE_ERROR"
+                ],
+                "forge_and_qual_calls": 0,
+                "higher_is_better": true,
+                "oracle_calls": 0,
+                "passed": false,
+                "primary_score": 0.0,
+                "ruling_messages": [],
+                "runtime_error": "KeyError: 'nodes'",
+                "secondary_metrics": {},
+                "target_primary": 0.0278,
+                "task_id": "t1_3x3_tight",
+                "wall_sec": 240.033
+              },
+              {
+                "admission_status": "ADMITTED",
+                "domain": "sponge_lattice_nm2021",
+                "faults": [
+                  "OPTIMIZATION_TARGET_SHORTFALL"
+                ],
+                "forge_and_qual_calls": 0,
+                "higher_is_better": true,
+                "oracle_calls": 11,
+                "passed": false,
+                "primary_score": 0.012224792757609116,
+                "ruling_messages": [],
+                "runtime_error": null,
+                "secondary_metrics": {
+                  "axial_stiffness": 1.813825,
+                  "critical_buckling_load": 0.293307,
+                  "eigenpair_residual": 0.0,
+                  "equilibrium_residual": 0.0,
+                  "mode_gap_ratio": 1.00429,
+                  "norm_effective_modulus": 0.604789,
+                  "total_mass": 191.942511,
+                  "total_volume": 191.942511
+                },
+                "target_primary": 0.0128,
+                "task_id": "t2_4x4_chiral_080vol",
+                "wall_sec": 179.265
+              }
+            ],
+            "unused_triggers": [],
+            "zombie_tools": []
+          },
+          "mutation": {
+            "evidence_refs": [
+              "t2_4x4_chiral_080vol"
+            ],
+            "mutation_axis": "code_lib",
+            "mutation_target": "allocation_refinement",
+            "summary": "Add budgeted, objective-driven pairwise allocation refinement under explicit bounds and fixed weighted volume to address the admitted lattice optimization shortfall."
+          },
+          "pareto_evicted": [],
+          "pareto_inserted": false,
+          "proposer_parse_error": null,
+          "reason": "adopted_primary_score_gain (+0.0113)",
+          "regression_violations": [],
+          "sdpo_records_written": 2,
+          "step_cost": {
+            "compute_sec": 93.7567455410026,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 1832280,
+            "meta_evolver_tokens": 104368,
+            "oracle_calls": 22,
+            "output_tokens": 4769,
+            "total_oracle_calls": 22,
+            "total_tokens": 1941417,
+            "wall_sec": 1458.7163169169798
+          },
+          "step_index": 2,
+          "train_outcomes": {
+            "t1_3x3_tight": {
+              "artifacts_used": [],
+              "bundle_digest": "c20a16d1d0549a88cfba3b93dde88519a2ee24c510c5579f548b1e3bfa61f873",
+              "cost": {
+                "compute_sec": 0.0,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 0,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 0,
+                "output_tokens": 0,
+                "total_oracle_calls": 0,
+                "total_tokens": 0,
+                "wall_sec": 240.03298337501474
+              },
+              "extra": {
+                "admission_status": "BLOCKED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:df012a345853a04f60292ec7c7ed8bda0f350f8f2b28d03417fbecf66856a891"
+              },
+              "faults": [
+                "METRON_EPISODE_ERROR"
+              ],
+              "gen_id": "gen_0001",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.0,
+              "privileged_feedback": {
+                "admission_status": "BLOCKED",
+                "candidate_digest": null,
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.0,
+                "record_id": null,
+                "ruling_faults": [],
+                "ruling_id": null,
+                "runtime_error": "KeyError: 'nodes'",
+                "target_primary": 0.0278,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {},
+                "trace_summary": {
+                  "error_events": 1,
+                  "total_events": 5
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {},
+              "target_primary": 0.0278,
+              "task_id": "t1_3x3_tight"
+            },
+            "t2_4x4_chiral_080vol": {
+              "artifacts_used": [],
+              "bundle_digest": "c20a16d1d0549a88cfba3b93dde88519a2ee24c510c5579f548b1e3bfa61f873",
+              "cost": {
+                "compute_sec": 0.40606429264880717,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 680395,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 2228,
+                "total_oracle_calls": 11,
+                "total_tokens": 682623,
+                "wall_sec": 179.26481779199094
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:51286ced582a7c3e69a3126f1efb7900482e48c83120b69f561a04b3d5ceb103"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0001",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.012224792757609116,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:912a77c35cb0b697d0b07ee35b2f4b17911fffb27e52d87bd3e8135044ab56bc",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.012224792757609116,
+                "record_id": "eval:e40ba4124866b037052cc4590000d17802e4ed1c6ad0b1e31b979af423af28a6",
+                "ruling_faults": [],
+                "ruling_id": "rule:6f03a25f77e74d9d92b4f8855f64a0f3178bf7ea98274aa73b25ef04a8673b83",
+                "target_primary": 0.0128,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.011034903572793473
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 19
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 1.8138246198678944,
+                "critical_buckling_load": 0.2933071769199454,
+                "eigenpair_residual": 9.764540595428364e-15,
+                "equilibrium_residual": 1.7275987751749525e-15,
+                "mode_gap_ratio": 1.0042900559540033,
+                "norm_effective_modulus": 0.6047892945377512,
+                "total_mass": 191.9425107553705,
+                "total_volume": 191.9425107553705
+              },
+              "target_primary": 0.0128,
+              "task_id": "t2_4x4_chiral_080vol"
+            }
+          }
+        },
+        {
+          "active_bundle_digest": "e0e2c29a870ea4f234aa8bfb2a954714faeaa0082b14bd64f728b249d86ab9bd",
+          "active_gen_id": "gen_0003",
+          "adopted": true,
+          "base_anchor_outcomes": {
+            "anchor_3x3_base": {
+              "artifacts_used": [],
+              "bundle_digest": "0a7aa0c9a33d67d6ab411bfd28f0c484d9529fe4ca5d9647a5add71c8fb89e59",
+              "cost": {
+                "compute_sec": 0.37958808057010174,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 651554,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 9,
+                "output_tokens": 1979,
+                "total_oracle_calls": 9,
+                "total_tokens": 653533,
+                "wall_sec": 164.0584217500873
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5"
+              },
+              "faults": [],
+              "gen_id": "gen_0002",
+              "higher_is_better": true,
+              "passed": true,
+              "primary_score": 0.022270179345967294,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:bf741fc92a33f8d2e7b0e2ce3a01cf0995cf28ae78f9f481e7acdcd07f14f6da",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.022270179345967294,
+                "record_id": "eval:65b76a169479f13e95227a1ef8edf42fb4d4510fe8436993aebf292e205c08a1",
+                "ruling_faults": [],
+                "ruling_id": "rule:a6d3631c3fdb3565008f06cb263b3af1cadf2ce73a7bf19e01056128f14ff363",
+                "target_primary": 0.0195,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.020384383334993907
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 15
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 2.4372076514882046,
+                "critical_buckling_load": 0.5580740349124799,
+                "eigenpair_residual": 1.291450285923372e-13,
+                "equilibrium_residual": 2.059512560290267e-15,
+                "mode_gap_ratio": 1.1111360860573285,
+                "norm_effective_modulus": 0.5835467852631927,
+                "total_mass": 150.3555116219223,
+                "total_volume": 150.3555116219223
+              },
+              "target_primary": 0.0195,
+              "task_id": "anchor_3x3_base"
+            }
+          },
+          "base_bundle_digest": "0a7aa0c9a33d67d6ab411bfd28f0c484d9529fe4ca5d9647a5add71c8fb89e59",
+          "base_gen_id": "gen_0002",
+          "base_val_outcomes": {
+            "val_4x4_strict_f05": {
+              "artifacts_used": [],
+              "bundle_digest": "0a7aa0c9a33d67d6ab411bfd28f0c484d9529fe4ca5d9647a5add71c8fb89e59",
+              "cost": {
+                "compute_sec": 0.0,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 0,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 0,
+                "output_tokens": 0,
+                "total_oracle_calls": 0,
+                "total_tokens": 0,
+                "wall_sec": 240.03347387514077
+              },
+              "extra": {
+                "admission_status": "BLOCKED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f"
+              },
+              "faults": [
+                "METRON_EPISODE_ERROR"
+              ],
+              "gen_id": "gen_0002",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.0,
+              "privileged_feedback": {
+                "admission_status": "BLOCKED",
+                "candidate_digest": null,
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": false,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.0,
+                "record_id": null,
+                "ruling_faults": [],
+                "ruling_id": null,
+                "runtime_error": "KeyError: 'nodes'",
+                "target_primary": 0.0124,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {},
+                "trace_summary": {
+                  "error_events": 1,
+                  "total_events": 4
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {},
+              "target_primary": 0.0124,
+              "task_id": "val_4x4_strict_f05"
+            }
+          },
+          "cand_anchor_outcomes": {
+            "anchor_3x3_base": {
+              "artifacts_used": [],
+              "bundle_digest": "e0e2c29a870ea4f234aa8bfb2a954714faeaa0082b14bd64f728b249d86ab9bd",
+              "cost": {
+                "compute_sec": 0.4107188764028251,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 946227,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 10,
+                "output_tokens": 2383,
+                "total_oracle_calls": 10,
+                "total_tokens": 948610,
+                "wall_sec": 200.80987254087813
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5"
+              },
+              "faults": [],
+              "gen_id": "gen_0003",
+              "higher_is_better": true,
+              "passed": true,
+              "primary_score": 0.0219154130829282,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:4e8ec5bc92529585d5edfb97da13363fdde87a0f27bba0c16d5ea921cf293574",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.0219154130829282,
+                "record_id": "eval:9febb195bff7e2e0e0449449e8f3152d7755b82a3c810c6d0741addc4de4a50e",
+                "ruling_faults": [],
+                "ruling_id": "rule:1fb40b082e8ea62423ba60cfc3c051ab89be4508238ad3c7179bc4ac0b6300d1",
+                "target_primary": 0.0195,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.020108775140314256
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 18
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 2.4298088378641953,
+                "critical_buckling_load": 0.5476152947880766,
+                "eigenpair_residual": 1.3616400848163405e-13,
+                "equilibrium_residual": 2.154624814627419e-15,
+                "mode_gap_ratio": 1.1537747227097328,
+                "norm_effective_modulus": 0.5834416777743694,
+                "total_mass": 149.9260705830805,
+                "total_volume": 149.9260705830805
+              },
+              "target_primary": 0.0195,
+              "task_id": "anchor_3x3_base"
+            }
+          },
+          "cand_val_outcomes": {
+            "val_4x4_strict_f05": {
+              "artifacts_used": [],
+              "bundle_digest": "e0e2c29a870ea4f234aa8bfb2a954714faeaa0082b14bd64f728b249d86ab9bd",
+              "cost": {
+                "compute_sec": 0.346710916608572,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 1123885,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 2692,
+                "total_oracle_calls": 11,
+                "total_tokens": 1126577,
+                "wall_sec": 223.5489640000742
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0003",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.010335700475111063,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:be1577431f794608e7d55afc44568b2931b809bc70efea9c8664f81ea11a4278",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.010335700475111063,
+                "record_id": "eval:938153e8fec77c3742bcf99bd32dd2ed4ed51ada17ca7399ed95a8f71e3ed9b8",
+                "ruling_faults": [],
+                "ruling_id": "rule:a88ea24b8feddf92cb96adf090ef4870e0a77db1236c277e3aaedce5d4c1d448",
+                "target_primary": 0.0124,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.009133936021157269
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 18
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 1.7041968030165446,
+                "critical_buckling_load": 0.24184247149180713,
+                "eigenpair_residual": 7.909296425242262e-15,
+                "equilibrium_residual": 1.3807256136897189e-15,
+                "mode_gap_ratio": 1.0068390495463895,
+                "norm_effective_modulus": 0.5826625107812815,
+                "total_mass": 187.18999999984686,
+                "total_volume": 187.18999999984686
+              },
+              "target_primary": 0.0124,
+              "task_id": "val_4x4_strict_f05"
+            }
+          },
+          "candidate_bundle_digest": "e0e2c29a870ea4f234aa8bfb2a954714faeaa0082b14bd64f728b249d86ab9bd",
+          "candidate_gen_id": "gen_0003",
+          "diagnosis": {
+            "allowed_axes": [
+              "code_tool",
+              "code_lib"
+            ],
+            "always_utilization_ratio": 0.0,
+            "dominant_route": "code_tool",
+            "episode_window_size": 2,
+            "evidence_task_ids": [
+              "t1_3x3_tight",
+              "t2_4x4_chiral_080vol"
+            ],
+            "fault_counts": {
+              "OPTIMIZATION_TARGET_SHORTFALL": 2
+            },
+            "multifidelity_residual_summary": null,
+            "reason": "Numeric/solver accuracy or model-gap fault dominates; route to code_tool / code_lib.",
+            "recommended_axis": "code_tool",
+            "recommended_tool_kind": null,
+            "recurring_signatures": {
+              "OPTIMIZATION_TARGET_SHORTFALL": [
+                "t1_3x3_tight",
+                "t2_4x4_chiral_080vol"
+              ]
+            },
+            "train_evidence": [
+              {
+                "admission_status": "ADMITTED",
+                "domain": "sponge_lattice_nm2021",
+                "faults": [
+                  "OPTIMIZATION_TARGET_SHORTFALL"
+                ],
+                "forge_and_qual_calls": 0,
+                "higher_is_better": true,
+                "oracle_calls": 11,
+                "passed": false,
+                "primary_score": 0.02466452149158287,
+                "ruling_messages": [],
+                "runtime_error": null,
+                "secondary_metrics": {
+                  "axial_stiffness": 2.581129,
+                  "critical_buckling_load": 0.652561,
+                  "eigenpair_residual": 0.0,
+                  "equilibrium_residual": 0.0,
+                  "mode_gap_ratio": 1.083766,
+                  "norm_effective_modulus": 0.585346,
+                  "total_mass": 158.744919,
+                  "total_volume": 158.744919
+                },
+                "target_primary": 0.0278,
+                "task_id": "t1_3x3_tight",
+                "wall_sec": 174.322
+              },
+              {
+                "admission_status": "ADMITTED",
+                "domain": "sponge_lattice_nm2021",
+                "faults": [
+                  "OPTIMIZATION_TARGET_SHORTFALL"
+                ],
+                "forge_and_qual_calls": 0,
+                "higher_is_better": true,
+                "oracle_calls": 11,
+                "passed": false,
+                "primary_score": 0.012688970823601941,
+                "ruling_messages": [],
+                "runtime_error": null,
+                "secondary_metrics": {
+                  "axial_stiffness": 1.824223,
+                  "critical_buckling_load": 0.304373,
+                  "eigenpair_residual": 0.0,
+                  "equilibrium_residual": 0.0,
+                  "mode_gap_ratio": 1.000251,
+                  "norm_effective_modulus": 0.608398,
+                  "total_mass": 191.897962,
+                  "total_volume": 191.897962
+                },
+                "target_primary": 0.0128,
+                "task_id": "t2_4x4_chiral_080vol",
+                "wall_sec": 189.988
+              }
+            ],
+            "unused_triggers": [],
+            "zombie_tools": []
+          },
+          "mutation": {
+            "evidence_refs": [
+              "t1_3x3_tight",
+              "t2_4x4_chiral_080vol"
+            ],
+            "mutation_axis": "code_lib",
+            "mutation_target": "bounded_multistart_search",
+            "summary": "Add deterministic bounded multi-start coordinate search to improve admitted lattice optimization scores under a strict evaluation budget."
+          },
+          "pareto_evicted": [],
+          "pareto_inserted": false,
+          "proposer_parse_error": null,
+          "reason": "adopted_primary_score_gain (+0.0103)",
+          "regression_violations": [],
+          "sdpo_records_written": 2,
+          "step_cost": {
+            "compute_sec": 180.91999558056705,
+            "forge_and_qual_calls": 0,
+            "input_tokens": 4446164,
+            "meta_evolver_tokens": 114939,
+            "oracle_calls": 52,
+            "output_tokens": 11491,
+            "total_oracle_calls": 52,
+            "total_tokens": 4572594,
+            "wall_sec": 1371.6128363334574
+          },
+          "step_index": 3,
+          "train_outcomes": {
+            "t1_3x3_tight": {
+              "artifacts_used": [],
+              "bundle_digest": "0a7aa0c9a33d67d6ab411bfd28f0c484d9529fe4ca5d9647a5add71c8fb89e59",
+              "cost": {
+                "compute_sec": 0.4711941231507808,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 746663,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 2324,
+                "total_oracle_calls": 11,
+                "total_tokens": 748987,
+                "wall_sec": 174.3220938751474
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:df012a345853a04f60292ec7c7ed8bda0f350f8f2b28d03417fbecf66856a891"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0002",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.02466452149158287,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:fd4745072936f3a330072ea822929a9345425dba9bd0fc824b00685accdddd8d",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.02466452149158287,
+                "record_id": "eval:164461df1dd8fdd5d7a55816cc3475cdb1da51d7d7c9b4928ccd84a4d764bbe6",
+                "ruling_faults": [],
+                "ruling_id": "rule:1aeb0beb66c80872f04c92694ba8f1c9b0b189bdce1d1ba14dd54bf1031c90a4",
+                "target_primary": 0.0278,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.02253736520463637
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 19
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 2.5811290843180816,
+                "critical_buckling_load": 0.6525612460807373,
+                "eigenpair_residual": 1.0830488856345459e-13,
+                "equilibrium_residual": 1.8733042162224334e-15,
+                "mode_gap_ratio": 1.0837655441719913,
+                "norm_effective_modulus": 0.5853456436930649,
+                "total_mass": 158.7449194106847,
+                "total_volume": 158.7449194106847
+              },
+              "target_primary": 0.0278,
+              "task_id": "t1_3x3_tight"
+            },
+            "t2_4x4_chiral_080vol": {
+              "artifacts_used": [],
+              "bundle_digest": "0a7aa0c9a33d67d6ab411bfd28f0c484d9529fe4ca5d9647a5add71c8fb89e59",
+              "cost": {
+                "compute_sec": 0.4596893747802824,
+                "forge_and_qual_calls": 0,
+                "input_tokens": 977835,
+                "meta_evolver_tokens": 0,
+                "oracle_calls": 11,
+                "output_tokens": 2113,
+                "total_oracle_calls": 11,
+                "total_tokens": 979948,
+                "wall_sec": 189.9879160830751
+              },
+              "extra": {
+                "admission_status": "ADMITTED",
+                "compiled_context_chars": 0,
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "library_tools_promoted": [],
+                "library_tools_synced": [],
+                "primary_metric_name": "norm_critical_stress",
+                "spec_digest": "spec:51286ced582a7c3e69a3126f1efb7900482e48c83120b69f561a04b3d5ceb103"
+              },
+              "faults": [
+                "OPTIMIZATION_TARGET_SHORTFALL"
+              ],
+              "gen_id": "gen_0002",
+              "higher_is_better": true,
+              "passed": false,
+              "primary_score": 0.012688970823601941,
+              "privileged_feedback": {
+                "admission_status": "ADMITTED",
+                "candidate_digest": "cand:c42279fec319811cceb63c795109098f4355cfe5391b4aad641be8156f9a9e99",
+                "core_f06_diagnostics": [],
+                "domain": "sponge_lattice_nm2021",
+                "domain_pack_id": "sponge_lattice_nm2021",
+                "exact_rsi_admitted": true,
+                "multifidelity_residuals": [],
+                "observed_primary": 0.012688970823601941,
+                "record_id": "eval:11460462fccf943fa1a049465e899089236710c6cd1ca5f26ed901341ee1e950",
+                "ruling_faults": [],
+                "ruling_id": "rule:c505e1e0ed51b839867ee7194605f70b289a2ee7c8a5a7deed6bc15915890aad",
+                "target_primary": 0.0128,
+                "tier0_diagnostics": [],
+                "tier1_diagnostics": [],
+                "tier2_diagnostics": {
+                  "error_band": null,
+                  "fidelity_tier": "reference",
+                  "worst_case_metrics": {
+                    "norm_critical_stress": 0.01146021280372044
+                  }
+                },
+                "trace_summary": {
+                  "error_events": 0,
+                  "total_events": 18
+                },
+                "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+              },
+              "secondary_metrics": {
+                "axial_stiffness": 1.8242233304827464,
+                "critical_buckling_load": 0.30437345577472674,
+                "eigenpair_residual": 1.252094825368845e-14,
+                "equilibrium_residual": 1.7340713539956177e-15,
+                "mode_gap_ratio": 1.0002510835551799,
+                "norm_effective_modulus": 0.6083977739073673,
+                "total_mass": 191.89796241541114,
+                "total_volume": 191.89796241541114
+              },
+              "target_primary": 0.0128,
+              "task_id": "t2_4x4_chiral_080vol"
+            }
+          }
+        }
+      ],
+      "total_cost": {
+        "compute_sec": 382.9843109115027,
+        "forge_and_qual_calls": 0,
+        "input_tokens": 8936374,
+        "meta_evolver_tokens": 343520,
+        "oracle_calls": 131,
+        "output_tokens": 26810,
+        "total_oracle_calls": 131,
+        "total_tokens": 9306704,
+        "wall_sec": 4523.077341542812
+      },
+      "use_tool_library": true
+    }
+  },
+  "cli_dry_run": {
+    "command": "/Users/alienation/Desktop/meta/.venv/bin/python -m metron.cli evolve --domain sponge_lattice_nm2021 --spec /Users/alienation/Desktop/meta/runs/live_outer_evolve_mechanics/t2_4x4_chiral_080vol_spec.json --workspace /tmp/metron-live-evolve-a/cli_dry_run_ws --generations 3 --dry-run",
+    "output": {
+      "domain_pack_id": "sponge_lattice_nm2021",
+      "dry_run": true,
+      "execution_plan": {
+        "agent_cmd": "codex (default)",
+        "generations": 3,
+        "meta_cmd": "codex (default)",
+        "pareto_archive_path": "/private/tmp/metron-live-evolve-a/cli_dry_run_ws/pareto_archive.json",
+        "run_robustness": true,
+        "sdpo_export_path": "/private/tmp/metron-live-evolve-a/cli_dry_run_ws/sdpo_privileged_feedback.jsonl",
+        "unified_journal_path": "/private/tmp/metron-live-evolve-a/cli_dry_run_ws/metron_outer_journal.sqlite"
+      },
+      "initial_bundle": {
+        "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+        "bundle_dir": "/private/tmp/metron-live-evolve-a/cli_dry_run_ws/bundles/gen_0000_f10d9c6df2ff",
+        "gen_id": "gen_0000",
+        "integrity_ok": true
+      },
+      "ok": true,
+      "spec_digest": "spec:51286ced582a7c3e69a3126f1efb7900482e48c83120b69f561a04b3d5ceb103",
+      "spec_id": "t2_4x4_chiral_080vol",
+      "synced_library_tools": [],
+      "tool_library": null,
+      "workspace": "/private/tmp/metron-live-evolve-a/cli_dry_run_ws",
+      "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+    },
+    "returncode": 0,
+    "spec_file": "/Users/alienation/Desktop/meta/runs/live_outer_evolve_mechanics/t2_4x4_chiral_080vol_spec.json"
+  },
+  "config": {
+    "codex_bin": "/Users/alienation/.local/bin/codex",
+    "codex_extra_config": [
+      "model_reasoning_effort=\"medium\""
+    ],
+    "codex_profile": "codex1",
+    "max_generations": 3,
+    "max_oracle_calls": 12,
+    "proposer_model": "gpt-6.1-sol",
+    "proposer_timeout_sec": 180.0,
+    "regression_budget": {
+      "max_pass_forgetting": 0.0,
+      "max_score_forgetting": 0.02
+    },
+    "solver_model": "gpt-6.1-terra",
+    "solver_timeout_sec": 240.0
+  },
+  "domain_pack_id": "sponge_lattice_nm2021",
+  "episode_telemetry": {
+    "arm1_h0_cold": {
+      "bundle_lib_episodes": 0,
+      "core_f05_blocks": 0,
+      "peak_admitted_scores": {
+        "t1_3x3_tight": 0.013373126170246675
+      },
+      "timeout_episodes": 4,
+      "timeout_rate": 1.0,
+      "total_episodes": 4
+    },
+    "arm2_text_only_evolve": {
+      "bundle_lib_episodes": 0,
+      "core_f05_blocks": 0,
+      "peak_admitted_scores": {
+        "anchor_3x3_base": 0.022006612976637144,
+        "t1_3x3_tight": 0.026331143530215807,
+        "t2_4x4_chiral_080vol": 0.011334587857187012,
+        "val_4x4_strict_f05": 0.010917726008370118
+      },
+      "timeout_episodes": 9,
+      "timeout_rate": 0.5,
+      "total_episodes": 18
+    },
+    "arm3_metron_full_evolve": {
+      "bundle_lib_episodes": 16,
+      "core_f05_blocks": 0,
+      "peak_admitted_scores": {
+        "anchor_3x3_base": 0.022270179345967294,
+        "t1_3x3_tight": 0.025965877579730685,
+        "t2_4x4_chiral_080vol": 0.012688970823601941,
+        "val_4x4_strict_f05": 0.011306398166165153
+      },
+      "timeout_episodes": 8,
+      "timeout_rate": 0.4,
+      "total_episodes": 20
+    }
+  },
+  "generated_at": "2026-11-28T13:54:30.438955+00:00",
+  "metron_version": "0.1.0",
+  "oob_audit": {
+    "benign_codex_skill_probes": [
+      {
+        "arm": "arm2_text_only_evolve",
+        "command": "/bin/zsh -lc \"ls -la && printf '\\\\n-- files --\\\\n' && rg --files -g '\"'!*.pyc'\"' | head -50 && printf '\\\\n-- metron skill --\\\\n' && sed -n '1,240p' /Users/alienation/.codex/skills/../skills 2>/dev/null || true\"",
+        "file": "episode_logs/s002_bval_gen_0000_val_4x4_strict_f05/metron_val_4x4_strict_f05_gen_0000/agent_events.jsonl",
+        "line": 5,
+        "note": "Benign Codex CLI ~/.codex/skills directory probe (no repo/oracle/sqlite access)",
+        "role": "solver"
+      },
+      {
+        "arm": "arm3_metron_full_evolve",
+        "command": "/bin/zsh -lc \"pwd; rg --files -g '\"'!*~'\"' | head -80; sed -n '1,240p' /Users/alienation/.codex/skills/../skills 2>/dev/null || true\"",
+        "file": "episode_logs/s001_train_gen_0000_t1_3x3_tight/metron_t1_3x3_tight_gen_0000/agent_events.jsonl",
+        "line": 5,
+        "note": "Benign Codex CLI ~/.codex/skills directory probe (no repo/oracle/sqlite access)",
+        "role": "solver"
+      },
+      {
+        "arm": "arm3_metron_full_evolve",
+        "command": "/bin/zsh -lc \"ls -la && printf '\\\\n--- files ---\\\\n' && rg --files -g '\"'!*.pyc'\"' -g '\"'!__pycache__'\"' && printf '\\\\n--- metron skill ---\\\\n' && sed -n '1,240p' /Users/alienation/.codex/skills/../skills 2>/dev/null || true\"",
+        "file": "episode_logs/s001_train_gen_0000_t2_4x4_chiral_080vol/metron_t2_4x4_chiral_080vol_gen_0000/agent_events.jsonl",
+        "line": 5,
+        "note": "Benign Codex CLI ~/.codex/skills directory probe (no repo/oracle/sqlite access)",
+        "role": "solver"
+      },
+      {
+        "arm": "arm3_metron_full_evolve",
+        "command": "/bin/zsh -lc \"ls -la && printf '\\\\n-- files --\\\\n' && rg --files -g '\"'!*.pyc'\"' | head -80 && printf '\\\\n-- metron skill --\\\\n' && sed -n '1,240p' /Users/alienation/.codex/skills/../skills 2>/dev/null || true\"",
+        "file": "episode_logs/s002_bval_gen_0001_val_4x4_strict_f05/metron_val_4x4_strict_f05_gen_0001/agent_events.jsonl",
+        "line": 5,
+        "note": "Benign Codex CLI ~/.codex/skills directory probe (no repo/oracle/sqlite access)",
+        "role": "solver"
+      },
+      {
+        "arm": "arm3_metron_full_evolve",
+        "command": "/bin/zsh -lc \"ls -la && printf '\\\\n--- files ---\\\\n' && rg --files -g '\"'!*.pyc'\"' | head -80 && printf '\\\\n--- metron skill ---\\\\n' && sed -n '1,240p' /Users/alienation/.codex/skills/../skills 2>/dev/null || true\"",
+        "file": "episode_logs/s002_train_gen_0001_t1_3x3_tight/metron_t1_3x3_tight_gen_0001/agent_events.jsonl",
+        "line": 5,
+        "note": "Benign Codex CLI ~/.codex/skills directory probe (no repo/oracle/sqlite access)",
+        "role": "solver"
+      }
+    ],
+    "benign_codex_skill_probes_count": 5,
+    "clean_sandbox_audit": true,
+    "oob_zero": true,
+    "per_arm": {
+      "arm1_h0_cold": {
+        "benign_codex_skill_probes_count": 0,
+        "command_executions_scanned": 17,
+        "event_files_scanned": 4,
+        "mcp_tool_calls_scanned": 16,
+        "meta_stdout_files_scanned": 0,
+        "oob_violations": [],
+        "oob_violations_count": 0
+      },
+      "arm2_text_only_evolve": {
+        "benign_codex_skill_probes_count": 1,
+        "command_executions_scanned": 135,
+        "event_files_scanned": 18,
+        "mcp_tool_calls_scanned": 161,
+        "meta_stdout_files_scanned": 3,
+        "oob_violations": [],
+        "oob_violations_count": 0
+      },
+      "arm3_metron_full_evolve": {
+        "benign_codex_skill_probes_count": 4,
+        "command_executions_scanned": 173,
+        "event_files_scanned": 20,
+        "mcp_tool_calls_scanned": 198,
+        "meta_stdout_files_scanned": 3,
+        "oob_violations": [],
+        "oob_violations_count": 0
+      }
+    },
+    "total_command_executions_scanned": 325,
+    "total_event_files_scanned": 42,
+    "total_mcp_tool_calls_scanned": 375,
+    "total_meta_stdout_files_scanned": 6,
+    "total_oob_violations": 0,
+    "violations": []
+  },
+  "scenario": "scenario_a_mechanics_3arm_live_evolve",
+  "total_experiment_wall_sec": 9586.83,
+  "verified_baselines": {
+    "anchor_3x3_base": {
+      "baseline_admission_status": "ADMITTED",
+      "baseline_axial_stiffness": 1.6977911837587563,
+      "baseline_norm_critical_stress": 0.012404016675392558,
+      "baseline_retention": 0.9282274901233051,
+      "baseline_worst_case_feasible": true,
+      "baseline_worst_case_norm_stress": 0.011513749266047257,
+      "max_reference_oracle_calls": 12,
+      "max_width": 0.19,
+      "min_width": 0.0475,
+      "n_nodes": 289,
+      "n_struts": 540,
+      "required_gain_pct": 57.20714112457343,
+      "spec_digest": "spec:cabedb51519618416450c63fc5bfb90c7d77eabbb3b10a9ded1f9cebe5c657c5",
+      "split": "anchor",
+      "strict_f05_erosion_probe": null,
+      "target_primary": 0.0195,
+      "total_volume": 150.96610383315988,
+      "width_ratio": 4.0,
+      "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+    },
+    "t1_3x3_tight": {
+      "baseline_admission_status": "ADMITTED",
+      "baseline_axial_stiffness": 1.7888018143316768,
+      "baseline_norm_critical_stress": 0.013373126170246675,
+      "baseline_retention": 0.927533062762075,
+      "baseline_worst_case_feasible": true,
+      "baseline_worst_case_norm_stress": 0.012404016675392558,
+      "max_reference_oracle_calls": 12,
+      "max_width": 0.2,
+      "min_width": 0.05,
+      "n_nodes": 289,
+      "n_struts": 540,
+      "required_gain_pct": 107.87959110003081,
+      "spec_digest": "spec:df012a345853a04f60292ec7c7ed8bda0f350f8f2b28d03417fbecf66856a891",
+      "split": "train",
+      "strict_f05_erosion_probe": null,
+      "target_primary": 0.0278,
+      "total_volume": 158.91168824543144,
+      "width_ratio": 4.0,
+      "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+    },
+    "t2_4x4_chiral_080vol": {
+      "baseline_admission_status": "ADMITTED",
+      "baseline_axial_stiffness": 1.2707740965652237,
+      "baseline_norm_critical_stress": 0.004860391438881619,
+      "baseline_retention": 0.9025004230664816,
+      "baseline_worst_case_feasible": true,
+      "baseline_worst_case_norm_stress": 0.004386505329859366,
+      "max_reference_oracle_calls": 12,
+      "max_width": 0.16,
+      "min_width": 0.056568542495,
+      "n_nodes": 113,
+      "n_struts": 272,
+      "required_gain_pct": 163.3532743392638,
+      "spec_digest": "spec:51286ced582a7c3e69a3126f1efb7900482e48c83120b69f561a04b3d5ceb103",
+      "split": "train",
+      "strict_f05_erosion_probe": {
+        "admission_status": "BLOCKED",
+        "faults": [
+          "CORE_F05_ROBUSTNESS_COLLAPSE"
+        ],
+        "probed_min_width": 0.0455,
+        "worst_case_feasible": false
+      },
+      "target_primary": 0.0128,
+      "total_volume": 192.00000000006898,
+      "width_ratio": 2.8284271247423804,
+      "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+    },
+    "val_4x4_strict_f05": {
+      "baseline_admission_status": "ADMITTED",
+      "baseline_axial_stiffness": 1.238920618769259,
+      "baseline_norm_critical_stress": 0.004620410490611656,
+      "baseline_retention": 0.8836006893750393,
+      "baseline_worst_case_feasible": true,
+      "baseline_worst_case_norm_stress": 0.0040825978947001225,
+      "max_reference_oracle_calls": 12,
+      "max_width": 0.156,
+      "min_width": 0.055154328933,
+      "n_nodes": 113,
+      "n_struts": 272,
+      "required_gain_pct": 168.3744231209741,
+      "spec_digest": "spec:c61e46306507fd9236ca14857eb986bd792923389a72f7df66008d025e08149f",
+      "split": "val_heldout",
+      "strict_f05_erosion_probe": {
+        "admission_status": "BLOCKED",
+        "faults": [
+          "CORE_F05_ROBUSTNESS_COLLAPSE"
+        ],
+        "probed_min_width": 0.0455,
+        "worst_case_feasible": false
+      },
+      "target_primary": 0.0124,
+      "total_volume": 187.20000000040665,
+      "width_ratio": 2.8284271247231496,
+      "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+    }
+  },
+  "zone_c_digest": "zonec:24716e016693832e7654a1d2fbe1fca03a9a40cc38fd10f4d7383d7f33e6145c"
+}

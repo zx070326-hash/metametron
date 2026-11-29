@@ -1,0 +1,47 @@
+{
+  "command": [
+    "/Users/alienation/Desktop/meta/.venv/bin/python",
+    "-m",
+    "metron.cli",
+    "evolve",
+    "--domain",
+    "multiband_photonic_emc",
+    "--spec",
+    "/Users/alienation/Desktop/meta/runs/live_outer_evolve_photonic/specs/train_1_v2_parsimony.spec.json",
+    "--workspace",
+    "/private/tmp/metron-live-evolve-c/cli_dry_run_ws",
+    "--generations",
+    "3",
+    "--dry-run"
+  ],
+  "ok": true,
+  "parsed": {
+    "domain_pack_id": "multiband_photonic_emc",
+    "dry_run": true,
+    "execution_plan": {
+      "agent_cmd": "codex (default)",
+      "generations": 3,
+      "meta_cmd": "codex (default)",
+      "pareto_archive_path": "/private/tmp/metron-live-evolve-c/cli_dry_run_ws/pareto_archive.json",
+      "run_robustness": true,
+      "sdpo_export_path": "/private/tmp/metron-live-evolve-c/cli_dry_run_ws/sdpo_privileged_feedback.jsonl",
+      "unified_journal_path": "/private/tmp/metron-live-evolve-c/cli_dry_run_ws/metron_outer_journal.sqlite"
+    },
+    "initial_bundle": {
+      "bundle_digest": "f10d9c6df2ffab0773ad8394678dae3a61607f5296bd45b464c0457d4147f99a",
+      "bundle_dir": "/private/tmp/metron-live-evolve-c/cli_dry_run_ws/bundles/gen_0000_f10d9c6df2ff",
+      "gen_id": "gen_0000",
+      "integrity_ok": true
+    },
+    "ok": true,
+    "spec_digest": "spec:19a9ff9198764651adca5777b074242dfb1abbe752391649d907402869ff45d3",
+    "spec_id": "train_1_v2_parsimony",
+    "synced_library_tools": [],
+    "tool_library": null,
+    "workspace": "/private/tmp/metron-live-evolve-c/cli_dry_run_ws",
+    "zone_c_digest": "zonec:a21412572e68f533fe42c121620dbde6392a801dd596ebd53c5c59648d8afff8"
+  },
+  "returncode": 0,
+  "stderr": "",
+  "wall_sec": 0.3908
+}

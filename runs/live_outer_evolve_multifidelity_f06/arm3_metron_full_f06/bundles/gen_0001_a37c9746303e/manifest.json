@@ -1,0 +1,11 @@
+{
+  "bundle_digest": "a37c9746303e2faf030768e80cf12c040e665c526e062540ab304b47ccbf6576",
+  "created_at": "2026-11-28T13:13:02.495474+00:00",
+  "gen_id": "gen_0001",
+  "max_always_chars": 2000,
+  "mutation_axis": "code_lib",
+  "mutation_summary": "Add a local paired-fidelity log-ratio residual estimator to screen reference-score inflation, with abstention outside sparse calibration support and mandatory high-fidelity verification.",
+  "mutation_target": "f06_residual_corrector",
+  "parent_bundle_digest": "26deba3f1d4445935dae9b0725ce6571ffb4d525d4459b88508f90fb563f832c",
+  "ratchet_revision_id": null
+}

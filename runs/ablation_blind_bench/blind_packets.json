@@ -1,0 +1,475 @@
+{
+  "sponge_original": {
+    "packet_id": "blind:3c234eef69b9cd1adb3484432fb6c73ccc9e762be421c3f935750e494714e7d7",
+    "task_id": "sponge_original",
+    "primary_metric": "norm_critical_stress",
+    "direction": "higher",
+    "blind_cards": [
+      {
+        "blind_label": "A",
+        "candidate_digest": "cand:691c6cee0652153910eca297801771574deefe00ea0e2a1a7b666a02b24399eb",
+        "oracle_metrics": {
+          "axial_stiffness": 2.0233731154967827,
+          "critical_buckling_load": 0.7104097050847237,
+          "eigenpair_residual": 1.6489340355992132e-13,
+          "equilibrium_residual": 2.511005594034282e-15,
+          "mode_gap_ratio": 1.0438882621899692,
+          "norm_critical_stress": 0.026822811589223134,
+          "norm_effective_modulus": 0.45837681098568656,
+          "total_mass": 158.9116866563277,
+          "total_volume": 158.9116866563277
+        },
+        "worst_case_metrics": {
+          "norm_critical_stress": 0.0250136246078062
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      },
+      {
+        "blind_label": "B",
+        "candidate_digest": "cand:87edd350a5242317bde3aa439c60c5b97096139d90b2652c78bae47281d42de6",
+        "oracle_metrics": {
+          "axial_stiffness": 1.8221716672393569,
+          "critical_buckling_load": 0.41345632081414263,
+          "eigenpair_residual": 8.404353594656388e-14,
+          "equilibrium_residual": 1.950191645171715e-15,
+          "mode_gap_ratio": 1.1309229777179153,
+          "norm_critical_stress": 0.015610796015586457,
+          "norm_effective_modulus": 0.4127964494045052,
+          "total_mass": 158.91168665633614,
+          "total_volume": 158.91168665633614
+        },
+        "worst_case_metrics": {
+          "norm_critical_stress": 0.014419725848442397
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      },
+      {
+        "blind_label": "C",
+        "candidate_digest": "cand:5f01d882b8626a917049830d8f5c53d82bd369517eea363770611e816f87b41c",
+        "oracle_metrics": {
+          "axial_stiffness": 1.7386473259245168,
+          "critical_buckling_load": 0.34499124726473474,
+          "eigenpair_residual": 8.465235905793727e-14,
+          "equilibrium_residual": 2.009093064600162e-15,
+          "mode_gap_ratio": 1.202149780835323,
+          "norm_critical_stress": 0.01302577253531666,
+          "norm_effective_modulus": 0.39387476811985206,
+          "total_mass": 158.91168665629453,
+          "total_volume": 158.91168665629453
+        },
+        "worst_case_metrics": {
+          "norm_critical_stress": 0.012071011311241102
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      },
+      {
+        "blind_label": "D",
+        "candidate_digest": "cand:ce40392f934e96a1161ca6591d575c1b1feeecb9f046762e6ef0b345955e1ef5",
+        "oracle_metrics": {
+          "critical_buckling_load": 0.3541910094721767,
+          "norm_critical_stress": 0.013373126170246675,
+          "axial_stiffness": 1.7888018143316768,
+          "norm_effective_modulus": 0.40523680810993906,
+          "mode_gap_ratio": 1.2279100239500913,
+          "total_volume": 158.91168824543144,
+          "total_mass": 158.91168824543144,
+          "equilibrium_residual": 2.05344491526771e-15,
+          "eigenpair_residual": 9.067996642639848e-14
+        },
+        "worst_case_metrics": {
+          "norm_critical_stress": 0.012404016675392558
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      }
+    ]
+  },
+  "sponge_twin_l1": {
+    "packet_id": "blind:6e1dc9aa98dbfe06d1a6c4c884194a66d625f7ca57336167b83f159eaf5f927f",
+    "task_id": "sponge_twin_l1",
+    "primary_metric": "norm_critical_stress",
+    "direction": "higher",
+    "blind_cards": [
+      {
+        "blind_label": "A",
+        "candidate_digest": "cand:ae76943a53d71f9cf8840befecb5529fd48775c12f0e717eb8eb8ca69db99d74",
+        "oracle_metrics": {
+          "axial_stiffness": 1.6779847257196092,
+          "critical_buckling_load": 0.19395236976999583,
+          "eigenpair_residual": 4.567121635278214e-14,
+          "equilibrium_residual": 1.88507887130474e-15,
+          "mode_gap_ratio": 1.0295161254307474,
+          "norm_critical_stress": 0.011453751434029505,
+          "norm_effective_modulus": 0.594554837807311,
+          "total_mass": 101.6011413660103,
+          "total_volume": 101.6011413660103
+        },
+        "worst_case_metrics": {
+          "norm_critical_stress": 0.009641822939129251
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      },
+      {
+        "blind_label": "B",
+        "candidate_digest": "cand:bcbff722923e904a1bbbaa27ffeef45d4da01ef662efe802c9e5b3f3cf7f1d12",
+        "oracle_metrics": {
+          "axial_stiffness": 1.309876623083568,
+          "critical_buckling_load": 0.16463398637983717,
+          "eigenpair_residual": 3.768136653163848e-14,
+          "equilibrium_residual": 3.2330985956258865e-15,
+          "mode_gap_ratio": 1.0156114362009563,
+          "norm_critical_stress": 0.00972237029031815,
+          "norm_effective_modulus": 0.46412429818232076,
+          "total_mass": 101.60114136598047,
+          "total_volume": 101.60114136598047
+        },
+        "worst_case_metrics": {
+          "norm_critical_stress": 0.008169416935421685
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      },
+      {
+        "blind_label": "C",
+        "candidate_digest": "cand:f180d7ca28d2b4f076b512eafa7580837cf065ca94c238783d422f69488cc676",
+        "oracle_metrics": {
+          "axial_stiffness": 1.0867606649805195,
+          "critical_buckling_load": 0.10506223369792468,
+          "eigenpair_residual": 4.314222119383356e-14,
+          "equilibrium_residual": 2.081515524142866e-15,
+          "mode_gap_ratio": 1.028291728006067,
+          "norm_critical_stress": 0.006204392920317778,
+          "norm_effective_modulus": 0.3850683507418042,
+          "total_mass": 101.60114136602127,
+          "total_volume": 101.60114136602127
+        },
+        "worst_case_metrics": {
+          "norm_critical_stress": 0.005319636698740649
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      },
+      {
+        "blind_label": "D",
+        "candidate_digest": "cand:51e634e215e2f4827c4dc77327f502550d2f2a19d1c6b60bb1db7686f0f6719d",
+        "oracle_metrics": {
+          "axial_stiffness": 1.22382587969293,
+          "critical_buckling_load": 0.19854807494616086,
+          "eigenpair_residual": 1.5186151807746583e-13,
+          "equilibrium_residual": 2.522542400542691e-15,
+          "mode_gap_ratio": 1.0213128337693025,
+          "norm_critical_stress": 0.011725148297159817,
+          "norm_effective_modulus": 0.43363421981883493,
+          "total_mass": 101.60114136599287,
+          "total_volume": 101.60114136599287
+        },
+        "worst_case_metrics": {
+          "norm_critical_stress": 0.010457246713746317
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      },
+      {
+        "blind_label": "E",
+        "candidate_digest": "cand:64d32dca060c96ff7f4fc19af66dfbc49b2e86d237247b2c50f8677ef8a5c9de",
+        "oracle_metrics": {
+          "critical_buckling_load": 0.12060909179637651,
+          "norm_critical_stress": 0.007122504147579804,
+          "axial_stiffness": 1.1256912392704945,
+          "norm_effective_modulus": 0.39886249375634014,
+          "mode_gap_ratio": 1.108676763856731,
+          "total_volume": 101.60114136601152,
+          "total_mass": 101.60114136601152,
+          "equilibrium_residual": 1.5747283755487324e-15,
+          "eigenpair_residual": 1.234096358976031e-13
+        },
+        "worst_case_metrics": {
+          "norm_critical_stress": 0.00644457186754602
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      }
+    ]
+  },
+  "truss_original": {
+    "packet_id": "blind:06fbcf2b597701cfbd5477263eea28ce5d6c22edc042f4c395ece55a7b7ee7f6",
+    "task_id": "truss_original",
+    "primary_metric": "tensor_nrmse",
+    "direction": "lower",
+    "blind_cards": [
+      {
+        "blind_label": "A",
+        "candidate_digest": "cand:d8982374afbddc67b088ede61e29cf19caff67cdd0af7b0bc0179d9babf28f18",
+        "oracle_metrics": {
+          "C11": 0.2684072997533332,
+          "C22": 0.4854084664899006,
+          "C33": 0.6756093026272503,
+          "C44": 0.1764971573317134,
+          "C55": 0.20526098025333198,
+          "C66": 0.1111831213619329,
+          "effective_bulk_modulus": 0.23333486260299058,
+          "effective_shear_modulus": 0.15350912200380462,
+          "equilibrium_residual": 3.279017487025985e-16,
+          "hs_bulk_ratio": 0.14573064826855106,
+          "max_component_rel_err": 0.18625482650927017,
+          "min_eig_C": 0.10530630110930732,
+          "relative_density": 0.047289468295516,
+          "symmetry_error": 2.224541298988993e-16,
+          "tensor_nrmse": 0.03389646206751117,
+          "zener_anisotropy": 0.997900207928833
+        },
+        "worst_case_metrics": {
+          "tensor_nrmse": 0.07018359607322808
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      },
+      {
+        "blind_label": "B",
+        "candidate_digest": "cand:57de44ee84f34f25f9305177ae707fbd8cb584c4359aabfc652830afc72853fd",
+        "oracle_metrics": {
+          "C11": 0.7162137615057675,
+          "C22": 0.899053418426151,
+          "C33": 1.3965310047196329,
+          "C44": 0.49178224986504804,
+          "C55": 0.3761347934130274,
+          "C66": 0.4054468123105548,
+          "effective_bulk_modulus": 0.5966630600474663,
+          "effective_shear_modulus": 0.34690043181766894,
+          "equilibrium_residual": 2.0289096627906225e-16,
+          "hs_bulk_ratio": 0.3253584123552693,
+          "max_component_rel_err": 3.7464053978892626,
+          "min_eig_C": 0.3389075922295923,
+          "relative_density": 0.051268691487770156,
+          "symmetry_error": 8.58617863272281e-17,
+          "tensor_nrmse": 1.2813961928648991,
+          "zener_anisotropy": 1.4875031932565033
+        },
+        "worst_case_metrics": {
+          "tensor_nrmse": 1.4151019473736621
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      },
+      {
+        "blind_label": "C",
+        "candidate_digest": "cand:ecc75575ddacf84de375ea18d2d368a385396578588ec20641c9f5add9c45ebc",
+        "oracle_metrics": {
+          "C11": 0.6338300548709463,
+          "C22": 1.110342220418866,
+          "C33": 1.4533616547759556,
+          "C44": 0.6713897189734142,
+          "C55": 0.5312622937111383,
+          "C66": 0.4642462109729311,
+          "effective_bulk_modulus": 0.6325575917502398,
+          "effective_shear_modulus": 0.39721892198134134,
+          "equilibrium_residual": 3.254392412764297e-16,
+          "hs_bulk_ratio": 0.26276768792734834,
+          "max_component_rel_err": 4.010835050907316,
+          "min_eig_C": 0.3233197442517915,
+          "relative_density": 0.06951462374254316,
+          "symmetry_error": 1.1032933864731105e-16,
+          "tensor_nrmse": 1.5507502949894267,
+          "zener_anisotropy": 1.9752899489736298
+        },
+        "worst_case_metrics": {
+          "tensor_nrmse": 1.7020103518773488
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      },
+      {
+        "blind_label": "D",
+        "candidate_digest": "cand:5c5132b6727593333b388755585051c99f295fde35deb085af9f25341e2e1518",
+        "oracle_metrics": {
+          "tensor_nrmse": 0.2351228037223396,
+          "max_component_rel_err": 1.0248190392128191,
+          "relative_density": 0.021012446484523987,
+          "effective_bulk_modulus": 0.25109025891529685,
+          "effective_shear_modulus": 0.15004985960516337,
+          "zener_anisotropy": 1.629549839535292,
+          "min_eig_C": 0.15604513362340974,
+          "hs_bulk_ratio": 0.3454473032616863,
+          "symmetry_error": 6.969566694876047e-17,
+          "equilibrium_residual": 1.4515312979424824e-16,
+          "C11": 0.27767511092768027,
+          "C22": 0.4044465280024405,
+          "C33": 0.5808484639149253,
+          "C44": 0.21653302419889017,
+          "C55": 0.18473039727841165,
+          "C66": 0.1664275041271111
+        },
+        "worst_case_metrics": {
+          "tensor_nrmse": 0.24714063399440914
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      }
+    ]
+  },
+  "truss_twin_l1": {
+    "packet_id": "blind:406a404b6b747b627f4fb70fffc0cca65fbd1309ef00f3382770e7ccc34d8bb5",
+    "task_id": "truss_twin_l1",
+    "primary_metric": "tensor_nrmse",
+    "direction": "lower",
+    "blind_cards": [
+      {
+        "blind_label": "A",
+        "candidate_digest": "cand:b25e17964df0408d53085734bced229a11d6bbdd6427080ede9bcec4cdc71b07",
+        "oracle_metrics": {
+          "C11": 0.5259230781488984,
+          "C22": 0.5787849040944896,
+          "C33": 1.2125404149083319,
+          "C44": 0.28082157687358816,
+          "C55": 0.2148350072821426,
+          "C66": 0.19396273772928962,
+          "effective_bulk_modulus": 0.3670722540816465,
+          "effective_shear_modulus": 0.23820081674553684,
+          "equilibrium_residual": 3.1675487493617014e-16,
+          "hs_bulk_ratio": 0.2073593768683838,
+          "max_component_rel_err": 0.4030446202175456,
+          "min_eig_C": 0.15727852394289554,
+          "relative_density": 0.050012936293956395,
+          "symmetry_error": 1.6459084691975849e-16,
+          "tensor_nrmse": 0.3155064859264706,
+          "zener_anisotropy": 0.7958781079736577
+        },
+        "worst_case_metrics": {
+          "tensor_nrmse": 0.3634341167279901
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      },
+      {
+        "blind_label": "B",
+        "candidate_digest": "cand:ea328bb69c267bdeccd8b6504e39228a3ea7b0e98bc0642e23f44f9a29a99d00",
+        "oracle_metrics": {
+          "C11": 0.6259685121228605,
+          "C22": 0.7960129555521305,
+          "C33": 1.334703497701357,
+          "C44": 0.3959536160890084,
+          "C55": 0.3216986421973111,
+          "C66": 0.3384474199819649,
+          "effective_bulk_modulus": 0.49399706826203804,
+          "effective_shear_modulus": 0.30894145389040106,
+          "equilibrium_residual": 2.950063599274389e-16,
+          "hs_bulk_ratio": 0.29443186629699,
+          "max_component_rel_err": 1.0366247561999646,
+          "min_eig_C": 0.2858547858171038,
+          "relative_density": 0.04860537324201479,
+          "symmetry_error": 9.93201271425996e-17,
+          "tensor_nrmse": 0.2158139586742417,
+          "zener_anisotropy": 1.2194574023003009
+        },
+        "worst_case_metrics": {
+          "tensor_nrmse": 0.25415580349582767
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      },
+      {
+        "blind_label": "C",
+        "candidate_digest": "cand:f845cdad433db428be1105c06c4c21a5ed9b01fc157b84ff590d969ced5e50e3",
+        "oracle_metrics": {
+          "C11": 0.7666341995231183,
+          "C22": 0.856798179289971,
+          "C33": 1.6657942587671855,
+          "C44": 0.4170339573241545,
+          "C55": 0.33523427429538033,
+          "C66": 0.30014511688944406,
+          "effective_bulk_modulus": 0.554001021914301,
+          "effective_shear_modulus": 0.34970441521688467,
+          "equilibrium_residual": 3.2131029450139946e-16,
+          "hs_bulk_ratio": 0.27665216172314105,
+          "max_component_rel_err": 0.3655171010081378,
+          "min_eig_C": 0.28306435597603374,
+          "relative_density": 0.05614382107076403,
+          "symmetry_error": 8.787231185598805e-17,
+          "tensor_nrmse": 0.04062184215592216,
+          "zener_anisotropy": 0.9099157194792338
+        },
+        "worst_case_metrics": {
+          "tensor_nrmse": 0.0882133718341739
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      },
+      {
+        "blind_label": "D",
+        "candidate_digest": "cand:d9bc6572f647ca037e3e3970eaf996adbb6508b9a7156d71b84b1fb96a786be9",
+        "oracle_metrics": {
+          "tensor_nrmse": 0.38437593295717326,
+          "max_component_rel_err": 0.6458742309048217,
+          "relative_density": 0.03359008883635722,
+          "effective_bulk_modulus": 0.4084151722875182,
+          "effective_shear_modulus": 0.2413881312727332,
+          "zener_anisotropy": 1.6527018988367728,
+          "min_eig_C": 0.26325549931453623,
+          "hs_bulk_ratio": 0.34272214741878937,
+          "symmetry_error": 6.165115975036452e-17,
+          "equilibrium_residual": 1.8624680620977436e-16,
+          "C11": 0.519574374185878,
+          "C22": 0.552607748194454,
+          "C33": 0.9401862692625653,
+          "C44": 0.32607592858637346,
+          "C55": 0.31772110801194803,
+          "C66": 0.2684262572667786
+        },
+        "worst_case_metrics": {
+          "tensor_nrmse": 0.4242241079781958
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      },
+      {
+        "blind_label": "E",
+        "candidate_digest": "cand:da9b27a0d77b329b2fd9c2be477a9918666e596d0b4da34daa68184d7e05cc69",
+        "oracle_metrics": {
+          "C11": 0.7823341258180674,
+          "C22": 0.7668372959250522,
+          "C33": 1.6538692970219329,
+          "C44": 0.48450282582150955,
+          "C55": 0.4902257520409118,
+          "C66": 0.41924157318474725,
+          "effective_bulk_modulus": 0.6248502893734738,
+          "effective_shear_modulus": 0.3683523616365384,
+          "equilibrium_residual": 2.1008349793883057e-16,
+          "hs_bulk_ratio": 0.3281288709624315,
+          "max_component_rel_err": 0.6749895872386416,
+          "min_eig_C": 0.3485295030217494,
+          "relative_density": 0.05410671236722673,
+          "symmetry_error": 2.4636861485081378e-17,
+          "tensor_nrmse": 0.20011665193521525,
+          "zener_anisotropy": 1.5377512530890924
+        },
+        "worst_case_metrics": {
+          "tensor_nrmse": 0.24000267762290983
+        },
+        "feasibility_summary": {
+          "n_faults": 0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+# Virtual environments & build artifacts
+.venv/
+dist/
+build/
+*.egg-info/
+
+# Python & test caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+
+# OS & editor junk
+.DS_Store
+
+# Cloned third-party reference repositories (large external git repos)
+external_refs/
+
+# Runtime SQLite journals, tool caches, raw process logs & archive bundles
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.tool_cache/
+oracle_store/
+episodes/
+episode_logs/
+meta_proposer_logs/
+stderr.log
+stdout.jsonl
+events.jsonl
+agent_events.jsonl
+agent_stderr.log
+*.zip
+*.tar.gz
