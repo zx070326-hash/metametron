@@ -1,0 +1,198 @@
+{
+  "benchmark_digest": "owbench:7fea44ed6584fc6f52cf6fadb6885e63bb829bcb256cdfacdeb0882858338bc2",
+  "benchmark_id": "metamat_open_world_hard_v1",
+  "name": "Open-World Hard Metamaterial Frontier Benchmark v1",
+  "total_witnesses": 4,
+  "version": "1.0.0",
+  "witnesses": {
+    "owm_001_phononic_bandgap_1d": {
+      "subdomain": "acoustic_phononic",
+      "task_digest": "owtask:f6c912c052683d3c0e5d10eeb5359be1e771ebcdd98f1e72694dd146a38bbf0a",
+      "task_id": "owm_001_phononic_bandgap_1d",
+      "tier": "T1_FOUNDATION",
+      "title": "Robust 4-Layer Elastic Phononic Bandgap Laminate (143.5 kHz)",
+      "witness_report": {
+        "margins": {
+          "distinct_materials": 1.0,
+          "wc_E_eff_gpa": 0.05461416285116398,
+          "wc_cell_a_mm": 0.047433746355684994,
+          "wc_gap_ratio": 0.04059079068517465,
+          "wc_rho_eff": 0.04941377613500804
+        },
+        "metrics": {
+          "nominal_f_hi_khz": 282.4054794520548,
+          "nominal_f_lo_khz": 83.47123287671232,
+          "nominal_gap_ratio": 1.0874386910779137,
+          "wc_E_eff_gpa": 18.223732734068115,
+          "wc_cell_a_mm": 13.069209000000003,
+          "wc_gap_ratio": 1.0421516768712025,
+          "wc_rho_eff_kg_m3": 2643.10499545661
+        },
+        "min_margin": 0.04059079068517465,
+        "nominal_score": 1.0874386910779137,
+        "passed": true,
+        "primary_score": 1.0421516768712025,
+        "reasons": [],
+        "worst_case_score": 1.0421516768712025
+      },
+      "witness_solution": {
+        "materials": [
+          "silicon_carbide",
+          "polycarbonate",
+          "aluminum_6061",
+          "epoxy_structural"
+        ],
+        "thicknesses_mm": [
+          7.6976,
+          3.0415,
+          0.6321,
+          0.6189
+        ]
+      }
+    },
+    "owm_002_thermal_photonic_selective_stack": {
+      "subdomain": "thermal_radiative",
+      "task_digest": "owtask:85036c8cbf3ad86b860c6c5ce31c5b01407f28e496303eeda33264c5bb409e87",
+      "task_id": "owm_002_thermal_photonic_selective_stack",
+      "tier": "T1_FOUNDATION",
+      "title": "Oblique-Stable 6-Layer Dispersive Thermal-Photonic Stack (8.0-12.7 um)",
+      "witness_report": {
+        "margins": {
+          "wc_eps_ir": 0.17236054705456416,
+          "wc_eps_ir_oblique": 0.20662176195623716,
+          "wc_r_solar": 0.055693319530629726,
+          "wc_r_solar_oblique": 0.06758335671074645,
+          "wc_total_thickness": 0.04851160427807484
+        },
+        "metrics": {
+          "nominal_fom": 0.6799270322122416,
+          "wc_eps_ir": 0.8052360547054564,
+          "wc_eps_ir_oblique": 0.7553621761956237,
+          "wc_fom": 0.6677059928988293,
+          "wc_r_solar": 0.944669331953063,
+          "wc_r_solar_oblique": 0.9408583356710747,
+          "wc_total_nm": 1779.2833
+        },
+        "min_margin": 0.04851160427807484,
+        "nominal_score": 0.6799270322122416,
+        "passed": true,
+        "primary_score": 0.6677059928988293,
+        "reasons": [],
+        "worst_case_score": 0.6677059928988293
+      },
+      "witness_solution": {
+        "materials": [
+          "sio2",
+          "si3n4",
+          "hfo2",
+          "sio2",
+          "tio2",
+          "mgf2"
+        ],
+        "thicknesses_nm": [
+          442.27,
+          414.57,
+          140.89,
+          433.98,
+          51.87,
+          148.79
+        ]
+      }
+    },
+    "owm_003_auxetic_reentrant_lattice": {
+      "subdomain": "mechanical_architected",
+      "task_digest": "owtask:7e1632ef3466c11f95cb441960786a6df4180b356f03e154b4140bddc98932f9",
+      "task_id": "owm_003_auxetic_reentrant_lattice",
+      "tier": "T4_FRONTIER",
+      "title": "Buckling-Resistant Rib-Reinforced Auxetic Lattice (sigma_comp = 3.8 MPa)",
+      "witness_report": {
+        "margins": {
+          "geometric_clearance": 0.08901488899874105,
+          "wc_nu_xy": 0.014747394919995872,
+          "wc_rho_rel": 0.06504701178513024,
+          "wc_sf_buckling": 0.10499268275736935,
+          "wc_sf_yield": 14.07365492384281,
+          "wc_spec_Ex": 0.0993790611202873
+        },
+        "metrics": {
+          "nominal_nu_xy": -5.735527398279695,
+          "wc_clearance_mm": 2.401330102956896,
+          "wc_nu_xy": -4.44398474131263,
+          "wc_rho_rel": 0.17923048784079054,
+          "wc_sf_buckling": 4.233226967643482,
+          "wc_sf_yield": 22.20349370282046,
+          "wc_spec_Ex_MNm_kg": 11.203662073970735
+        },
+        "min_margin": 0.014747394919995872,
+        "nominal_score": 76.7923983159834,
+        "passed": true,
+        "primary_score": 49.78890330354896,
+        "reasons": [],
+        "worst_case_score": 49.78890330354896
+      },
+      "witness_solution": {
+        "alpha_deg": 12.0,
+        "h_mm": 8.6032,
+        "l_mm": 13.0,
+        "material": "maraging_steel",
+        "t_incl_mm": 0.5708,
+        "t_rib_mm": 0.2708,
+        "t_vert_mm": 0.45
+      }
+    },
+    "owm_004_ventilated_acoustic_metasurface": {
+      "subdomain": "acoustic_phononic",
+      "task_digest": "owtask:5e486b1db9cb0f922f9a4e3627166fa92c6575da5826547b7d02d0dda8d2b128",
+      "task_id": "owm_004_ventilated_acoustic_metasurface",
+      "tier": "T4_FRONTIER",
+      "title": "Ultra-Subwavelength Ventilated Acoustic Metasurface (376-1050 Hz)",
+      "witness_report": {
+        "margins": {
+          "coiled_volume_packing": 0.8405317422351355,
+          "phi_open": 0.0677966101694915,
+          "subwavelength_depth": 0.029801324503311303,
+          "wc_mean_alpha": 0.08749188146017954,
+          "wc_mean_tl_db": 0.09934982136367776
+        },
+        "metrics": {
+          "depth_mm": 57.135,
+          "lambda_max_over_depth": 15.974788337547556,
+          "nominal_mean_alpha": 0.7040790234095395,
+          "phi_open": 0.2709,
+          "wc_mean_alpha": 0.6871861198946875,
+          "wc_mean_tl_db": 10.06784566404856,
+          "wc_pack_ratio": 0.15946825776486445
+        },
+        "min_margin": 0.029801324503311303,
+        "nominal_score": 0.7040790234095395,
+        "passed": true,
+        "primary_score": 0.6871861198946875,
+        "reasons": [],
+        "worst_case_score": 0.6871861198946875
+      },
+      "witness_solution": {
+        "coiled_len_mm": [
+          111.286,
+          77.913,
+          107.397,
+          101.191
+        ],
+        "depth_mm": 57.135,
+        "hole_diam_mm": [
+          0.4639,
+          0.4238,
+          0.9431,
+          0.7374
+        ],
+        "phi_open": 0.2709,
+        "plate_thick_mm": 1.086,
+        "porosity": [
+          0.0514,
+          0.1065,
+          0.0621,
+          0.0811
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "benchmark_digest": "owbench:b1381f40931ed4c482cb3416430f7f07229f475a1a076f499cf053a421b9486c",
+  "benchmark_id": "metamat_intrinsic_hard_v1",
+  "name": "Compact Intrinsically-Hard Metamaterial Frontier Benchmark v1",
+  "total_witnesses": 3,
+  "version": "1.0.0",
+  "witnesses": {
+    "ihm_001_rcwa_diffractive_metagrating": {
+      "subdomain": "photonic_diffractive",
+      "task_digest": "owtask:ace9a03b1e5e00f0fd4acd1ff37809a2f7ccc41ab3961f00bf58254dc3f8bf62",
+      "task_id": "ihm_001_rcwa_diffractive_metagrating",
+      "tier": "T4_FRONTIER",
+      "title": "Dual-Layer Full-Wave Diffractive Metagrating (0.71-0.96 / 1.11-1.36 um)",
+      "witness_report": {
+        "margins": {
+          "max_aspect_ratio": 0.5430653198424081,
+          "min_cd_um": 0.409417384722222,
+          "wc_A_bandA": 0.05382959599074145,
+          "wc_R_bandB": 0.05385970945959638,
+          "wc_Rdiff_bandB": 0.2037287033677089,
+          "wc_pol_gap": 0.15551910992726162
+        },
+        "metrics": {
+          "max_aspect_ratio": 2.0562060607091635,
+          "min_cd_um": 0.10147805169999997,
+          "nom_A_bandA": 0.8721434750300182,
+          "nom_R_bandB": 0.7120022628638815,
+          "wc_A_bandA": 0.8598195673688459,
+          "wc_R_bandB": 0.6643531608433295,
+          "wc_Rdiff_bandB": 0.016513564831614556,
+          "wc_pol_gap": 0.03905847120581907
+        },
+        "min_margin": 0.05382959599074145,
+        "nominal_score": 0.7920728689469498,
+        "passed": true,
+        "primary_score": 0.7620863641060878,
+        "reasons": [],
+        "worst_case_score": 0.7620863641060878
+      },
+      "witness_solution": {
+        "f1_top": 0.19768,
+        "f2_top": 0.1832,
+        "f_mid": 0.84911,
+        "gap_top": 0.3306,
+        "h_mid_um": 0.01705,
+        "h_sp1_um": 0.34352,
+        "h_sp2_um": 0.23867,
+        "h_top_um": 0.25334,
+        "h_wg_um": 0.03276,
+        "period_um": 0.67253,
+        "shift_mid": 0.25069
+      }
+    },
+    "ihm_002_elastodynamic_psv_oblique_metamaterial": {
+      "subdomain": "elastodynamic_phononic",
+      "task_digest": "owtask:2d129352a7ee2a0303c4962976ecafc3c18d01b4b3fce8240eca2c9e68f6ce11",
+      "task_id": "ihm_002_elastodynamic_psv_oblique_metamaterial",
+      "tier": "T4_FRONTIER",
+      "title": "Oblique Coupled P-SV Elastodynamic Metamaterial Slab (118-172 / 221-260 kHz)",
+      "witness_report": {
+        "margins": {
+          "distinct_materials": 2.0,
+          "wc_G_eff_gpa": 0.06786273401767905,
+          "wc_M_eff_gpa": 0.06715645485903471,
+          "wc_Tpp_B": 0.053908588290655736,
+          "wc_Tps_B": 0.16846897563240662,
+          "wc_Tstop_A": 0.147014800935039,
+          "wc_rho_eff": 0.036891060582604614
+        },
+        "metrics": {
+          "distinct_materials": 5,
+          "nom_Tpp_B": 0.8476752853491887,
+          "nom_Tstop_A": 0.08648709110465487,
+          "wc_G_eff_gpa": 8.873939319686913,
+          "wc_M_eff_gpa": 31.299698821015486,
+          "wc_Tpp_B": 0.774622812393632,
+          "wc_Tps_B": 0.04362248194940747,
+          "wc_Tstop_A": 0.09246359557864177,
+          "wc_rho_eff_kg_m3": 3019.442835967476
+        },
+        "min_margin": 0.036891060582604614,
+        "nominal_score": 0.7611881942445338,
+        "passed": true,
+        "primary_score": 0.6821592168149901,
+        "reasons": [],
+        "worst_case_score": 0.6821592168149901
+      },
+      "witness_solution": {
+        "materials": [
+          "glass_epoxy_g10",
+          "steel_304",
+          "fused_silica",
+          "titanium_ti64",
+          "graphite_iso"
+        ],
+        "thicknesses_mm": [
+          7.4459,
+          1.9209,
+          1.6084,
+          4.9772,
+          6.6391
+        ]
+      }
+    },
+    "ihm_003_nonlinear_bistable_snapthrough": {
+      "subdomain": "mechanical_nonlinear",
+      "task_digest": "owtask:d75d7c9285891b4e66754374bc5285e9f23aafeef4f78166c5347428757a76e5",
+      "task_id": "ihm_003_nonlinear_bistable_snapthrough",
+      "tier": "T4_FRONTIER",
+      "title": "Finite-Strain Reusable Bistable Snap-Through Metamaterial Cell (W=51 mm)",
+      "witness_report": {
+        "margins": {
+          "bifurcation_eig_margin": 0.2388303182567264,
+          "elastic_yield_margin": 0.06455452207146957,
+          "sym_bistable_ratio": 0.05520405357237055,
+          "wc_asym_bistable_ratio": 0.0672952597810999,
+          "wc_spec_peak_force": 0.05596159289769708,
+          "wc_trap_ratio": 0.05602730630155343
+        },
+        "metrics": {
+          "all_converged": true,
+          "mass_g": 2.6604863735939888,
+          "nom_spec_F_N_per_g": 8.09003778834891,
+          "nom_trap_ratio": 0.9088542642705708,
+          "sym_min_eig": 0.1194151591283632,
+          "sym_ratio": -0.2753027375770315,
+          "wc_asym_ratio": -0.22690697222946185,
+          "wc_max_eps": 0.042544060336189564,
+          "wc_spec_F_N_per_g": 6.8227790440306,
+          "wc_trap_ratio": 0.893927114784265
+        },
+        "min_margin": 0.05520405357237055,
+        "nominal_score": 7.3526653420509644,
+        "passed": true,
+        "primary_score": 6.09906718564082,
+        "reasons": [],
+        "worst_case_score": 6.09906718564082
+      },
+      "witness_solution": {
+        "arch_rise_mm": 4.1974,
+        "arch_rise_ratio": 0.93843,
+        "arch_thick_end_mm": 0.866,
+        "arch_thick_mid_mm": 0.62722,
+        "base_offset_mm": 2.05388,
+        "lower_thick_ratio": 1.02837,
+        "shape_harm2": -0.14162,
+        "shuttle_sep_mm": 11.8895,
+        "shuttle_thick_mm": 2.4336,
+        "wall_thick_mm": 4.44044
+      }
+    }
+  }
+}

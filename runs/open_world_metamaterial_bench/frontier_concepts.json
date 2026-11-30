@@ -1,0 +1,176 @@
+{
+  "schema_version": "metron.open_world.concept_catalog.v1",
+  "description": "Method-neutral metamaterial frontier concept primitives mined from contemporary physics and engineering literature (Nature, Science, Advanced Materials, PRL, Nature Materials). Designed for open-world multi-concept hard problem synthesis.",
+  "concepts": [
+    {
+      "concept_id": "phononic_bloch_bandgap_loadbearing",
+      "subdomain": "acoustic_phononic",
+      "name": "Load-Bearing Broadband 1D/Quasi-2D Phononic Crystal Stopband",
+      "template_family": "phononic_bandgap_1d",
+      "physics_principles": [
+        "Bloch-Floquet transfer-matrix dispersion cos(k*a) = 0.5 * Tr(M(omega))",
+        "Acoustic impedance mismatch Z = rho * c creating Bragg and local-resonance stopbands",
+        "Effective quasi-static axial modulus via Reuss/Voigt harmonic-arithmetic bounds"
+      ],
+      "competing_objectives": [
+        "Maximize relative ultrasonic/audible stopband gap-to-midgap fraction",
+        "Minimize effective areal mass density",
+        "Maintain high static axial load-bearing stiffness"
+      ],
+      "fabrication_realities": [
+        "Finite polymer/metal/ceramic material catalog",
+        "Minimum printable/laminatable layer thickness",
+        "+/-5% to +/-8% layer thickness fabrication tolerance worst-case survival"
+      ],
+      "literature_ref": "Phononic Structures Genome Engineering & Lightweight Load-Bearing Elastic Waveguides (Nature / Adv. Mater. 2024-2025)"
+    },
+    {
+      "concept_id": "dispersive_radiative_cooling_oblique_stack",
+      "subdomain": "thermal_radiative",
+      "name": "Angle-Invariant Dispersive Radiative-Cooling & Spectral-Selective Metasurface",
+      "template_family": "thermal_photonic_selective_stack",
+      "physics_principles": [
+        "Exact Fresnel transfer-matrix method (TE/TM polarizations, oblique incidence 0-60 deg)",
+        "Drude-Lorentz frequency-dispersive complex refractive indices across solar (0.3-2.5 um) and LWIR (8-13 um)",
+        "Kirchhoff's law thermal emissivity integrated against 300 K Planck exitance and AM1.5G solar spectrum"
+      ],
+      "competing_objectives": [
+        "Maximize broadband solar reflectance R_solar (0.3-2.5 um)",
+        "Maximize atmospheric-window LWIR thermal emissivity eps_LWIR (8-13 um)",
+        "Maintain angular invariance across 0-60 deg oblique incidence",
+        "Minimize total stack layer count and thickness for scalable PVD/sputtering"
+      ],
+      "fabrication_realities": [
+        "Lab/industrial dielectric and metal catalog (SiO2, TiO2, Al2O3, Si3N4, HfO2, Ag, Al)",
+        "Layer count cap (<= 6-8 layers) and minimum film thickness >= 15 nm",
+        "+/-6% to +/-8% deposition thickness drift worst-case retention"
+      ],
+      "literature_ref": "Scalable Sub-Ambient Radiative Cooling & Selective Infrared Emitters (Science / Nature Photonics / Adv. Mater. 2024-2026)"
+    },
+    {
+      "concept_id": "auxetic_reentrant_buckling_resistant",
+      "subdomain": "mechanical_architected",
+      "name": "Buckling-Resistant Negative-Poisson-Ratio Re-Entrant Auxetic Lattice",
+      "template_family": "auxetic_reentrant_lattice",
+      "physics_principles": [
+        "Exact Timoshenko/Euler beam-network homogenization for effective E_x, E_y, G_xy, and Poisson ratio nu_xy",
+        "Geometric flexure-vs-stretching compliance competition under re-entrant angle theta",
+        "Euler/Timoshenko local strut buckling critical stress under compressive load"
+      ],
+      "competing_objectives": [
+        "Achieve strongly negative Poisson's ratio (nu_xy <= -0.6 to -1.1)",
+        "Maximize specific effective stiffness (E_eff / rho_rel)",
+        "Maintain high elastic buckling reserve factor",
+        "Keep relative density lightweight"
+      ],
+      "fabrication_realities": [
+        "Additive manufacturing minimum strut gauge and overhang angle limits",
+        "No geometric self-intersection of re-entrant vertices",
+        "+/-7% to +/-10% laser/extrusion strut erosion worst-case retention"
+      ],
+      "literature_ref": "Programmable Auxetic & Buckling-Resistant Architected Mechanical Metamaterials (Nature Materials / Nature 2024-2026)"
+    },
+    {
+      "concept_id": "ventilated_subwavelength_acoustic_absorber",
+      "subdomain": "acoustic_phononic",
+      "name": "Ultra-Subwavelength Ventilated Acoustic Metasurface Absorber",
+      "template_family": "ventilated_acoustic_metasurface",
+      "physics_principles": [
+        "Coupled parallel Helmholtz / coiled-space acoustic transfer impedance",
+        "Maa/Stinson thermoviscous boundary-layer dissipation inside narrow necks and slits",
+        "Impedance matching Re(Z_s) ~ Z_0, Im(Z_s) ~ 0 across multiple detuned coupled resonances"
+      ],
+      "competing_objectives": [
+        "Maximize broadband low-frequency sound absorption coefficient (350-1200 Hz)",
+        "Maximize open cross-sectional ventilation ratio for airflow passage",
+        "Minimize total acoustic depth to ultra-subwavelength scale (d <= lambda_max / 15)"
+      ],
+      "fabrication_realities": [
+        "Minimum 3D-printed/CNC slit width and wall thickness",
+        "Finite number of coupled resonator channels (3-5 detuned units)",
+        "+/-5% to +/-7% cavity/neck dimensional tolerance worst-case retention"
+      ],
+      "literature_ref": "Broadband Ventilated Subwavelength Acoustic Metamaterials (PRL / Nat. Commun. / Adv. Mater. 2024-2025)"
+    },
+    {
+      "concept_id": "chiral_coupled_compression_twist",
+      "subdomain": "mechanical_architected",
+      "name": "Chiral Compression-Twist Coupled Mechanical Metamaterial",
+      "template_family": "auxetic_reentrant_lattice",
+      "physics_principles": [
+        "Non-centrosymmetric Cosserat/micropolar elasticity coupling axial strain to rotational twist",
+        "Anisotropic shear-axial stiffness trade-off with strut slenderness"
+      ],
+      "competing_objectives": [
+        "Maximize axial-to-lateral/twist coupling magnitude",
+        "Maintain high axial buckling margin under eccentric load",
+        "Minimize relative mass density"
+      ],
+      "fabrication_realities": [
+        "Printability gauge limit and aspect-ratio cap",
+        "+/-8% strut dimensional erosion robustness"
+      ],
+      "literature_ref": "Chiral & Micropolar Architected Metamaterials (Science / Nature Communications 2024-2025)"
+    },
+    {
+      "concept_id": "dual_band_stealth_thermal_camouflage",
+      "subdomain": "multiphysics_coupled",
+      "name": "Dual-Band Thermal Camouflage & Non-Radiative Infrared Management Stack",
+      "template_family": "thermal_photonic_selective_stack",
+      "physics_principles": [
+        "Spectral selectivity between atmospheric detection windows (3-5 um, 8-14 um) and non-atmospheric heat-dissipation band (5-8 um)",
+        "Multi-layer Fabry-Perot interference under dispersive dielectric/semiconductor/metal stacks"
+      ],
+      "competing_objectives": [
+        "Suppress in-window detectability while maintaining heat rejection and solar control",
+        "Preserve spectral stability across wide viewing angles",
+        "Constrain stack complexity for wafer-scale deposition"
+      ],
+      "fabrication_realities": [
+        "CMOS/PVD-compatible materials only",
+        "+/-6% thickness drift worst-case guarantee"
+      ],
+      "literature_ref": "Multispectral Thermal-Optical Metasurfaces (Light: Science & Applications / Nature Photonics 2024-2026)"
+    },
+    {
+      "concept_id": "vibro_acoustic_structural_panel",
+      "subdomain": "multiphysics_coupled",
+      "name": "Lightweight Vibro-Acoustic Dual-Bandgap Structural Metamaterial Panel",
+      "template_family": "phononic_bandgap_1d",
+      "physics_principles": [
+        "Coupled elastic-wave Bloch dispersion with multi-material impedance contrast",
+        "Simultaneous quasi-static load-bearing stiffness and multi-octave vibration isolation"
+      ],
+      "competing_objectives": [
+        "Broad low-to-mid frequency elastic stopband coverage",
+        "Ultra-low areal mass for aerospace/automotive panels",
+        "Strict minimum static modulus under geometric erosion"
+      ],
+      "fabrication_realities": [
+        "Co-extrusion / lamination compatible elastomer-metal-polymer layers",
+        "+/-7% layer thickness manufacturing tolerance"
+      ],
+      "literature_ref": "Multi-Physics Load-Bearing Vibro-Acoustic Metamaterials (Adv. Mater. / Extreme Mechanics Letters 2024-2026)"
+    },
+    {
+      "concept_id": "aero_acoustic_low_drag_liner",
+      "subdomain": "multiphysics_coupled",
+      "name": "High-Openness Aero-Acoustic Subwavelength Duct Silencer Metasurface",
+      "template_family": "ventilated_acoustic_metasurface",
+      "physics_principles": [
+        "Multi-resonator coupled acoustic impedance matching in grazing/normal incidence",
+        "Thermoviscous slit loss vs hydrodynamic open-area trade-off"
+      ],
+      "competing_objectives": [
+        "Broadband low-frequency noise attenuation",
+        "High open-area ventilation fraction to minimize pressure drop",
+        "Compact subwavelength liner depth with tight machining tolerance robustness"
+      ],
+      "fabrication_realities": [
+        "CNC / SLA printable neck geometries >= 0.8 mm",
+        "+/-6% geometric machining tolerance"
+      ],
+      "literature_ref": "Ventilated Broadband Acoustic Metasurface Liners (Nat. Commun. / Sci. Adv. 2024-2025)"
+    }
+  ]
+}

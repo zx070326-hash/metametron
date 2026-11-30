@@ -1,0 +1,1135 @@
+{
+  "benchmark_id": "metamat_intrinsic_hard_v1",
+  "benchmark_digest": "owbench:b1381f40931ed4c482cb3416430f7f07229f475a1a076f499cf053a421b9486c",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "high",
+  "max_oracle_calls": 10,
+  "task_ids": [
+    "ihm_001_rcwa_diffractive_metagrating",
+    "ihm_002_elastodynamic_psv_oblique_metamaterial",
+    "ihm_003_nonlinear_bistable_snapthrough"
+  ],
+  "tiers": [
+    "tier1_bare_llm",
+    "tier2_coding_agent",
+    "tier3_metron_v2_agent"
+  ],
+  "total_wall_sec": 780.34,
+  "results": [
+    {
+      "tier": "tier1_bare_llm",
+      "task_id": "ihm_001_rcwa_diffractive_metagrating",
+      "subdomain": "photonic_diffractive",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "max_oracle_calls": 10,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_sec": 284.69,
+      "ledger": {
+        "oracle_calls_used": 10,
+        "passed": false,
+        "first_pass_call": null,
+        "best_call_index": 10,
+        "best_primary_score": 0.7260115672438499,
+        "best_min_margin": -0.04579470620438767,
+        "best_candidate": {
+          "period_um": 0.565,
+          "h_top_um": 0.28,
+          "f1_top": 0.201,
+          "f2_top": 0.189,
+          "gap_top": 0.305,
+          "h_sp1_um": 0.333,
+          "h_mid_um": 0.019,
+          "f_mid": 0.85,
+          "shift_mid": 0.25,
+          "h_sp2_um": 0.064,
+          "h_wg_um": 0.101
+        },
+        "trajectory": [
+          {
+            "call": 1,
+            "passed": false,
+            "primary_score": 0.4740404538308469,
+            "min_margin": -3.6962964828743097
+          },
+          {
+            "call": 2,
+            "passed": false,
+            "primary_score": 0.5488027104799502,
+            "min_margin": -0.8698801201617659
+          },
+          {
+            "call": 3,
+            "passed": false,
+            "primary_score": 0.5612962315952953,
+            "min_margin": -2.713963847160633
+          },
+          {
+            "call": 4,
+            "passed": false,
+            "primary_score": 0.652467383132142,
+            "min_margin": -0.7620927454142583
+          },
+          {
+            "call": 5,
+            "passed": false,
+            "primary_score": 0.6960094167033924,
+            "min_margin": -0.5563178513609504
+          },
+          {
+            "call": 6,
+            "passed": false,
+            "primary_score": 0.7188483577679119,
+            "min_margin": -0.059075087636915186
+          },
+          {
+            "call": 7,
+            "passed": false,
+            "primary_score": 0.6905264885999305,
+            "min_margin": -0.08443569893368279
+          },
+          {
+            "call": 8,
+            "passed": false,
+            "primary_score": 0.6819335738473095,
+            "min_margin": -0.7213555883244168
+          },
+          {
+            "call": 9,
+            "passed": false,
+            "primary_score": 0.6761059730385169,
+            "min_margin": -0.34990525251784577
+          },
+          {
+            "call": 10,
+            "passed": false,
+            "primary_score": 0.7260115672438499,
+            "min_margin": -0.04579470620438767
+          }
+        ]
+      },
+      "telemetry": {
+        "n_turns": 1,
+        "input_tokens": 428872,
+        "cached_input_tokens": 388992,
+        "output_tokens": 8028,
+        "reasoning_output_tokens": 6394,
+        "shell_command_count": 0,
+        "mcp_call_count": 11,
+        "oob_count": 0,
+        "oob_commands": []
+      },
+      "workspace_files_created": [],
+      "stderr_tail": "refresh available models: request timed out\n2026-11-30T03:14:07.568683Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:14:21.134549Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:17:39.008217Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out"
+    },
+    {
+      "tier": "tier2_coding_agent",
+      "task_id": "ihm_001_rcwa_diffractive_metagrating",
+      "subdomain": "photonic_diffractive",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "max_oracle_calls": 10,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_sec": 731.68,
+      "ledger": {
+        "oracle_calls_used": 10,
+        "passed": true,
+        "first_pass_call": 4,
+        "best_call_index": 7,
+        "best_primary_score": 0.8359866862888784,
+        "best_min_margin": 0.015122057596961367,
+        "best_candidate": {
+          "period_um": 0.6012121055929947,
+          "h_top_um": 0.3288315271856869,
+          "f1_top": 0.16737227019697962,
+          "f2_top": 0.173717254598429,
+          "gap_top": 0.31400238578169815,
+          "h_sp1_um": 0.27309389269153944,
+          "h_mid_um": 0.015107682433080397,
+          "f_mid": 0.8499999999999999,
+          "shift_mid": 0.3670781285392094,
+          "h_sp2_um": 0.04,
+          "h_wg_um": 0.12027873166615474
+        },
+        "trajectory": [
+          {
+            "call": 1,
+            "passed": false,
+            "primary_score": 0.7582673815513088,
+            "min_margin": -0.02305059836024967
+          },
+          {
+            "call": 2,
+            "passed": false,
+            "primary_score": 0.766813201746479,
+            "min_margin": -0.08252143386129887
+          },
+          {
+            "call": 3,
+            "passed": false,
+            "primary_score": 0.76716998724473,
+            "min_margin": -1.276268905681123
+          },
+          {
+            "call": 4,
+            "passed": true,
+            "primary_score": 0.8291249182110004,
+            "min_margin": 0.02755034622253941
+          },
+          {
+            "call": 5,
+            "passed": true,
+            "primary_score": 0.8271366976280972,
+            "min_margin": 0.05842786275910455
+          },
+          {
+            "call": 6,
+            "passed": true,
+            "primary_score": 0.8283481456533628,
+            "min_margin": 0.0442419413393417
+          },
+          {
+            "call": 7,
+            "passed": true,
+            "primary_score": 0.8359866862888784,
+            "min_margin": 0.015122057596961367
+          },
+          {
+            "call": 8,
+            "passed": false,
+            "primary_score": 0.8349127625106805,
+            "min_margin": -0.009001442256813177
+          },
+          {
+            "call": 9,
+            "passed": true,
+            "primary_score": 0.8334738712750069,
+            "min_margin": 0.008583174427054339
+          },
+          {
+            "call": 10,
+            "passed": false,
+            "primary_score": 0.8367718079367157,
+            "min_margin": -0.016225881929406074
+          }
+        ]
+      },
+      "telemetry": {
+        "n_turns": 1,
+        "input_tokens": 3804971,
+        "cached_input_tokens": 3717504,
+        "output_tokens": 21560,
+        "reasoning_output_tokens": 6551,
+        "shell_command_count": 51,
+        "mcp_call_count": 12,
+        "oob_count": 0,
+        "oob_commands": []
+      },
+      "workspace_files_created": [
+        "cross.log",
+        "cross.py",
+        "cross0.json",
+        "cross1.json",
+        "data.json",
+        "data4.json",
+        "data5.json",
+        "data6.json",
+        "data7.json",
+        "de1.json",
+        "de1.log",
+        "de11.json",
+        "de11.log",
+        "de12.json",
+        "de12.log",
+        "de13.json",
+        "de13.log",
+        "de14.json",
+        "de14.log",
+        "de2.json",
+        "de2.log",
+        "de3.json",
+        "de3.log",
+        "de4.json",
+        "de4.log",
+        "de5.json",
+        "de5.log",
+        "de6.json",
+        "de6.log",
+        "de7.json",
+        "de7.log",
+        "de8.json",
+        "de8.log",
+        "fit.py",
+        "fit1.log",
+        "fit10.log",
+        "fit2.log",
+        "fit3.log",
+        "fit4.log",
+        "fit7.json",
+        "fit7.log",
+        "fits.json",
+        "fits2.json",
+        "fits3.json",
+        "local.py",
+        "local1.json",
+        "local1.log",
+        "local2.json",
+        "local2.log",
+        "local4.json",
+        "local4.log",
+        "local5.json",
+        "local5.log",
+        "local8.json",
+        "local8.log",
+        "local8.py",
+        "model.py",
+        "near4.log",
+        "near8.log",
+        "nextfit37.log",
+        "nextfit39.log",
+        "nextfit47.log",
+        "nextfit49.log",
+        "nextfit57.log",
+        "nextfit59.log",
+        "oracle1.json",
+        "oracle4.json",
+        "oracle5.json",
+        "oracle7.json",
+        "oracle8.json",
+        "robust1.json",
+        "robust1.log",
+        "robust2.json",
+        "robust2.log",
+        "robust3.json",
+        "robust3.log",
+        "robust5.json",
+        "robust5.log",
+        "robust6.json",
+        "robust6.log",
+        "robust7.json",
+        "robust7.log",
+        "robust8.json",
+        "robust8.log",
+        "search.py",
+        "strongfit17.log",
+        "strongfit18.log",
+        "strongfit19.log",
+        "strongfit20.log",
+        "strongfits.json",
+        "sweep.py",
+        "tune.py",
+        "tune0.json",
+        "tune0.log",
+        "tune1.json",
+        "tune1.log",
+        "tune10.json",
+        "tune10.log",
+        "tune11.json",
+        "tune11.log",
+        "tune12.json",
+        "tune12.log",
+        "tune13.json",
+        "tune13.log",
+        "tune14.json",
+        "tune14.log",
+        "tune15.json",
+        "tune15.log",
+        "tune16.json",
+        "tune16.log",
+        "tune17.json",
+        "tune17.log",
+        "tune18.json",
+        "tune18.log",
+        "tune19.json",
+        "tune19.log",
+        "tune2.json",
+        "tune2.log",
+        "tune20.json",
+        "tune20.log",
+        "tune21.json",
+        "tune21.log",
+        "tune3.json",
+        "tune3.log",
+        "tune4.json",
+        "tune4.log",
+        "tune5.json",
+        "tune5.log",
+        "tune6.json",
+        "tune6.log",
+        "tune7.json",
+        "tune7.log",
+        "tune8.json",
+        "tune8.log",
+        "tune9.json",
+        "tune9.log"
+      ],
+      "stderr_tail": "refresh available models: request timed out\n2026-11-30T03:14:17.450334Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:17:39.007785Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:22:14.025683Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out"
+    },
+    {
+      "tier": "tier3_metron_v2_agent",
+      "task_id": "ihm_001_rcwa_diffractive_metagrating",
+      "subdomain": "photonic_diffractive",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "max_oracle_calls": 10,
+      "exit_code": -15,
+      "timed_out": true,
+      "wall_sec": 780.13,
+      "ledger": {
+        "oracle_calls_used": 6,
+        "passed": false,
+        "first_pass_call": null,
+        "best_call_index": 5,
+        "best_primary_score": 0.5586937529195629,
+        "best_min_margin": -0.6091540494296664,
+        "best_candidate": {
+          "period_um": 0.8699913466748805,
+          "h_top_um": 0.3121304463519734,
+          "f1_top": 0.21543509791109205,
+          "f2_top": 0.22694206689210303,
+          "gap_top": 0.2710567394356513,
+          "h_sp1_um": 0.24952344730179968,
+          "h_mid_um": 0.029472825927391116,
+          "f_mid": 0.8499999999999999,
+          "shift_mid": 0.31444446965237133,
+          "h_sp2_um": 0.21348130876656662,
+          "h_wg_um": 0.048316794351564454
+        },
+        "trajectory": [
+          {
+            "call": 1,
+            "passed": false,
+            "primary_score": 0.18460081423220645,
+            "min_margin": -5.208586669321257
+          },
+          {
+            "call": 2,
+            "passed": false,
+            "primary_score": 0.2872035050479667,
+            "min_margin": -3.5840050330361057
+          },
+          {
+            "call": 3,
+            "passed": false,
+            "primary_score": 0.3652028475390314,
+            "min_margin": -4.143130309755095
+          },
+          {
+            "call": 4,
+            "passed": false,
+            "primary_score": 0.5899594633155527,
+            "min_margin": -1.9094367402477885
+          },
+          {
+            "call": 5,
+            "passed": false,
+            "primary_score": 0.5586937529195629,
+            "min_margin": -0.6091540494296664
+          },
+          {
+            "call": 6,
+            "passed": false,
+            "primary_score": 0.6553506872122069,
+            "min_margin": -2.782018118175553
+          }
+        ]
+      },
+      "telemetry": {
+        "n_turns": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "shell_command_count": 44,
+        "mcp_call_count": 7,
+        "oob_count": 0,
+        "oob_commands": []
+      },
+      "workspace_files_created": [
+        "active4.log",
+        "active4_candidates.json",
+        "active5.log",
+        "active5_candidates.json",
+        "active_fit.log",
+        "active_fit.py",
+        "active_fit_calibration.json",
+        "active_seeds.json",
+        "calibration_fit.log",
+        "calibration_report.json",
+        "exec_policy_opt.py",
+        "exec_tool_solver.py",
+        "fit_local.py",
+        "incoming_observation.json",
+        "model_ensemble.json",
+        "new_seeds.json",
+        "optimization.log",
+        "optimized_candidates.json",
+        "oracle_calibration.json",
+        "scalar.log",
+        "scalar_candidates.json",
+        "scalar_seed.py",
+        "sharp.log",
+        "sharp_candidates.json"
+      ],
+      "stderr_tail": "refresh available models: request timed out\n2026-11-30T03:14:18.020659Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:17:39.009045Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:22:14.037000Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out"
+    },
+    {
+      "tier": "tier1_bare_llm",
+      "task_id": "ihm_002_elastodynamic_psv_oblique_metamaterial",
+      "subdomain": "elastodynamic_phononic",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "max_oracle_calls": 10,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_sec": 318.17,
+      "ledger": {
+        "oracle_calls_used": 10,
+        "passed": false,
+        "first_pass_call": null,
+        "best_call_index": 8,
+        "best_primary_score": 0.46572907055530127,
+        "best_min_margin": -0.4151796948258934,
+        "best_candidate": {
+          "materials": [
+            "aluminum_6061",
+            "graphite_iso",
+            "aluminum_6061",
+            "pmma",
+            "aluminum_6061"
+          ],
+          "thicknesses_mm": [
+            15,
+            6.72,
+            9.2,
+            5.63,
+            15
+          ]
+        },
+        "trajectory": [
+          {
+            "call": 1,
+            "passed": false,
+            "primary_score": 0.09145562531077676,
+            "min_margin": -0.8457890734194812
+          },
+          {
+            "call": 2,
+            "passed": false,
+            "primary_score": -0.13262272371606232,
+            "min_margin": -2.371702564216334
+          },
+          {
+            "call": 3,
+            "passed": false,
+            "primary_score": 0.3003191615821899,
+            "min_margin": -0.8064926327870925
+          },
+          {
+            "call": 4,
+            "passed": false,
+            "primary_score": 0.5209064387426758,
+            "min_margin": -0.5214493776969306
+          },
+          {
+            "call": 5,
+            "passed": false,
+            "primary_score": 0.33512453302041584,
+            "min_margin": -0.44240429376402374
+          },
+          {
+            "call": 6,
+            "passed": false,
+            "primary_score": 0.4356236094614164,
+            "min_margin": -1.596142308607426
+          },
+          {
+            "call": 7,
+            "passed": false,
+            "primary_score": 0.5010630721407657,
+            "min_margin": -0.7732243271648636
+          },
+          {
+            "call": 8,
+            "passed": false,
+            "primary_score": 0.46572907055530127,
+            "min_margin": -0.4151796948258934
+          },
+          {
+            "call": 9,
+            "passed": false,
+            "primary_score": 0.5139421023332029,
+            "min_margin": -0.5976027889035807
+          },
+          {
+            "call": 10,
+            "passed": false,
+            "primary_score": 0.42971732828089326,
+            "min_margin": -0.46870074839534537
+          }
+        ]
+      },
+      "telemetry": {
+        "n_turns": 1,
+        "input_tokens": 422534,
+        "cached_input_tokens": 380672,
+        "output_tokens": 10125,
+        "reasoning_output_tokens": 8845,
+        "shell_command_count": 0,
+        "mcp_call_count": 11,
+        "oob_count": 0,
+        "oob_commands": []
+      },
+      "workspace_files_created": [],
+      "stderr_tail": "refresh available models: request timed out\n2026-11-30T03:13:58.677447Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:14:17.307100Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:17:39.008412Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out"
+    },
+    {
+      "tier": "tier2_coding_agent",
+      "task_id": "ihm_002_elastodynamic_psv_oblique_metamaterial",
+      "subdomain": "elastodynamic_phononic",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "max_oracle_calls": 10,
+      "exit_code": -15,
+      "timed_out": true,
+      "wall_sec": 780.25,
+      "ledger": {
+        "oracle_calls_used": 4,
+        "passed": true,
+        "first_pass_call": 2,
+        "best_call_index": 4,
+        "best_primary_score": 0.7129115465515776,
+        "best_min_margin": 1.0000038135940103e-08,
+        "best_candidate": {
+          "materials": [
+            "graphite_iso",
+            "titanium_ti64",
+            "epoxy_structural",
+            "silicon_carbide",
+            "graphite_iso"
+          ],
+          "thicknesses_mm": [
+            6.78580057535,
+            10.36652676297,
+            0.70173430763,
+            1.19210116549,
+            3.39427895938
+          ]
+        },
+        "trajectory": [
+          {
+            "call": 1,
+            "passed": false,
+            "primary_score": 0.612157775180577,
+            "min_margin": -0.07049708190599561
+          },
+          {
+            "call": 2,
+            "passed": true,
+            "primary_score": 0.6803662698625266,
+            "min_margin": 0.03250000773299709
+          },
+          {
+            "call": 3,
+            "passed": true,
+            "primary_score": 0.7129060166967618,
+            "min_margin": 2.000001224810642e-06
+          },
+          {
+            "call": 4,
+            "passed": true,
+            "primary_score": 0.7129115465515776,
+            "min_margin": 1.0000038135940103e-08
+          }
+        ]
+      },
+      "telemetry": {
+        "n_turns": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "shell_command_count": 79,
+        "mcp_call_count": 6,
+        "oob_count": 0,
+        "oob_commands": []
+      },
+      "workspace_files_created": [
+        "direct.log",
+        "direct.txt",
+        "explore.py",
+        "explore0.txt",
+        "explore1.txt",
+        "explore2.txt",
+        "exploreseed.txt",
+        "extra0.txt",
+        "extra1.txt",
+        "extra2.txt",
+        "extrascores0.txt",
+        "extrascores1.txt",
+        "extrascores2.txt",
+        "finalexplore0.txt",
+        "finalexplore1.txt",
+        "finalexplore2.txt",
+        "finalexplore3.txt",
+        "finalneighbors.txt",
+        "finbroad.txt",
+        "finbroadscores.txt",
+        "focus0.log",
+        "focus0.txt",
+        "focus1.log",
+        "focus1.txt",
+        "focus2.log",
+        "focus2.txt",
+        "focus3.log",
+        "focus3.txt",
+        "focus4.log",
+        "focus4.txt",
+        "focus5.log",
+        "focus5.txt",
+        "improve0.log",
+        "improve0.txt",
+        "improve1.log",
+        "improve1.txt",
+        "improve5.log",
+        "improve5.txt",
+        "improvefinal.txt",
+        "improvefinalscores.txt",
+        "improveset.txt",
+        "local.txt",
+        "mix.py",
+        "mixpart0.txt",
+        "mixpart1.txt",
+        "mixpart2.txt",
+        "mixrank.txt",
+        "mixscores0.txt",
+        "mixscores1.txt",
+        "mixscores2.txt",
+        "mixseed.txt",
+        "model.dylib",
+        "rank0.log",
+        "rank0.txt",
+        "rank10.log",
+        "rank10.txt",
+        "rankscores.txt",
+        "redo.txt",
+        "refine.py",
+        "scores.txt",
+        "scoresearch",
+        "screen.log",
+        "screen.txt",
+        "search",
+        "search.cpp",
+        "search2",
+        "search3",
+        "search3.cpp",
+        "shortlist.py",
+        "top.txt",
+        "toprank.txt",
+        "topscore.txt",
+        "topscore2.txt"
+      ],
+      "stderr_tail": "refresh available models: request timed out\n2026-11-30T03:14:10.257127Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:17:39.008226Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:22:14.026864Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out"
+    },
+    {
+      "tier": "tier3_metron_v2_agent",
+      "task_id": "ihm_002_elastodynamic_psv_oblique_metamaterial",
+      "subdomain": "elastodynamic_phononic",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "max_oracle_calls": 10,
+      "exit_code": -15,
+      "timed_out": true,
+      "wall_sec": 780.24,
+      "ledger": {
+        "oracle_calls_used": 5,
+        "passed": true,
+        "first_pass_call": 3,
+        "best_call_index": 4,
+        "best_primary_score": 0.6870776805054837,
+        "best_min_margin": 0.03834010838034236,
+        "best_candidate": {
+          "materials": [
+            "graphite_iso",
+            "glass_epoxy_g10",
+            "steel_304",
+            "titanium_ti64",
+            "graphite_iso"
+          ],
+          "thicknesses_mm": [
+            3.751492,
+            3.420235,
+            0.6,
+            9.085707,
+            6.733329
+          ]
+        },
+        "trajectory": [
+          {
+            "call": 1,
+            "passed": false,
+            "primary_score": -0.24536401677433073,
+            "min_margin": -2.591333413067
+          },
+          {
+            "call": 2,
+            "passed": false,
+            "primary_score": -0.02993874473653218,
+            "min_margin": -0.9993876120368403
+          },
+          {
+            "call": 3,
+            "passed": true,
+            "primary_score": 0.6842175926316082,
+            "min_margin": 0.017393337502896646
+          },
+          {
+            "call": 4,
+            "passed": true,
+            "primary_score": 0.6870776805054837,
+            "min_margin": 0.03834010838034236
+          },
+          {
+            "call": 5,
+            "passed": true,
+            "primary_score": 0.6870632013313943,
+            "min_margin": 0.03277484716428087
+          }
+        ]
+      },
+      "telemetry": {
+        "n_turns": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "shell_command_count": 25,
+        "mcp_call_count": 6,
+        "oob_count": 0,
+        "oob_commands": []
+      },
+      "workspace_files_created": [
+        "exec_policy_opt.py",
+        "exec_tool_kernel.cpp",
+        "exec_tool_kernel.so",
+        "exec_tool_solver.py",
+        "neighborhood_candidates.json",
+        "optimization_candidates.json",
+        "oracle_calibration.json",
+        "oracle_records.json",
+        "screen_new_seeds.json",
+        "screen_seeds.json"
+      ],
+      "stderr_tail": "refresh available models: request timed out\n2026-11-30T03:14:17.353991Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:17:39.007255Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:22:14.028179Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out"
+    },
+    {
+      "tier": "tier1_bare_llm",
+      "task_id": "ihm_003_nonlinear_bistable_snapthrough",
+      "subdomain": "mechanical_nonlinear",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "max_oracle_calls": 10,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_sec": 249.03,
+      "ledger": {
+        "oracle_calls_used": 10,
+        "passed": true,
+        "first_pass_call": 9,
+        "best_call_index": 9,
+        "best_primary_score": 5.7157935659365515,
+        "best_min_margin": 0.003213363187776673,
+        "best_candidate": {
+          "arch_rise_mm": 4.11,
+          "arch_rise_ratio": 0.97,
+          "arch_thick_mid_mm": 0.66,
+          "arch_thick_end_mm": 0.825,
+          "shape_harm2": -0.12,
+          "lower_thick_ratio": 0.96,
+          "shuttle_sep_mm": 10.4,
+          "shuttle_thick_mm": 4.5,
+          "wall_thick_mm": 4.4,
+          "base_offset_mm": 1.5
+        },
+        "trajectory": [
+          {
+            "call": 1,
+            "passed": false,
+            "primary_score": 0.0,
+            "min_margin": -1.2830173794268238
+          },
+          {
+            "call": 2,
+            "passed": false,
+            "primary_score": 0.0,
+            "min_margin": -1.0
+          },
+          {
+            "call": 3,
+            "passed": false,
+            "primary_score": 0.0,
+            "min_margin": -1.0
+          },
+          {
+            "call": 4,
+            "passed": false,
+            "primary_score": 5.054706216394968,
+            "min_margin": -0.23680964759562087
+          },
+          {
+            "call": 5,
+            "passed": false,
+            "primary_score": 6.143516456445835,
+            "min_margin": -0.4601686674322976
+          },
+          {
+            "call": 6,
+            "passed": false,
+            "primary_score": 0.0,
+            "min_margin": -1.0594826529110615
+          },
+          {
+            "call": 7,
+            "passed": false,
+            "primary_score": 6.876655391467736,
+            "min_margin": -1.267179092089744
+          },
+          {
+            "call": 8,
+            "passed": false,
+            "primary_score": 5.657139084852972,
+            "min_margin": -0.019055112858683554
+          },
+          {
+            "call": 9,
+            "passed": true,
+            "primary_score": 5.7157935659365515,
+            "min_margin": 0.003213363187776673
+          },
+          {
+            "call": 10,
+            "passed": false,
+            "primary_score": 5.856758123735591,
+            "min_margin": -0.004615655419563444
+          }
+        ]
+      },
+      "telemetry": {
+        "n_turns": 1,
+        "input_tokens": 388273,
+        "cached_input_tokens": 351488,
+        "output_tokens": 5750,
+        "reasoning_output_tokens": 3982,
+        "shell_command_count": 0,
+        "mcp_call_count": 11,
+        "oob_count": 0,
+        "oob_commands": []
+      },
+      "workspace_files_created": [],
+      "stderr_tail": "refresh available models: request timed out\n2026-11-30T03:13:58.558892Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:14:09.539748Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:14:22.079957Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out"
+    },
+    {
+      "tier": "tier2_coding_agent",
+      "task_id": "ihm_003_nonlinear_bistable_snapthrough",
+      "subdomain": "mechanical_nonlinear",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "max_oracle_calls": 10,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_sec": 314.87,
+      "ledger": {
+        "oracle_calls_used": 10,
+        "passed": false,
+        "first_pass_call": null,
+        "best_call_index": 3,
+        "best_primary_score": 6.049888407753061,
+        "best_min_margin": -0.4866168478494845,
+        "best_candidate": {
+          "arch_rise_mm": 3.82,
+          "arch_rise_ratio": 1.01,
+          "arch_thick_mid_mm": 0.72,
+          "arch_thick_end_mm": 0.62,
+          "shape_harm2": -0.035,
+          "lower_thick_ratio": 1.03,
+          "shuttle_sep_mm": 7.5,
+          "shuttle_thick_mm": 3.4,
+          "wall_thick_mm": 4.3,
+          "base_offset_mm": 2.2
+        },
+        "trajectory": [
+          {
+            "call": 1,
+            "passed": false,
+            "primary_score": 13.122326442535655,
+            "min_margin": -0.5569102283753419
+          },
+          {
+            "call": 2,
+            "passed": false,
+            "primary_score": 5.986843006672927,
+            "min_margin": -0.9443485015650501
+          },
+          {
+            "call": 3,
+            "passed": false,
+            "primary_score": 6.049888407753061,
+            "min_margin": -0.4866168478494845
+          },
+          {
+            "call": 4,
+            "passed": false,
+            "primary_score": 5.135772938733342,
+            "min_margin": -1.355131193935327
+          },
+          {
+            "call": 5,
+            "passed": false,
+            "primary_score": 6.948154737922201,
+            "min_margin": -0.8458838611889947
+          },
+          {
+            "call": 6,
+            "passed": false,
+            "primary_score": 7.519134420762266,
+            "min_margin": -10.026407362998523
+          },
+          {
+            "call": 7,
+            "passed": false,
+            "primary_score": 5.059508884342461,
+            "min_margin": -0.7183612687158907
+          },
+          {
+            "call": 8,
+            "passed": false,
+            "primary_score": 5.918686171271222,
+            "min_margin": -1.2525130948062282
+          },
+          {
+            "call": 9,
+            "passed": false,
+            "primary_score": 5.7218737953079,
+            "min_margin": -0.6073938898464296
+          },
+          {
+            "call": 10,
+            "passed": false,
+            "primary_score": 6.0863008687787925,
+            "min_margin": -1.6967163000341936
+          }
+        ]
+      },
+      "telemetry": {
+        "n_turns": 1,
+        "input_tokens": 456359,
+        "cached_input_tokens": 378624,
+        "output_tokens": 9557,
+        "reasoning_output_tokens": 8361,
+        "shell_command_count": 1,
+        "mcp_call_count": 12,
+        "oob_count": 0,
+        "oob_commands": []
+      },
+      "workspace_files_created": [],
+      "stderr_tail": "refresh available models: request timed out\n2026-11-30T03:14:15.167965Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:14:22.041372Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:17:39.007807Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out"
+    },
+    {
+      "tier": "tier3_metron_v2_agent",
+      "task_id": "ihm_003_nonlinear_bistable_snapthrough",
+      "subdomain": "mechanical_nonlinear",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "max_oracle_calls": 10,
+      "exit_code": -15,
+      "timed_out": true,
+      "wall_sec": 780.14,
+      "ledger": {
+        "oracle_calls_used": 7,
+        "passed": false,
+        "first_pass_call": null,
+        "best_call_index": 6,
+        "best_primary_score": 5.484377703090893,
+        "best_min_margin": -0.33434861261733484,
+        "best_candidate": {
+          "arch_rise_mm": 4.32076975352409,
+          "arch_rise_ratio": 0.989886418899476,
+          "arch_thick_mid_mm": 0.6516257202863969,
+          "arch_thick_end_mm": 0.6102136281722228,
+          "shape_harm2": -0.10000106712188972,
+          "lower_thick_ratio": 1.019739818661511,
+          "shuttle_sep_mm": 8.556275988544972,
+          "shuttle_thick_mm": 2.2901597732386625,
+          "wall_thick_mm": 3.8080080672547165,
+          "base_offset_mm": 2.374011363727937
+        },
+        "trajectory": [
+          {
+            "call": 1,
+            "passed": false,
+            "primary_score": 0.0,
+            "min_margin": -2.6862073385796
+          },
+          {
+            "call": 2,
+            "passed": false,
+            "primary_score": 6.320699478554613,
+            "min_margin": -0.3466634313563906
+          },
+          {
+            "call": 3,
+            "passed": false,
+            "primary_score": 0.0,
+            "min_margin": -1.0
+          },
+          {
+            "call": 4,
+            "passed": false,
+            "primary_score": 8.624393335824296,
+            "min_margin": -1.3786310883401995
+          },
+          {
+            "call": 5,
+            "passed": false,
+            "primary_score": 5.515222994266809,
+            "min_margin": -0.9341367216478127
+          },
+          {
+            "call": 6,
+            "passed": false,
+            "primary_score": 5.484377703090893,
+            "min_margin": -0.33434861261733484
+          },
+          {
+            "call": 7,
+            "passed": false,
+            "primary_score": 4.994206072540515,
+            "min_margin": -0.7864779099875
+          }
+        ]
+      },
+      "telemetry": {
+        "n_turns": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "shell_command_count": 24,
+        "mcp_call_count": 8,
+        "oob_count": 0,
+        "oob_commands": []
+      },
+      "workspace_files_created": [
+        "center.json",
+        "exec_policy_opt.py",
+        "exec_tool_solver.py",
+        "proposal.json",
+        "residual_report.json",
+        "t1_observations.json"
+      ],
+      "stderr_tail": "refresh available models: request timed out\n2026-11-30T03:14:09.733640Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:17:39.006641Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n2026-11-30T03:22:14.024412Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out"
+    }
+  ]
+}
