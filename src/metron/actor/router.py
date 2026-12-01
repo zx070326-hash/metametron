@@ -4,7 +4,9 @@ Zero keyword guessing or brittle prose heuristics: routes strictly from the
 typed failure tiers emitted by `HybridVerifier` (V_t):
   - T1 Physics / Envelope / Escalate -> `exec_tools` (forge/upgrade calibrated physics operator)
   - T2 Taste Predicate failure       -> `exec_policy` (`feasible_projection`: compile into search bounds)
-  - T3 Preference / Search shortfall -> `exec_policy` (`search_strategy`) or minimal `thin_mem`
+  - T3 Preference / Search shortfall -> `exec_policy` (`search_strategy`)
+  - Admitted yet T3-suboptimal/stale -> `exec_policy` (`search_strategy`) when `target_t3_score`
+                                        or `has_uncompiled_t3_weights` signals headroom
 """
 
 from __future__ import annotations
@@ -32,12 +34,38 @@ class SignalRouteDecision:
         return asdict(self)
 
 
-def route_from_certificates(certificates: Sequence[VerifierCertificate]) -> SignalRouteDecision:
+def route_from_certificates(
+    certificates: Sequence[VerifierCertificate],
+    *,
+    target_t3_score: float | None = None,
+    has_uncompiled_t3_weights: bool = False,
+) -> SignalRouteDecision:
     """Deterministically route observed `VerifierCertificate` batch to ONE Actor substrate."""
     verdict_counts = Counter(c.verdict for c in certificates)
     failed = [c for c in certificates if not c.passed]
 
     if not failed:
+        # Check whether admitted designs still lag T3 preference weights or target trade-off
+        if certificates and (
+            has_uncompiled_t3_weights
+            or (
+                target_t3_score is not None
+                and min(c.t3_preference_score for c in certificates) < float(target_t3_score)
+            )
+        ):
+            return SignalRouteDecision(
+                target_substrate="exec_policy",
+                policy_subkind="search_strategy",
+                dominant_verdict="ADMITTED_T3_HEADROOM",
+                reason=(
+                    "All candidates passed T1/T2, but Verifier T3 preference weights indicate "
+                    "search-ranking headroom; compile T3 search_strategy in Exec-Policy."
+                ),
+                evidence_candidate_ids=tuple(c.candidate_id for c in certificates),
+                failed_predicate_ids=(),
+                physics_fault_codes=(),
+                counts_by_verdict=dict(verdict_counts),
+            )
         return SignalRouteDecision(
             target_substrate=None,
             policy_subkind="none",

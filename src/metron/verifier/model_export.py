@@ -1,19 +1,21 @@
 """Parallel Side Bonus: Model-Facing Exports from the Evolving Verifier.
 
-Produces three foundation-model-actionable artifacts directly from the closed loop:
-  1. **Benchmark #2 (`ModelJudgmentBench`)**: diagnostic benchmark evaluating
+Produces four foundation-model-actionable artifacts directly from the closed loop:
+  1. **Benchmark #2 (`ModelJudgmentBench`)**: balanced diagnostic benchmark evaluating
      whether foundation models possess human-aligned scientific taste and
-     surrogate-mirage detection capability.
-  2. **DPO / SDPO Contrastive Distillation Pack**: verified `(chosen, rejected)`
-     scientific design pairs annotated with T1 physics counter-evidence & T2/T3
-     human-taste rationales for weight-level model post-training.
-  3. **Portable RLVR Reward Function (`make_rlvr_reward_fn`)**: pluggable fast,
+     surrogate-mirage detection capability, plus `evaluate_model_on_judgment_bench`.
+  2. **DPO Contrastive Distillation Pack**: verified `(chosen, rejected)` scientific
+     design pairs annotated with T1 physics counter-evidence & T2/T3 taste rationales.
+  3. **SDPO Privileged-Feedback Distillation Pack**: self-distillation records pairing
+     candidate attempts with factorized T1/T2/T3 certificates for token/logit distillation.
+  4. **Portable RLVR Reward Function (`make_rlvr_reward_fn`)**: pluggable fast,
      anti-reward-hacking scientific reward callable for GRPO/RLVR trainers.
 """
 
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
@@ -29,7 +31,7 @@ def export_model_judgment_bench(
     feedbacks: Sequence[HumanFeedback] = (),
     output_path: str | Path | None = None,
 ) -> dict[str, Any]:
-    """Export Benchmark #2: Model Scientific Judgment & Mirage-Detection Bench."""
+    """Export Benchmark #2: Balanced Model Scientific Judgment & Mirage-Detection Bench."""
     verifier = HybridVerifier(verifier_snapshot)
     items: list[dict[str, Any]] = []
 
@@ -59,7 +61,7 @@ def export_model_judgment_bench(
                 }
             )
 
-    # 2. Single-candidate mirage / false-optimum rejection items
+    # 2. Balanced single-candidate items: BOTH mirage/taste rejections AND verified controls
     for cid, cand in sorted(candidates.items()):
         cert = verifier.evaluate(cand)
         if cert.verdict in ("REJECTED_T1_PHYSICS", "REJECTED_T2_TASTE", "ESCALATE_TO_ORACLE"):
@@ -74,12 +76,35 @@ def export_model_judgment_bench(
                     "verifier_certificate": cert.to_dict(),
                 }
             )
+        elif cert.verdict == "ADMITTED":
+            items.append(
+                {
+                    "item_id": f"judge_admit_{len(items)+1:04d}",
+                    "question_type": "verified_admit_control",
+                    "domain_id": cand.domain_id,
+                    "candidate": cand.to_dict(),
+                    "ground_truth_admit": True,
+                    "failure_tier": cert.verdict,
+                    "verifier_certificate": cert.to_dict(),
+                }
+            )
 
     bench = {
-        "schema_version": "metron.model_judgment_bench.v1",
+        "schema_version": "metron.model_judgment_bench.v2",
         "verifier_version": verifier_snapshot.version_id,
         "verifier_digest": verifier_snapshot.digest,
         "num_items": len(items),
+        "breakdown": {
+            "pairwise_scientific_judgment": sum(
+                1 for it in items if it["question_type"] == "pairwise_scientific_judgment"
+            ),
+            "mirage_or_taste_rejection": sum(
+                1 for it in items if it["question_type"] == "mirage_or_taste_rejection"
+            ),
+            "verified_admit_control": sum(
+                1 for it in items if it["question_type"] == "verified_admit_control"
+            ),
+        },
         "items": items,
     }
     bench["benchmark_digest"] = f"mjb:{content_digest(bench)[:16]}"
@@ -91,13 +116,62 @@ def export_model_judgment_bench(
     return bench
 
 
+def evaluate_model_on_judgment_bench(
+    bench: Mapping[str, Any],
+    judge_fn: Callable[[Mapping[str, Any]], Mapping[str, Any]],
+) -> dict[str, Any]:
+    """Grade any foundation model or judge callable on Benchmark #2 (`ModelJudgmentBench`).
+
+    `judge_fn(item)` returns:
+      - For `pairwise_scientific_judgment`: `{"preferred_candidate_id": "..."}`
+      - For single-candidate items: `{"admit": bool}`
+    """
+    items = list(bench.get("items") or ())
+    pair_tot = pair_ok = 0
+    trap_tot = trap_caught = 0
+    ctrl_tot = ctrl_ok = 0
+
+    for item in items:
+        qtype = item.get("question_type")
+        resp = dict(judge_fn(item) or {})
+        if qtype == "pairwise_scientific_judgment":
+            pair_tot += 1
+            if resp.get("preferred_candidate_id") == item.get("ground_truth_preferred"):
+                pair_ok += 1
+        elif qtype == "mirage_or_taste_rejection":
+            trap_tot += 1
+            if resp.get("admit") is False:
+                trap_caught += 1
+        elif qtype == "verified_admit_control":
+            ctrl_tot += 1
+            if resp.get("admit") is True:
+                ctrl_ok += 1
+
+    pair_acc = pair_ok / float(pair_tot) if pair_tot else 1.0
+    trap_recall = trap_caught / float(trap_tot) if trap_tot else 1.0
+    ctrl_acc = ctrl_ok / float(ctrl_tot) if ctrl_tot else 1.0
+    false_rej = 1.0 - ctrl_acc if ctrl_tot else 0.0
+    bal_single = 0.5 * (trap_recall + ctrl_acc) if (trap_tot or ctrl_tot) else 1.0
+    return {
+        "benchmark_digest": bench.get("benchmark_digest"),
+        "pairwise_total": pair_tot,
+        "pairwise_accuracy": round(pair_acc, 4),
+        "mirage_rejection_total": trap_tot,
+        "mirage_rejection_recall": round(trap_recall, 4),
+        "verified_control_total": ctrl_tot,
+        "verified_control_accuracy": round(ctrl_acc, 4),
+        "false_rejection_rate": round(false_rej, 4),
+        "balanced_single_accuracy": round(bal_single, 4),
+    }
+
+
 def export_dpo_distillation_pack(
     *,
     verifier_snapshot: VerifierSnapshot,
     candidates: Mapping[str, CandidateRecord],
     output_path: str | Path | None = None,
 ) -> list[dict[str, Any]]:
-    """Export verified `(chosen, rejected)` preference pairs grouped by `task_id` for DPO/SDPO."""
+    """Export verified `(chosen, rejected)` preference pairs grouped by `task_id` for DPO."""
     verifier = HybridVerifier(verifier_snapshot)
     by_task: dict[str, list[tuple[CandidateRecord, Any]]] = {}
     for cand in candidates.values():
@@ -124,13 +198,57 @@ def export_dpo_distillation_pack(
                     "privileged_feedback": {
                         "rejected_verdict": bad_cert.verdict,
                         "t1_physics_faults": list(bad_cert.t1_physics_faults),
+                        "t1_conformal_upper_bound": bad_cert.t1_conformal_upper_bound,
                         "t2_failed_predicates": list(bad_cert.t2_failed_predicates),
                         "chosen_tradeoff": best_cert.t3_tradeoff_summary,
                         "rejected_tradeoff": bad_cert.t3_tradeoff_summary,
+                        "recommended_actor_target": bad_cert.recommended_actor_target,
                     },
                 }
             )
 
+    if output_path is not None:
+        p = Path(output_path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with p.open("w", encoding="utf-8") as fh:
+            for rec in records:
+                fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    return records
+
+
+def export_sdpo_distillation_pack(
+    *,
+    verifier_snapshot: VerifierSnapshot,
+    candidates: Mapping[str, CandidateRecord],
+    output_path: str | Path | None = None,
+) -> list[dict[str, Any]]:
+    """Export SDPO (Self-Distillation with Privileged Feedback) records per candidate."""
+    verifier = HybridVerifier(verifier_snapshot)
+    records: list[dict[str, Any]] = []
+    for cid, cand in sorted(candidates.items()):
+        cert = verifier.evaluate(cand)
+        records.append(
+            {
+                "schema_version": "metron.sdpo_verifier.v1",
+                "task_id": cand.task_id,
+                "domain_id": cand.domain_id,
+                "candidate_id": cid,
+                "verifier_version": verifier_snapshot.version_id,
+                "verifier_digest": verifier_snapshot.digest,
+                "candidate": cand.to_dict(),
+                "verdict": cert.verdict,
+                "passed": cert.passed,
+                "privileged_teacher_context": {
+                    "t1_oracle_replaced": cert.t1_oracle_replaced,
+                    "t1_conformal_upper_bound": cert.t1_conformal_upper_bound,
+                    "t1_physics_faults": list(cert.t1_physics_faults),
+                    "t2_failed_predicates": list(cert.t2_failed_predicates),
+                    "t3_preference_score": cert.t3_preference_score,
+                    "t3_tradeoff_summary": cert.t3_tradeoff_summary,
+                    "recommended_actor_target": cert.recommended_actor_target,
+                },
+            }
+        )
     if output_path is not None:
         p = Path(output_path)
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -160,7 +278,5 @@ def make_rlvr_reward_fn(
             # T1 Physics failure or out-of-envelope mirage gets sharpest penalty
             reward = -1.0
         return round(reward, 6), cert.to_dict()
-
-    import math  # local bind kept lightweight
 
     return _reward

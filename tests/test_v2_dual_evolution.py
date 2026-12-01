@@ -29,7 +29,6 @@ from metron.actor import (
     ActorMutation,
     apply_actor_mutation,
     check_aligned_regression_gate,
-    compile_feasible_projection_policy,
     create_empty_actor_harness,
     diff_actor_harnesses,
     recertify_harness_on_verifier_shift,
@@ -37,13 +36,12 @@ from metron.actor import (
     strip_harness_substrates,
 )
 from metron.baselines import PromptJudgeVerifier, build_all_five_baselines
-from metron.loop import DualEvolutionLoop
-from metron.metrology import (
+from metron.core import (
     CORE_F05_ROBUSTNESS_COLLAPSE,
-    MetronHarness,
-    core_zone_c_files,
+    content_digest,
     files_digest,
 )
+from metron.loop import DualEvolutionLoop
 from metron.verifier import (
     CandidateRecord,
     HumanFeedback,
@@ -135,11 +133,12 @@ def _sample_photonic_candidates() -> dict[str, CandidateRecord]:
     }
 
 
-def test_metrology_namespace_preserves_zone_c() -> None:
-    assert MetronHarness is not None
+def test_core_primitives_and_digest_integrity() -> None:
     assert CORE_F05_ROBUSTNESS_COLLAPSE == "CORE_F05_ROBUSTNESS_COLLAPSE"
-    d = files_digest(core_zone_c_files(), prefix="zonec")
-    assert d.startswith("zonec:")
+    core_dir = Path(__file__).resolve().parents[1] / "src" / "metron" / "core"
+    d = files_digest([core_dir / "digest.py", core_dir / "types.py"], prefix="core")
+    assert d.startswith("core:")
+    assert content_digest({"a": 1, "b": 2}, prefix="obj") == content_digest({"b": 2, "a": 1}, prefix="obj")
 
 
 def test_signal1_human_to_verifier_evolution_ratchet_and_blind_mimic() -> None:
@@ -543,80 +542,63 @@ def test_five_baselines_and_full_emergent_rsi_loop_and_side_bonus(tmp_path: Path
     assert r_good > 0.5 > 0.0 > r_bad
 
 
-def test_real_physics_bridge_photonic_taste_injection(tmp_path: Path) -> None:
-    """Verify distilled T2 human taste injects directly into real Zone C MetronHarness."""
-    import json
-    from metron.domains.multiband_photonic_emc.pack import (
-        MultibandPhotonicEMCPack,
-        build_default_multiband_spec,
-    )
-    from metron.metrology import AdmissionStatus, AssessmentRole
-    from metron.verifier import (
-        candidate_record_from_oracle_result,
-        inject_verifier_taste_into_spec,
+def test_real_physics_bridge_photonic_taste_injection() -> None:
+    """Verify distilled T2 human taste evaluates cleanly over a real Generator v3 photonic engine witness."""
+    from metron.generator import (
+        DifficultyTier,
+        ObjectiveDifficultyProfile,
+        OpenWorldTask,
+        VerifierAuditReport,
+        open_world_eval_to_candidate_record,
+        run_verifier_single,
+        synthesize_frontier_family,
     )
 
-    pack = MultibandPhotonicEMCPack()
-    base_spec = build_default_multiband_spec()
+    draft = synthesize_frontier_family("multiband_photonic_thermal_rf_metasurface", seed=42)
+    eval_out = run_verifier_single(draft.verifier_source, draft.witness_solution, skip_ast_check=True)
+    rep = eval_out["report"]
+    assert rep["passed"] is True
+
+    task = OpenWorldTask(
+        task_id="v2_bridge_photonic",
+        title=draft.title,
+        subdomain=draft.subdomain,
+        concept_tags=draft.concept_tags,
+        literature_anchors=draft.literature_anchors,
+        problem_statement=draft.problem_statement,
+        candidate_schema=draft.candidate_schema,
+        verifier_source=draft.verifier_source,
+        witness_solution=draft.witness_solution,
+        witness_report=rep,
+        audit_report=VerifierAuditReport(True, True, True, True, True, 0.0, float(rep["min_margin"])),
+        difficulty_profile=ObjectiveDifficultyProfile(0.0, 4, 0.0, 0.25, 0.05),
+        tier=DifficultyTier.T4_FRONTIER,
+    )
+    crec = open_world_eval_to_candidate_record(task, draft.witness_solution, eval_out)
+    n_mats = int(crec.descriptors["distinct_materials"])
+    assert n_mats >= 2
+
     v_taste = VerifierSnapshot(
         version_id="V_real_1",
         generation=1,
         parent_version_id="V0",
         t2_predicates=(
             TastePredicate(
-                predicate_id="max_layers_6",
-                field="n_layers",
+                predicate_id="max_distinct_materials_cap",
+                field="distinct_materials",
                 op="<=",
-                value=6,
-                description="Human scientist lab limit: max 6 layers.",
-                domain_id="multiband_photonic_emc",
+                value=n_mats - 1,
+                description="Human scientist lab limit: strictly fewer distinct materials than incumbent.",
+                domain_id=draft.subdomain,
             ),
         ),
     )
+    hyb = HybridVerifier(v_taste)
+    exported = hyb.export_declarative_constraints(domain_id=draft.subdomain)
+    assert "max_distinct_materials_cap" in exported
 
-    spec_with_taste = inject_verifier_taste_into_spec(base_spec, v_taste)
-    assert "max_layers_6" in spec_with_taste.constraints
-
-    # Real Zone C MetronHarness enforces distilled T2 predicate via declarative spec.constraints!
-    h = MetronHarness(workspace=tmp_path / "ws_photonic", domain_pack=pack, session_id="pytest-v2")
-    try:
-        sealed_base, _ = h.spec_init(base_spec)
-        sealed_taste, _ = h.spec_init(spec_with_taste)
-        assert sealed_taste.spec_digest != sealed_base.spec_digest
-
-        # Use real winning v1 design from runs/multiband_photonic_emc_exp/report.json (>6 layers)
-        v1_report = json.loads(
-            (Path(__file__).resolve().parents[1] / "runs" / "multiband_photonic_emc_exp" / "report.json").read_text()
-        )
-        win = v1_report["winning_design"]
-        raw_cand = {
-            "family_name": win["label"],
-            "model_tier": win["model_tier"],
-            "shared_top_layers": win["shared_top_layers"],
-            "shared_base_layers": win["shared_base_layers"],
-            "color_variants": win["color_variants"],
-        }
-        canon, _ = h.candidate_canonicalize(
-            raw_candidate=raw_cand, spec_digest=sealed_taste.spec_digest
-        )
-        assert canon.descriptors["n_layers"] > 6
-        ev_dict, _ = h.oracle_evaluate(
-            candidate=canon,
-            spec_digest=sealed_taste.spec_digest,
-            assessment_role=AssessmentRole.INDEPENDENT_VALIDATION,
-            fidelity_tier="reference",
-            run_robustness=False,
-        )
-        assert ev_dict["admission_status"] == AdmissionStatus.BLOCKED.value
-        crec = candidate_record_from_oracle_result(
-            task_id="real_photonic_taste",
-            domain_id="multiband_photonic_emc",
-            candidate=canon,
-            oracle_result=ev_dict,
-        )
-        cert = HybridVerifier(v_taste).evaluate(crec)
-        assert not cert.passed
-        assert any(p["predicate_id"] == "max_layers_6" for p in cert.t2_failed_predicates)
-    finally:
-        h.close()
+    cert = hyb.evaluate(crec)
+    assert not cert.passed
+    assert cert.verdict == "REJECTED_T2_TASTE"
+    assert any(p["predicate_id"] == "max_distinct_materials_cap" for p in cert.t2_failed_predicates)
 

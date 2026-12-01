@@ -1,12 +1,12 @@
-"""Deterministic canonical JSON hashing and Zone C source-tree digesting."""
+"""Deterministic canonical JSON hashing and source-tree digesting."""
 
 from __future__ import annotations
 
+from dataclasses import asdict, is_dataclass
+from enum import Enum
 import hashlib
 import json
 import math
-from dataclasses import asdict, is_dataclass
-from enum import Enum
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -56,7 +56,7 @@ def content_digest(obj: Any, prefix: str = "") -> str:
 
 
 def files_digest(paths: Iterable[Path], prefix: str = "tree") -> str:
-    """Hash a set of source files by sorted relative/resolved basename + exact file bytes."""
+    """Hash a set of source files by sorted basename + exact file bytes."""
     entries: list[tuple[str, str]] = []
     seen: set[Path] = set()
     for p in paths:
@@ -65,27 +65,7 @@ def files_digest(paths: Iterable[Path], prefix: str = "tree") -> str:
             continue
         seen.add(rp)
         if not rp.is_file():
-            raise FileNotFoundError(f"Zone C or tool source file missing: {rp}")
+            raise FileNotFoundError(f"Source file missing: {rp}")
         entries.append((rp.name, sha256_bytes(rp.read_bytes())))
     entries.sort(key=lambda item: (item[0], item[1]))
     return content_digest(entries, prefix=prefix)
-
-
-def core_zone_c_files() -> list[Path]:
-    """Return the immutable list of core Zone C enforcement source files."""
-    core_dir = Path(__file__).resolve().parent
-    names = [
-        "digest.py",
-        "types.py",
-        "spi.py",
-        "sandbox.py",
-        "journal.py",
-        "tool_library.py",
-        "admission.py",
-        "authority.py",
-        "qualify.py",
-        "rsi.py",
-        "scientist.py",
-        "harness.py",
-    ]
-    return [core_dir / n for n in names if (core_dir / n).is_file()]

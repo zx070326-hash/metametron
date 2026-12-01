@@ -1,18 +1,27 @@
-"""White-Box Harness Diff Auditor & Aligned Regression Gate (FGT == 0 under V_t).
+"""White-Box Harness Diff Auditor, 6-Cell Component-Strip Ablation & Aligned Gate (FGT == 0).
 
 Answers the paper's Observable #1 with surgical precision:
-  - What exact structural changes happened to Actor/Harness before vs after data?
+  - What exact structural changes happened to Actor/Harness before ($H_0$) vs after ($H_T$)?
+  - What is the isolated contribution of each orthogonal substrate (`Thin-Mem`,
+    `Exec-Tools`, `Exec-Policy`, `Capital Re-Certification`) on held-out ground truth?
   - Did the proposed Actor mutation strictly improve on frontier tasks while
-    preserving zero forgetting (`FGT == 0`) on anchor tasks under the SAME V_t?
+    preserving zero forgetting (`FGT == 0`) on anchor tasks under the SAME $V_t$?
 """
 
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+import random
 from typing import Any, Mapping, Sequence
 
-from metron.actor.harness import ActorHarnessSnapshot
-from metron.verifier.schema import VerifierCertificate
+from metron.actor.harness import (
+    ActorHarnessSnapshot,
+    SubstrateKind,
+    strip_harness_substrates,
+)
+from metron.actor.protocol import DesignTask, VerifierLike
+from metron.actor.runtime import DualEvolutionActor
+from metron.verifier.schema import VerifierCertificate, VerifierDiffReport
 
 
 @dataclass(frozen=True)
@@ -72,13 +81,13 @@ def diff_actor_harnesses(
     before_preds = {
         pid
         for p in before.exec_policy.values()
-        if p.status == "ACTIVE"
+        if p.status == "ACTIVE" and p.policy_kind == "feasible_projection"
         for pid in p.compiled_predicate_ids
     }
     after_preds = {
         pid
         for p in after.exec_policy.values()
-        if p.status == "ACTIVE"
+        if p.status == "ACTIVE" and p.policy_kind == "feasible_projection"
         for pid in p.compiled_predicate_ids
     }
 
@@ -134,7 +143,6 @@ def check_aligned_regression_gate(
     """Decide Actor adoption under the SAME Verifier V_t with hard zero-forgetting gate."""
     violations: list[str] = []
 
-    # Ensure all certificates came from the exact same Verifier digest!
     digests = {
         c.verifier_digest
         for group in (base_frontier, cand_frontier, base_anchors, cand_anchors)
@@ -216,3 +224,151 @@ def check_aligned_regression_gate(
         anchor_score_forgetting=round(score_fgt, 4),
         violations=tuple(violations),
     )
+
+
+@dataclass(frozen=True)
+class ComponentStripCell:
+    label: str
+    kept_substrates: tuple[str, ...]
+    blind_true_pass_rate: float
+    blind_mean_true_score: float
+    verifier_pass_rate: float
+    mirage_rate: float
+    mean_cost_units: float
+    active_context_chars: int
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class ComponentStripAblationReport:
+    full_harness_id: str
+    verifier_version: str
+    num_tasks: int
+    cells: tuple[ComponentStripCell, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "full_harness_id": self.full_harness_id,
+            "verifier_version": self.verifier_version,
+            "num_tasks": self.num_tasks,
+            "cells": [c.to_dict() for c in self.cells],
+        }
+
+
+def run_component_strip_ablation(
+    *,
+    full_harness: ActorHarnessSnapshot,
+    tasks: Sequence[DesignTask],
+    verifier: VerifierLike,
+    no_recert_harness: ActorHarnessSnapshot | None = None,
+    eval_budget: int = 6,
+    seed: int = 42,
+) -> ComponentStripAblationReport:
+    """Run the 6-cell substrate strip ablation on held-out tasks (Contract §6.2)."""
+    configs: list[tuple[str, tuple[SubstrateKind, ...], ActorHarnessSnapshot]] = [
+        ("H0_cold_start", (), strip_harness_substrates(full_harness, keep=(), label="H0")),
+        (
+            "thin_mem_only",
+            ("thin_mem",),
+            strip_harness_substrates(full_harness, keep=("thin_mem",), label="thin_mem"),
+        ),
+        (
+            "exec_tools_only",
+            ("exec_tools",),
+            strip_harness_substrates(full_harness, keep=("exec_tools",), label="exec_tools"),
+        ),
+        (
+            "exec_policy_only",
+            ("exec_policy",),
+            strip_harness_substrates(full_harness, keep=("exec_policy",), label="exec_policy"),
+        ),
+    ]
+    if no_recert_harness is not None:
+        configs.append(
+            ("no_recertification", ("exec_tools", "exec_policy", "thin_mem"), no_recert_harness)
+        )
+    configs.append(("full_HT", ("exec_tools", "exec_policy", "thin_mem"), full_harness))
+
+    cells: list[ComponentStripCell] = []
+    for label, kept, snap in configs:
+        actor = DualEvolutionActor(snap, name=label)
+        n = max(len(tasks), 1)
+        gt_pass = 0
+        v_pass = 0
+        mirages = 0
+        gt_scores: list[float] = []
+        costs: list[float] = []
+        for idx, task in enumerate(tasks):
+            res = actor.solve_task(
+                task,
+                verifier,
+                eval_budget=eval_budget,
+                rng=random.Random(seed + idx),
+            )
+            true_ok, true_sc = task.check_ground_truth(res.selected_candidate)
+            if true_ok:
+                gt_pass += 1
+            if res.certificate.passed:
+                v_pass += 1
+                if not true_ok:
+                    mirages += 1
+            gt_scores.append(true_sc)
+            costs.append(res.cost.total_cost_units)
+        cells.append(
+            ComponentStripCell(
+                label=label,
+                kept_substrates=tuple(kept),
+                blind_true_pass_rate=round(gt_pass / float(n), 4) if tasks else 0.0,
+                blind_mean_true_score=round(sum(gt_scores) / float(n), 4) if tasks else 0.0,
+                verifier_pass_rate=round(v_pass / float(n), 4) if tasks else 0.0,
+                mirage_rate=round(mirages / float(n), 4) if tasks else 0.0,
+                mean_cost_units=round(sum(costs) / float(n), 4) if tasks else 0.0,
+                active_context_chars=snap.active_thin_mem_chars,
+            )
+        )
+
+    v_ver = full_harness.aligned_verifier_version
+    return ComponentStripAblationReport(
+        full_harness_id=full_harness.harness_id,
+        verifier_version=v_ver,
+        num_tasks=len(tasks),
+        cells=tuple(cells),
+    )
+
+
+def render_whitebox_diff_markdown(
+    harness_diff: HarnessDiffReport,
+    verifier_diff: VerifierDiffReport | None = None,
+) -> str:
+    """Render publication-ready white-box structural diffs for Actor & Verifier."""
+    lines = [
+        "### White-Box Structural Diff (Before vs After Data)",
+        "",
+        f"- **Actor Harness**: `{harness_diff.before_harness_id}` (`{harness_diff.before_digest}`) "
+        f"-> `{harness_diff.after_harness_id}` (`{harness_diff.after_digest}`)",
+        f"- **Aligned Verifier**: `{harness_diff.before_verifier_version}` -> `{harness_diff.after_verifier_version}`",
+        f"- **Exec-Tools Added / Upgraded / Stale**: "
+        f"{list(harness_diff.added_tools)} / {list(harness_diff.upgraded_tools)} / {list(harness_diff.stale_or_retired_tools)}",
+        f"- **Exec-Policy Added / Upgraded / Stale**: "
+        f"{list(harness_diff.added_policies)} / {list(harness_diff.upgraded_policies)} / {list(harness_diff.stale_or_retired_policies)}",
+        f"- **Compiled T2 Taste Predicates Bound into Actor**: {list(harness_diff.compiled_taste_predicates_added)}",
+        f"- **Thin-Mem Added / Stale / Char Delta**: "
+        f"{list(harness_diff.added_thin_mem_ids)} / {list(harness_diff.stale_thin_mem_ids)} / {harness_diff.thin_mem_char_delta:+d} chars",
+    ]
+    if verifier_diff is not None:
+        lines.extend(
+            [
+                "",
+                f"- **Verifier**: `{verifier_diff.before_version}` (`{verifier_diff.before_digest}`) "
+                f"-> `{verifier_diff.after_version}` (`{verifier_diff.after_digest}`)",
+                f"- **T1 Envelopes Added / Updated**: "
+                f"{list(verifier_diff.added_t1_rules)} / {list(verifier_diff.updated_t1_rules)}",
+                f"- **T2 Taste Predicates Added / Tightened**: "
+                f"{list(verifier_diff.added_t2_predicates)} / {list(verifier_diff.tightened_t2_predicates)}",
+                f"- **T3 Preference Weight Deltas**: `{verifier_diff.t3_weight_deltas}`",
+                f"- **Newly Absorbed Human Feedback IDs**: {list(verifier_diff.newly_absorbed_feedback_ids)}",
+            ]
+        )
+    return "\n".join(lines) + "\n"

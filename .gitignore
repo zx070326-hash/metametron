@@ -17,6 +17,9 @@ __pycache__/
 # Cloned third-party reference repositories (large external git repos)
 external_refs/
 
+# Generated experiment / benchmark run outputs
+runs/
+
 # Runtime SQLite journals, tool caches, raw process logs & archive bundles
 *.sqlite
 *.sqlite-wal

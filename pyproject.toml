@@ -4,15 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "metron"
-version = "0.1.0"
-description = "Domain-agnostic, pipeline-less thin-harness for self-tooling scientific design, metrological admission, and tool-evolution RSI."
+version = "2.0.0"
+description = "Metron v2 (3-Layer Dual-Evolution Scientific RSI) & Generator v3 (Dual-Track Harbor Metamaterial Benchmark Suite)."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
 
 [project.optional-dependencies]
+solvers = ["torch", "torcwa", "scikit-fem"]
 mcp = ["mcp>=1.0"]
-structural = ["numpy>=1.26", "scipy>=1.11"]
 dev = ["pytest>=8.0", "numpy>=1.26", "scipy>=1.11", "mcp>=1.0"]
 
 [project.scripts]
@@ -23,4 +23,4 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]

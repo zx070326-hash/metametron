@@ -2,10 +2,15 @@
 
 from metron.actor.diff_audit import (
     AlignedGateDecision,
+    ComponentStripAblationReport,
+    ComponentStripCell,
     HarnessDiffReport,
     check_aligned_regression_gate,
     diff_actor_harnesses,
+    render_whitebox_diff_markdown,
+    run_component_strip_ablation,
 )
+from metron.actor.evolver import SignalRoutedActorProposer
 from metron.actor.harness import (
     MAX_THIN_MEM_CHARS,
     MAX_THIN_MEM_ENTRIES,
@@ -18,9 +23,19 @@ from metron.actor.harness import (
     ThinMemEntry,
     apply_actor_mutation,
     compile_feasible_projection_policy,
+    compile_t1_residual_tool,
+    compile_t3_search_policy,
     create_empty_actor_harness,
+    sink_thin_mem_to_policy,
     strip_harness_substrates,
     validate_python_source,
+)
+from metron.actor.protocol import (
+    AgentSolveResult,
+    DesignTask,
+    EvolutionCost,
+    SelfEvolvingAgent,
+    VerifierLike,
 )
 from metron.actor.recertify import (
     RecertificationEvent,
@@ -28,29 +43,52 @@ from metron.actor.recertify import (
     recertify_harness_on_verifier_shift,
 )
 from metron.actor.router import SignalRouteDecision, route_from_certificates
+from metron.actor.runtime import (
+    ActorRuntime,
+    DualEvolutionActor,
+    SandboxedAssetExecutor,
+    pre_gate_verify_asset,
+)
 
 __all__ = [
     "MAX_THIN_MEM_CHARS",
     "MAX_THIN_MEM_ENTRIES",
     "ActorHarnessSnapshot",
     "ActorMutation",
+    "ActorRuntime",
+    "AgentSolveResult",
     "AlignedGateDecision",
     "AssetStatus",
+    "ComponentStripAblationReport",
+    "ComponentStripCell",
+    "DesignTask",
+    "DualEvolutionActor",
+    "EvolutionCost",
     "ExecPolicyAsset",
     "ExecToolAsset",
     "HarnessDiffReport",
     "RecertificationEvent",
     "RecertificationReport",
+    "SandboxedAssetExecutor",
+    "SelfEvolvingAgent",
     "SignalRouteDecision",
+    "SignalRoutedActorProposer",
     "SubstrateKind",
     "ThinMemEntry",
+    "VerifierLike",
     "apply_actor_mutation",
     "check_aligned_regression_gate",
     "compile_feasible_projection_policy",
+    "compile_t1_residual_tool",
+    "compile_t3_search_policy",
     "create_empty_actor_harness",
     "diff_actor_harnesses",
+    "pre_gate_verify_asset",
     "recertify_harness_on_verifier_shift",
+    "render_whitebox_diff_markdown",
     "route_from_certificates",
+    "run_component_strip_ablation",
+    "sink_thin_mem_to_policy",
     "strip_harness_substrates",
     "validate_python_source",
 ]
