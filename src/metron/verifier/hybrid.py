@@ -24,6 +24,7 @@ from metron.core.types import (
     CORE_F06_UNEXPLAINED_ORACLE_DISAGREEMENT,
     fidelity_tier_rank,
 )
+from metron.verifier.executable_taste import evaluate_executable_taste_checker
 from metron.verifier.safe_expr import (
     eval_safe_expression,
     extract_expression_variables,
@@ -457,6 +458,15 @@ class HybridVerifier:
                     hard_taste_failed = True
                 else:
                     soft_penalty_total += float(pred.penalty_weight)
+
+        for checker in self.snapshot.t2_executable_checkers:
+            ok, failure = evaluate_executable_taste_checker(checker, candidate)
+            if not ok and failure is not None:
+                failed_predicates.append(failure)
+                if checker.severity == "hard_reject":
+                    hard_taste_failed = True
+                else:
+                    soft_penalty_total += float(checker.penalty_weight)
 
         t3_score, t3_summary, t3_unc = _score_t3_preference(
             candidate, self.snapshot.t3_preference, soft_penalty_total

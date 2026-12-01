@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import inspect
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from metron.generator.bare_llm_probe import (
     BareLLMProbe,
@@ -31,14 +31,19 @@ from metron.generator.coding_agent_probe import (
 from metron.generator.engines import (
     ALL_BUILTIN_FAMILIES,
     FRONTIER_FAMILY_SYNTHESIZERS,
+    PDE_SKFEM_FAMILY_SYNTHESIZERS,
     WHITEBOX_2D_FAMILY_SYNTHESIZERS,
     ExternalTaskSynthesizer,
     HardnessConfig,
     SynthesizedDraft,
     synthesize_frontier_family,
+    synthesize_pde_skfem_family,
     synthesize_whitebox_2d_family,
     upgrade_multiband_emc_to_track_a,
 )
+
+if TYPE_CHECKING:
+    from metron.packs.base import DomainContext
 from metron.generator.external_solvers import cross_validate_task_physics
 from metron.generator.public_materials import export_public_materials_json
 from metron.generator.schema import (
@@ -250,9 +255,11 @@ class BackwardHardnessSynthesizer:
         blackbox_budget_full: int = 40,
         audit_max_random_pass_rate: float = 0.10,
         timeout_sec: float = 20.0,
+        domain_context: DomainContext | None = None,
     ) -> None:
         if track is not None and track not in VALID_TRACKS:
             raise ValueError(f"Unsupported track {track!r}; expected one of {VALID_TRACKS}")
+        self.domain_context = domain_context
         self.bare_probe: BareLLMProbe = bare_probe if bare_probe is not None else HeuristicBareProber()
         self.coding_agent_probe: CodingAgentProbe | None = coding_agent_probe
         self.run_bare_10call = bool(run_bare_10call)
@@ -312,6 +319,14 @@ class BackwardHardnessSynthesizer:
                 return draft
             if source in WHITEBOX_2D_FAMILY_SYNTHESIZERS:
                 return synthesize_whitebox_2d_family(
+                    source,
+                    concepts=concepts,
+                    hardness=hardness,
+                    seed=seed,
+                    incumbent_witness=incumbent_witness,
+                )
+            if source in PDE_SKFEM_FAMILY_SYNTHESIZERS:
+                return synthesize_pde_skfem_family(
                     source,
                     concepts=concepts,
                     hardness=hardness,
@@ -525,7 +540,10 @@ class BackwardHardnessSynthesizer:
                 else draft.problem_statement
             )
             eff_pub_mats = draft.public_materials
-            if eff_pub_mats is None and draft.public_material_ids:
+            draft_domain_id = (draft.metadata or {}).get("domain_id") or (
+                self.domain_context.domain_id if self.domain_context is not None else None
+            )
+            if eff_pub_mats is None and draft.public_material_ids and draft_domain_id in (None, "", "metamaterials"):
                 eff_pub_mats = export_public_materials_json(draft.public_material_ids)
             eff_low_fid = (
                 draft.low_fidelity_baseline_source
@@ -608,6 +626,8 @@ class BackwardHardnessSynthesizer:
                         )
                     if a_var_kw or "low_fidelity_baseline_source" in asig.parameters:
                         extra_audit_kwargs["low_fidelity_baseline_source"] = eff_low_fid
+                    if (a_var_kw or "domain_context" in asig.parameters) and self.domain_context is not None:
+                        extra_audit_kwargs["domain_context"] = self.domain_context
                 except Exception:
                     pass
                 codex_audit_rep = audit_fn(
@@ -774,6 +794,8 @@ class BackwardHardnessSynthesizer:
             )
             if draft.public_material_ids:
                 task_meta["public_material_ids"] = list(draft.public_material_ids)
+            if self.domain_context is not None and "domain_id" not in task_meta:
+                task_meta["domain_id"] = self.domain_context.domain_id
             if self.run_external_solver_validation:
                 task_meta["external_solver_validation"] = cross_validate_task_physics(
                     draft, draft.witness_solution, timeout_sec=self.timeout_sec

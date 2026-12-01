@@ -627,7 +627,7 @@ def verify(candidate):
     assert compute_concept_overlap(("vo2_smart_window",), ("acoustic_helmholtz",)) == 0.0
 
     gate = ASTDeduplicationGate(ast_threshold=0.82, include_builtin_engines=True)
-    assert gate.registry_size == 8
+    assert gate.registry_size == 9
     r1 = gate.check_and_register("novel_wave_01", src_a, ("elastic_wave",))
     assert r1.passed is True
     r_dup = gate.check_and_register("novel_wave_02_clone", src_clone, ("elastic_wave",))
@@ -820,12 +820,12 @@ def test_public_materials_pani_3color_and_dispersion_conventions_parity(
     assert "1.239841984" in draft_a.problem_statement
 
 
-def test_dedup_registers_all_8_retained_builtin_engines(
+def test_dedup_registers_all_9_retained_builtin_engines(
     multiband_draft_fixture: SynthesizedDraft,
 ) -> None:
     gate = ASTDeduplicationGate(ast_threshold=0.82, include_builtin_engines=True)
-    # 6 Frontier v2 engines + 2 Track A White-Box 2D RCWA engines = 8 built-in templates
-    assert gate.registry_size == 8
+    # 6 Frontier v2 engines + 2 Track A White-Box 2D RCWA engines + 1 Track A PDE skfem engine = 9 built-in templates
+    assert gate.registry_size == 9
     rep = gate.check(
         multiband_draft_fixture.verifier_source,
         multiband_draft_fixture.concept_tags,
@@ -835,6 +835,7 @@ def test_dedup_registers_all_8_retained_builtin_engines(
     assert rep.closest_ast_match_id == "builtin:multiband_photonic_thermal_rf_metasurface"
     assert "builtin:wb2d_01_human_mil_03_angular_thermal" in gate._entries
     assert "builtin:wb2d_02_human_rad_01_adaptive_cooler" in gate._entries
+    assert "builtin:pde_01_thermal_fluid_heatsink" in gate._entries
 
 
 def test_external_solvers_rejects_discontinuous_and_crosschecks_abeles_vs_redheffer(

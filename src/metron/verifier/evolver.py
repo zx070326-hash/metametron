@@ -23,6 +23,11 @@ import math
 import re
 from typing import Any, Callable, Mapping, Sequence
 
+from metron.verifier.executable_taste import (
+    ExecutableTasteChecker,
+    checker_from_rule_dict,
+    verify_executable_taste_checker,
+)
 from metron.verifier.hybrid import HybridVerifier, verify_predicate_sandbox
 from metron.verifier.schema import (
     ALLOWED_PREDICATE_OPS,
@@ -282,8 +287,12 @@ class LLMDistillRuleCompiler:
             f"FEEDBACK: {json.dumps(fb.to_dict(), ensure_ascii=False)}\n"
             f"CANDIDATES: {json.dumps(cand_summaries, ensure_ascii=False)}\n"
             "Return ONLY a JSON object with key 'rules': a list of dicts with "
-            "tier in {'t1','t2'}, and for t2: predicate_id, field, op in "
-            f"{sorted(ALLOWED_PREDICATE_OPS)}, value (and expression if op=='expr'), description.\n"
+            "tier in {'t1','t2','t2_python'}. "
+            "For t2: predicate_id, field, op in "
+            f"{sorted(ALLOWED_PREDICATE_OPS)}, value (and expression if op=='expr'), description. "
+            "For t2_python (complex arrays/2D-geometry/spectra/PDE checks): "
+            "checker_id, source_code (standalone Python defining `def check_taste(candidate: dict, report: dict) -> dict` "
+            "returning {'passed': bool, 'margin': float|None, 'reason': str}), description.\n"
         )
         self.calls_made += 1
         try:
@@ -776,6 +785,11 @@ def diff_verifiers(before: VerifierSnapshot, after: VerifierSnapshot) -> Verifie
     added_t2 = tuple(sorted(k for k in a_t2 if k not in b_t2))
     tightened_t2 = tuple(sorted(k for k in a_t2 if k in b_t2 and a_t2[k] != b_t2[k]))
 
+    b_chk = {c.checker_id: c for c in before.t2_executable_checkers}
+    a_chk = {c.checker_id: c for c in after.t2_executable_checkers}
+    added_chk = tuple(sorted(k for k in a_chk if k not in b_chk))
+    updated_chk = tuple(sorted(k for k in a_chk if k in b_chk and a_chk[k].code_digest != b_chk[k].code_digest))
+
     all_w_keys = sorted(
         set(before.t3_preference.feature_weights.keys())
         | set(after.t3_preference.feature_weights.keys())
@@ -804,6 +818,8 @@ def diff_verifiers(before: VerifierSnapshot, after: VerifierSnapshot) -> Verifie
         tightened_t2_predicates=tightened_t2,
         t3_weight_deltas=w_deltas,
         newly_absorbed_feedback_ids=new_fb,
+        added_t2_checkers=added_chk,
+        updated_t2_checkers=updated_chk,
     )
 
 
@@ -921,6 +937,9 @@ class VerifierEvolver:
 
         t1_map: dict[str, PhysicsEnvelopeRule] = {r.rule_id: r for r in current.t1_envelopes}
         t2_map: dict[str, TastePredicate] = {p.predicate_id: p for p in current.t2_predicates}
+        t2_checkers_map: dict[str, ExecutableTasteChecker] = {
+            c.checker_id: c for c in current.t2_executable_checkers
+        }
         distilled_ids: list[str] = list(current.distilled_feedback_ids)
         sandbox_rejected: list[str] = []
         probe_cands = list(candidates.values())[:12]
@@ -936,7 +955,38 @@ class VerifierEvolver:
             )
             for rule in compiled_rules:
                 tier = str(rule.get("tier", "t2")).strip().lower()
-                if tier == "t2":
+                is_py_checker = tier in ("t2_python", "t2_exec") or (
+                    tier == "t2"
+                    and (
+                        str(rule.get("op", "")).strip() == "python_checker"
+                        or bool(str(rule.get("source_code", "")).strip())
+                    )
+                )
+                if is_py_checker:
+                    cid_chk = str(
+                        rule.get("checker_id") or rule.get("predicate_id") or f"taste_py_{fb.feedback_id}"
+                    ).strip()
+                    prev_chk = t2_checkers_map.get(cid_chk)
+                    src_ids = tuple(
+                        dict.fromkeys(
+                            (*(prev_chk.source_feedback_ids if prev_chk else ()), fb.feedback_id)
+                        )
+                    )
+                    try:
+                        checker = checker_from_rule_dict(
+                            {**rule, "checker_id": cid_chk, "description": str(rule.get("description") or fb.rationale)},
+                            default_domain=fb.domain_id or "*",
+                            source_feedback_ids=src_ids,
+                        )
+                    except ValueError as exc:
+                        sandbox_rejected.append(f"{cid_chk}: {exc}")
+                        continue
+                    ok_chk, chk_errs = verify_executable_taste_checker(checker, probe_cands)
+                    if not ok_chk:
+                        sandbox_rejected.append(f"{cid_chk}: {'; '.join(chk_errs)}")
+                        continue
+                    t2_checkers_map[cid_chk] = checker
+                elif tier == "t2":
                     op = str(rule.get("op", "")).strip()
                     field_name = str(rule.get("field", "__expr__" if op == "expr" else "")).strip()
                     if op not in ALLOWED_PREDICATE_OPS or (op != "expr" and not field_name):
@@ -1032,6 +1082,7 @@ class VerifierEvolver:
                     )
 
         # Build interim T1+T2 verifier so T3 Bradley-Terry prioritizes clean post-hard-gate pairs
+        sorted_checkers = tuple(t2_checkers_map[k] for k in sorted(t2_checkers_map))
         interim_t12 = VerifierSnapshot(
             version_id=f"V{current.generation + 1}_t12",
             generation=current.generation + 1,
@@ -1040,6 +1091,7 @@ class VerifierEvolver:
             t2_predicates=tuple(t2_map[k] for k in sorted(t2_map)),
             t3_preference=current.t3_preference,
             distilled_feedback_ids=tuple(distilled_ids),
+            t2_executable_checkers=sorted_checkers,
         )
         all_pairs = [fb for fb in (*train_prior, *train_new) if fb.kind == "pairwise"]
         new_t3 = _fit_bradley_terry_weights(
@@ -1058,6 +1110,7 @@ class VerifierEvolver:
             t2_predicates=tuple(t2_map[k] for k in sorted(t2_map)),
             t3_preference=new_t3,
             distilled_feedback_ids=tuple(distilled_ids),
+            t2_executable_checkers=sorted_checkers,
         )
 
         prior_before, prior_n, prior_mis_before = _score_feedback_consistency(

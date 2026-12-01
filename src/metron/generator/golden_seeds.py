@@ -39,6 +39,32 @@ class GoldenSeed:
     default_perturbation: float = 0.05
     human_ideal_spec: dict[str, Any] = field(default_factory=dict)
     recommended_public_materials: tuple[str, ...] = ()
+    civilian_framing: dict[str, Any] = field(default_factory=dict)
+
+    def with_civilian_framing(self) -> GoldenSeed:
+        """Return a civilian-scientific framed copy preserving all exact physical specs."""
+        if not self.civilian_framing:
+            return self
+        cf = self.civilian_framing
+        return GoldenSeed(
+            seed_id=self.seed_id,
+            origin=self.origin,
+            title=str(cf.get("title", self.title)),
+            subdomain=str(cf.get("subdomain", self.subdomain)),
+            target_engine=self.target_engine,
+            literature_refs=tuple(str(x) for x in cf.get("literature_refs", self.literature_refs)),
+            raw_paper_problem=str(cf.get("raw_paper_problem", self.raw_paper_problem)),
+            elevation_operators=tuple(str(x) for x in cf.get("elevation_operators", self.elevation_operators)),
+            t1_fidelity_gap=str(cf.get("t1_fidelity_gap", self.t1_fidelity_gap)),
+            t2_taste_axes=tuple(str(x) for x in cf.get("t2_taste_axes", self.t2_taste_axes)),
+            t3_tradeoff_axes=tuple(str(x) for x in cf.get("t3_tradeoff_axes", self.t3_tradeoff_axes)),
+            concept_tags=tuple(str(x) for x in cf.get("concept_tags", self.concept_tags)),
+            default_tightness=self.default_tightness,
+            default_perturbation=self.default_perturbation,
+            human_ideal_spec=dict(cf.get("human_ideal_spec", self.human_ideal_spec)),
+            recommended_public_materials=self.recommended_public_materials,
+            civilian_framing={},
+        )
 
     def to_concept_primitive(self) -> ConceptPrimitive:
         return ConceptPrimitive(
@@ -74,6 +100,8 @@ class GoldenSeed:
             payload["human_ideal_spec"] = self.human_ideal_spec
         if self.recommended_public_materials:
             payload["recommended_public_materials"] = list(self.recommended_public_materials)
+        if self.civilian_framing:
+            payload["civilian_framing"] = self.civilian_framing
         return payload
 
     @classmethod
@@ -97,6 +125,7 @@ class GoldenSeed:
             recommended_public_materials=tuple(
                 str(x) for x in data.get("recommended_public_materials", ())
             ),
+            civilian_framing=dict(data.get("civilian_framing", {})),
         )
 
 
@@ -463,6 +492,66 @@ HUMAN_SCIENTIST_GOLDEN_SEEDS: tuple[GoldenSeed, ...] = (
             "Rohacell_foam",
             "FR4_epoxy",
         ),
+        civilian_framing={
+            "title": (
+                "Multispectral Adaptive Chromatic, Thermal-IR & 2-18 GHz Microwave EMI Metasurface: "
+                "3-State Electrochromic Visible + 1.06/10.6 um Laser Safety + Thermochromic IR + Microwave Absorber"
+            ),
+            "subdomain": "multispectral_photonic_thermal_emc",
+            "literature_refs": [
+                "Human Scientist Grand Challenge #1 (Multispectral Electrochromic + Laser-Safety + Thermochromic IR + 2-18 GHz EMI Absorber)",
+                "Xu et al., Adv. Mater. 32, 1906745 (2020) (Electrochromic Adaptive Optical Surfaces)",
+                "Tang et al., Science 374, 1504 (2021) (W-doped VO2 Thermochromic Emissivity)",
+                "Rozanov, IEEE Trans. Antennas Propag. 48, 1230 (2000) (Ultimate Thickness-Bandwidth Microwave Absorber Bound)",
+            ],
+            "raw_paper_problem": (
+                "Visible (0.38-0.76 um) electrochromic 3-color chromatic switching (forest-green / bright-white / warm-ochre) + "
+                "1.06 um (Nd:YAG) and 10.6 um (CO2) industrial laser-safety absorption > 0.9 + "
+                "3-5 um and 8-14 um thermochromic emissivity (RT > 0.8, HT < 0.4) for thermal management + "
+                "5-8 um non-atmospheric dissipation emissivity always > 0.8 (RT and HT) + "
+                "2-18 GHz microwave EMI/EMC broadband absorption + structural parsimony."
+            ),
+            "elevation_operators": [
+                "public_materials_grounding:PANI_WO3_electrochromic_plus_VO2_WVO2_thermochromic_plus_Jaumann_FSS_microwave_emc",
+                "fidelity_elevation:coupled_optical_TMM_Fuchs_Sondheimer_Bruggeman_Mott_and_microwave_transmission_line",
+                "witness_first_calibration:record_explicit_human_ideal_target_gap_where_physical_bounds_bind",
+            ],
+            "t1_fidelity_gap": (
+                "Uncoupled single-band bulk optical and ideal Salisbury microwave proxies miss Fuchs-Sondheimer "
+                "ultrathin metal sheet-resistance coupling, electrochromic polaron NIR/IR crosstalk, "
+                "VO2 Bruggeman Mott transition dispersion, and Rozanov 2-18 GHz microwave absorber thickness-bandwidth limits."
+            ),
+            "t3_tradeoff_axes": [
+                "visible_3color_electrochromic_gamut_vs_1.06um_and_10.6um_laser_safety_absorption",
+                "rt_vs_ht_thermochromic_ir_contrast_3_5um_8_14um_vs_5_8um_heat_dissipation",
+                "2_18GHz_microwave_emc_absorption_bandwidth_vs_parsimonious_total_thickness",
+            ],
+            "concept_tags": [
+                "human_scientist_direct",
+                "multispectral_adaptive_surface_1",
+                "electrochromic_3color_chromatic_switching",
+                "laser_1.06um_10.6um_safety_absorption",
+                "thermochromic_ir_thermal_regulation",
+                "non_atmospheric_5_8um_cooling",
+                "microwave_2_18ghz_emi_absorption",
+                "structural_parsimony",
+            ],
+            "human_ideal_spec": {
+                "visible_band_um": [0.38, 0.76],
+                "visible_mode": "electrochromic_3color_switching",
+                "visible_colors": ["woodland", "snow", "desert"],
+                "laser_wavelengths_um": [1.06, 10.6],
+                "laser_absorption_min": 0.90,
+                "ir_atmospheric_bands_um": [[3.0, 5.0], [8.0, 14.0]],
+                "ir_rt_emissivity_min": 0.80,
+                "ir_ht_emissivity_max": 0.40,
+                "ir_non_atmospheric_band_um": [5.0, 8.0],
+                "ir_5_8um_always_emissivity_min": 0.80,
+                "microwave_emc_band_ghz": [2.0, 18.0],
+                "microwave_emc_target": "high_broadband_absorption",
+                "parsimony": "minimal_layers_and_thickness",
+            },
+        },
     ),
     GoldenSeed(
         seed_id="human_mil_02",
@@ -546,6 +635,64 @@ HUMAN_SCIENTIST_GOLDEN_SEEDS: tuple[GoldenSeed, ...] = (
             "ITO_sheet",
             "Rohacell_foam",
         ),
+        civilian_framing={
+            "title": (
+                "Optically Transparent Multispectral Thermal-Photonic & Microwave EMI Shield Window: "
+                "Visible T>0.7 + 1.06/10.6 um Laser Safety + Thermochromic IR + 5-8 um Cooling + 2-18 GHz EMI"
+            ),
+            "subdomain": "transparent_multispectral_emc",
+            "literature_refs": [
+                "Human Scientist Grand Challenge #2 (Transparent Multispectral Optical-IR-Microwave EMI Window)",
+                "Kim et al., Adv. Mater. 33, 2007314 (2021) (Optically Transparent Multispectral IR-Microwave Metasurfaces)",
+                "Wang et al., Science 374, 1501 (2021) (Thermochromic Smart Window Coatings)",
+            ],
+            "raw_paper_problem": (
+                "Visible (0.38-0.76 um) high optical transparency T > 0.7 for cleanroom/aerospace/telecom viewports + "
+                "1.06 um (Nd:YAG) and 10.6 um (CO2) industrial laser-safety absorption > 0.9 + "
+                "3-5 um and 8-14 um thermochromic emissivity (RT > 0.8, HT < 0.4) + "
+                "5-8 um non-atmospheric heat-dissipation emissivity always > 0.8 + "
+                "2-18 GHz broadband microwave EMI/EMC absorption + structural parsimony."
+            ),
+            "elevation_operators": [
+                "public_materials_grounding:transparent_oxide_ITO_ZnS_MgF2_TiO2_plus_VO2_WVO2_plus_ITO_sheet_microwave_emc",
+                "fidelity_elevation:exact_dispersive_TMM_Fuchs_Sondheimer_TCO_plus_2_18GHz_transmission_line_absorber",
+                "witness_first_calibration:record_explicit_human_ideal_target_gap_where_physical_bounds_bind",
+            ],
+            "t1_fidelity_gap": (
+                "Constant-index transparent-window approximations ignore ITO Drude-Lorentz NIR/MIR reflection "
+                "edge, ultrathin TCO Fuchs-Sondheimer sheet resistance, VO2 visible extinction vs IR switching "
+                "trade-off, and multi-layer transparent microwave spacer dispersion across 2-18 GHz."
+            ),
+            "t3_tradeoff_axes": [
+                "visible_transmittance_gt_0.7_vs_1.06um_and_10.6um_laser_safety_absorption_gt_0.9",
+                "thermochromic_3_5um_8_14um_rt_ht_contrast_vs_5_8um_always_high_emissivity",
+                "2_18GHz_microwave_emc_absorption_vs_optical_transmittance_and_parsimony",
+            ],
+            "concept_tags": [
+                "human_scientist_direct",
+                "transparent_multispectral_window_2",
+                "visible_transparent_gt_0.7",
+                "laser_1.06um_10.6um_safety_absorption",
+                "thermochromic_ir_thermal_regulation",
+                "non_atmospheric_5_8um_cooling",
+                "microwave_2_18ghz_emi_absorption",
+                "structural_parsimony",
+            ],
+            "human_ideal_spec": {
+                "visible_band_um": [0.38, 0.76],
+                "visible_transmittance_min": 0.70,
+                "laser_wavelengths_um": [1.06, 10.6],
+                "laser_absorption_min": 0.90,
+                "ir_atmospheric_bands_um": [[3.0, 5.0], [8.0, 14.0]],
+                "ir_rt_emissivity_min": 0.80,
+                "ir_ht_emissivity_max": 0.40,
+                "ir_non_atmospheric_band_um": [5.0, 8.0],
+                "ir_5_8um_always_emissivity_min": 0.80,
+                "microwave_emc_band_ghz": [2.0, 18.0],
+                "microwave_emc_target": "high_broadband_absorption",
+                "parsimony": "minimal_layers_and_thickness",
+            },
+        },
     ),
     GoldenSeed(
         seed_id="human_mil_03",
@@ -623,6 +770,37 @@ HUMAN_SCIENTIST_GOLDEN_SEEDS: tuple[GoldenSeed, ...] = (
             "Au",
             "Cr",
         ),
+        civilian_framing={
+            "title": (
+                "Angular-Selective Thermochromic Directional Thermal Management Metasurface: "
+                "RT Broadband >0.8; HT Zenith [-20, +20 deg] >0.8 & Oblique [20, 90 deg] 3-5/8-14 um <0.5"
+            ),
+            "subdomain": "angular_thermal_management",
+            "literature_refs": [
+                "Human Scientist Grand Challenge #3 (Angular-Selective Thermochromic Directional Thermal Radiative Management)",
+                "Xu et al., Nat. Commun. 11, 2020 / Liu et al., Light Sci. Appl. 2023 (Directional Thermal Emission Control)",
+                "Verleur et al., Phys. Rev. 172, 788 (1968); Kischkat et al., Appl. Opt. 51, 6789 (2012)",
+            ],
+            "raw_paper_problem": (
+                "Angular-selective directional thermal management across 2.5-20 um for aerospace/industrial enclosures: "
+                "At room temperature (RT), 2.5-20 um emissivity > 0.8 across zenith and oblique angles; "
+                "At high temperature (HT), zenith [-20 deg, +20 deg] 2.5-20 um emissivity > 0.8 (upward sky radiative cooling), "
+                "while oblique [-90 deg, -20 deg] U [20 deg, 90 deg] 3-5 um and 8-14 um emissivity < 0.5 (lateral radiative heat-load isolation)."
+            ),
+            "t3_tradeoff_axes": [
+                "rt_all_angle_2.5_20um_emissivity_vs_ht_oblique_3_5um_8_14um_suppression",
+                "ht_zenith_20deg_broadband_emission_vs_ht_oblique_20_90deg_lateral_isolation",
+                "te_tm_oblique_suppression_balance_vs_stack_parsimony",
+            ],
+            "concept_tags": [
+                "human_scientist_direct",
+                "angular_thermal_management_3",
+                "angular_selective_thermal_emission",
+                "thermochromic_vo2",
+                "zenith_cooling_oblique_isolation",
+                "te_tm_oblique_tmm",
+            ],
+        },
     ),
     GoldenSeed(
         seed_id="human_win_01",
@@ -890,3 +1068,8 @@ def get_golden_seed_by_id(
         if gs.seed_id == seed_id:
             return gs
     return None
+
+
+def apply_civilian_framing(seed: GoldenSeed) -> GoldenSeed:
+    """Return a neutral civilian-scientific copy of `seed` (no-op if none configured)."""
+    return seed.with_civilian_framing()

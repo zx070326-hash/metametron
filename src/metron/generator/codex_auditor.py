@@ -32,10 +32,13 @@ import sys
 import tempfile
 import threading
 import time
-from typing import Any, Protocol, Sequence
+from typing import TYPE_CHECKING, Any, Protocol, Sequence
 
 from metron.generator.bare_llm_probe import extract_json_object
-from metron.generator.coding_agent_probe import _resolve_codex_bin
+
+if TYPE_CHECKING:
+    from metron.packs.base import DomainContext
+from metron.generator.coding_agent_probe import _default_codex_env, _resolve_codex_bin
 from metron.generator.dedup import ASTDeduplicationGate, DedupReport
 from metron.generator.golden_seeds import GoldenSeed
 from metron.generator.engines.base import (
@@ -91,10 +94,43 @@ def build_codex_audit_prompt(
     track: str = TRACK_BLACKBOX_DISCOVERY,
     public_materials: dict[str, Any] | None = None,
     low_fidelity_baseline_source: str | None = None,
+    domain_context: DomainContext | None = None,
 ) -> str:
-    """Build a crisp, track-aware scientific self-audit prompt for Codex (`gpt-6.2-sol`)."""
+    """Build a crisp, track- and domain-aware scientific self-audit prompt for Codex (`gpt-6.2-sol`)."""
     if track not in VALID_TRACKS:
         raise ValueError(f"Unsupported track {track!r}; expected one of {VALID_TRACKS}")
+
+    auditor_role = (
+        domain_context.auditor_role
+        if domain_context is not None
+        else "senior computational metamaterials physicist"
+    )
+    domain_physics_label = (
+        domain_context.display_name
+        if domain_context is not None
+        else "metamaterial"
+    )
+    physics_hint_line = (
+        f"DOMAIN GOVERNING PHYSICS ({domain_context.display_name}): {domain_context.governing_physics_hint}\n"
+        if domain_context is not None and domain_context.governing_physics_hint
+        else ""
+    )
+    is_meta = domain_context is None or domain_context.domain_id == "metamaterials"
+    const_examples = (
+        "refractive-index, Drude-Lorentz, Sellmeier, phonon, Mott-transition, electrochromic, RF, or elastic"
+        if is_meta
+        else "constitutive, material, fluid, transport, mechanical, thermal, acoustic, or physical"
+    )
+    submodel_examples = (
+        "Fuchs-Sondheimer scattering, Bruggeman mixing, oblique TE/TM TMM, tolerance corners"
+        if is_meta
+        else "coupled PDEs, nonlinear constitutive laws, boundary conditions, manufacturing/operating tolerance corners"
+    )
+    lowfid_examples = (
+        "bulk Drude, lossless dielectric, normal incidence, or uncoupled slab"
+        if is_meta
+        else "1D analytical/lumped approximation, linearized isothermal model, or uncoupled reduced-order model"
+    )
 
     schema_s = json.dumps(candidate_schema, indent=2, sort_keys=True)
     witness_s = json.dumps(
@@ -115,7 +151,7 @@ def build_codex_audit_prompt(
         pub_mats_s = (
             json.dumps(public_materials, indent=2, sort_keys=True)[:30000]
             if public_materials is not None
-            else "(NONE PROVIDED — flag if verify.py uses undocumented private material constants!)"
+            else "(NONE PROVIDED — verify every physical constant is transparently documented in `problem_statement`!)"
         )
         low_fid_s = (
             low_fidelity_baseline_source[:60000]
@@ -123,31 +159,29 @@ def build_codex_audit_prompt(
             else "(NONE PROVIDED)"
         )
         return (
-            "You are a senior computational metamaterials physicist auditing a newly generated "
+            f"You are a {auditor_role} auditing a newly generated "
             "Track A (`whitebox_multifidelity`) scientific inverse-design benchmark problem.\n"
+            f"{physics_hint_line}"
             "IMPORTANT CONTEXT: Solvers in Track A receive the `Problem Statement`, `Candidate Schema`, "
-            "`public_materials.json`, and `low_fidelity_baseline.py` inside their `/app` workspace, "
-            "plus a strict 10-call high-fidelity reference oracle (`verify.py` and `witness_solution` "
-            "are NEVER shown to solvers, and organizer-only witness summaries / `fidelity_diagnostics` "
-            "are NOT solver leakage).\n"
+            "`public_materials.json` (and `public_constants.json` when applicable), and `low_fidelity_baseline.py` "
+            "inside their `/app` workspace, plus a strict 10-call high-fidelity reference oracle (`verify.py` and "
+            "`witness_solution` are NEVER shown to solvers, and organizer-only witness summaries / "
+            "`fidelity_diagnostics` are NOT solver leakage).\n"
             "STRICT TRACK A WHITE-BOX MULTI-FIDELITY CONTRACT:\n"
-            "  - ZERO hidden undocumented material constants: EVERY material refractive-index, Drude-Lorentz, "
-            "Sellmeier, phonon, Mott-transition, electrochromic, RF, or elastic constant used in `verify.py` "
+            f"  - ZERO hidden undocumented material constants: EVERY {const_examples} constant used in `verify.py` "
             "MUST be transparently documented in `public_materials.json` or `problem_statement`! FAIL "
-            "`fair_specification` if `verify.py` relies on secret/undocumented material coefficients.\n"
+            "`fair_specification` if `verify.py` relies on secret/undocumented constants.\n"
             "  - ZERO undocumented sub-model formulas: EVERY active governing physical model, coupling law "
-            "(e.g., Fuchs-Sondheimer scattering, Bruggeman mixing, oblique TE/TM TMM, tolerance corners, "
-            "and exact scored metric definitions & thresholds) MUST be honestly and accurately documented "
-            "in `problem_statement` with ZERO factual contradictions against `verify.py`.\n"
+            f"(e.g., {submodel_examples}, and exact scored metric definitions & thresholds) MUST be honestly and "
+            "accurately documented in `problem_statement` with ZERO factual contradictions against `verify.py`.\n"
             "  - HONEST LOW-FIDELITY BASELINE: `low_fidelity_baseline.py` must implement a genuine simplified "
-            "physical model (e.g., bulk Drude, lossless dielectric, normal incidence, or uncoupled slab) "
-            "sharing the exact same `public_materials.json` constants — NEVER artificial random noise, "
-            "NEVER leaking `witness_solution`, and exhibiting real physical discrepancy against `verify.py`.\n"
+            f"physical model (e.g., {lowfid_examples}) sharing the exact same public constants — NEVER artificial "
+            "random noise, NEVER leaking `witness_solution`, and exhibiting real physical discrepancy against `verify.py`.\n"
             "  - Do NOT fail `fair_specification` or `approved` for standard IEEE-754 float64 roundoff (~1e-15 ulp) "
             "or minor quadrature-grid spacing choices unless they contradict the problem statement; report "
             "minor refinements in `suggestions`.\n"
             "Do NOT run shell commands or access files. Audit across:\n"
-            "1. `physics_valid`: Sound causal metamaterial physics (passive/conserving signs, valid units, "
+            f"1. `physics_valid`: Sound {domain_physics_label} physics (conservation/passivity signs, valid units, "
             "working `self_test()`, physically honest reduced-order models if any, realistic target gap notes).\n"
             "2. `fair_specification`: ZERO hidden material constants, ZERO undocumented sub-model formulas, "
             "and ZERO factual contradictions between `problem_statement`, `public_materials.json`, "
@@ -159,7 +193,7 @@ def build_codex_audit_prompt(
             f"### Task Title, Subdomain & Track\n- Title: {title}\n- Subdomain: {subdomain}\n- Track: {track}\n\n"
             f"### Solver-Facing Problem Statement\n{problem_statement}\n\n"
             f"### Solver-Facing Candidate Schema\n```json\n{schema_s}\n```\n\n"
-            f"### Solver-Facing Public Materials (`public_materials.json`)\n```json\n{pub_mats_s}\n```\n\n"
+            f"### Solver-Facing Public Constants / Materials (`public_materials.json`)\n```json\n{pub_mats_s}\n```\n\n"
             f"### Solver-Facing Low-Fidelity Baseline (`low_fidelity_baseline.py`)\n```python\n{low_fid_s}\n```\n\n"
             f"### Organizer-Only Witness Evaluation Summary (NOT shown to solvers)\n```json\n{witness_s}\n```\n\n"
             f"### Complete Standalone Verifier (`verify.py`, NOT shown to solvers)\n```python\n{verifier_full}\n```\n\n"
@@ -179,8 +213,9 @@ def build_codex_audit_prompt(
 
     # Track B (`blackbox_discovery`): Black-Box Scientific Discovery Contract
     return (
-        "You are a senior computational metamaterials physicist auditing a newly generated "
+        f"You are a {auditor_role} auditing a newly generated "
         "Track B (`blackbox_discovery`) scientific inverse-design benchmark problem.\n"
+        f"{physics_hint_line}"
         "IMPORTANT CONTEXT: Solvers ONLY see the `Problem Statement` and `Candidate Schema` via a "
         "black-box oracle API (`blackbox_mcp.py`, which returns ONLY `{passed, primary_score, min_margin, "
         "metrics, margins, descriptors, violations}` — NEVER `verify.py`, NEVER `witness_solution`, and NEVER "
@@ -191,27 +226,26 @@ def build_codex_audit_prompt(
         "process drift and interfacial non-idealities (no `low_fidelity_baseline.py` is provided). "
         "Therefore, the solver prompt is INTENTIONALLY concise and encapsulates inside "
         "the black-box physical oracle: (i) exact laboratory material-database tables and empirical fit "
-        "constants (Drude-Lorentz, Sellmeier, Zener, alloy/polymer properties), (ii) internal empirical "
-        "sub-model coefficients (e.g., overlap/fillet/relaxation/evanescent-weighting/damping formulas), "
+        "constants, (ii) internal empirical sub-model coefficients, "
         "and (iii) low-level numerical/discretization internals (quadrature endpoint weights, fixed-point "
         "relaxation weights, tie-breaking rules, mesh counts, reference-air constants). Do NOT fail "
         "`fair_specification` for omitting those intentionally encapsulated oracle internals. DO fail "
         "`fair_specification` for ANY factual contradiction between the problem statement and `verify()` "
         "(e.g., mismatched thresholds, wrong ranking formula, nominal-vs-corner scope contradiction, "
-        "contradictory polarization/angle rules, omitted scored constraint), or any reduced-order proxy "
+        "contradictory boundary/regime rules, omitted scored constraint), or any reduced-order proxy "
         "misrepresented as exact 3D continuum truth. Do NOT fail `fair_specification` or `approved` for "
         "standard IEEE-754 float64 boundary roundoff (~1e-15 ulp at exact decimal inequality endpoints) or "
         "non-material organizer-diagnostic nuances; report those as `suggestions` instead.\n"
         "Do NOT run shell commands or access files. Review the specification, schema, standalone verifier "
         "code, and organizer-only witness summary for:\n"
-        "1. `physics_valid`: Sound metamaterial physics (passive/conserving signs, valid units, verified "
-        "equilibria/stability where claimed, working `self_test()`, honestly labeled reduced-order proxies).\n"
+        f"1. `physics_valid`: Sound {domain_physics_label} physics (conservation/passivity signs, valid units, "
+        "verified equilibria/stability where claimed, working `self_test()`, honestly labeled reduced-order proxies).\n"
         "2. `fair_specification`: Zero factual contradictions against `verify(candidate)`; design space, "
         "operating regimes, active physical mechanisms (and proxy status), tolerance corners, scored "
         "thresholds, and ranking objective are accurately stated under the Black-Box Discovery Contract.\n"
         "3. `schema_consistent`: Every `candidate_schema` key, type, enum, and bound aligns cleanly with "
         "`verify(candidate)`, and malformed JSON inputs return finite JSON-serializable structured rejections.\n"
-        "4. `rsi_aligned`: Compact non-bloated dimensionality (6-14 params), genuine matched-condition T1 "
+        "4. `rsi_aligned`: Compact non-bloated dimensionality (6-16 params), genuine matched-condition T1 "
         "multi-fidelity challenge, real T2 manufacturability/material descriptors, and competing T3 objectives.\n\n"
         f"### Task Title, Subdomain & Track\n- Title: {title}\n- Subdomain: {subdomain}\n- Track: {track}\n\n"
         f"### Solver-Facing Problem Statement\n{problem_statement}\n\n"
@@ -234,7 +268,7 @@ def build_codex_audit_prompt(
 
 
 class CodexTaskAuditor:
-    """Single-family Codex (`gpt-6.2-sol`) scientific task self-auditor (Track A & Track B aware)."""
+    """Single-family Codex (`gpt-6.2-sol`) scientific task self-auditor (Track A & Track B, cross-domain)."""
 
     def __init__(
         self,
@@ -245,11 +279,13 @@ class CodexTaskAuditor:
         command_template: list[str] | None = None,
         codex_bin: str | None = None,
         env_overrides: dict[str, str] | None = None,
+        domain_context: DomainContext | None = None,
     ) -> None:
         self.auditor_model = str(model)
         self.reasoning_effort = str(reasoning_effort)
         self.timeout_sec = float(timeout_sec)
         self.env_overrides = dict(env_overrides or {})
+        self.domain_context = domain_context
         self._uses_default_cli = command_template is None
         if command_template is not None:
             self.command_template = list(command_template)
@@ -276,7 +312,7 @@ class CodexTaskAuditor:
 
     def _run_cli(self, prompt: str) -> tuple[str, str | None]:
         use_stdin = "{prompt}" not in " ".join(self.command_template)
-        env = dict(os.environ)
+        env = _default_codex_env()
         env.update(self.env_overrides)
         with tempfile.TemporaryDirectory(prefix="ow_codex_audit_") as tmpdir:
             out_file = Path(tmpdir) / "audit_out.txt"
@@ -323,8 +359,10 @@ class CodexTaskAuditor:
         track: str = TRACK_BLACKBOX_DISCOVERY,
         public_materials: dict[str, Any] | None = None,
         low_fidelity_baseline_source: str | None = None,
+        domain_context: DomainContext | None = None,
     ) -> CodexAuditReport:
         t0 = time.perf_counter()
+        eff_dc = domain_context if domain_context is not None else self.domain_context
         prompt = build_codex_audit_prompt(
             title=title,
             subdomain=subdomain,
@@ -335,6 +373,7 @@ class CodexTaskAuditor:
             track=track,
             public_materials=public_materials,
             low_fidelity_baseline_source=low_fidelity_baseline_source,
+            domain_context=eff_dc,
         )
         raw, err = self._run_cli(prompt)
         dt = time.perf_counter() - t0
@@ -407,14 +446,16 @@ def build_codex_synthesis_prompt(
     timeout_sec: float = 360.0,
     catalog_filename: str | None = None,
     output_json_filename: str | None = None,
+    domain_context: DomainContext | None = None,
+    use_civilian_framing: bool = True,
 ) -> str:
-    """Build a prompt instructing Codex to synthesize a brand-new standalone metamaterial task.
+    """Build a prompt instructing Codex to synthesize a brand-new standalone scientific task.
 
     Supports BOTH:
-      - `mode="seed_grounded"`: synthesize from a `GoldenSeed` (human challenge / paper) or `concepts`
-      - `mode="paper_free_autonomous"`: invent a brand-new physically grounded coupled metamaterial
-        task from first principles + `public_materials.py` with ZERO paper or external seed!
-    And optional 2D/3D community physics solver backends (`solver_backend="numpy" | "torcwa" | "skfem"`).
+      - `mode="seed_grounded"`: synthesize from a `GoldenSeed` or `concepts`
+      - `mode="paper_free_autonomous"`: invent a brand-new physically grounded inverse-design
+        task from first principles with ZERO paper or external seed!
+    Works across Metamaterials, Physical PDE (`skfem`), and arbitrary zero-pack open domains via `domain_context`.
     """
     if mode not in VALID_SYNTHESIS_MODES:
         raise ValueError(f"Unsupported synthesis mode {mode!r}; expected one of {VALID_SYNTHESIS_MODES}")
@@ -423,27 +464,86 @@ def build_codex_synthesis_prompt(
             f"Unsupported solver_backend {solver_backend!r}; expected one of {VALID_SOLVER_BACKENDS}"
         )
 
-    mat_list = (
-        list(public_material_ids)
-        if public_material_ids
-        else (
-            list(golden_seed.recommended_public_materials)
-            if (golden_seed is not None and golden_seed.recommended_public_materials)
-            else sorted(PUBLIC_MATERIAL_CATALOG.keys())
-        )
+    eff_seed = (
+        golden_seed.with_civilian_framing()
+        if (golden_seed is not None and use_civilian_framing and getattr(golden_seed, "civilian_framing", None))
+        else golden_seed
     )
-    catalog_note = (
-        f"Read `{catalog_filename}` in your current workspace for the EXACT literature-cited material "
-        "constants and dispersion formulas (`exp(-i*omega*t)` convention, `Im(eps) >= 0`). "
-        "You MUST embed the EXACT constants from `public_materials_catalog.json` for your chosen "
-        "`public_material_ids` verbatim into BOTH `verify.py` and `low_fidelity_baseline.py` — "
-        "ZERO hidden or invented private material constants!"
-        if catalog_filename
-        else (
-            f"Use ONLY literature-cited materials from this public catalog: {mat_list}, "
-            "documenting every governing equation transparently."
-        )
+    is_meta = domain_context is None or domain_context.domain_id == "metamaterials"
+    synthesizer_role = (
+        domain_context.synthesizer_role
+        if domain_context is not None
+        else "computational metamaterials physicist"
     )
+    domain_display = domain_context.display_name if domain_context is not None else "metamaterial"
+    domain_physics_hint = (
+        f"### Domain Context (`{domain_context.domain_id}` — {domain_context.display_name})\n"
+        f"- Governing Physics Focus: {domain_context.governing_physics_hint}\n"
+        f"- Allowed Solvers: {', '.join(domain_context.allowed_solvers)}\n\n"
+        if domain_context is not None
+        else ""
+    )
+
+    domain_mats_dict: dict[str, Any] = {}
+    if is_meta:
+        domain_mats_dict = dict(PUBLIC_MATERIAL_CATALOG)
+    elif domain_context is not None and isinstance(domain_context.public_constants, dict):
+        if isinstance(domain_context.public_constants.get("materials"), dict):
+            domain_mats_dict = dict(domain_context.public_constants["materials"])
+        elif domain_context.public_constants:
+            domain_mats_dict = dict(domain_context.public_constants)
+
+    if is_meta:
+        mat_list = (
+            list(public_material_ids)
+            if public_material_ids
+            else (
+                list(eff_seed.recommended_public_materials)
+                if (eff_seed is not None and eff_seed.recommended_public_materials)
+                else sorted(PUBLIC_MATERIAL_CATALOG.keys())
+            )
+        )
+        catalog_note = (
+            f"Read `{catalog_filename}` in your current workspace for the EXACT literature-cited material "
+            "constants and dispersion formulas (`exp(-i*omega*t)` convention, `Im(eps) >= 0`). "
+            "You MUST embed the EXACT constants from `public_materials_catalog.json` for your chosen "
+            "`public_material_ids` verbatim into BOTH `verify.py` and `low_fidelity_baseline.py` — "
+            "ZERO hidden or invented private material constants!"
+            if catalog_filename
+            else (
+                f"Use ONLY literature-cited materials from this public catalog: {mat_list}, "
+                "documenting every governing equation transparently."
+            )
+        )
+    elif domain_mats_dict:
+        mat_list = (
+            list(public_material_ids)
+            if public_material_ids
+            else (
+                list(eff_seed.recommended_public_materials)
+                if (eff_seed is not None and eff_seed.recommended_public_materials)
+                else sorted(domain_mats_dict.keys())
+            )
+        )
+        catalog_note = (
+            f"Read `{catalog_filename}` in your current workspace for the EXACT handbook/literature physical "
+            f"constants for `{domain_context.domain_id}`. Embed the EXACT constants for your chosen "
+            "`public_material_ids` verbatim into BOTH `verify.py` and `low_fidelity_baseline.py` — "
+            "ZERO hidden or invented private constants!"
+            if catalog_filename
+            else (
+                f"Use ONLY documented physical constants from this domain catalog: {mat_list}, "
+                "documenting every governing equation transparently."
+            )
+        )
+    else:
+        catalog_note = (
+            f"Pure open domain (`{domain_display}`) with ZERO pre-packaged constant table: define all "
+            "literature/handbook physical constants transparently inside a top-level `PUBLIC_CONSTANTS` "
+            "dict embedded identically in BOTH `verify.py` and `low_fidelity_baseline.py`, document every "
+            "value and unit in `problem_statement`, and return that exact dict under `public_constants` "
+            "in your final JSON (leaving `public_material_ids` as `[]`)."
+        )
     if solver_backend == "torcwa":
         allowed_imports_str = "`math`, `cmath`, `numpy`, `scipy`, `torch`, `torcwa`"
         eval_speed_hint = (
@@ -511,39 +611,61 @@ def build_codex_synthesis_prompt(
         avoid_str = ", ".join(avoid_families) if avoid_families else (
             "multiband_photonic_thermal_rf_metasurface, photothermal_diffractive_metagrating, "
             "viscoelastic_psv_metamaterial, architected_3d_truss_buckling_metamaterial, "
-            "bistable_multimode_snapthrough_metamaterial, grazing_flow_multimode_acoustic_metasurface"
+            "bistable_multimode_snapthrough_metamaterial, grazing_flow_multimode_acoustic_metasurface, "
+            "pde_01_thermal_fluid_heatsink"
         )
+        if is_meta:
+            auton_examples = (
+                "(for example: coupled magneto-elastic / non-reciprocal GST-225 phase-change mid-IR "
+                "beam-steering or dual-state absorber, anisotropic hyperbolic/ENZ multilayer "
+                "thermal-photonic emitter, thermo-mechanical bi-material chiral twist metamaterial, "
+                "piezoelectric/viscoelastic acoustic impedance matcher, or electrochromic-thermochromic cavity)"
+            )
+        else:
+            auton_examples = (
+                f"grounded in the core governing physics of {domain_display} "
+                f"({domain_context.governing_physics_hint if domain_context else 'first-principles physics'})"
+            )
         origin_block = (
             "### SYNTHESIS MODE: `paper_free_autonomous` (ZERO paper or external seed!)\n"
-            "Autonomously invent a BRAND-NEW, physically grounded coupled metamaterial inverse-design "
-            "problem from first principles using materials in `public_materials_catalog.json`.\n"
+            f"Autonomously invent a BRAND-NEW, physically grounded coupled {domain_display} inverse-design "
+            "problem from first principles.\n"
             f"- DO NOT clone or mimic any existing engine ({avoid_str}).\n"
-            "- Invent a fresh physical mechanism & architecture (for example: coupled magneto-elastic / "
-            "non-reciprocal GST-225 phase-change mid-IR beam-steering or dual-state absorber, "
-            "anisotropic hyperbolic/ENZ multilayer thermal-photonic emitter, thermo-mechanical "
-            "bi-material chiral twist metamaterial, piezoelectric/viscoelastic acoustic impedance matcher, "
-            "or electrochromic-thermochromic multispectral cavity).\n"
-            "- Design space: compact 8-13 physical parameters (mixed discrete/continuous or coupled continuous).\n"
-            "- Ensure real coupled physics, worst-case fabrication tolerance corners (+/-4-6%), "
+            f"- Invent a fresh physical mechanism & architecture {auton_examples}.\n"
+            "- Design space: compact 8-14 physical parameters (mixed discrete/continuous or coupled continuous).\n"
+            "- Ensure real coupled physics, worst-case manufacturing or operating tolerance corners (+/-4-6%), "
             "and genuine low-fidelity vs high-fidelity physics discrepancy!\n"
         )
     else:
         seed_block = ""
-        if golden_seed is not None:
-            seed_block = (
-                f"### Target Golden Seed (`{golden_seed.seed_id}`, origin=`{golden_seed.origin}`)\n"
-                f"```json\n{json.dumps(golden_seed.to_dict(), indent=2)}\n```\n"
+        if eff_seed is not None:
+            seed_guidance = (
                 "IMPORTANT FOR HUMAN-SCIENTIST GRAND CHALLENGES:\n"
                 "- Faithfully preserve the exact operating wavelength bands, temperatures (e.g. 25 C for W_VO2), "
-                "angles, laser wavelengths (1.06/10.6 um), radar bands (2-18 GHz), electrochromic states, and "
+                "angles, laser wavelengths (1.06/10.6 um), microwave EMI bands (2-18 GHz), electrochromic states, and "
                 "structural parsimony requirements of the Golden Seed.\n"
                 "- Implement a real coupled physical solver grounded strictly in `public_materials_catalog.json`.\n"
                 "- Perform Witness-First calibration (`G1-G5` verified, `witness_solution` genuinely feasible with "
                 "`min_margin >= 0.02`, random/trivial pass rate == `0%`). When fundamental physical bounds "
                 "(e.g., Kramers-Kronig, Rozanov thickness bound, or finite VO2 optical contrast) prevent hitting "
-                "the raw ideal human wish-list simultaneously, calibrate tight achievable frontier thresholds "
+                "the raw ideal wish-list simultaneously, calibrate tight achievable frontier thresholds "
                 "around your optimized witness AND explicitly record `human_ideal_target_gap` inside `metrics` "
                 "and `problem_statement` so the physics remains 100% honest and exact!\n"
+                if is_meta
+                else (
+                    "IMPORTANT FOR SEED-GROUNDED SYNTHESIS:\n"
+                    "- Faithfully implement the governing PDE/constitutive physics, competing trade-offs, "
+                    "and fabrication/operating tolerance corners specified by the Golden Seed.\n"
+                    "- Ground every constant strictly in the workspace catalog (or transparently document every "
+                    "constant in `problem_statement` and `public_constants` if open-domain).\n"
+                    "- Perform Witness-First calibration (`G1-G5` verified, `witness_solution` genuinely feasible "
+                    "with `min_margin >= 0.02`, random/trivial pass rate == `0%`).\n"
+                )
+            )
+            seed_block = (
+                f"### Target Golden Seed (`{eff_seed.seed_id}`, origin=`{eff_seed.origin}`)\n"
+                f"```json\n{json.dumps(eff_seed.to_dict(), indent=2)}\n```\n"
+                f"{seed_guidance}"
             )
         concepts_json = json.dumps([c.to_dict() for c in concepts], indent=2) if concepts else "[]"
         origin_block = (
@@ -552,14 +674,18 @@ def build_codex_synthesis_prompt(
             f"### Literature Concepts\n```json\n{concepts_json}\n```\n"
         )
 
+    lf_hint = (
+        "lossless dielectric / bulk Drude / normal incidence / room-temperature uncoupled model"
+        if is_meta
+        else "1D analytical/lumped approximation, linearized isothermal model, or uncoupled proxy"
+    )
     track_contract = (
         "### TRACK A (`whitebox_multifidelity`) TRANSPARENCY CONTRACT\n"
         "- `problem_statement` MUST accurately document EVERY governing equation, physical coupling, "
         "tolerance corner, scored metric, threshold, and primary_score formula used in `verify.py`.\n"
         "- ZERO hidden undocumented material constants or undocumented sub-model formulas!\n"
         "- `low_fidelity_baseline_source` MUST implement an executable simplified physical model "
-        "(e.g., lossless dielectric / bulk Drude / normal incidence / room-temperature uncoupled model) "
-        "using the EXACT SAME `public_material_ids` constants, exposing `evaluate_low_fidelity(candidate)`.\n"
+        f"(e.g., {lf_hint}) using the EXACT SAME public constants, exposing `evaluate_low_fidelity(candidate)`.\n"
         if track == TRACK_WHITEBOX_MULTIFIDELITY
         else (
             "### TRACK B (`blackbox_discovery`) CONTRACT\n"
@@ -574,15 +700,16 @@ def build_codex_synthesis_prompt(
     )
 
     return (
-        "You are synthesizing a brand-new, physically exact, compact (8-16 parameter), method-neutral "
-        "metamaterial inverse-design frontier problem.\n\n"
+        f"You are a {synthesizer_role} synthesizing a brand-new, physically exact, compact (8-16 parameter), "
+        f"method-neutral {domain_display} inverse-design frontier problem.\n\n"
+        f"{domain_physics_hint}"
         f"{origin_block}\n"
         f"{track_contract}\n"
         f"{solver_block}"
         "### Core Technical Requirements\n"
         f"1. {catalog_note}\n"
         "2. Compact 8-16 parameters (NO artificial 24-60D padding!).\n"
-        "3. Real coupled metamaterial physics with an analytical/conservation `self_test()` and "
+        f"3. Real coupled {domain_display} physics with an analytical/conservation `self_test()` and "
         "a genuine multi-fidelity gap (`fidelity_diagnostics` with `mechanism`, `low_fid_score`, "
         "`high_fid_score`, `rel_discrepancy >= 0.10`, `low_fid_would_pass`, `high_fid_passed`) + "
         "manufacturability/parsimony `descriptors` (>= 3 keys) + `margins` (>= 4 coupled constraints).\n"
@@ -601,7 +728,7 @@ def build_codex_synthesis_prompt(
         f"{feedback_block}\n"
         "Final JSON object keys:\n"
         '{"family_id", "subdomain", "title", "concept_tags", "literature_anchors", '
-        '"public_material_ids", "problem_statement", "candidate_schema", '
+        '"public_material_ids", "public_constants", "problem_statement", "candidate_schema", '
         '"verifier_source", "low_fidelity_baseline_source", "witness_solution", "witness_metrics"}'
     )
 
@@ -728,7 +855,7 @@ def _smoke_test_low_fidelity_baseline(
 
 
 class CodexOpenWorldSynthesizer:
-    """Dual-mode autonomous metamaterial synthesizer (`seed_grounded` & `paper_free_autonomous`)."""
+    """Dual-mode autonomous cross-domain synthesizer (`seed_grounded` & `paper_free_autonomous`)."""
 
     def __init__(
         self,
@@ -738,6 +865,8 @@ class CodexOpenWorldSynthesizer:
         mode: str = "seed_grounded",
         track: str = TRACK_WHITEBOX_MULTIFIDELITY,
         solver_backend: str = "numpy",
+        golden_seed: GoldenSeed | None = None,
+        domain_context: DomainContext | None = None,
         timeout_sec: float = 360.0,
         max_repair_attempts: int = 2,
         verify_gates: bool | None = None,
@@ -760,6 +889,8 @@ class CodexOpenWorldSynthesizer:
         self.mode = str(mode)
         self.track = str(track)
         self.solver_backend = str(solver_backend)
+        self.golden_seed = golden_seed
+        self.domain_context = domain_context
         self.timeout_sec = float(timeout_sec)
         self.max_repair_attempts = max(1, int(max_repair_attempts))
         self.dedup_gate = dedup_gate
@@ -799,9 +930,12 @@ class CodexOpenWorldSynthesizer:
         public_material_ids: Sequence[str] | None,
         avoid_families: Sequence[str],
         feedback: str,
+        domain_context: DomainContext | None = None,
     ) -> SynthesizedDraft:
+        eff_dc = domain_context if domain_context is not None else self.domain_context
+        is_meta = eff_dc is None or eff_dc.domain_id == "metamaterials"
         use_stdin = "{prompt}" not in " ".join(self.command_template)
-        env = dict(os.environ)
+        env = _default_codex_env()
         env.setdefault("OMP_NUM_THREADS", "2")
         env.setdefault("OPENBLAS_NUM_THREADS", "2")
         env.update(self.env_overrides)
@@ -812,7 +946,7 @@ class CodexOpenWorldSynthesizer:
             out_json_file: str | None = None
 
             if self._uses_default_cli:
-                # Stage exact public literature material catalog inside Codex's workspace!
+                # Stage domain-appropriate public constants catalog inside Codex's workspace
                 mat_ids = (
                     list(public_material_ids)
                     if public_material_ids
@@ -822,12 +956,26 @@ class CodexOpenWorldSynthesizer:
                         else None
                     )
                 )
-                cat_payload = export_public_materials_json(mat_ids)
-                (tmp_path / "public_materials_catalog.json").write_text(
-                    json.dumps(cat_payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
-                    encoding="utf-8",
-                )
-                catalog_file = "public_materials_catalog.json"
+                if is_meta:
+                    cat_payload: dict[str, Any] | None = export_public_materials_json(mat_ids)
+                elif eff_dc is not None and eff_dc.public_constants:
+                    base_const = dict(eff_dc.public_constants)
+                    if mat_ids and isinstance(base_const.get("materials"), dict):
+                        filtered = {
+                            k: v for k, v in base_const["materials"].items() if k in set(mat_ids)
+                        }
+                        if filtered:
+                            base_const["materials"] = filtered
+                    cat_payload = base_const
+                else:
+                    cat_payload = None
+
+                if cat_payload is not None:
+                    (tmp_path / "public_materials_catalog.json").write_text(
+                        json.dumps(cat_payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+                        encoding="utf-8",
+                    )
+                    catalog_file = "public_materials_catalog.json"
                 out_json_file = "synthesized_task.json"
 
             prompt = build_codex_synthesis_prompt(
@@ -845,6 +993,7 @@ class CodexOpenWorldSynthesizer:
                 timeout_sec=self.timeout_sec,
                 catalog_filename=catalog_file,
                 output_json_filename=out_json_file,
+                domain_context=eff_dc,
             )
 
             if self._uses_default_cli:
@@ -976,23 +1125,56 @@ class CodexOpenWorldSynthesizer:
 
         verifier_src = str(parsed["verifier_source"])
         raw_mids = parsed.get("public_material_ids") or ()
-        valid_mids = tuple(
-            str(m) for m in raw_mids if isinstance(m, str) and m in PUBLIC_MATERIAL_CATALOG
-        )
-        if not valid_mids and golden_seed is not None and golden_seed.recommended_public_materials:
+        if is_meta:
             valid_mids = tuple(
-                m for m in golden_seed.recommended_public_materials if m in PUBLIC_MATERIAL_CATALOG
+                str(m) for m in raw_mids if isinstance(m, str) and m in PUBLIC_MATERIAL_CATALOG
             )
-        if not valid_mids and track == TRACK_WHITEBOX_MULTIFIDELITY:
-            inferred = [
-                mid
-                for mid in sorted(PUBLIC_MATERIAL_CATALOG.keys())
-                if (f'"{mid}"' in verifier_src or f"'{mid}'" in verifier_src)
-            ]
-            valid_mids = tuple(inferred)
-        pub_mats = export_public_materials_json(valid_mids) if valid_mids else (
-            export_public_materials_json() if track == TRACK_WHITEBOX_MULTIFIDELITY else None
-        )
+            if not valid_mids and golden_seed is not None and golden_seed.recommended_public_materials:
+                valid_mids = tuple(
+                    m for m in golden_seed.recommended_public_materials if m in PUBLIC_MATERIAL_CATALOG
+                )
+            if not valid_mids and track == TRACK_WHITEBOX_MULTIFIDELITY:
+                inferred = [
+                    mid
+                    for mid in sorted(PUBLIC_MATERIAL_CATALOG.keys())
+                    if (f'"{mid}"' in verifier_src or f"'{mid}'" in verifier_src)
+                ]
+                valid_mids = tuple(inferred)
+            pub_mats: dict[str, Any] | None = (
+                export_public_materials_json(valid_mids)
+                if valid_mids
+                else (export_public_materials_json() if track == TRACK_WHITEBOX_MULTIFIDELITY else None)
+            )
+        elif eff_dc is not None and eff_dc.public_constants:
+            domain_mats = eff_dc.public_constants.get("materials")
+            if isinstance(domain_mats, dict):
+                valid_mids = tuple(str(m) for m in raw_mids if isinstance(m, str) and m in domain_mats)
+                if not valid_mids and golden_seed is not None and golden_seed.recommended_public_materials:
+                    valid_mids = tuple(m for m in golden_seed.recommended_public_materials if m in domain_mats)
+                if not valid_mids and track == TRACK_WHITEBOX_MULTIFIDELITY:
+                    valid_mids = tuple(
+                        mid for mid in sorted(domain_mats.keys()) if (f'"{mid}"' in verifier_src or f"'{mid}'" in verifier_src)
+                    )
+                if track == TRACK_WHITEBOX_MULTIFIDELITY or valid_mids:
+                    pub_mats = dict(eff_dc.public_constants)
+                    if valid_mids:
+                        pub_mats["materials"] = {m: domain_mats[m] for m in valid_mids}
+                else:
+                    pub_mats = None
+            else:
+                valid_mids = ()
+                pub_mats = dict(eff_dc.public_constants) if track == TRACK_WHITEBOX_MULTIFIDELITY else None
+        else:
+            valid_mids = ()
+            raw_pc = parsed.get("public_constants") or parsed.get("public_materials")
+            if isinstance(raw_pc, dict) and raw_pc:
+                pub_mats = dict(raw_pc)
+                if eff_dc is not None:
+                    pub_mats.setdefault("domain_id", eff_dc.domain_id)
+            elif track == TRACK_WHITEBOX_MULTIFIDELITY:
+                pub_mats = {"domain_id": eff_dc.domain_id if eff_dc else "open", "constants": {}}
+            else:
+                pub_mats = None
 
         low_fid_src = parsed.get("low_fidelity_baseline_source")
         low_fid_clean = str(low_fid_src) if isinstance(low_fid_src, str) and low_fid_src.strip() else None
@@ -1005,6 +1187,8 @@ class CodexOpenWorldSynthesizer:
             "track": track,
             "solver_backend": solver_backend,
         }
+        if eff_dc is not None:
+            meta["domain_id"] = eff_dc.domain_id
         if golden_seed is not None:
             meta["golden_seed_id"] = golden_seed.seed_id
             meta["golden_seed_origin"] = golden_seed.origin
@@ -1060,19 +1244,22 @@ class CodexOpenWorldSynthesizer:
         avoid_families: Sequence[str] = (),
         dedup_gate: ASTDeduplicationGate | None = None,
         verify_gates: bool | None = None,
+        domain_context: DomainContext | None = None,
     ) -> SynthesizedDraft:
         """Synthesize a task in either `seed_grounded` or `paper_free_autonomous` mode with optional G1-G5 & AST-dedup verification."""
         eff_mode = str(mode or self.mode)
         eff_track = str(track or self.track)
         eff_backend = str(solver_backend or self.solver_backend)
+        eff_seed = golden_seed if golden_seed is not None else self.golden_seed
+        eff_dc = domain_context if domain_context is not None else self.domain_context
         if eff_backend not in VALID_SOLVER_BACKENDS:
             raise ValueError(
                 f"Unsupported solver_backend {eff_backend!r}; expected one of {VALID_SOLVER_BACKENDS}"
             )
         eff_hardness = hardness or HardnessConfig(
             hardness_level=2,
-            target_tightness=golden_seed.default_tightness if golden_seed else 0.93,
-            perturbation_frac=golden_seed.default_perturbation if golden_seed else 0.05,
+            target_tightness=eff_seed.default_tightness if eff_seed else 0.93,
+            perturbation_frac=eff_seed.default_perturbation if eff_seed else 0.05,
             n_coupled_objectives=4,
             de_cliche_seed=seed % 997,
         )
@@ -1080,8 +1267,8 @@ class CodexOpenWorldSynthesizer:
         eff_dedup = dedup_gate if dedup_gate is not None else self.dedup_gate
 
         eff_concepts = tuple(concepts)
-        if not eff_concepts and golden_seed is not None and eff_mode == "seed_grounded":
-            eff_concepts = (golden_seed.to_concept_primitive(),)
+        if not eff_concepts and eff_seed is not None and eff_mode == "seed_grounded":
+            eff_concepts = (eff_seed.to_concept_primitive(),)
 
         feedback = ""
         last_err: str | None = None
@@ -1096,10 +1283,11 @@ class CodexOpenWorldSynthesizer:
                     mode=eff_mode,
                     track=eff_track,
                     solver_backend=eff_backend,
-                    golden_seed=golden_seed if eff_mode == "seed_grounded" else None,
+                    golden_seed=eff_seed if eff_mode == "seed_grounded" else None,
                     public_material_ids=public_material_ids,
                     avoid_families=avoid_families,
                     feedback=feedback,
+                    domain_context=eff_dc,
                 )
             except Exception as exc:
                 last_err = f"Attempt {attempt + 1} synthesis error: {type(exc).__name__}: {exc}"
@@ -1188,6 +1376,7 @@ class CodexOpenWorldSynthesizer:
         track: str | None = None,
         solver_backend: str | None = None,
         dedup_gate: ASTDeduplicationGate | None = None,
+        domain_context: DomainContext | None = None,
     ) -> SynthesizedDraft:
         """Convenience entrypoint for `seed_grounded` synthesis from a `GoldenSeed`."""
         return self.synthesize(
@@ -1198,6 +1387,7 @@ class CodexOpenWorldSynthesizer:
             track=track,
             solver_backend=solver_backend,
             dedup_gate=dedup_gate,
+            domain_context=domain_context,
         )
 
     def synthesize_paper_free(
@@ -1210,6 +1400,7 @@ class CodexOpenWorldSynthesizer:
         public_material_ids: Sequence[str] | None = None,
         avoid_families: Sequence[str] = (),
         dedup_gate: ASTDeduplicationGate | None = None,
+        domain_context: DomainContext | None = None,
     ) -> SynthesizedDraft:
         """Convenience entrypoint for `paper_free_autonomous` synthesis (ZERO external paper/seed)."""
         return self.synthesize(
@@ -1223,6 +1414,7 @@ class CodexOpenWorldSynthesizer:
             public_material_ids=public_material_ids,
             avoid_families=avoid_families,
             dedup_gate=dedup_gate,
+            domain_context=domain_context,
         )
 
     def __call__(
@@ -1234,11 +1426,13 @@ class CodexOpenWorldSynthesizer:
         """Backward-compatible `ExternalTaskSynthesizer` callable signature."""
         return self.synthesize(
             concepts=concepts,
+            golden_seed=self.golden_seed,
             hardness=hardness,
             seed=seed,
             mode=self.mode,
             track=self.track,
             solver_backend=self.solver_backend,
+            domain_context=self.domain_context,
         )
 
 

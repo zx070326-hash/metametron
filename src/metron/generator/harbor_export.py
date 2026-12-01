@@ -152,6 +152,7 @@ def _render_instruction_md(
     track: str,
     canary_guid: str,
     has_public_materials: bool,
+    has_public_constants: bool = False,
     has_low_fidelity_baseline: bool,
     oracle_budget_calls: int = 10,
 ) -> str:
@@ -191,8 +192,17 @@ def _render_instruction_md(
             ]
         )
         if has_public_materials:
+            if has_public_constants:
+                lines.append(
+                    "- `/app/public_materials.json` (also available as `/app/public_constants.json`) — exact literature-cited constitutive & physical constants used by the reference evaluator."
+                )
+            else:
+                lines.append(
+                    "- `/app/public_materials.json` — exact literature-cited constitutive & dispersion constants used by the reference physics evaluator."
+                )
+        elif has_public_constants:
             lines.append(
-                "- `/app/public_materials.json` — exact literature-cited constitutive & dispersion constants used by the reference physics evaluator."
+                "- `/app/public_constants.json` — exact literature-cited physical constants used by the reference evaluator."
             )
         if has_low_fidelity_baseline:
             lines.append(
@@ -274,6 +284,7 @@ def _render_dockerfile(
     *,
     track: str,
     has_public_materials: bool,
+    has_public_constants: bool = False,
     has_low_fidelity_baseline: bool,
     verifier_source: str | None = None,
 ) -> str:
@@ -307,6 +318,8 @@ def _render_dockerfile(
     if track == TRACK_WHITEBOX_MULTIFIDELITY:
         if has_public_materials:
             lines.append("COPY public_materials.json /app/public_materials.json")
+        if has_public_constants:
+            lines.append("COPY public_constants.json /app/public_constants.json")
         if has_low_fidelity_baseline:
             lines.append("COPY low_fidelity_baseline.py /app/low_fidelity_baseline.py")
     lines.append("")
@@ -513,9 +526,16 @@ def export_harbor_task(
     # Resolve Track A workspace assets
     pub_mats: dict[str, Any] | None = None
     low_fid_src: str | None = None
+    domain_id = str((task.metadata or {}).get("domain_id") or "")
+    if not domain_id and isinstance(task.public_materials, dict):
+        domain_id = str(task.public_materials.get("domain_id") or "")
+    is_non_meta = bool(domain_id and domain_id != "metamaterials")
+
     if track == TRACK_WHITEBOX_MULTIFIDELITY:
         if task.public_materials is not None:
             pub_mats = task.public_materials
+        elif is_non_meta:
+            pub_mats = {"domain_id": domain_id, "constants": {}}
         elif isinstance((task.metadata or {}).get("public_material_ids"), (list, tuple)) and task.metadata["public_material_ids"]:
             pub_mats = export_public_materials_json(task.metadata["public_material_ids"])
         else:
@@ -523,15 +543,21 @@ def export_harbor_task(
         low_fid_src = task.low_fidelity_baseline_source
 
     has_pub_mats = pub_mats is not None
+    has_pub_consts = bool(has_pub_mats and is_non_meta)
     has_low_fid = bool(low_fid_src and low_fid_src.strip())
     canary_guid = _compute_canary_guid(task, track)
+    eff_category = (
+        f"{domain_id.replace('_', '-')}-inverse-design"
+        if (category == "metamaterial-inverse-design" and is_non_meta)
+        else category
+    )
 
     # 1. task.toml
     toml_text = _render_task_toml(
         task,
         track=track,
         author_name=author_name,
-        category=category,
+        category=eff_category,
         agent_timeout_sec=agent_timeout_sec,
         verifier_timeout_sec=verifier_timeout_sec,
         cpus=cpus,
@@ -546,6 +572,7 @@ def export_harbor_task(
         track=track,
         canary_guid=canary_guid,
         has_public_materials=has_pub_mats,
+        has_public_constants=has_pub_consts,
         has_low_fidelity_baseline=has_low_fid,
         oracle_budget_calls=oracle_budget_calls,
     )
@@ -558,16 +585,18 @@ def export_harbor_task(
     )
     if track == TRACK_WHITEBOX_MULTIFIDELITY:
         if pub_mats is not None:
-            (env_dir / "public_materials.json").write_text(
-                json.dumps(pub_mats, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
-                encoding="utf-8",
-            )
+            pub_json = json.dumps(pub_mats, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+            (env_dir / "public_materials.json").write_text(pub_json, encoding="utf-8")
+            if has_pub_consts:
+                (env_dir / "public_constants.json").write_text(pub_json, encoding="utf-8")
+            elif (env_dir / "public_constants.json").exists():
+                (env_dir / "public_constants.json").unlink()
         if has_low_fid and low_fid_src is not None:
             assert_method_neutral(low_fid_src, field_name="low_fidelity_baseline_source")
             (env_dir / "low_fidelity_baseline.py").write_text(low_fid_src, encoding="utf-8")
     else:
         # Ensure clean Track B export never leaves stale Track A files if re-exporting to same path
-        for stale in ("public_materials.json", "low_fidelity_baseline.py"):
+        for stale in ("public_materials.json", "public_constants.json", "low_fidelity_baseline.py"):
             sp = env_dir / stale
             if sp.exists():
                 sp.unlink()
@@ -576,6 +605,7 @@ def export_harbor_task(
         _render_dockerfile(
             track=track,
             has_public_materials=has_pub_mats,
+            has_public_constants=has_pub_consts,
             has_low_fidelity_baseline=has_low_fid,
             verifier_source=task.verifier_source,
         ),
@@ -851,8 +881,14 @@ def validate_harbor_task_dir(
             errors.append("Track B (blackbox_discovery) must NOT include environment/low_fidelity_baseline.py")
         if track == TRACK_BLACKBOX_DISCOVERY and (env_dir / "public_materials.json").exists():
             errors.append("Track B (blackbox_discovery) must NOT include environment/public_materials.json")
-        if track == TRACK_WHITEBOX_MULTIFIDELITY and not (env_dir / "public_materials.json").is_file():
-            errors.append("Track A (whitebox_multifidelity) missing environment/public_materials.json")
+        if track == TRACK_BLACKBOX_DISCOVERY and (env_dir / "public_constants.json").exists():
+            errors.append("Track B (blackbox_discovery) must NOT include environment/public_constants.json")
+        if (
+            track == TRACK_WHITEBOX_MULTIFIDELITY
+            and not (env_dir / "public_materials.json").is_file()
+            and not (env_dir / "public_constants.json").is_file()
+        ):
+            errors.append("Track A (whitebox_multifidelity) missing environment/public_materials.json (or public_constants.json)")
 
     # 4. Zero witness & verifier leakage check across instruction.md and environment/
     inst_path = root / "instruction.md"
@@ -894,7 +930,12 @@ def validate_harbor_task_dir(
         if "/app/candidate.json" not in inst_text:
             errors.append("instruction.md missing /app/candidate.json submission contract")
         if track == TRACK_BLACKBOX_DISCOVERY:
-            for bad_tok in ("/app/public_materials.json", "/app/low_fidelity_baseline.py", "### Track A"):
+            for bad_tok in (
+                "/app/public_materials.json",
+                "/app/public_constants.json",
+                "/app/low_fidelity_baseline.py",
+                "### Track A",
+            ):
                 if bad_tok in inst_text:
                     errors.append(
                         f"Track B instruction.md leaks Track A white-box contract token `{bad_tok}`"

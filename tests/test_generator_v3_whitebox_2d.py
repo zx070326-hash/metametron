@@ -300,9 +300,9 @@ def test_whitebox_2d_registry_and_legacy_invariants() -> None:
         "wb2d_01_human_mil_03_angular_thermal",
         "wb2d_02_human_rad_01_adaptive_cooler",
     )
-    # Preserve built-in registry invariants (6 Frontier v2 + 2 White-Box 2D = 8 built-ins)
+    # Preserve built-in registry invariants (6 Frontier v2 + 2 White-Box 2D + 1 PDE skfem = 9 built-ins)
     assert len(FRONTIER_PHYSICS_FAMILIES) == 6
-    assert ASTDeduplicationGate(include_builtin_engines=True).registry_size == 8
+    assert ASTDeduplicationGate(include_builtin_engines=True).registry_size == 9
 
     with pytest.raises(KeyError):
         synthesize_whitebox_2d_family("nonexistent_wb2d_family")

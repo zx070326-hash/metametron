@@ -269,9 +269,22 @@ def _has_broken_code_mode_host(codex_path: Path) -> bool:
     return host.is_symlink() and not host.exists()
 
 
+def _default_codex_env() -> dict[str, str]:
+    """Return environment with `CODEX_HOME=~/.codex2` when present so `gpt-6.2-sol` works cleanly."""
+    env = dict(os.environ)
+    if not env.get("CODEX_HOME"):
+        codex2_home = Path.home() / ".codex2"
+        if codex2_home.is_dir():
+            env["CODEX_HOME"] = str(codex2_home)
+    return env
+
+
 def _resolve_codex_bin(explicit: str | None = None) -> str:
     if explicit and Path(explicit).is_file():
         return explicit
+    env_bin = os.environ.get("CODEX_BIN", "").strip()
+    if env_bin and Path(env_bin).is_file():
+        return env_bin
     candidates: list[Path] = []
     for raw in (
         DEFAULT_CODEX_BIN,
@@ -333,7 +346,7 @@ def _build_ruler_prompt(
     staged_files: Sequence[str] | tuple[str, ...] | list[str] = (),
 ) -> str:
     header = (
-        f"You are solving a real metamaterial inverse-design challenge: `{task_id}` (track: `{track}`).\n"
+        f"You are solving a real scientific inverse-design challenge: `{task_id}` (track: `{track}`).\n"
         f"You have an MCP tool server named `open_world_oracle` exposing:\n"
         f"  - `get_task_spec()`\n"
         f"  - `get_budget_status()`\n"
@@ -417,6 +430,7 @@ def _parse_codex_jsonl_events(jsonl_text: str) -> dict[str, Any]:
                         "bistable_multimode",
                         "grazing_flow_acoustic",
                         "rcwa_2d_whitebox",
+                        "pde_skfem_whitebox",
                     )
                 ):
                     oob_commands.append(cmd_str)
@@ -606,7 +620,7 @@ class CodingAgentRulerProbe:
                 cmd.extend(["--disable", "shell_tool", "--disable", "unified_exec"])
             cmd.append(prompt)
 
-            proc_env = dict(os.environ)
+            proc_env = _default_codex_env()
             proc_env.setdefault("OMP_NUM_THREADS", "2")
             proc_env.setdefault("OPENBLAS_NUM_THREADS", "2")
             proc_env.setdefault("MKL_NUM_THREADS", "2")

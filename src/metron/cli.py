@@ -4,6 +4,7 @@ Active subcommands:
   - `generate`:      Synthesize audited Generator v3 metamaterial benchmarks
   - `export-harbor`: Export a built-in engine family to a validated Harbor v1.0 task dir
   - `dual-evolve`:   Run one Dual-Evolution RSI step (Signal 1 Verifier + Recertify + Signal 2 Actor)
+  - `evolve-harbor`: Run Harbor-native Dual-Evolution RSI over real Harbor v1.0 task dirs
   - `benchmark-rsi`: Run the 10-arm Dual-Domain Real-Physics RSI Benchmark suite
   - `check-solvers`: Inspect installed physics solvers (`torcwa`, `skfem`, ...) and built-in engines
 """
@@ -52,6 +53,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_de.add_argument("--candidates", default=None)
     p_de.add_argument("--residuals", default=None)
     p_de.add_argument("--dry-run", action="store_true")
+
+    p_eh = sub.add_parser("evolve-harbor", help="Run Harbor-native Dual-Evolution RSI on Harbor v1.0 tasks.")
+    p_eh.add_argument("--task-dir", action="append", required=True, help="Harbor v1.0 task dir (repeatable).")
+    p_eh.add_argument("--workspace", required=True, help="Persistent RSI workspace directory.")
+    p_eh.add_argument("--verifier", default=None, help="Optional initial VerifierSnapshot JSON path.")
+    p_eh.add_argument("--feedback", default=None, help="Optional HumanFeedback JSON list path.")
+    p_eh.add_argument("--round-index", type=int, default=1)
+    p_eh.add_argument("--max-oracle-calls", type=int, default=10)
+    p_eh.add_argument("--seed", type=int, default=42)
 
     p_br = sub.add_parser("benchmark-rsi", help="Run the 10-arm Dual-Domain Real-Physics RSI Benchmark.")
     p_br.add_argument("--seed", type=int, default=2026)
@@ -233,6 +243,28 @@ def _cmd_dual_evolve(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_evolve_harbor(args: argparse.Namespace) -> int:
+    from metron.loop import HarborDualEvolutionRunner
+    from metron.verifier import HumanFeedback, VerifierSnapshot
+
+    init_v = VerifierSnapshot.load_json(args.verifier) if args.verifier else None
+    feedbacks = (
+        [HumanFeedback.from_dict(x) for x in json.loads(Path(args.feedback).read_text(encoding="utf-8"))]
+        if args.feedback
+        else []
+    )
+    runner = HarborDualEvolutionRunner(args.workspace, initial_verifier=init_v)
+    rep = runner.run_round(
+        round_index=int(args.round_index),
+        harbor_tasks=list(args.task_dir),
+        max_oracle_calls=int(args.max_oracle_calls),
+        new_human_feedback=feedbacks,
+        seed=int(args.seed),
+    )
+    print(json.dumps({"ok": True, **rep.to_dict()}, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _ensure_repo_on_syspath() -> None:
     repo_root = Path(__file__).resolve().parents[2]
     if str(repo_root) not in sys.path:
@@ -247,6 +279,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_export_harbor(args)
     if args.cmd == "dual-evolve":
         return _cmd_dual_evolve(args)
+    if args.cmd == "evolve-harbor":
+        return _cmd_evolve_harbor(args)
     _ensure_repo_on_syspath()
     if args.cmd == "generate":
         from pipelines.run_generator import run_generator_pipeline

@@ -10,6 +10,20 @@ from metron.verifier.evolver import (
     VerifierEvolver,
     diff_verifiers,
 )
+from metron.verifier.executable_taste import (
+    ExecutableTasteChecker,
+    checker_from_rule_dict,
+    clear_executable_taste_cache,
+    evaluate_executable_taste_checker,
+    verify_executable_taste_checker,
+)
+from metron.verifier.fidelity_router import (
+    FidelityPairSample,
+    FidelityRouterStats,
+    FidelityRoutingDecision,
+    HarborFidelityRouter,
+    load_harbor_low_fidelity_fn,
+)
 from metron.verifier.human_eval import (
     MimicHumanEvalReport,
     evaluate_mimic_human,
@@ -46,6 +60,11 @@ __all__ = [
     "ALLOWED_PREDICATE_OPS",
     "ActorRouteTarget",
     "CandidateRecord",
+    "ExecutableTasteChecker",
+    "FidelityPairSample",
+    "FidelityRouterStats",
+    "FidelityRoutingDecision",
+    "HarborFidelityRouter",
     "HumanFeedback",
     "HybridVerifier",
     "LLMDistillRuleCompiler",
@@ -60,8 +79,11 @@ __all__ = [
     "VerifierEvolver",
     "VerifierSnapshot",
     "candidate_record_from_open_world",
+    "checker_from_rule_dict",
+    "clear_executable_taste_cache",
     "diff_verifiers",
     "eval_safe_expression",
+    "evaluate_executable_taste_checker",
     "evaluate_mimic_human",
     "evaluate_model_on_judgment_bench",
     "evaluate_predicate",
@@ -71,7 +93,9 @@ __all__ = [
     "export_sdpo_distillation_pack",
     "extract_expression_variables",
     "feedback_from_scientist_events",
+    "load_harbor_low_fidelity_fn",
     "make_rlvr_reward_fn",
     "validate_safe_expression",
+    "verify_executable_taste_checker",
     "verify_predicate_sandbox",
 ]

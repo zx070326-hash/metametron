@@ -20,12 +20,15 @@ import json
 import math
 import random
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from metron.generator.backward_synth import (
     BackwardHardnessSynthesizer,
     SynthesisResult,
 )
+
+if TYPE_CHECKING:
+    from metron.packs.base import DomainContext
 from metron.generator.bare_llm_probe import BareLLMProbe
 from metron.generator.codex_auditor import TaskAuditor
 from metron.generator.coding_agent_probe import CodingAgentProbe
@@ -219,8 +222,15 @@ class OpenWorldMetamaterialFactory:
         seed: int = 42,
         external_hooks: dict[str, ExternalTaskSynthesizer] | None = None,
         timeout_sec: float = 20.0,
+        domain_context: DomainContext | None = None,
     ) -> None:
-        loaded_gs: list[GoldenSeed] = list(ALL_GOLDEN_SEEDS)
+        self.domain_context = domain_context
+        is_meta = domain_context is None or domain_context.domain_id == "metamaterials"
+        loaded_gs: list[GoldenSeed] = (
+            list(ALL_GOLDEN_SEEDS)
+            if is_meta
+            else list(domain_context.seeds if domain_context is not None else ())
+        )
         if golden_seeds:
             loaded_gs.extend(golden_seeds)
         if golden_seeds_json_path is not None:
@@ -233,7 +243,7 @@ class OpenWorldMetamaterialFactory:
                 dedup_gs.append(gs)
         self.golden_seeds: tuple[GoldenSeed, ...] = tuple(dedup_gs)
 
-        loaded: list[ConceptPrimitive] = list(DEFAULT_CONCEPT_PRIMITIVES)
+        loaded: list[ConceptPrimitive] = list(DEFAULT_CONCEPT_PRIMITIVES) if is_meta else []
         loaded.extend(gs.to_concept_primitive() for gs in self.golden_seeds)
         if concepts:
             loaded.extend(concepts)
@@ -276,6 +286,7 @@ class OpenWorldMetamaterialFactory:
             run_blackbox_baseline=run_blackbox_baseline,
             blackbox_budget_full=blackbox_budget_full,
             timeout_sec=timeout_sec,
+            domain_context=domain_context,
         )
 
     def _select_concepts_for_family(
@@ -306,6 +317,8 @@ class OpenWorldMetamaterialFactory:
         return tuple(chosen)
 
     def _default_families(self) -> list[str]:
+        if self.domain_context is not None and self.domain_context.domain_id != "metamaterials":
+            return list(self.domain_context.engine_ids) + list(self.external_hooks.keys())
         if self.profile == "whitebox_2d":
             return list(WHITEBOX_2D_PHYSICS_FAMILIES) + list(self.external_hooks.keys())
         return list(FRONTIER_PHYSICS_FAMILIES) + list(self.external_hooks.keys())
@@ -494,6 +507,7 @@ class OpenWorldMetamaterialFactory:
             metadata={
                 "seed": self.seed,
                 "profile": self.profile,
+                "domain_id": self.domain_context.domain_id if self.domain_context is not None else "metamaterials",
                 "target_tier": self.synthesizer.target_tier.value,
                 "min_advanced_frontier_ratio": self.min_advanced_frontier_ratio,
                 "portfolio_target_met": bool(adv_front_ratio >= self.min_advanced_frontier_ratio - 1e-12),

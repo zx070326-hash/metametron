@@ -31,6 +31,13 @@ from metron.generator.engines.multiband_emc import (
     synthesize_multiband_photonic_thermal_rf_metasurface,
     upgrade_multiband_emc_to_track_a,
 )
+from metron.generator.engines.pde_skfem_whitebox import (
+    PDE_SKFEM_FAMILY_SUBDOMAINS,
+    PDE_SKFEM_FAMILY_SYNTHESIZERS,
+    PDE_SKFEM_PHYSICS_FAMILIES,
+    synthesize_pde_01_thermal_fluid_heatsink,
+    synthesize_pde_skfem_family,
+)
 from metron.generator.engines.photothermal_rcwa import (
     synthesize_photothermal_diffractive_metagrating,
 )
@@ -74,14 +81,18 @@ FRONTIER_FAMILY_SYNTHESIZERS: dict[str, Callable[..., SynthesizedDraft]] = {
     "grazing_flow_multimode_acoustic_metasurface": synthesize_grazing_flow_multimode_acoustic_metasurface,
 }
 
-ALL_BUILTIN_FAMILIES: tuple[str, ...] = FRONTIER_PHYSICS_FAMILIES + WHITEBOX_2D_PHYSICS_FAMILIES
+ALL_BUILTIN_FAMILIES: tuple[str, ...] = (
+    FRONTIER_PHYSICS_FAMILIES + WHITEBOX_2D_PHYSICS_FAMILIES + PDE_SKFEM_PHYSICS_FAMILIES
+)
 ALL_BUILTIN_SUBDOMAINS: dict[str, str] = {
     **FRONTIER_FAMILY_SUBDOMAINS,
     **WHITEBOX_2D_FAMILY_SUBDOMAINS,
+    **PDE_SKFEM_FAMILY_SUBDOMAINS,
 }
 ALL_BUILTIN_SYNTHESIZERS: dict[str, Callable[..., SynthesizedDraft]] = {
     **FRONTIER_FAMILY_SYNTHESIZERS,
     **WHITEBOX_2D_FAMILY_SYNTHESIZERS,
+    **PDE_SKFEM_FAMILY_SYNTHESIZERS,
 }
 
 
@@ -131,6 +142,14 @@ def synthesize_builtin_family(
             seed=seed,
             incumbent_witness=incumbent_witness,
         )
+    if family_id in PDE_SKFEM_FAMILY_SYNTHESIZERS:
+        return synthesize_pde_skfem_family(
+            family_id,
+            concepts=concepts,
+            hardness=hardness,
+            seed=seed,
+            incumbent_witness=incumbent_witness,
+        )
     raise KeyError(
         f"Unknown built-in family {family_id!r}. Available: {list(ALL_BUILTIN_FAMILIES)}"
     )
@@ -145,6 +164,9 @@ __all__ = [
     "FRONTIER_FAMILY_SYNTHESIZERS",
     "FRONTIER_PHYSICS_FAMILIES",
     "HardnessConfig",
+    "PDE_SKFEM_FAMILY_SUBDOMAINS",
+    "PDE_SKFEM_FAMILY_SYNTHESIZERS",
+    "PDE_SKFEM_PHYSICS_FAMILIES",
     "SynthesizedDraft",
     "WHITEBOX_2D_FAMILY_SUBDOMAINS",
     "WHITEBOX_2D_FAMILY_SYNTHESIZERS",
@@ -156,6 +178,8 @@ __all__ = [
     "synthesize_frontier_family",
     "synthesize_grazing_flow_multimode_acoustic_metasurface",
     "synthesize_multiband_photonic_thermal_rf_metasurface",
+    "synthesize_pde_01_thermal_fluid_heatsink",
+    "synthesize_pde_skfem_family",
     "synthesize_photothermal_diffractive_metagrating",
     "synthesize_viscoelastic_psv_metamaterial",
     "synthesize_wb2d_01_angular_thermal",

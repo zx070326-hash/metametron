@@ -86,8 +86,18 @@ SOLVER_SPECS: dict[str, dict[str, Any]] = {
             "elastic",
             "structural",
             "nonlinear",
+            "pde",
+            "fluid",
+            "heatsink",
+            "topology",
+            "darcy",
+            "conduction",
+            "convection",
+            "helmholtz",
+            "compliant",
+            "fem",
         ),
-        "role": "Pure-Python finite-element elasticity & Helmholtz solver",
+        "role": "Pure-Python finite-element elasticity, Darcy-thermal, & Helmholtz PDE solver",
     },
     "fenicsx": {
         "module": "dolfinx",
@@ -142,9 +152,16 @@ def _match_solvers_for_subdomain(
     available_map: dict[str, dict[str, Any]],
 ) -> list[str]:
     low = subdomain.lower()
+    is_non_optical_pde = any(
+        tok in low for tok in ("pde", "fluid", "heatsink", "darcy", "conduction", "convection", "compliant")
+    ) and not any(
+        opt in low for opt in ("photonic", "optical", "rcwa", "radiative", "emissiv", "metasurface", "solar")
+    )
     matched: list[str] = []
     for key, info in available_map.items():
         if not info.get("available"):
+            continue
+        if key in ("torcwa", "meep", "S4") and is_non_optical_pde:
             continue
         if any(tok in low for tok in info.get("domains", ())):
             matched.append(key)
@@ -312,8 +329,16 @@ def _check_metric_passivity(report: dict[str, Any]) -> dict[str, Any]:
             violations.append(f"non-finite metric `{k}`={v}")
             continue
         kl = str(k).lower()
-        # Exclude dB, delta, ratio, count, thickness, score, and phase quantities
-        if any(ex in kl for ex in ("db", "delta", "thickness", "um", "nm", "mm", "ghz", "hz", "ratio", "gap", "score", "margin", "error", "temp", "deg", "count", "layer", "rl_")):
+        # Exclude dimensional / non-fractional quantities (dB, thermal resistance K/W, K, mW, Pa, g, lengths, etc.)
+        if any(
+            ex in kl
+            for ex in (
+                "db", "delta", "thickness", "um", "nm", "mm", "ghz", "hz", "ratio", "gap",
+                "score", "margin", "error", "err", "temp", "deg", "count", "layer", "rl_",
+                "r_th", "k_w", "_mw", "_pa", "_kpa", "_mpa", "_gpa", "_ohm", "mass", "_ml",
+                "_k", "_w", "fluid", "spread", "feat", "perim", "stress", "disp",
+            )
+        ):
             continue
         if kl.startswith(bounded_prefixes) and (fv < -1e-6 or fv > 1.0 + 1e-6):
             violations.append(f"fractional metric `{k}`={fv:.4f} outside [0, 1]")
@@ -721,9 +746,64 @@ def _try_community_solver_cross_check(
             }
             passed_ok = bool(sym_err < 1e-10 and rb_err < 1e-10 and patch_err < 1e-10 and energy_rel_err < 1e-9)
 
-            # For acoustic/phononic subdomains, also verify 2D Dirichlet Laplacian fundamental mode (2*pi^2)
+            # For thermal-fluid / Darcy-conduction PDE subdomains, verify 2D Darcy mass conservation
+            # and conjugate conduction-convection energy balance + linear-gradient patch test in skfem!
             low_sub = subdomain.lower()
-            if any(tok in low_sub for tok in ("acoustic", "phononic", "elastodynamic")):
+            if any(tok in low_sub for tok in ("fluid", "heatsink", "darcy", "conduction", "convection", "pde")):
+                from skfem import LinearForm
+
+                basis_sc = Basis(mesh, e_scalar)
+                k_val = 140.0
+                h_val = 2500.0
+                q0 = 5.0e5
+
+                @BilinearForm
+                def _diff_form(u: Any, v: Any, _: Any) -> Any:
+                    return k_val * dot(grad(u), grad(v))
+
+                @BilinearForm
+                def _robin_form(u: Any, v: Any, _: Any) -> Any:
+                    return k_val * dot(grad(u), grad(v)) + h_val * u * v
+
+                @LinearForm
+                def _src_form(v: Any, _: Any) -> Any:
+                    return q0 * v
+
+                # 1. Exact uniform conduction-convection balance: T_exact == q0 / h_val everywhere
+                A_cc = _robin_form.assemble(basis_sc)
+                b_cc = _src_form.assemble(basis_sc)
+                t_cc = solve(A_cc, b_cc)
+                t_exact_const = q0 / h_val
+                cc_const_err = float(np.max(np.abs(t_cc - t_exact_const)) / t_exact_const)
+
+                # 2. Exact 2D Darcy linear pressure gradient patch test & inlet/outlet flux conservation
+                A_diff = _diff_form.assemble(basis_sc)
+                in_dofs = basis_sc.get_dofs(lambda x: np.isclose(x[0], 0.0)).all()
+                out_dofs = basis_sc.get_dofs(lambda x: np.isclose(x[0], 1.0)).all()
+                p_bc = np.zeros(basis_sc.N, dtype=np.float64)
+                p_bc[in_dofs] = 100.0
+                p_sol = solve(*condense(A_diff, np.zeros(basis_sc.N), x=p_bc, D=np.union1d(in_dofs, out_dofs)))
+                p_exact = 100.0 * (1.0 - basis_sc.doflocs[0])
+                darcy_patch_err = float(np.max(np.abs(p_sol - p_exact)) / 100.0)
+                res_darcy = A_diff @ p_sol
+                flux_in = float(np.sum(res_darcy[in_dofs]))
+                flux_out = float(-np.sum(res_darcy[out_dofs]))
+                flux_cons_err = abs(flux_in - flux_out) / max(abs(flux_in), 1e-18)
+
+                out["mode"] = "2d_darcy_conduction_convection_and_elasticity_fem"
+                out["darcy_linear_patch_rel_err"] = darcy_patch_err
+                out["darcy_flux_conservation_rel_err"] = flux_cons_err
+                out["conjugate_energy_balance_rel_err"] = cc_const_err
+                out["verifier_uses_skfem"] = bool("skfem" in verifier_source)
+                passed_ok = bool(
+                    passed_ok
+                    and darcy_patch_err < 1e-10
+                    and flux_cons_err < 1e-10
+                    and cc_const_err < 1e-10
+                )
+
+            # For acoustic/phononic subdomains, also verify 2D Dirichlet Laplacian fundamental mode (2*pi^2)
+            if any(tok in low_sub for tok in ("acoustic", "phononic", "elastodynamic", "helmholtz")):
                 basis_sc = Basis(mesh, e_scalar)
 
                 @BilinearForm

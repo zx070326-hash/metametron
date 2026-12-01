@@ -23,6 +23,7 @@ from typing import Any, Literal, Mapping
 
 from metron.core.digest import content_digest
 from metron.core.types import EvidenceSource, utc_now_iso
+from metron.verifier.executable_taste import ExecutableTasteChecker
 from metron.verifier.safe_expr import validate_safe_expression
 
 ALLOWED_PREDICATE_OPS: frozenset[str] = frozenset(
@@ -345,14 +346,17 @@ class VerifierSnapshot:
     distilled_feedback_ids: tuple[str, ...] = ()
     consistency_score: float = 1.0
     created_at: str = field(default_factory=utc_now_iso)
+    t2_executable_checkers: tuple[ExecutableTasteChecker, ...] = ()
 
     @property
     def digest(self) -> str:
-        payload = {
+        payload: dict[str, Any] = {
             "t1_envelopes": [e.to_dict() for e in self.t1_envelopes],
             "t2_predicates": [p.to_dict() for p in self.t2_predicates],
             "t3_preference": self.t3_preference.to_dict(),
         }
+        if self.t2_executable_checkers:
+            payload["t2_executable_checkers"] = [c.to_dict() for c in self.t2_executable_checkers]
         return f"ver:{content_digest(payload)[:16]}"
 
     def to_dict(self) -> dict[str, Any]:
@@ -362,6 +366,7 @@ class VerifierSnapshot:
             "parent_version_id": self.parent_version_id,
             "t1_envelopes": [e.to_dict() for e in self.t1_envelopes],
             "t2_predicates": [p.to_dict() for p in self.t2_predicates],
+            "t2_executable_checkers": [c.to_dict() for c in self.t2_executable_checkers],
             "t3_preference": self.t3_preference.to_dict(),
             "distilled_feedback_ids": list(self.distilled_feedback_ids),
             "consistency_score": self.consistency_score,
@@ -392,6 +397,10 @@ class VerifierSnapshot:
             ),
             consistency_score=float(data.get("consistency_score", 1.0)),
             created_at=str(data.get("created_at") or utc_now_iso()),
+            t2_executable_checkers=tuple(
+                ExecutableTasteChecker.from_dict(c)
+                for c in (data.get("t2_executable_checkers") or ())
+            ),
         )
 
     def save_json(self, path: str | Path) -> Path:
@@ -451,6 +460,8 @@ class VerifierDiffReport:
     tightened_t2_predicates: tuple[str, ...]
     t3_weight_deltas: dict[str, float]
     newly_absorbed_feedback_ids: tuple[str, ...]
+    added_t2_checkers: tuple[str, ...] = ()
+    updated_t2_checkers: tuple[str, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

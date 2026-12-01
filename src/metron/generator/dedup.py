@@ -414,15 +414,16 @@ class ASTDeduplicationGate:
         )
 
     def register_builtin_engines(self) -> int:
-        """Load all 8 retained built-in verifier templates (6 Frontier v2 + 2 White-Box 2D RCWA)."""
+        """Load all 9 retained built-in verifier templates (6 Frontier v2 + 2 White-Box 2D RCWA + 1 PDE skfem)."""
         added = 0
-        # 1. Six Frontier v2 engines + two Track A White-Box 2D RCWA engines
+        # 1. Six Frontier v2 engines + two Track A White-Box 2D RCWA engines + one Track A PDE skfem engine
         try:
             from metron.generator.engines import (
                 architected_3d_truss,
                 bistable_multimode,
                 grazing_flow_acoustic,
                 multiband_emc,
+                pde_skfem_whitebox,
                 photothermal_rcwa,
                 rcwa_2d_whitebox,
                 viscoelastic_psv,
@@ -437,6 +438,7 @@ class ASTDeduplicationGate:
                 ("builtin:grazing_flow_multimode_acoustic_metasurface", grazing_flow_acoustic, "_VERIFY_TEMPLATE", "acoustic_aero_metasurface", ("grazing_flow_aeroacoustics", "multimode_evanescent_coupling", "ventilated_subwavelength_metasurface")),
                 ("builtin:wb2d_01_human_mil_03_angular_thermal", rcwa_2d_whitebox, "_WB2D_01_VERIFY_TEMPLATE", "photonic_thermal_2d_rcwa", ("2d_fullwave_rcwa", "torcwa", "thermochromic_vo2", "angular_selective_emissivity")),
                 ("builtin:wb2d_02_human_rad_01_adaptive_cooler", rcwa_2d_whitebox, "_WB2D_02_VERIFY_TEMPLATE", "photonic_radiative_2d_rcwa", ("2d_fullwave_rcwa", "torcwa", "w_vo2_thermochromic", "structural_color_radiative_cooling")),
+                ("builtin:pde_01_thermal_fluid_heatsink", pde_skfem_whitebox, "_VERIFY_TEMPLATE", "pde_thermal_fluid_heatsink", ("skfem_2d_fem", "darcy_forchheimer_flow", "conjugate_heat_transfer", "microchannel_heatsink_topology")),
             ]
             for eid, mod, attr, sub, tags in builtin_specs:
                 src = getattr(mod, attr, None)
