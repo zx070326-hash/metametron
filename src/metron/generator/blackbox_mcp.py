@@ -21,6 +21,7 @@ _SRC_ROOT = Path(__file__).resolve().parents[2]
 if str(_SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(_SRC_ROOT))
 
+from metron.generator.coding_agent_probe import eval_rank_key  # noqa: E402
 from metron.generator.verifier_audit import run_verifier_single  # noqa: E402
 
 
@@ -45,6 +46,7 @@ def build_blackbox_mcp(
         "best_primary_score": None,
         "best_min_margin": None,
         "best_candidate": None,
+        "best_rank_key": None,
         "first_pass_call": None,
     }
 
@@ -148,23 +150,9 @@ def build_blackbox_mcp(
         primary = rep.get("primary_score")
         min_margin = rep.get("min_margin")
 
-        is_better = False
-        if state["best_min_margin"] is None:
-            is_better = True
-        elif passed and not state["best_passed"]:
-            is_better = True
-        elif passed == state["best_passed"]:
-            if passed:
-                if primary is not None and (
-                    state["best_primary_score"] is None
-                    or float(primary) > float(state["best_primary_score"])
-                ):
-                    is_better = True
-            else:
-                if min_margin is not None and float(min_margin) > float(state["best_min_margin"]):
-                    is_better = True
-
-        if is_better:
+        rank_key = eval_rank_key(rep)
+        if state["best_rank_key"] is None or rank_key > state["best_rank_key"]:
+            state["best_rank_key"] = rank_key
             state["best_passed"] = passed
             state["best_primary_score"] = primary
             state["best_min_margin"] = min_margin
@@ -203,6 +191,7 @@ def main() -> None:
     parser.add_argument("--task-json", required=True, help="Path to single sealed task JSON")
     parser.add_argument("--ledger", required=True, help="Path to parent-owned JSONL ledger")
     parser.add_argument("--max-calls", type=int, default=10, help="Hard oracle call budget")
+    parser.add_argument("--verify-timeout-sec", type=float, default=60.0, help="Per-call verifier timeout (s)")
     args = parser.parse_args()
 
     task = json.loads(Path(args.task_json).read_text(encoding="utf-8"))
@@ -210,6 +199,7 @@ def main() -> None:
         task=task,
         ledger_path=Path(args.ledger),
         max_calls=args.max_calls,
+        verify_timeout_sec=float(args.verify_timeout_sec),
     )
     mcp.run(transport="stdio")
 

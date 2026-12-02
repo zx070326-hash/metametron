@@ -27,7 +27,7 @@ import sys
 import tempfile
 import threading
 import time
-from typing import Any, Protocol, Sequence
+from typing import Any, Mapping, Protocol, Sequence
 
 from metron.generator.schema import (
     TRACK_BLACKBOX_DISCOVERY,
@@ -441,6 +441,83 @@ def _parse_codex_jsonl_events(jsonl_text: str) -> dict[str, Any]:
     }
 
 
+_SCHEMA_ONLY_MARGIN_KEYS: frozenset[str] = frozenset(
+    {"bounds", "schema", "validation", "invalid", "type", "error"}
+)
+_SCHEMA_REJECTION_PHRASES: tuple[str, ...] = (
+    "out of bounds",
+    "schema",
+    "missing required",
+    "unexpected key",
+    "must be a json object",
+    "must be a finite number",
+    "cannot be converted to float",
+    "invalid candidate",
+)
+
+
+def _finite_rank_float(val: Any, default: float = -1e18) -> float:
+    if isinstance(val, (int, float)) and not isinstance(val, bool):
+        fv = float(val)
+        if math.isfinite(fv):
+            return fv
+    return default
+
+
+def _eval_validity_tier(result: Mapping[str, Any]) -> int:
+    """Classify an oracle evaluation result for ranking:
+
+    - `2`: Valid physics evaluation (non-empty `metrics` or `descriptors`, no crash/schema rejection).
+    - `1`: Minimal keyless mock evaluation (no `metrics`/`descriptors` keys present, no error/bounds-only failure).
+    - `0`: Schema, bounds, validation, or crash/timeout rejection (never outranks valid physics calls).
+    """
+    if not isinstance(result, Mapping) or bool(result.get("error")):
+        return 0
+    passed = bool(result.get("passed", False))
+    metrics = result.get("metrics")
+    descriptors = result.get("descriptors")
+    margins = result.get("margins")
+    has_metrics = isinstance(metrics, Mapping) and len(metrics) > 0
+    has_descriptors = isinstance(descriptors, Mapping) and len(descriptors) > 0
+    schema_only_margins = (
+        isinstance(margins, Mapping)
+        and len(margins) > 0
+        and all(str(k).strip().lower() in _SCHEMA_ONLY_MARGIN_KEYS for k in margins.keys())
+    )
+    if passed:
+        return 2 if (has_metrics or has_descriptors) else 1
+    if schema_only_margins and not has_metrics:
+        return 0
+    if has_metrics or has_descriptors:
+        return 2
+    if "metrics" in result or "descriptors" in result:
+        return 0
+    violations = result.get("violations") or result.get("reasons") or ()
+    if isinstance(violations, (list, tuple)):
+        vblob = " ".join(str(v).lower() for v in violations)
+        if any(phrase in vblob for phrase in _SCHEMA_REJECTION_PHRASES):
+            return 0
+    if result.get("min_margin") is None and result.get("primary_score") is None:
+        return 0
+    return 1
+
+
+def is_valid_physics_eval(result: Mapping[str, Any]) -> bool:
+    """Return True iff `result` is a valid physics evaluation rather than a schema/bounds/crash rejection."""
+    return _eval_validity_tier(result) > 0
+
+
+def eval_rank_key(result: Mapping[str, Any]) -> tuple[int, int, float, float]:
+    """Total ordering key where valid physics evaluations ALWAYS outrank schema/bounds/crash rejections."""
+    tier = _eval_validity_tier(result)
+    passed = 1 if (bool(result.get("passed", False)) and tier > 0) else 0
+    p = _finite_rank_float(result.get("primary_score"))
+    m = _finite_rank_float(result.get("min_margin"))
+    if passed:
+        return (1, tier, p, m)
+    return (0, tier, m, p)
+
+
 def _summarize_parent_ledger(ledger_path: Path) -> dict[str, Any]:
     evals: list[dict[str, Any]] = []
     if ledger_path.is_file():
@@ -455,28 +532,31 @@ def _summarize_parent_ledger(ledger_path: Path) -> dict[str, Any]:
             if rec.get("event") == "eval":
                 evals.append(rec)
 
-    passed_evals = [e for e in evals if bool((e.get("result") or {}).get("passed", False))]
+    passed_evals = [
+        e for e in evals
+        if bool((e.get("result") or {}).get("passed", False))
+        and not (e.get("result") or {}).get("error")
+    ]
     first_pass = int(passed_evals[0]["call_index"]) if passed_evals else None
     best_passed = len(passed_evals) > 0
     best_primary: float | None = None
     best_margin: float | None = None
     best_cand: dict[str, Any] | None = None
+    best_key: tuple[int, int, float, float] | None = None
 
     pool = passed_evals if best_passed else evals
     for e in pool:
         res = e.get("result") or {}
-        p = res.get("primary_score")
-        m = res.get("min_margin")
-        if best_passed:
-            if p is not None and (best_primary is None or float(p) > best_primary):
-                best_primary = float(p)
-                best_margin = float(m) if m is not None else None
-                best_cand = e.get("candidate")
-        else:
-            if m is not None and (best_margin is None or float(m) > best_margin):
-                best_margin = float(m)
-                best_primary = float(p) if p is not None else None
-                best_cand = e.get("candidate")
+        if not isinstance(res, Mapping):
+            continue
+        key = eval_rank_key(res)
+        if best_key is None or key > best_key:
+            best_key = key
+            p = res.get("primary_score")
+            m = res.get("min_margin")
+            best_primary = float(p) if isinstance(p, (int, float)) and not isinstance(p, bool) else None
+            best_margin = float(m) if isinstance(m, (int, float)) and not isinstance(m, bool) else None
+            best_cand = e.get("candidate")
 
     trajectory = tuple(
         {
@@ -484,6 +564,7 @@ def _summarize_parent_ledger(ledger_path: Path) -> dict[str, Any]:
             "passed": bool((e.get("result") or {}).get("passed", False)),
             "primary_score": (e.get("result") or {}).get("primary_score"),
             "min_margin": (e.get("result") or {}).get("min_margin"),
+            "valid_physics": is_valid_physics_eval(e.get("result") or {}),
         }
         for e in evals
     )
@@ -624,6 +705,7 @@ class CodingAgentRulerProbe:
             proc_env.setdefault("OMP_NUM_THREADS", "2")
             proc_env.setdefault("OPENBLAS_NUM_THREADS", "2")
             proc_env.setdefault("MKL_NUM_THREADS", "2")
+            proc_env.setdefault("TORCH_NUM_THREADS", "2")
             proc_env.setdefault("VECLIB_MAXIMUM_THREADS", "2")
             proc_env.setdefault("NUMEXPR_NUM_THREADS", "2")
 

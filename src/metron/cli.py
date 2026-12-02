@@ -4,8 +4,9 @@ Active subcommands:
   - `generate`:      Synthesize audited Generator v3 metamaterial benchmarks
   - `export-harbor`: Export a built-in engine family to a validated Harbor v1.0 task dir
   - `dual-evolve`:   Run one Dual-Evolution RSI step (Signal 1 Verifier + Recertify + Signal 2 Actor)
-  - `evolve-harbor`: Run Harbor-native Dual-Evolution RSI over real Harbor v1.0 task dirs
-  - `benchmark-rsi`: Run the 10-arm Dual-Domain Real-Physics RSI Benchmark suite
+  - `evolve-harbor`:  Run Harbor-native Dual-Evolution RSI over real Harbor v1.0 task dirs
+  - `evolve-archive`: Run Metron v3 4-layer archive evolution (Signal 1 + OO Inner + Outer VERSE)
+  - `benchmark-rsi`:  Run the 10-arm Dual-Domain Real-Physics RSI Benchmark suite
   - `check-solvers`: Inspect installed physics solvers (`torcwa`, `skfem`, ...) and built-in engines
 """
 
@@ -62,6 +63,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_eh.add_argument("--round-index", type=int, default=1)
     p_eh.add_argument("--max-oracle-calls", type=int, default=10)
     p_eh.add_argument("--seed", type=int, default=42)
+
+    p_ea = sub.add_parser("evolve-archive", help="Run Metron v3 Archive closed-loop evolution (Signal 1 + OO Inner + Outer VERSE).")
+    p_ea.add_argument("--out-dir", default="runs/milestone1_live_evolve")
+    p_ea.add_argument("--family", default="multiband_photonic_thermal_rf_metasurface")
+    p_ea.add_argument("--track", choices=("blackbox_discovery", "whitebox_multifidelity"), default="blackbox_discovery")
+    p_ea.add_argument("--train-seed", type=int, default=42)
+    p_ea.add_argument("--heldout-seed", type=int, default=108)
+    p_ea.add_argument("--train-task-dir", default=None)
+    p_ea.add_argument("--heldout-task-dir", default=None)
+    p_ea.add_argument("--max-calls", type=int, default=10)
+    p_ea.add_argument("--timeout-sec", type=float, default=600.0)
+    p_ea.add_argument("--model", default="gpt-6.2-sol")
+    p_ea.add_argument("--reasoning-effort", default="high")
 
     p_br = sub.add_parser("benchmark-rsi", help="Run the 10-arm Dual-Domain Real-Physics RSI Benchmark.")
     p_br.add_argument("--seed", type=int, default=2026)
@@ -294,6 +308,18 @@ def main(argv: list[str] | None = None) -> int:
             out_dir=args.out_dir,
         )
         print(json.dumps({"ok": True, **summary}, indent=2, ensure_ascii=False))
+        return 0
+    if args.cmd == "evolve-archive":
+        from pipelines.run_metron_evolve import run_milestone1_evolution
+
+        rep = run_milestone1_evolution(
+            out_dir=args.out_dir, family=args.family, track=args.track,
+            train_seed=int(args.train_seed), heldout_seed=int(args.heldout_seed),
+            train_task_dir=args.train_task_dir, heldout_task_dir=args.heldout_task_dir,
+            max_calls=int(args.max_calls), timeout_sec=float(args.timeout_sec),
+            model=args.model, reasoning_effort=args.reasoning_effort,
+        )
+        print(json.dumps({"ok": True, "out_dir": rep["out_dir"], "inner_ratchet": rep["inner_ratchet"]}, indent=2))
         return 0
     if args.cmd == "benchmark-rsi":
         from metron.loop import render_paper_report_markdown
