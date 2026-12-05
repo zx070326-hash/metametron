@@ -25,16 +25,17 @@ from typing import Any
 
 import numpy as np
 
-from metron.generator.public_materials import (
-    PUBLIC_MATERIAL_CATALOG,
-    eval_optical_permittivity,
-)
 from metron.generator.verifier_audit import (
     _collect_continuous_leaves,
     _set_nested,
     run_verifier_on_candidates,
     run_verifier_self_test,
 )
+from metron.packs import load_pack_script
+
+_MAT_LIB = load_pack_script("metamaterials", "materials_lib.py")
+PUBLIC_MATERIAL_CATALOG = _MAT_LIB.PUBLIC_MATERIAL_CATALOG
+eval_optical_permittivity = _MAT_LIB.eval_optical_permittivity
 
 SOLVER_SPECS: dict[str, dict[str, Any]] = {
     "torcwa": {

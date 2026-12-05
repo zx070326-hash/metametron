@@ -1,0 +1,7 @@
+{
+  "domain_id": "pde_topology",
+  "engine_ids": [
+    "pde_01_thermal_fluid_heatsink"
+  ],
+  "engine_module": "metron.generator.engines.pde_skfem_whitebox"
+}

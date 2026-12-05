@@ -185,9 +185,9 @@ def _FORM_AOUT(u: Any, v: Any, w: Any) -> Any:
 
 
 def _get_pde_catalog() -> dict[str, dict[str, Any]]:
-    from metron.packs.pde_topology import PDE_PUBLIC_CONSTANTS_CATALOG
+    from metron.packs import load_pack_script
 
-    return PDE_PUBLIC_CONSTANTS_CATALOG
+    return load_pack_script("pde_topology", "pde_utils.py").PDE_PUBLIC_CONSTANTS_CATALOG
 
 
 def _solve_corner_host(
@@ -1275,13 +1275,11 @@ def synthesize_pde_01_thermal_fluid_heatsink(
         "score_refs": score_refs,
     }
 
-    from metron.packs.pde_topology import (
-        export_pde_public_constants_json,
-        render_pde_constants_python_literal,
-    )
+    from metron.packs import load_pack_script
 
-    pub_mats = export_pde_public_constants_json(PDE_01_PUBLIC_MATERIALS)
-    pub_lit = render_pde_constants_python_literal(PDE_01_PUBLIC_MATERIALS, var_name="PUBLIC_MATERIALS")
+    pde_utils = load_pack_script("pde_topology", "pde_utils.py")
+    pub_mats = pde_utils.export_pde_public_constants_json(PDE_01_PUBLIC_MATERIALS)
+    pub_lit = pde_utils.render_pde_constants_python_literal(PDE_01_PUBLIC_MATERIALS, var_name="PUBLIC_MATERIALS")
     cfg_json = json.dumps(config, indent=2, sort_keys=True)
 
     verifier_source = (

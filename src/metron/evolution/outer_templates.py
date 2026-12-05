@@ -255,7 +255,7 @@ def main() -> int:
         try:
             ast.parse(h_py.read_text(encoding="utf-8"), filename=str(h_py))
             from metron.actor.inner_harness import load_inner_harness_instance
-            from metron.baselines.harbor_wrappers import HarborTaskSpec
+            from metron.core.harbor import HarborTaskSpec
 
             extra_roots = [pdir.parent] + ([Path(args.inner_root).resolve()] if args.inner_root else [])
             inst = load_inner_harness_instance(cdir, extra_roots=extra_roots)

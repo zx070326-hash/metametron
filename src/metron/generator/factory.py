@@ -28,7 +28,7 @@ from metron.generator.backward_synth import (
 )
 
 if TYPE_CHECKING:
-    from metron.packs.base import DomainContext
+    from metron.packs.loader import GeneratorDomainPack as DomainContext
 from metron.generator.bare_llm_probe import BareLLMProbe
 from metron.generator.codex_auditor import TaskAuditor
 from metron.generator.coding_agent_probe import CodingAgentProbe
@@ -40,20 +40,26 @@ from metron.generator.engines import (
     ExternalTaskSynthesizer,
     HardnessConfig,
 )
-from metron.generator.golden_seeds import (
-    ALL_GOLDEN_SEEDS,
-    GoldenSeed,
-    get_golden_seed_by_engine,
-    load_golden_seeds_json,
-)
 from metron.generator.harbor_export import export_harbor_benchmark
 from metron.generator.schema import (
     ConceptPrimitive,
     DifficultyTier,
+    GoldenSeed,
     OpenWorldBenchmark,
     OpenWorldTask,
     export_open_world_benchmark,
 )
+from metron.packs import load_generator_pack
+
+
+def _load_seeds_file(path: str | Path) -> list[GoldenSeed]:
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    items = raw.get("golden_seeds", raw.get("seeds", [])) if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
+    return [GoldenSeed.from_dict(x) for x in items if isinstance(x, dict)]
+
+
+def _seed_by_engine(engine_id: str, seeds: tuple[GoldenSeed, ...] | list[GoldenSeed]) -> GoldenSeed | None:
+    return next((gs for gs in seeds if gs.target_engine == engine_id), None)
 
 DEFAULT_CONCEPT_PRIMITIVES: tuple[ConceptPrimitive, ...] = (
     ConceptPrimitive(
@@ -227,14 +233,14 @@ class OpenWorldMetamaterialFactory:
         self.domain_context = domain_context
         is_meta = domain_context is None or domain_context.domain_id == "metamaterials"
         loaded_gs: list[GoldenSeed] = (
-            list(ALL_GOLDEN_SEEDS)
-            if is_meta
-            else list(domain_context.seeds if domain_context is not None else ())
+            list(domain_context.seeds)
+            if domain_context is not None
+            else list(load_generator_pack("metamaterials").seeds)
         )
         if golden_seeds:
             loaded_gs.extend(golden_seeds)
         if golden_seeds_json_path is not None:
-            loaded_gs.extend(load_golden_seeds_json(golden_seeds_json_path))
+            loaded_gs.extend(_load_seeds_file(golden_seeds_json_path))
         seen_gs: set[str] = set()
         dedup_gs: list[GoldenSeed] = []
         for gs in loaded_gs:
@@ -295,7 +301,7 @@ class OpenWorldMetamaterialFactory:
         rng: random.Random,
     ) -> tuple[ConceptPrimitive, ...]:
         chosen: list[ConceptPrimitive] = []
-        gs = get_golden_seed_by_engine(family_id, self.golden_seeds)
+        gs = _seed_by_engine(family_id, self.golden_seeds)
         if gs is not None:
             chosen.append(gs.to_concept_primitive())
 
@@ -374,7 +380,7 @@ class OpenWorldMetamaterialFactory:
             source: str | ExternalTaskSynthesizer = self.external_hooks.get(family_id, family_id)
             task_seed = self.seed + 1009 * attempt + 17
             selected_concepts = self._select_concepts_for_family(family_id, rng)
-            gs = get_golden_seed_by_engine(family_id, self.golden_seeds)
+            gs = _seed_by_engine(family_id, self.golden_seeds)
             task_id = f"owm_{len(tasks) + 1:03d}_{family_id}"
 
             if initial_hardness is not None:

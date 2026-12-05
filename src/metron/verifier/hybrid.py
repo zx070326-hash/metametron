@@ -651,3 +651,8 @@ class HybridVerifier:
                 continue
             out[pred.predicate_id] = pred.to_declarative_constraint()
         return out
+
+
+# Canonical v3 Layer 1 name distinguishing EvolvingVerifier (V_t) from static TaskOracle (O_x).
+EvolvingVerifier = HybridVerifier
+

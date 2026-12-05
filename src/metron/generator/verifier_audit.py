@@ -1119,3 +1119,11 @@ def audit_verifier_package(
         neighborhood_details=neighborhood_details,
         elapsed_sec=time.perf_counter() - t0,
     )
+
+
+# Canonical v3 TaskOracle (O_x / 求) names distinguishing static physical oracles from EvolvingVerifier (V_t).
+audit_task_oracle = audit_verifier_package
+run_task_oracle = run_verifier_single
+run_task_oracle_batch = run_verifier_on_candidates
+run_task_oracle_self_test = run_verifier_self_test
+

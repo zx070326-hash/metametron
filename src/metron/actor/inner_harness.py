@@ -1,13 +1,4 @@
-"""Layer 2: OO-Harness Inheritance, White-Box Diffing & MetaDecomp Coverage Router.
-
-Manages the filesystem-backed `archive/inner_harnesses/` family tree:
-  - `init_base_inner_harness(archive)` writes general `base_v0/` (`BaseInnerHarness`)
-  - `derive_subclass_branch(...)` creates real Python subclasses (`class SubHarness(BaseParentHarness)`)
-  - `load_inner_harness_instance(...)` loads & instantiates across arbitrary parent chains
-  - `diff_inner_branches(...)` produces exact white-box file/line diffs
-  - `route_inner_harness(...)` enforces the MetaDecomp coverage gate (`< min_coverage`
-    or `STALE` branch automatically falls back to clean `base_v0`)
-"""
+"""Layer 2: Unified OO-Harness Inheritance, White-Box Diffing, MetaDecomp Router & OS-Isolated Self-Test."""
 
 from __future__ import annotations
 
@@ -18,25 +9,69 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
+import tempfile
 import threading
+import time
 from types import ModuleType
 from typing import Any, Mapping, Sequence
 
-from metron.actor.harness import MAX_THIN_MEM_CHARS
 from metron.actor.inner_templates import (
     BASE_HARNESS_PY,
     BASE_PROMPT_MD,
-    extract_harbor_verifier_source,
+    MAX_THIN_MEM_CHARS,
     run_codex_inner_solve,
 )
-from metron.baselines.harbor_wrappers import HarborTaskSpec
 from metron.core.digest import sha256_bytes
+from metron.core.harbor import (
+    HarborTaskSpec,
+    extract_harbor_oracle_source,
+    extract_harbor_verifier_source,
+)
 from metron.kernel.archive import LineageRecord, MetronArchive
 
 _SAFE_BRANCH_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$")
 _LOADED_BRANCH_CACHE: dict[tuple[str, str], ModuleType] = {}
 _LOADED_BRANCH_LOCK = threading.RLock()
+
+_ASSET_ISO_DRIVER = r"""
+import importlib.util, inspect, json, math, sys
+from pathlib import Path
+try:
+    import resource
+except ImportError:
+    resource = None
+
+req = json.loads(sys.stdin.read())
+cpu_s = max(2, int(math.ceil(float(req.get("timeout_sec", 8.0)))))
+if resource is not None:
+    for name, val in (("RLIMIT_CPU", cpu_s), ("RLIMIT_FSIZE", 8 * 1024 * 1024)):
+        c = getattr(resource, name, None)
+        if c is not None:
+            try:
+                _, hard = resource.getrlimit(c)
+                th = val if hard == resource.RLIM_INFINITY else min(val, hard)
+                resource.setrlimit(c, (min(val, th), th))
+            except (ValueError, OSError):
+                pass
+
+mp = Path(req["module_path"])
+for sp in req.get("extra_paths") or []:
+    if sp and sp not in sys.path:
+        sys.path.insert(0, sp)
+spec = importlib.util.spec_from_file_location("_asset_iso_" + mp.stem, str(mp))
+mod = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = mod
+spec.loader.exec_module(mod)
+fn = getattr(mod, "self_test", None)
+if not callable(fn):
+    print("__ASSET_SELFTEST_JSON__:" + json.dumps({"passed": False, "error": "missing callable self_test()"}))
+else:
+    res = fn() if len(inspect.signature(fn).parameters) == 0 else fn({})
+    ok = (res is not False) and (not isinstance(res, dict) or res.get("passed") is not False)
+    print("__ASSET_SELFTEST_JSON__:" + json.dumps({"passed": bool(ok), "detail": str(res)[:240]}))
+"""
 
 
 def _validate_branch_id(branch_id: str) -> str:
@@ -52,6 +87,56 @@ def _camel_class_name(branch_id: str) -> str:
     if stem[0].isdigit():
         stem = "Branch" + stem
     return stem if stem.endswith("Harness") else f"{stem}Harness"
+
+
+@dataclass(frozen=True)
+class AssetSelfTestResult:
+    """Result of OS-isolated `python -I` execution of a harness asset's `self_test()`."""
+
+    module_path: str
+    passed: bool
+    detail: str = ""
+    error: str | None = None
+    wall_sec: float = 0.0
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+def run_asset_self_test(
+    module_path: str | Path,
+    *,
+    extra_paths: Sequence[str | Path] = (),
+    timeout_sec: float = 10.0,
+) -> AssetSelfTestResult:
+    """Execute `self_test()` of a tool/policy `.py` file inside an OS-isolated `python -I` subprocess."""
+    mp = Path(module_path).resolve()
+    t0 = time.perf_counter()
+    if not mp.is_file():
+        return AssetSelfTestResult(str(mp), False, error=f"missing asset file: {mp}")
+    env = {"PYTHONDONTWRITEBYTECODE": "1", "PYTHONNOUSERSITE": "1", "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"}
+    if "PATH" in os.environ:
+        env["PATH"] = os.environ["PATH"]
+    req = {"module_path": str(mp), "extra_paths": [str(Path(p).resolve()) for p in extra_paths], "timeout_sec": float(timeout_sec)}
+    with tempfile.TemporaryDirectory(prefix="metron_asset_iso_") as tmp_s:
+        proc = subprocess.Popen(
+            [sys.executable, "-I", "-c", _ASSET_ISO_DRIVER],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd=tmp_s, env=env,
+        )
+        try:
+            out, err = proc.communicate(input=json.dumps(req), timeout=max(2.0, float(timeout_sec)))
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.communicate()
+            return AssetSelfTestResult(str(mp), False, error=f"self_test timeout ({timeout_sec:.1f}s)", wall_sec=round(time.perf_counter() - t0, 3))
+        dt = round(time.perf_counter() - t0, 3)
+        if proc.returncode != 0:
+            return AssetSelfTestResult(str(mp), False, error=f"rc={proc.returncode}: {(err or out or '').strip()[-200:]}", wall_sec=dt)
+        for line in reversed((out or "").splitlines()):
+            if line.startswith("__ASSET_SELFTEST_JSON__:"):
+                parsed = json.loads(line[len("__ASSET_SELFTEST_JSON__:"):])
+                return AssetSelfTestResult(str(mp), bool(parsed.get("passed")), str(parsed.get("detail") or ""), parsed.get("error"), dt)
+        return AssetSelfTestResult(str(mp), False, error="missing __ASSET_SELFTEST_JSON__ output", wall_sec=dt)
 
 
 @dataclass(frozen=True)
@@ -221,7 +306,7 @@ def derive_subclass_branch(
         "from __future__ import annotations\n\n"
         "from pathlib import Path\n\n"
         "from metron.actor.inner_harness import load_parent_harness_class\n"
-        "from metron.baselines.harbor_wrappers import HarborTaskSpec\n\n"
+        "from metron.core.harbor import HarborTaskSpec\n\n"
         "BaseParentHarness = load_parent_harness_class(__file__)\n\n\n"
         f"class {cls_name}(BaseParentHarness):\n"
         f'    """Specialized Inner-Harness for `{domain_cluster}` inheriting from `{pid}`."""\n\n'
@@ -448,15 +533,19 @@ def route_inner_harness(
 
 
 __all__ = [
+    "AssetSelfTestResult",
     "InnerBranchDiffReport",
     "InnerSolveResult",
+    "MAX_THIN_MEM_CHARS",
     "RouteBranchDecision",
     "derive_subclass_branch",
     "diff_inner_branches",
+    "extract_harbor_oracle_source",
     "extract_harbor_verifier_source",
     "init_base_inner_harness",
     "load_inner_harness_instance",
     "load_parent_harness_class",
     "route_inner_harness",
+    "run_asset_self_test",
     "run_codex_inner_solve",
 ]

@@ -1,0 +1,26 @@
+{
+  "domain_id": "metamaterials",
+  "frontier_engines": [
+    "multiband_photonic_thermal_rf_metasurface",
+    "photothermal_diffractive_metagrating",
+    "viscoelastic_psv_metamaterial",
+    "architected_3d_truss_buckling_metamaterial",
+    "bistable_multimode_snapthrough_metamaterial",
+    "grazing_flow_multimode_acoustic_metasurface"
+  ],
+  "whitebox_2d_engines": [
+    "wb2d_01_human_mil_03_angular_thermal",
+    "wb2d_02_human_rad_01_adaptive_cooler"
+  ],
+  "engine_ids": [
+    "multiband_photonic_thermal_rf_metasurface",
+    "photothermal_diffractive_metagrating",
+    "viscoelastic_psv_metamaterial",
+    "architected_3d_truss_buckling_metamaterial",
+    "bistable_multimode_snapthrough_metamaterial",
+    "grazing_flow_multimode_acoustic_metasurface",
+    "wb2d_01_human_mil_03_angular_thermal",
+    "wb2d_02_human_rad_01_adaptive_cooler"
+  ],
+  "engine_module": "metron.generator.engines"
+}

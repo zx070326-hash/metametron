@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "metron"
-version = "2.0.0"
-description = "Metron v2 (3-Layer Dual-Evolution Scientific RSI) & Generator v3 (Dual-Track Harbor Metamaterial Benchmark Suite)."
+version = "3.0.0"
+description = "Metron v3: First-Principles 4-Layer Scientific RSI & Asymmetric Domain-Pack Harbor Benchmark Suite."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26", "scipy>=1.11"]

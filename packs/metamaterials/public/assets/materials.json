@@ -1,0 +1,1234 @@
+{
+  "catalog_version": "3.0.0",
+  "dispersion_conventions": {
+    "time_harmonic_convention": "exp(-i * omega * t), passive media satisfy Im(eps) >= 0 and n_complex = n + i*k with n >= 0, k >= 0",
+    "photon_energy_ev": "E_eV = 1.239841984 / lambda_um",
+    "drude_lorentz_metal": "eps(E) = eps_inf - wp^2 / (E^2 + i * gamma_eff * E) + sum_j f_j * w0_j^2 / (w0_j^2 - E^2 - i * g_j * E) + sum_k s_k * w0_ir_k^2 / (w0_ir_k^2 - w^2 - i * gam_ir_k * w) [if ir_oscillators present], where gamma_eff = gamma * fs_factor(d_nm) if Fuchs-Sondheimer thin-film scattering is active, w = 1/lam_um, w0_ir_k = 1/lam0_k, gam_ir_k = gamma_um_k / lam0_k^2",
+    "fuchs_sondheimer_factor": "fs_factor(d_nm) = 1.0 + 0.375 * (1 - p_spec) * (mfp_nm / d_eff) + 0.18 * (mfp_nm / d_eff)^1.25, d_eff = max(d_nm, 1.5)",
+    "sellmeier_phonon_dielectric": "n_real_sq = eps_inf + uv_s / max(lam^2 - uv_lam_um^2, 0.025); eps(lam) = n_real_sq + i * k_bg [+ i * 2 * sqrt(max(n_real_sq, 1.0)) * interband_k_vis / (1 + exp(-clip((interband_edge_um - lam) / (0.25 * interband_edge_um), -20, 20))) if interband_edge_um present] + sum_j s_j * w0_j^2 / (w0_j^2 - w^2 - i * gam_j * w), with w = 1/lam_um, w0_j = 1/lam0_j, gam_j = gamma_um_j / lam0_j^2",
+    "thermochromic_mott_mixing": "Metallic volume fraction f_m(T) = 1 / (1 + exp(-clip((T - T_c) / max(width_c, 0.25), -40, 40))); effective eps(lam, T) via symmetric 3D Bruggeman effective-medium equation (1 - f_m)*(eps_c - eps_eff)/(eps_c + 2*eps_eff) + f_m*(eps_h - eps_eff)/(eps_h + 2*eps_eff) = 0, i.e. eps_eff = 0.25 * (b +/- sqrt(b^2 + 8*eps_c*eps_h)) with b = (2 - 3*f_m)*eps_c + (3*f_m - 1)*eps_h, selecting the passive physical root Im(eps_eff) >= 0 (or root nearest (1 - f_m)*eps_c + f_m*eps_h when lossless).",
+    "electrochromic_state_switching": "State-indexed Drude-Lorentz parameters (`bleached`, `colored`, and for PANI 3-color `woodland`/`snow`/`desert`).",
+    "rf_sheet_and_dielectric": "Conductive sheets specified by DC conductivity sigma_dc_S_m or sheet resistance Rs_ohm_sq; RF substrates specified by complex eps_r(f) = eps_r_real * (1 + i * tan_delta)."
+  },
+  "material_ids": [
+    "Ag",
+    "Al",
+    "Au",
+    "Cr",
+    "TiN",
+    "W",
+    "ITO",
+    "SiO2",
+    "TiO2",
+    "Si3N4",
+    "ZnS",
+    "Ge",
+    "Si",
+    "BaF2",
+    "MgF2",
+    "Al2O3",
+    "HfO2",
+    "SiC",
+    "PDMS",
+    "PVDF",
+    "PMMA",
+    "VO2",
+    "W_VO2",
+    "GST225",
+    "WO3",
+    "PANI",
+    "ITO_sheet",
+    "NiCr_sheet",
+    "Rohacell_foam",
+    "FR4_epoxy",
+    "Silicone_RF_spacer",
+    "Ti6Al4V",
+    "Al6061",
+    "Steel_304",
+    "Nylon_PA12",
+    "TPU_95A",
+    "Epoxy_structural",
+    "Silicone_elastomer"
+  ],
+  "citations": [
+    "Johnson & Christy, Phys. Rev. B 6, 4370 (1972); Rakic et al., Appl. Opt. 37, 5271 (1998)",
+    "Rakic, Appl. Opt. 34, 4755 (1995); Palik, Handbook of Optical Constants of Solids (1998)",
+    "Johnson & Christy, Phys. Rev. B 6, 4370 (1972); Olmon et al., Phys. Rev. B 86, 235147 (2012)",
+    "Rakic et al., Appl. Opt. 37, 5271 (1998); Palik (1998)",
+    "Naik et al., Opt. Mater. Express 2, 478 (2012); Pfluger & Fink, Palik Vol. II (1991)",
+    "Rakic et al., Appl. Opt. 37, 5271 (1998); Ordal et al., Appl. Opt. 27, 1203 (1988)",
+    "Konig et al., ACS Nano 8, 6182 (2014); refractiveindex.info (Moerland 2016)",
+    "Malitson, J. Opt. Soc. Am. 55, 1205 (1965); Kischkat et al., Appl. Opt. 51, 6789 (2012)",
+    "Siefke et al., Adv. Opt. Mater. 4, 1780 (2016); Kischkat et al., Appl. Opt. 51, 6789 (2012)",
+    "Luke et al., Opt. Lett. 40, 4823 (2015); Kischkat et al., Appl. Opt. 51, 6789 (2012)",
+    "Debenham, Appl. Opt. 23, 2238 (1984); Palik, Handbook of Optical Constants (1998)",
+    "Li, J. Phys. Chem. Ref. Data 9, 561 (1980); Amotchkina et al., Appl. Opt. 59, A40 (2020)",
+    "Li, J. Phys. Chem. Ref. Data 9, 561 (1980); Green, Sol. Energy Mater. Sol. Cells 92, 1305 (2008)",
+    "Li, J. Phys. Chem. Ref. Data 9, 161 (1980); Palik (1998)",
+    "Dodge, Appl. Opt. 23, 1980 (1984); Palik (1998)",
+    "Malitson & Dodge, J. Opt. Soc. Am. 62, 1405 (1972); Kischkat et al., Appl. Opt. 51, 6789 (2012)",
+    "Al-Kuhaili, Opt. Mater. 27, 383 (2004); Bright et al., J. Appl. Phys. 114, 083515 (2013)",
+    "Spitzer et al., Phys. Rev. 113, 127 (1959); Palik (1998)",
+    "Zhang et al., Appl. Opt. 59, 2337 (2020); Srinivasan et al., Opt. Mater. Express 10 (2020)",
+    "Mandal et al., Science 362, 315 (2018); Li et al., Appl. Opt. 59 (2020)",
+    "Sultanova et al., Acta Phys. Pol. A 116, 585 (2009); Zhang et al., Appl. Opt. 59 (2020)",
+    "Verleur et al., Phys. Rev. 172, 788 (1968); Wan et al., Ann. Phys. 531, 1900188 (2019)",
+    "Tang et al., Science 374, 1504 (2021); Wang et al., Science 374, 1501 (2021)",
+    "Shportko et al., Nat. Mater. 7, 653 (2008); Tian et al., Adv. Opt. Mater. 7 (2019)",
+    "Granqvist, Handbook of Inorganic Electrochromic Materials (1995); Niklasson & Granqvist, J. Mater. Chem. 17, 127 (2007)",
+    "Beaujuge & Reynolds, Chem. Rev. 110, 268 (2010); Xu et al., Adv. Mater. 32, 1906745 (2020)",
+    "Knott, Shaeffer & Tuley, Radar Cross Section (2004); Rozanov, IEEE Trans. AP 48, 1230 (2000)",
+    "Knott, Shaeffer & Tuley, Radar Cross Section (2004)",
+    "Evonik Rohacell Microwave Dielectric Datasheet; Knott et al. (2004)",
+    "Pozar, Microwave Engineering (4th ed., 2011)",
+    "Vinoy & Jha, Radar Absorbing Materials (1996); Pozar (2011)",
+    "ASM Handbook Vol. 2; Bastek et al., PNAS 119, e2111505119 (2022)",
+    "ASM Handbook Vol. 2; Gibson & Ashby, Cellular Solids (1997)",
+    "ASM Handbook Vol. 1; Brekhovskikh & Godin (1990)",
+    "EOS PA2200 Datasheet; Shan et al., Adv. Mater. 27, 4296 (2015)",
+    "Bordiga et al., Nat. Mater. 23, 1486 (2024)",
+    "Rokhlin & Wang, J. Acoust. Soc. Am. 112, 822 (2002)",
+    "Hussein et al., Appl. Mech. Rev. 66, 040802 (2014)"
+  ],
+  "materials": {
+    "Ag": {
+      "material_id": "Ag",
+      "category": "metal",
+      "name": "Silver",
+      "formula": "Ag",
+      "citation": "Johnson & Christy, Phys. Rev. B 6, 4370 (1972); Rakic et al., Appl. Opt. 37, 5271 (1998)",
+      "properties": {
+        "model": "drude_lorentz_metal",
+        "eps_inf": 3.7,
+        "wp_ev": 9.01,
+        "gamma_ev": 0.025,
+        "sigma_dc_S_m": 61000000.0,
+        "mfp_nm": 52.0,
+        "p_spec": 0.25,
+        "lorentz_oscillators": [
+          {
+            "f": 0.85,
+            "w0_ev": 4.18,
+            "g_ev": 0.45
+          }
+        ],
+        "density_kg_m3": 10490.0
+      },
+      "notes": "Low-loss plasmonic reflector across visible, NIR, MIR, and RF."
+    },
+    "Al": {
+      "material_id": "Al",
+      "category": "metal",
+      "name": "Aluminum",
+      "formula": "Al",
+      "citation": "Rakic, Appl. Opt. 34, 4755 (1995); Palik, Handbook of Optical Constants of Solids (1998)",
+      "properties": {
+        "model": "drude_lorentz_metal",
+        "eps_inf": 1.0,
+        "wp_ev": 14.8,
+        "gamma_ev": 0.14,
+        "sigma_dc_S_m": 35500000.0,
+        "mfp_nm": 16.0,
+        "p_spec": 0.2,
+        "lorentz_oscillators": [
+          {
+            "f": 2.2,
+            "w0_ev": 1.54,
+            "g_ev": 0.34
+          }
+        ],
+        "density_kg_m3": 2700.0
+      },
+      "notes": "Broadband UV-FIR reflector with interband absorption dip near 0.80 um (1.54 eV)."
+    },
+    "Au": {
+      "material_id": "Au",
+      "category": "metal",
+      "name": "Gold",
+      "formula": "Au",
+      "citation": "Johnson & Christy, Phys. Rev. B 6, 4370 (1972); Olmon et al., Phys. Rev. B 86, 235147 (2012)",
+      "properties": {
+        "model": "drude_lorentz_metal",
+        "eps_inf": 5.9,
+        "wp_ev": 8.95,
+        "gamma_ev": 0.07,
+        "sigma_dc_S_m": 41000000.0,
+        "mfp_nm": 38.0,
+        "p_spec": 0.25,
+        "lorentz_oscillators": [
+          {
+            "f": 1.65,
+            "w0_ev": 2.75,
+            "g_ev": 0.72
+          },
+          {
+            "f": 2.4,
+            "w0_ev": 3.9,
+            "g_ev": 1.1
+          }
+        ],
+        "density_kg_m3": 19300.0
+      },
+      "notes": "Chemically inert IR reflector with visible interband edge near 500 nm."
+    },
+    "Cr": {
+      "material_id": "Cr",
+      "category": "metal",
+      "name": "Chromium",
+      "formula": "Cr",
+      "citation": "Rakic et al., Appl. Opt. 37, 5271 (1998); Palik (1998)",
+      "properties": {
+        "model": "drude_lorentz_metal",
+        "eps_inf": 2.4,
+        "wp_ev": 6.25,
+        "gamma_ev": 0.42,
+        "sigma_dc_S_m": 7750000.0,
+        "mfp_nm": 11.0,
+        "p_spec": 0.15,
+        "lorentz_oscillators": [
+          {
+            "f": 3.4,
+            "w0_ev": 1.15,
+            "g_ev": 1.3
+          },
+          {
+            "f": 4.1,
+            "w0_ev": 2.45,
+            "g_ev": 1.65
+          }
+        ],
+        "density_kg_m3": 7190.0
+      },
+      "notes": "Lossy broadband solar/NIR/laser absorber and adhesion interlayer."
+    },
+    "TiN": {
+      "material_id": "TiN",
+      "category": "metal",
+      "name": "Titanium Nitride",
+      "formula": "TiN",
+      "citation": "Naik et al., Opt. Mater. Express 2, 478 (2012); Pfluger & Fink, Palik Vol. II (1991)",
+      "properties": {
+        "model": "drude_lorentz_metal",
+        "eps_inf": 4.65,
+        "wp_ev": 6.85,
+        "gamma_ev": 0.55,
+        "sigma_dc_S_m": 4200000.0,
+        "mfp_nm": 12.0,
+        "p_spec": 0.15,
+        "lorentz_oscillators": [
+          {
+            "f": 2.8,
+            "w0_ev": 3.65,
+            "g_ev": 1.45
+          }
+        ],
+        "density_kg_m3": 5220.0
+      },
+      "notes": "Refractory plasmonic ceramic stable above 1000 C."
+    },
+    "W": {
+      "material_id": "W",
+      "category": "metal",
+      "name": "Tungsten",
+      "formula": "W",
+      "citation": "Rakic et al., Appl. Opt. 37, 5271 (1998); Ordal et al., Appl. Opt. 27, 1203 (1988)",
+      "properties": {
+        "model": "drude_lorentz_metal",
+        "eps_inf": 3.1,
+        "wp_ev": 6.4,
+        "gamma_ev": 0.06,
+        "sigma_dc_S_m": 18200000.0,
+        "mfp_nm": 15.0,
+        "p_spec": 0.2,
+        "lorentz_oscillators": [
+          {
+            "f": 2.6,
+            "w0_ev": 1.25,
+            "g_ev": 1.1
+          },
+          {
+            "f": 3.8,
+            "w0_ev": 2.35,
+            "g_ev": 1.4
+          }
+        ],
+        "density_kg_m3": 19250.0
+      },
+      "notes": "High-melting-point refractory metal with selective NIR absorption."
+    },
+    "ITO": {
+      "material_id": "ITO",
+      "category": "metal",
+      "name": "Indium Tin Oxide",
+      "formula": "In2O3:Sn",
+      "citation": "Konig et al., ACS Nano 8, 6182 (2014); refractiveindex.info (Moerland 2016)",
+      "properties": {
+        "model": "drude_lorentz_metal",
+        "eps_inf": 3.85,
+        "wp_ev": 1.95,
+        "gamma_ev": 0.12,
+        "sigma_dc_S_m": 950000.0,
+        "mfp_nm": 8.0,
+        "p_spec": 0.2,
+        "lorentz_oscillators": [
+          {
+            "f": 0.2,
+            "w0_ev": 4.2,
+            "g_ev": 0.6
+          }
+        ],
+        "density_kg_m3": 7140.0
+      },
+      "notes": "Visible-transparent, MIR-reflective / ENZ near 1.3-1.6 um, RF-conductive TCO."
+    },
+    "SiO2": {
+      "material_id": "SiO2",
+      "category": "dielectric",
+      "name": "Fused Silica",
+      "formula": "SiO2",
+      "citation": "Malitson, J. Opt. Soc. Am. 55, 1205 (1965); Kischkat et al., Appl. Opt. 51, 6789 (2012)",
+      "properties": {
+        "model": "sellmeier_phonon_dielectric",
+        "eps_inf": 2.1,
+        "uv_s": 0.012,
+        "uv_lam_um": 0.11,
+        "k_bg": 0.00015,
+        "ir_oscillators": [
+          {
+            "s": 0.82,
+            "lam_um": 9.25,
+            "gamma_um": 0.72
+          },
+          {
+            "s": 0.35,
+            "lam_um": 12.45,
+            "gamma_um": 0.95
+          }
+        ],
+        "density_kg_m3": 2200.0
+      },
+      "notes": "Strong Si-O Reststrahlen phonon absorption inside 8-13 um atmospheric window."
+    },
+    "TiO2": {
+      "material_id": "TiO2",
+      "category": "dielectric",
+      "name": "Titanium Dioxide",
+      "formula": "TiO2",
+      "citation": "Siefke et al., Adv. Opt. Mater. 4, 1780 (2016); Kischkat et al., Appl. Opt. 51, 6789 (2012)",
+      "properties": {
+        "model": "sellmeier_phonon_dielectric",
+        "eps_inf": 5.55,
+        "uv_s": 0.24,
+        "uv_lam_um": 0.28,
+        "k_bg": 0.00015,
+        "ir_oscillators": [
+          {
+            "s": 0.45,
+            "lam_um": 14.8,
+            "gamma_um": 1.4
+          }
+        ],
+        "density_kg_m3": 4230.0
+      },
+      "notes": "High-index visible/NIR dielectric (n ~ 2.4) for Bragg mirrors and anti-reflection."
+    },
+    "Si3N4": {
+      "material_id": "Si3N4",
+      "category": "dielectric",
+      "name": "Silicon Nitride",
+      "formula": "Si3N4",
+      "citation": "Luke et al., Opt. Lett. 40, 4823 (2015); Kischkat et al., Appl. Opt. 51, 6789 (2012)",
+      "properties": {
+        "model": "sellmeier_phonon_dielectric",
+        "eps_inf": 3.92,
+        "uv_s": 0.11,
+        "uv_lam_um": 0.18,
+        "k_bg": 0.00015,
+        "ir_oscillators": [
+          {
+            "s": 1.15,
+            "lam_um": 11.35,
+            "gamma_um": 1.25
+          },
+          {
+            "s": 0.48,
+            "lam_um": 9.8,
+            "gamma_um": 1.15
+          }
+        ],
+        "density_kg_m3": 3170.0
+      },
+      "notes": "Broad 8-13 um phonon emitter with moderate visible refractive index (n ~ 2.0)."
+    },
+    "ZnS": {
+      "material_id": "ZnS",
+      "category": "dielectric",
+      "name": "Zinc Sulfide",
+      "formula": "ZnS",
+      "citation": "Debenham, Appl. Opt. 23, 2238 (1984); Palik, Handbook of Optical Constants (1998)",
+      "properties": {
+        "model": "sellmeier_phonon_dielectric",
+        "eps_inf": 5.13,
+        "uv_s": 0.165,
+        "uv_lam_um": 0.24,
+        "k_bg": 8e-05,
+        "ir_oscillators": [
+          {
+            "s": 0.25,
+            "lam_um": 28.5,
+            "gamma_um": 2.4
+          }
+        ],
+        "density_kg_m3": 4090.0
+      },
+      "notes": "Ultra-broadband visible-to-LWIR transparent high-index spacer (0.4-14 um)."
+    },
+    "Ge": {
+      "material_id": "Ge",
+      "category": "dielectric",
+      "name": "Germanium",
+      "formula": "Ge",
+      "citation": "Li, J. Phys. Chem. Ref. Data 9, 561 (1980); Amotchkina et al., Appl. Opt. 59, A40 (2020)",
+      "properties": {
+        "model": "sellmeier_phonon_dielectric",
+        "eps_inf": 16.0,
+        "uv_s": 0.95,
+        "uv_lam_um": 0.65,
+        "k_bg": 0.00012,
+        "interband_edge_um": 1.85,
+        "interband_k_vis": 2.1,
+        "ir_oscillators": [
+          {
+            "s": 0.12,
+            "lam_um": 29.0,
+            "gamma_um": 2.8
+          }
+        ],
+        "density_kg_m3": 5323.0
+      },
+      "notes": "High-index IR dielectric (n ~ 4.0 across 2-20 um); strongly absorbing below 1.8 um."
+    },
+    "Si": {
+      "material_id": "Si",
+      "category": "dielectric",
+      "name": "Crystalline Silicon",
+      "formula": "Si",
+      "citation": "Li, J. Phys. Chem. Ref. Data 9, 561 (1980); Green, Sol. Energy Mater. Sol. Cells 92, 1305 (2008)",
+      "properties": {
+        "model": "sellmeier_phonon_dielectric",
+        "eps_inf": 11.68,
+        "uv_s": 0.72,
+        "uv_lam_um": 0.34,
+        "k_bg": 0.0001,
+        "interband_edge_um": 1.08,
+        "interband_k_vis": 0.35,
+        "ir_oscillators": [
+          {
+            "s": 0.08,
+            "lam_um": 16.4,
+            "gamma_um": 1.5
+          }
+        ],
+        "density_kg_m3": 2329.0
+      },
+      "notes": "High-index NIR/MIR/LWIR dielectric (n ~ 3.42) with indirect bandgap at 1.1 um."
+    },
+    "BaF2": {
+      "material_id": "BaF2",
+      "category": "dielectric",
+      "name": "Barium Fluoride",
+      "formula": "BaF2",
+      "citation": "Li, J. Phys. Chem. Ref. Data 9, 161 (1980); Palik (1998)",
+      "properties": {
+        "model": "sellmeier_phonon_dielectric",
+        "eps_inf": 2.13,
+        "uv_s": 0.008,
+        "uv_lam_um": 0.09,
+        "k_bg": 5e-05,
+        "ir_oscillators": [
+          {
+            "s": 0.3,
+            "lam_um": 46.0,
+            "gamma_um": 4.0
+          }
+        ],
+        "density_kg_m3": 4890.0
+      },
+      "notes": "Ultra-low-loss IR transparent spacer (n ~ 1.46 from 0.2 to 14 um)."
+    },
+    "MgF2": {
+      "material_id": "MgF2",
+      "category": "dielectric",
+      "name": "Magnesium Fluoride",
+      "formula": "MgF2",
+      "citation": "Dodge, Appl. Opt. 23, 1980 (1984); Palik (1998)",
+      "properties": {
+        "model": "sellmeier_phonon_dielectric",
+        "eps_inf": 1.9,
+        "uv_s": 0.006,
+        "uv_lam_um": 0.08,
+        "k_bg": 6e-05,
+        "ir_oscillators": [
+          {
+            "s": 0.75,
+            "lam_um": 24.5,
+            "gamma_um": 3.2
+          }
+        ],
+        "density_kg_m3": 3150.0
+      },
+      "notes": "Low-index anti-reflection coating (n ~ 1.38 in visible/NIR; phonon onset > 10 um)."
+    },
+    "Al2O3": {
+      "material_id": "Al2O3",
+      "category": "dielectric",
+      "name": "Alumina / Sapphire",
+      "formula": "Al2O3",
+      "citation": "Malitson & Dodge, J. Opt. Soc. Am. 62, 1405 (1972); Kischkat et al., Appl. Opt. 51, 6789 (2012)",
+      "properties": {
+        "model": "sellmeier_phonon_dielectric",
+        "eps_inf": 3.08,
+        "uv_s": 0.055,
+        "uv_lam_um": 0.13,
+        "k_bg": 0.00015,
+        "ir_oscillators": [
+          {
+            "s": 0.92,
+            "lam_um": 12.1,
+            "gamma_um": 1.1
+          },
+          {
+            "s": 0.55,
+            "lam_um": 15.8,
+            "gamma_um": 1.2
+          }
+        ],
+        "density_kg_m3": 3970.0
+      },
+      "notes": "Visible-transparent oxide with strong LWIR phonon absorption > 10 um."
+    },
+    "HfO2": {
+      "material_id": "HfO2",
+      "category": "dielectric",
+      "name": "Hafnium Dioxide",
+      "formula": "HfO2",
+      "citation": "Al-Kuhaili, Opt. Mater. 27, 383 (2004); Bright et al., J. Appl. Phys. 114, 083515 (2013)",
+      "properties": {
+        "model": "sellmeier_phonon_dielectric",
+        "eps_inf": 3.85,
+        "uv_s": 0.095,
+        "uv_lam_um": 0.17,
+        "k_bg": 0.00015,
+        "ir_oscillators": [
+          {
+            "s": 0.3,
+            "lam_um": 16.5,
+            "gamma_um": 1.6
+          }
+        ],
+        "density_kg_m3": 9680.0
+      },
+      "notes": "Refractory high-index dielectric (n ~ 1.98) transparent through 12 um."
+    },
+    "SiC": {
+      "material_id": "SiC",
+      "category": "dielectric",
+      "name": "Silicon Carbide",
+      "formula": "SiC",
+      "citation": "Spitzer et al., Phys. Rev. 113, 127 (1959); Palik (1998)",
+      "properties": {
+        "model": "sellmeier_phonon_dielectric",
+        "eps_inf": 6.52,
+        "uv_s": 0.21,
+        "uv_lam_um": 0.24,
+        "k_bg": 0.00015,
+        "ir_oscillators": [
+          {
+            "s": 2.85,
+            "lam_um": 10.6,
+            "gamma_um": 0.42
+          },
+          {
+            "s": 0.55,
+            "lam_um": 12.5,
+            "gamma_um": 0.65
+          }
+        ],
+        "density_kg_m3": 3210.0
+      },
+      "notes": "Sharp Reststrahlen phonon-polariton band centered near 10.6-12.5 um."
+    },
+    "PDMS": {
+      "material_id": "PDMS",
+      "category": "dielectric",
+      "name": "Polydimethylsiloxane",
+      "formula": "(C2H6OSi)n",
+      "citation": "Zhang et al., Appl. Opt. 59, 2337 (2020); Srinivasan et al., Opt. Mater. Express 10 (2020)",
+      "properties": {
+        "model": "sellmeier_phonon_dielectric",
+        "eps_inf": 1.99,
+        "uv_s": 0.01,
+        "uv_lam_um": 0.1,
+        "k_bg": 0.00012,
+        "ir_oscillators": [
+          {
+            "s": 0.24,
+            "lam_um": 7.95,
+            "gamma_um": 0.55
+          },
+          {
+            "s": 0.68,
+            "lam_um": 9.45,
+            "gamma_um": 0.9
+          },
+          {
+            "s": 0.52,
+            "lam_um": 12.4,
+            "gamma_um": 1.15
+          }
+        ],
+        "density_kg_m3": 965.0
+      },
+      "notes": "Solar-transparent elastomer with dense Si-O-Si / Si-CH3 MIR/LWIR emission bands."
+    },
+    "PVDF": {
+      "material_id": "PVDF",
+      "category": "dielectric",
+      "name": "Polyvinylidene Fluoride (and porous P(VdF-HFP))",
+      "formula": "(C2H2F2)n",
+      "citation": "Mandal et al., Science 362, 315 (2018); Li et al., Appl. Opt. 59 (2020)",
+      "properties": {
+        "model": "sellmeier_phonon_dielectric",
+        "eps_inf": 2.02,
+        "uv_s": 0.011,
+        "uv_lam_um": 0.1,
+        "k_bg": 0.0001,
+        "ir_oscillators": [
+          {
+            "s": 0.42,
+            "lam_um": 8.4,
+            "gamma_um": 0.85
+          },
+          {
+            "s": 0.55,
+            "lam_um": 11.4,
+            "gamma_um": 1.1
+          },
+          {
+            "s": 0.32,
+            "lam_um": 16.5,
+            "gamma_um": 1.8
+          }
+        ],
+        "density_kg_m3": 1780.0
+      },
+      "notes": "Fluoropolymer radiative cooling matrix with strong C-F stretching bands across 7-16 um."
+    },
+    "PMMA": {
+      "material_id": "PMMA",
+      "category": "dielectric",
+      "name": "Poly(methyl methacrylate)",
+      "formula": "(C5O2H8)n",
+      "citation": "Sultanova et al., Acta Phys. Pol. A 116, 585 (2009); Zhang et al., Appl. Opt. 59 (2020)",
+      "properties": {
+        "model": "sellmeier_phonon_dielectric",
+        "eps_inf": 2.21,
+        "uv_s": 0.014,
+        "uv_lam_um": 0.11,
+        "k_bg": 0.00015,
+        "ir_oscillators": [
+          {
+            "s": 0.22,
+            "lam_um": 5.8,
+            "gamma_um": 0.35
+          },
+          {
+            "s": 0.38,
+            "lam_um": 8.65,
+            "gamma_um": 0.9
+          },
+          {
+            "s": 0.26,
+            "lam_um": 13.3,
+            "gamma_um": 1.25
+          }
+        ],
+        "density_kg_m3": 1180.0
+      },
+      "notes": "Visible-transparent polymer (n ~ 1.49) with C=O (5.8 um) and C-O (8.6 um) MIR bands."
+    },
+    "VO2": {
+      "material_id": "VO2",
+      "category": "phase_change",
+      "name": "Vanadium Dioxide (undoped)",
+      "formula": "VO2",
+      "citation": "Verleur et al., Phys. Rev. 172, 788 (1968); Wan et al., Ann. Phys. 531, 1900188 (2019)",
+      "properties": {
+        "model": "thermochromic_mott",
+        "transition_temp_c": 68.0,
+        "transition_width_c": 4.5,
+        "cold_state": {
+          "name": "insulating_monoclinic",
+          "eps_inf": 4.26,
+          "wp_ev": 0.0,
+          "gamma_ev": 0.15,
+          "lorentz_oscillators": [
+            {
+              "f": 0.65,
+              "w0_ev": 1.32,
+              "g_ev": 0.48
+            },
+            {
+              "f": 1.25,
+              "w0_ev": 2.05,
+              "g_ev": 0.65
+            },
+            {
+              "f": 1.85,
+              "w0_ev": 3.1,
+              "g_ev": 1.15
+            }
+          ],
+          "ir_oscillators": [
+            {
+              "s": 1.3,
+              "lam_um": 16.5,
+              "gamma_um": 1.8
+            }
+          ]
+        },
+        "hot_state": {
+          "name": "metallic_rutile",
+          "eps_inf": 3.95,
+          "wp_ev": 3.33,
+          "gamma_ev": 0.66,
+          "lorentz_oscillators": [
+            {
+              "f": 1.8,
+              "w0_ev": 2.8,
+              "g_ev": 1.3
+            }
+          ],
+          "ir_oscillators": []
+        },
+        "density_kg_m3": 4570.0
+      },
+      "notes": "Undoped VO2 Mott insulator-to-metal transition at T_c = 68 C."
+    },
+    "W_VO2": {
+      "material_id": "W_VO2",
+      "category": "phase_change",
+      "name": "Tungsten-Doped Vanadium Dioxide (~1.9 at.% W, T_c = 25 C)",
+      "formula": "W_0.019 V_0.981 O2",
+      "citation": "Tang et al., Science 374, 1504 (2021); Wang et al., Science 374, 1501 (2021)",
+      "properties": {
+        "model": "thermochromic_mott",
+        "transition_temp_c": 25.0,
+        "transition_width_c": 3.5,
+        "cold_state": {
+          "name": "insulating_monoclinic_doped",
+          "eps_inf": 4.35,
+          "wp_ev": 0.0,
+          "gamma_ev": 0.18,
+          "lorentz_oscillators": [
+            {
+              "f": 0.58,
+              "w0_ev": 1.38,
+              "g_ev": 0.45
+            },
+            {
+              "f": 1.15,
+              "w0_ev": 2.15,
+              "g_ev": 0.65
+            },
+            {
+              "f": 1.75,
+              "w0_ev": 3.15,
+              "g_ev": 1.2
+            }
+          ],
+          "ir_oscillators": [
+            {
+              "s": 1.15,
+              "lam_um": 16.8,
+              "gamma_um": 1.8
+            }
+          ]
+        },
+        "hot_state": {
+          "name": "metallic_rutile_doped",
+          "eps_inf": 4.05,
+          "wp_ev": 3.15,
+          "gamma_ev": 0.72,
+          "lorentz_oscillators": [
+            {
+              "f": 1.65,
+              "w0_ev": 2.9,
+              "g_ev": 1.35
+            }
+          ],
+          "ir_oscillators": []
+        },
+        "density_kg_m3": 4720.0
+      },
+      "notes": "Room-temperature (25 C) thermochromic switch for smart windows and adaptive radiative cooling."
+    },
+    "GST225": {
+      "material_id": "GST225",
+      "category": "phase_change",
+      "name": "Germanium-Antimony-Telluride (GST-225)",
+      "formula": "Ge2Sb2Te5",
+      "citation": "Shportko et al., Nat. Mater. 7, 653 (2008); Tian et al., Adv. Opt. Mater. 7 (2019)",
+      "properties": {
+        "model": "phase_change_dual",
+        "transition_temp_c": 160.0,
+        "amorphous_state": {
+          "eps_inf": 16.5,
+          "wp_ev": 0.0,
+          "gamma_ev": 0.25,
+          "lorentz_oscillators": [
+            {
+              "f": 2.2,
+              "w0_ev": 1.55,
+              "g_ev": 0.95
+            }
+          ]
+        },
+        "crystalline_state": {
+          "eps_inf": 34.0,
+          "wp_ev": 1.65,
+          "gamma_ev": 0.45,
+          "lorentz_oscillators": [
+            {
+              "f": 4.8,
+              "w0_ev": 1.15,
+              "g_ev": 0.85
+            }
+          ]
+        },
+        "density_kg_m3": 6150.0
+      },
+      "notes": "Non-volatile IR phase-change chalcogenide with large Delta_n ~ 2.0 across 2-15 um."
+    },
+    "WO3": {
+      "material_id": "WO3",
+      "category": "electrochromic",
+      "name": "Tungsten Trioxide (Electrochromic)",
+      "formula": "Li_x WO3",
+      "citation": "Granqvist, Handbook of Inorganic Electrochromic Materials (1995); Niklasson & Granqvist, J. Mater. Chem. 17, 127 (2007)",
+      "properties": {
+        "model": "electrochromic_states",
+        "states": {
+          "bleached": {
+            "eps_inf": 4.2,
+            "wp_ev": 0.0,
+            "gamma_ev": 0.2,
+            "lorentz_oscillators": [
+              {
+                "f": 0.35,
+                "w0_ev": 3.75,
+                "g_ev": 0.55
+              }
+            ],
+            "ir_oscillators": [
+              {
+                "s": 1.1,
+                "lam_um": 12.2,
+                "gamma_um": 1.8
+              }
+            ]
+          },
+          "colored": {
+            "eps_inf": 4.35,
+            "wp_ev": 1.45,
+            "gamma_ev": 0.55,
+            "lorentz_oscillators": [
+              {
+                "f": 1.85,
+                "w0_ev": 1.25,
+                "g_ev": 0.85
+              },
+              {
+                "f": 0.65,
+                "w0_ev": 2.15,
+                "g_ev": 0.95
+              }
+            ],
+            "ir_oscillators": [
+              {
+                "s": 0.8,
+                "lam_um": 12.2,
+                "gamma_um": 1.9
+              }
+            ]
+          }
+        },
+        "density_kg_m3": 7160.0
+      },
+      "notes": "Cathodic electrochromic oxide switching between transparent bleached and deep-blue NIR-absorbing colored states."
+    },
+    "PANI": {
+      "material_id": "PANI",
+      "category": "electrochromic",
+      "name": "Polyaniline (Multi-State Electrochromic Polymer)",
+      "formula": "(C6H4NH)n",
+      "citation": "Beaujuge & Reynolds, Chem. Rev. 110, 268 (2010); Xu et al., Adv. Mater. 32, 1906745 (2020)",
+      "properties": {
+        "model": "electrochromic_states",
+        "states": {
+          "bleached": {
+            "eps_inf": 2.55,
+            "wp_ev": 0.0,
+            "gamma_ev": 0.2,
+            "lorentz_oscillators": [
+              {
+                "f": 0.45,
+                "w0_ev": 3.3,
+                "g_ev": 0.5
+              }
+            ],
+            "ir_oscillators": [
+              {
+                "s": 0.35,
+                "lam_um": 6.4,
+                "gamma_um": 0.7
+              },
+              {
+                "s": 0.45,
+                "lam_um": 8.9,
+                "gamma_um": 1.1
+              }
+            ]
+          },
+          "woodland": {
+            "eps_inf": 2.65,
+            "wp_ev": 0.75,
+            "gamma_ev": 0.55,
+            "lorentz_oscillators": [
+              {
+                "f": 0.85,
+                "w0_ev": 1.55,
+                "g_ev": 0.6
+              },
+              {
+                "f": 0.75,
+                "w0_ev": 2.95,
+                "g_ev": 0.55
+              }
+            ],
+            "ir_oscillators": [
+              {
+                "s": 0.4,
+                "lam_um": 6.4,
+                "gamma_um": 0.75
+              },
+              {
+                "s": 0.55,
+                "lam_um": 8.9,
+                "gamma_um": 1.15
+              }
+            ]
+          },
+          "snow": {
+            "eps_inf": 2.48,
+            "wp_ev": 0.0,
+            "gamma_ev": 0.18,
+            "lorentz_oscillators": [
+              {
+                "f": 0.3,
+                "w0_ev": 3.85,
+                "g_ev": 0.42
+              }
+            ],
+            "ir_oscillators": [
+              {
+                "s": 0.32,
+                "lam_um": 6.4,
+                "gamma_um": 0.68
+              },
+              {
+                "s": 0.42,
+                "lam_um": 8.9,
+                "gamma_um": 1.05
+              }
+            ]
+          },
+          "desert": {
+            "eps_inf": 2.6,
+            "wp_ev": 0.35,
+            "gamma_ev": 0.5,
+            "lorentz_oscillators": [
+              {
+                "f": 1.05,
+                "w0_ev": 2.75,
+                "g_ev": 0.58
+              },
+              {
+                "f": 0.4,
+                "w0_ev": 1.35,
+                "g_ev": 0.7
+              }
+            ],
+            "ir_oscillators": [
+              {
+                "s": 0.38,
+                "lam_um": 6.4,
+                "gamma_um": 0.72
+              },
+              {
+                "s": 0.5,
+                "lam_um": 8.9,
+                "gamma_um": 1.12
+              }
+            ]
+          },
+          "colored": {
+            "eps_inf": 2.75,
+            "wp_ev": 1.05,
+            "gamma_ev": 0.65,
+            "lorentz_oscillators": [
+              {
+                "f": 1.4,
+                "w0_ev": 2.05,
+                "g_ev": 0.75
+              },
+              {
+                "f": 0.9,
+                "w0_ev": 1.25,
+                "g_ev": 0.65
+              }
+            ],
+            "ir_oscillators": [
+              {
+                "s": 0.45,
+                "lam_um": 6.4,
+                "gamma_um": 0.8
+              }
+            ]
+          }
+        },
+        "density_kg_m3": 1320.0
+      },
+      "notes": "Redox-switchable conducting polymer enabling multi-color visible camouflage + IR modulation."
+    },
+    "ITO_sheet": {
+      "material_id": "ITO_sheet",
+      "category": "rf",
+      "name": "Patterned/Continuous ITO Resistive Sheet",
+      "formula": "In2O3:Sn",
+      "citation": "Knott, Shaeffer & Tuley, Radar Cross Section (2004); Rozanov, IEEE Trans. AP 48, 1230 (2000)",
+      "properties": {
+        "model": "rf_resistive_sheet",
+        "rs_min_ohm_sq": 15.0,
+        "rs_max_ohm_sq": 1200.0,
+        "nominal_rs_ohm_sq": 377.0,
+        "freq_band_ghz": [
+          2.0,
+          18.0
+        ]
+      },
+      "notes": "Optically transparent resistive sheet for Salisbury/Jaumann/circuit-analog radar absorbers."
+    },
+    "NiCr_sheet": {
+      "material_id": "NiCr_sheet",
+      "category": "rf",
+      "name": "Nichrome Thin-Film Resistive Sheet",
+      "formula": "Ni80Cr20",
+      "citation": "Knott, Shaeffer & Tuley, Radar Cross Section (2004)",
+      "properties": {
+        "model": "rf_resistive_sheet",
+        "rs_min_ohm_sq": 20.0,
+        "rs_max_ohm_sq": 1500.0,
+        "nominal_rs_ohm_sq": 377.0,
+        "freq_band_ghz": [
+          2.0,
+          18.0
+        ]
+      },
+      "notes": "Temperature-stable RF resistive film for multi-layer Jaumann / FSS radar absorption."
+    },
+    "Rohacell_foam": {
+      "material_id": "Rohacell_foam",
+      "category": "rf",
+      "name": "Polymethacrylimide Low-Loss RF Spacer Foam (Rohacell 51IG)",
+      "formula": "PMI foam",
+      "citation": "Evonik Rohacell Microwave Dielectric Datasheet; Knott et al. (2004)",
+      "properties": {
+        "model": "rf_dielectric_spacer",
+        "eps_r_real": 1.07,
+        "tan_delta": 0.0016,
+        "mu_r_real": 1.0,
+        "density_kg_m3": 52.0,
+        "freq_band_ghz": [
+          2.0,
+          18.0
+        ]
+      },
+      "notes": "Ultra-low-permittivity structural microwave spacer maximizing Rozanov bandwidth."
+    },
+    "FR4_epoxy": {
+      "material_id": "FR4_epoxy",
+      "category": "rf",
+      "name": "FR-4 Glass-Epoxy Microwave Substrate",
+      "formula": "SiO2-Epoxy",
+      "citation": "Pozar, Microwave Engineering (4th ed., 2011)",
+      "properties": {
+        "model": "rf_dielectric_spacer",
+        "eps_r_real": 4.35,
+        "tan_delta": 0.02,
+        "mu_r_real": 1.0,
+        "density_kg_m3": 1850.0,
+        "freq_band_ghz": [
+          2.0,
+          18.0
+        ]
+      },
+      "notes": "Standard PCB RF dielectric spacer for compact metasurface / FSS absorbers."
+    },
+    "Silicone_RF_spacer": {
+      "material_id": "Silicone_RF_spacer",
+      "category": "rf",
+      "name": "Silicone-Carbonyl-Iron / Dielectric RF Spacer",
+      "formula": "PDMS-composite",
+      "citation": "Vinoy & Jha, Radar Absorbing Materials (1996); Pozar (2011)",
+      "properties": {
+        "model": "rf_dielectric_spacer",
+        "eps_r_real": 3.1,
+        "tan_delta": 0.045,
+        "mu_r_real": 1.0,
+        "density_kg_m3": 1150.0,
+        "freq_band_ghz": [
+          2.0,
+          18.0
+        ]
+      },
+      "notes": "Flexible elastomeric microwave spacer with moderate dielectric loss."
+    },
+    "Ti6Al4V": {
+      "material_id": "Ti6Al4V",
+      "category": "mechanical",
+      "name": "Titanium Alloy Ti-6Al-4V (LPBF)",
+      "formula": "Ti-6Al-4V",
+      "citation": "ASM Handbook Vol. 2; Bastek et al., PNAS 119, e2111505119 (2022)",
+      "properties": {
+        "model": "isotropic_elastic_solid",
+        "density_kg_m3": 4430.0,
+        "E_gpa": 114.0,
+        "nu": 0.34,
+        "yield_mpa": 880.0,
+        "loss_factor": 0.002,
+        "c_long_m_s": 6100.0,
+        "c_shear_m_s": 3120.0
+      },
+      "notes": "High specific-strength additive-manufacturing alloy for 3D architected lattices."
+    },
+    "Al6061": {
+      "material_id": "Al6061",
+      "category": "mechanical",
+      "name": "Aluminum 6061-T6",
+      "formula": "Al-Mg-Si",
+      "citation": "ASM Handbook Vol. 2; Gibson & Ashby, Cellular Solids (1997)",
+      "properties": {
+        "model": "isotropic_elastic_solid",
+        "density_kg_m3": 2700.0,
+        "E_gpa": 69.0,
+        "nu": 0.33,
+        "yield_mpa": 276.0,
+        "loss_factor": 0.0015,
+        "c_long_m_s": 6320.0,
+        "c_shear_m_s": 3100.0
+      },
+      "notes": "Lightweight structural alloy for acoustic/elastodynamic laminates and trusses."
+    },
+    "Steel_304": {
+      "material_id": "Steel_304",
+      "category": "mechanical",
+      "name": "Stainless Steel 304",
+      "formula": "Fe-18Cr-8Ni",
+      "citation": "ASM Handbook Vol. 1; Brekhovskikh & Godin (1990)",
+      "properties": {
+        "model": "isotropic_elastic_solid",
+        "density_kg_m3": 7900.0,
+        "E_gpa": 193.0,
+        "nu": 0.29,
+        "yield_mpa": 215.0,
+        "loss_factor": 0.001,
+        "c_long_m_s": 5790.0,
+        "c_shear_m_s": 3100.0
+      },
+      "notes": "High acoustic-impedance elastic laminate alloy."
+    },
+    "Nylon_PA12": {
+      "material_id": "Nylon_PA12",
+      "category": "mechanical",
+      "name": "Polyamide 12 (SLS Nylon PA12)",
+      "formula": "(C12H23NO)n",
+      "citation": "EOS PA2200 Datasheet; Shan et al., Adv. Mater. 27, 4296 (2015)",
+      "properties": {
+        "model": "isotropic_elastic_solid",
+        "density_kg_m3": 1010.0,
+        "E_gpa": 1.7,
+        "nu": 0.39,
+        "yield_mpa": 45.0,
+        "loss_factor": 0.035,
+        "c_long_m_s": 2150.0,
+        "c_shear_m_s": 780.0
+      },
+      "notes": "Reusable SLS polymer for bistable snap-through and auxetic mechanical metamaterials."
+    },
+    "TPU_95A": {
+      "material_id": "TPU_95A",
+      "category": "mechanical",
+      "name": "Thermoplastic Polyurethane (Shore 95A)",
+      "formula": "TPU",
+      "citation": "Bordiga et al., Nat. Mater. 23, 1486 (2024)",
+      "properties": {
+        "model": "isotropic_elastic_solid",
+        "density_kg_m3": 1210.0,
+        "E_gpa": 0.045,
+        "nu": 0.46,
+        "yield_mpa": 12.0,
+        "loss_factor": 0.14,
+        "c_long_m_s": 1350.0,
+        "c_shear_m_s": 115.0
+      },
+      "notes": "Compliant viscoelastic elastomer for large-strain snap-through & vibration isolation."
+    },
+    "Epoxy_structural": {
+      "material_id": "Epoxy_structural",
+      "category": "mechanical",
+      "name": "Structural Epoxy Resin",
+      "formula": "DGEBA-epoxy",
+      "citation": "Rokhlin & Wang, J. Acoust. Soc. Am. 112, 822 (2002)",
+      "properties": {
+        "model": "isotropic_elastic_solid",
+        "density_kg_m3": 1220.0,
+        "E_gpa": 3.6,
+        "nu": 0.36,
+        "yield_mpa": 65.0,
+        "loss_factor": 0.03,
+        "c_long_m_s": 2650.0,
+        "c_shear_m_s": 1180.0
+      },
+      "notes": "Low-impedance polymer matrix and structural adhesive bondline."
+    },
+    "Silicone_elastomer": {
+      "material_id": "Silicone_elastomer",
+      "category": "mechanical",
+      "name": "Silicone Elastomer",
+      "formula": "PDMS",
+      "citation": "Hussein et al., Appl. Mech. Rev. 66, 040802 (2014)",
+      "properties": {
+        "model": "isotropic_elastic_solid",
+        "density_kg_m3": 1080.0,
+        "E_gpa": 0.008,
+        "nu": 0.48,
+        "yield_mpa": 4.5,
+        "loss_factor": 0.12,
+        "c_long_m_s": 1050.0,
+        "c_shear_m_s": 50.0
+      },
+      "notes": "Ultra-soft low-shear-speed elastomer for phononic bandgap & viscoelastic damping."
+    }
+  }
+}

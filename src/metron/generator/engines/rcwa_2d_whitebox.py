@@ -45,17 +45,18 @@ from metron.generator.engines.base import (
     HardnessConfig,
     SynthesizedDraft,
 )
-from metron.generator.public_materials import (
-    eval_optical_permittivity,
-    export_public_materials_json,
-    render_public_materials_python_literal,
-)
 from metron.generator.schema import (
     TRACK_WHITEBOX_MULTIFIDELITY,
     ConceptPrimitive,
     assert_method_neutral,
 )
 from metron.generator.verifier_audit import run_verifier_single
+from metron.packs import load_pack_script
+
+_MAT_LIB = load_pack_script("metamaterials", "materials_lib.py")
+eval_optical_permittivity = _MAT_LIB.eval_optical_permittivity
+export_public_materials_json = _MAT_LIB.export_public_materials_json
+render_public_materials_python_literal = _MAT_LIB.render_public_materials_python_literal
 
 # ---------------------------------------------------------------------------
 # Shared Public Constants & Differentiable PyTorch Physics Helpers

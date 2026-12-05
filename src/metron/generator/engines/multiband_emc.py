@@ -29,15 +29,16 @@ from metron.generator.engines.base import (
     HardnessConfig,
     SynthesizedDraft,
 )
-from metron.generator.public_materials import (
-    export_public_materials_json,
-    render_public_materials_python_literal,
-)
 from metron.generator.schema import (
     TRACK_WHITEBOX_MULTIFIDELITY,
     ConceptPrimitive,
     assert_method_neutral,
 )
+from metron.packs import load_pack_script
+
+_MAT_LIB = load_pack_script("metamaterials", "materials_lib.py")
+export_public_materials_json = _MAT_LIB.export_public_materials_json
+render_public_materials_python_literal = _MAT_LIB.render_public_materials_python_literal
 
 _MATERIAL_CATALOG: tuple[str, ...] = (
     "SiO2",

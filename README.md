@@ -1,92 +1,91 @@
-# METRON v2 + Generator v3
+# Metron v3 — First-Principles 4-Layer Scientific RSI & Asymmetric Domain-Pack Harbor Suite
 
-**3-Layer Dual-Evolution Scientific RSI (`Human -> Verifier -> Actor`) & Dual-Track Harbor Metamaterial Benchmark Generator.**
+Metron v3 unifies **Dual-Track Harbor v1.0 Scientific Benchmark Generation** and **4-Layer Dual-Evolution Scientific Recursive Self-Improvement (RSI)** around ONE clean, first-principles Harbor + Archive architecture.
 
 ---
 
 ## Architecture Overview
 
-Metron v2 cleanly separates domain-agnostic scientific recursive self-improvement from open-world physics task synthesis:
-
-1. **Artifact 1 · Generator v3 (`src/metron/generator/`)**
-   - **Dual-Track Benchmark Split**:
-     - **Track A (`whitebox_multifidelity`)**: 100% transparent literature-cited `public_materials.json` + executable `low_fidelity_baseline.py` + multi-fidelity reality gap against full-wave/high-fidelity physics.
-     - **Track B (`blackbox_discovery`)**: Sealed black-box oracle discovery via parent-owned stdio MCP (`blackbox_mcp.py`).
-   - **8 Built-In High-Fidelity Engines (`src/metron/generator/engines/`)**:
-     - 6 Frontier v2 engines (`multiband_emc`, `photothermal_rcwa`, `viscoelastic_psv`, `architected_3d_truss`, `bistable_multimode`, `grazing_flow_acoustic`)
-     - 2 Track A White-Box 2D Full-Wave `torcwa` RCWA engines (`rcwa_2d_whitebox`: `wb2d_01_human_mil_03_angular_thermal`, `wb2d_02_human_rad_01_adaptive_cooler`)
-   - **Autonomous Open-World Synthesis (`codex_auditor.py`, `golden_seeds.py`)**: `seed_grounded` (including all 6 Human-Scientist grand challenges) + `paper_free_autonomous`, gated by 5-Gate physical audit (`verifier_audit.py`), AST structural deduplication (`dedup.py`), live community solver cross-validation (`external_solvers.py`: `torcwa`, `skfem`), and `laude-institute/harbor` v1.0 packaging (`harbor_export.py`).
-
-2. **Artifact 3 · Human-Mimicking 3-Tier Compilable Hybrid Verifier (`src/metron/verifier/`)**
-   - **T1 (`PhysicsEnvelopeRule`)**: Hard metrology faults, perturbed feasibility, box + ellipsoidal trust regions, and Mondrian conformal multi-fidelity residual bounds.
-   - **T2 (`TastePredicate`)**: Deterministic executable human-taste predicates (declarative + AST-whitelisted pure `expr`) compiled via Consistency Ratchet (`evolver.py`).
-   - **T3 (`PreferenceWeights`)**: Calibrated Bradley-Terry preference ranker with Fisher uncertainty active querying.
-   - **Side-Bonus Exports (`model_export.py`)**: Model Judgment Bench, DPO/SDPO distillation packs, and RLVR reward functions.
-
-3. **Artifact 2 · 3-Substrate Signal-Routed Actor Harness (`src/metron/actor/`)**
-   - Strictly factorized `Exec-Tools` / `Exec-Policy` / capped `Thin-Mem` substrates (`harness.py`, `runtime.py`, `router.py`, `evolver.py`).
-   - Non-stationary verifier shift handling via `CapitalRecertifier` (`recertify.py`), white-box `HarnessDiffReport`, `FGT == 0` regression gate (`diff_audit.py`), and 5 academic self-evolving baselines (`src/metron/baselines/`).
-
-4. **Layer 3 · Thin Emergent RSI Loop (`src/metron/loop/`)**
-   - Lean `<= 250`-line closed-loop coordinator (`rsi_loop.py`) chaining Signal 1 (`Human -> Verifier`), Signal 2 (`Verifier -> Actor`), and `FrontierBlindspotSignal` back to Generator v3 (`rsi_bridge.py`), plus the 10-arm benchmark protocol (`benchmark_protocol.py`).
-
----
-
-## Repository Structure
+### 1. Asymmetric Progressive-Disclosure Domain Packs (`packs/<domain>/{public, private}`)
+Domain knowledge is physically partitioned at the filesystem boundary using the **Agent Skills Progressive Disclosure** convention:
 
 ```text
-├── docs/
-│   ├── BENCHMARK_GENERATOR_SPEC.md
-│   ├── DUAL_EVOLUTION_CONTRACT.md
-│   └── metron_v2_architecture.html
-├── pipelines/
-│   ├── run_generator.py          # Unified Generator v3 CLI (engines / whitebox-2d / seed-grounded / paper-free)
-│   └── run_rsi_benchmark.py      # 10-arm Dual-Domain Real-Physics RSI Benchmark (Exp 1 / 2a / 2b / 3)
-├── src/metron/
-│   ├── cli.py                    # Lean v2 CLI (generate, export-harbor, dual-evolve, benchmark-rsi, check-solvers)
-│   ├── core/                     # Shared domain-agnostic primitives (digest.py, types.py)
-│   ├── verifier/                 # 3-Tier Compilable Hybrid Verifier & Signal 1 Evolver
-│   ├── actor/                    # 3-Substrate Actor Harness, Signal Router, Recertifier & Runtime
-│   ├── baselines/                # 5 canonical self-evolving baselines + Cold-Start + PromptJudge
-│   ├── loop/                     # Thin <=250-line Emergent RSI coordinator & benchmark protocol
-│   └── generator/                # Generator v3 (Harbor v1.0, Dual-Track, Public Materials, Audits, Probes)
-│       └── engines/              # 6 Frontier v2 engines + 2D White-Box torcwa RCWA engine + base contract
-└── tests/                        # 6 focused verification suites (100% domain-isolation + RSI + Generator v3)
+packs/
+├── metamaterials/
+│   ├── public/                  # Solver & Generator SHARED — ONLY layer ever mounted into Harbor /app/domain_pack/
+│   │   ├── PACK.md              # Tier 1 YAML frontmatter (~80 tok) + Tier 2 physics conventions & index (~700 tok)
+│   │   ├── assets/materials.json
+│   │   └── scripts/materials_lib.py
+│   └── private/                 # GENERATOR-ONLY — physically unmounted from Solvers & enforced by AST isolation tests
+│       ├── seeds.yaml           # 12 Golden Seeds (including all 6 human-scientist challenges + civilian framing)
+│       ├── rubric.md            # Physics/conservation synthesis & CodexTaskAuditor rubric
+│       └── oracles/manifest.json
+└── pde_topology/
+    ├── public/
+    │   ├── PACK.md
+    │   ├── assets/constants.json
+    │   └── scripts/pde_utils.py
+    └── private/
+        ├── seeds.yaml           # 3 skfem PDE Golden Seeds
+        ├── rubric.md
+        └── oracles/manifest.json
 ```
+
+Loaded by a single minimal loader ([src/metron/packs/loader.py](file:///Users/alienation/Desktop/meta/src/metron/packs/loader.py), `<= 180` lines):
+- `discover_packs()` (**Tier 1**): reads ONLY YAML frontmatter from `packs/*/public/PACK.md`.
+- `load_public_pack(domain_id)` (**Tier 2/3 Public**): exposes `PACK.md`, `assets/`, `scripts/` — structurally holds **zero** reference to `private/`.
+- `load_generator_pack(domain_id)` (**Generator-Only**): adds `private/seeds.yaml`, `private/rubric.md`, and `private/oracles/`.
+- `generic_generator_pack(domain_id, description)`: zero-pack fallback for any arbitrary open scientific domain.
+
+### 2. Clear Separation: Static `TaskOracle` ($O_x$) vs `EvolvingVerifier` ($V_t$)
+- **`TaskOracle` ($O_x$ / `求`)** (`src/metron/generator/`): Method-neutral, static physical truth evaluator (`verify.py`) audited across G1–G5 (`audit_task_oracle`, `run_task_oracle`, `TaskOracleAuditReport`, `TaskOraclePackage`) and exported into standard `laude-institute/harbor` v1.0 task directories (`tests/verify_candidate.py`).
+- **`EvolvingVerifier` ($V_t$)** (`src/metron/verifier/`): Layer 1 evolving 3-tier scientific judgment model combining:
+  - **T1** Conformal Multi-Fidelity Router (`HarborFidelityRouter`, safe oracle replacement),
+  - **T2** OS-Isolated Executable Taste Checkers & AST-Verified Predicates (`ExecutableTasteChecker`),
+  - **T3** Calibrated Bradley-Terry Preferences + **Consistency Ratchet** (`0` regression on prior human consensus).
+
+### 3. Four-Layer Harbor + Archive RSI Stack
+| Layer | Package | Responsibility |
+|---|---|---|
+| **Layer 0 (Immutable TCB)** | `src/metron/kernel/archive.py`, `src/metron/core/` | Filesystem-first `MetronArchive` (`lineage.jsonl`, raw `traces/`, `verifiers/`, `inner_harnesses/`, `outer_harnesses/`, `meta_traces/`), immutable `check_inner_ratchet` (`FGT == 0`, `OOB == 0`) and `check_outer_meta_ratchet`. |
+| **Layer 1 (`EvolvingVerifier` $V_t$)** | `src/metron/verifier/` | Signal 1 Distill-Verify-Ratchet ($V_0 \to V_t$), blind Mimic-Human eval, Side Bonus exports (`ModelJudgmentBench`, DPO, SDPO, RLVR). |
+| **Layer 2 (OO `Inner-Harness` $A_t$)** | `src/metron/actor/` | Single unified `BaseInnerHarness` ($A_0$) with 3-tier Progressive Disclosure + Letta 3-tier memory (`thin_mem.md <= 1200`), real Python OO subclassing, OS-isolated asset `self_test()`, and `MetaDecomp` coverage-gated router (`< min_coverage` or `STALE` falls back to `base_v0`). |
+| **Layer 3 (Guarded `Outer-Harness` $O_t$)** | `src/metron/evolution/` | Signal 2 `OuterHarnessOptimizer` + VERSE 0-Oracle pre-verification (`replay_check.py`) + `reproject_and_recertify`; Signal 3 2nd-order `OuterHarnessEvolver` ($O_0 \to O_t$) gated by the 5-canary Anti-Vacuous-VERSE TCB suite. |
+| **Coordinator & Unified Arms** | `src/metron/loop/rsi_loop.py` (`<= 250` L), `src/metron/baselines/` | Lean 4-layer `DualEvolutionLoop` + all 10 academic comparison & ablation arms (`B0_Bare`..`B5_Orchestrate`, `Abl_V0`, `Abl_PromptV`, `Abl_NoRecert`, `Ours_DualEvolution`) on ONE Harbor + Archive interface. |
 
 ---
 
-## Quick Start
+## Official Pipelines & CLI
 
+### CLI (`python -m metron.cli`)
 ```bash
-# 1. Inspect installed physics solvers (torcwa, skfem, ...) and built-in engines
+# Discover Tier 1 Domain Packs
+.venv/bin/python -m metron.cli packs
+
+# Probe installed physics solvers (torcwa, skfem) & built-in engines
 .venv/bin/python -m metron.cli check-solvers
 
-# 2. Run the full 10-arm Dual-Domain Real-Physics RSI Benchmark
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python pipelines/run_rsi_benchmark.py --eval-budget 3 --seed 2026
-
-# 3. Synthesize & export Generator v3 benchmarks (with validated Harbor v1.0 packaging)
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python pipelines/run_generator.py \
-  --mode engines --families multiband_photonic_thermal_rf_metasurface \
-  --track whitebox_multifidelity --export-harbor --out-dir runs/gen_demo
-
-# 4. Run 2D White-Box full-wave torcwa RCWA synthesis + Codex audit + 900s ruler
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python pipelines/run_generator.py \
-  --mode whitebox-2d --track whitebox_multifidelity \
-  --export-harbor --codex-audit --run-ruler --ruler-timeout 900 --out-dir runs/wb2d_demo
-
-# 5. Export a single built-in engine directly to Harbor v1.0 via CLI
+# Export one validated Harbor v1.0 task (Track A or Track B)
 .venv/bin/python -m metron.cli export-harbor \
   --family multiband_photonic_thermal_rf_metasurface \
   --track whitebox_multifidelity --out-dir /tmp/harbor_demo
 
-# 6. Run the full verification suite
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/pytest -q -p no:cacheprovider tests/
+# Run unified 4-layer closed-loop evolution (--dry-run or live codex exec)
+.venv/bin/python -m metron.cli evolve --dry-run --evolve-outer --out-dir /tmp/evolve_demo
+
+# Run unified parallel resumable multi-arm benchmark
+.venv/bin/python -m metron.cli benchmark --dry-run --workers 4 --resume --include-outer-ab --out-dir /tmp/bench_demo
 ```
+
+### Three Official Pipelines (`pipelines/`)
+1. **`pipelines/generate.py`**: Unified Dual-Track Harbor `TaskOracle` generator (`--pack metamaterials|pde_topology|open`, `--mode engines|whitebox-2d|seed-grounded|paper-free`, `--track`, `--export-harbor`, `--codex-audit`, `--run-ruler`).
+2. **`pipelines/evolve.py`**: Unified 4-layer Metron closed-loop runner (Signal 1 Verifier + Signal 2 OO Inner + Optional `--evolve-outer` Signal 3 Meta-Evolution).
+3. **`pipelines/benchmark.py`**: Unified parallel resumable (`--workers`, `--resume`, `--dry-run`) 10-arm benchmark + Mimic-Human + Side Bonus + optional `O_0 vs O_1` Meta-Val A/B.
 
 ---
 
-## Collaboration & Write Access Policy
+## Verification
 
-- This is a **Public Repository** — feel free to inspect, cite, and reproduce all code, benchmarks, and protocols.
-- **Direct push / collaborator write access to `main` is by invitation only** from repository owner `@zx070326-hash`; external contributions are welcome via **Fork + Pull Request** or **Issues**.
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/pytest -q -p no:cacheprovider tests/
+```

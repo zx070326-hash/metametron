@@ -1,0 +1,145 @@
+{
+  "catalog_version": "1.0.0",
+  "domain_id": "pde_topology",
+  "conventions": {
+    "units": "SI base units (m, kg, s, K, Pa, W) unless explicitly suffixed (`_mm`, `_MPa`, `_GPa`, `_kPa`).",
+    "darcy_forchheimer_flow": "Hele-Shaw parallel-plate fluid permeability K_f = H_z^2 / 12; RAMP solid-fluid interpolation K_eff(gamma) = K_s + (K_f - K_s)*(1 - gamma)/(1 + q_K*gamma) with K_s = 1e-5 * K_f. Temperature-dependent dynamic viscosity mu(T) = mu_ref * exp(-b_visc * (T - 300) / (T - 300 + dT_ref)), with Forchheimer inertial drag kappa_eff = K_eff / (mu(T) + rho_f * c_F * sqrt(K_eff) * |u|).",
+    "conjugate_thermal_pde": "Coupled 2D solid-plate and fluid-channel energy conservation solved with `skfem` P1 FEM + SUPG streamline stabilization; exact global First Law energy balance Q_in == Q_out_advected and exact Darcy mass conservation Vdot_in == Vdot_out.",
+    "plane_stress_elasticity": "2D isotropic plane-stress linear elasticity: lambda = E*nu/(1 - nu^2), mu = E/(2*(1 + nu)); SIMP stiffness interpolation E_eff(rho) = E_min + (E - E_min)*rho^p; von Mises stress sigma_vm = sqrt(s_xx^2 - s_xx*s_yy + s_yy^2 + 3*s_xy^2).",
+    "acoustic_helmholtz": "Time-harmonic 2D Helmholtz PDE: -div(grad(p)/rho_eff) - (omega^2 / K_eff)*p = 0 with exact sound speed c = sqrt(K/rho) and Robin/radiation port impedance conditions."
+  },
+  "materials": {
+    "Air_300K": {
+      "material_id": "Air_300K",
+      "category": "coolant_fluid",
+      "name": "Dry Air (300 K, 1 atm)",
+      "citation": "Incropera & DeWitt Table A.4 (300 K); Pierce, Acoustics (2019)",
+      "properties": {
+        "model": "newtonian_coolant_fluid",
+        "k_W_mK": 0.0263,
+        "rho_kg_m3": 1.161,
+        "cp_J_kgK": 1007.0,
+        "mu_Pa_s": 1.846e-05,
+        "Pr": 0.707,
+        "c_sound_m_s": 347.2,
+        "visc_b": -0.22,
+        "visc_dT_ref_K": 110.4,
+        "forchheimer_cF": 0.4,
+        "t_max_safe_K": 420.0
+      },
+      "notes": "Standard gaseous acoustic & convective medium (viscosity increases mildly with temperature)."
+    },
+    "AlSi10Mg": {
+      "material_id": "AlSi10Mg",
+      "category": "solid_alloy",
+      "name": "LPBF Aluminum-Silicon-Magnesium Alloy (AlSi10Mg, stress-relieved)",
+      "citation": "EOS AlSi10Mg Material Data Sheet (2022); Kempen et al., Physics Procedia 39, 439 (2012)",
+      "properties": {
+        "model": "engineering_isotropic_solid",
+        "k_W_mK": 140.0,
+        "rho_kg_m3": 2670.0,
+        "cp_J_kgK": 910.0,
+        "E_GPa": 70.0,
+        "nu": 0.33,
+        "sigma_y_MPa": 240.0,
+        "cte_1e6_K": 20.5,
+        "min_feature_mm": 0.4
+      },
+      "notes": "Lightweight LPBF additive-manufacturing alloy balancing high thermal conductivity and low mass."
+    },
+    "Cu_OFHC": {
+      "material_id": "Cu_OFHC",
+      "category": "solid_metal",
+      "name": "Oxygen-Free High-Conductivity Copper (C10100, AM annealed)",
+      "citation": "ASM Handbook Vol. 2 (Properties & Selection: Nonferrous Alloys); Incropera & DeWitt Table A.1 (300 K)",
+      "properties": {
+        "model": "engineering_isotropic_solid",
+        "k_W_mK": 391.0,
+        "rho_kg_m3": 8940.0,
+        "cp_J_kgK": 385.0,
+        "E_GPa": 117.0,
+        "nu": 0.34,
+        "sigma_y_MPa": 195.0,
+        "cte_1e6_K": 16.5,
+        "min_feature_mm": 0.5
+      },
+      "notes": "Highest thermal conductivity solid metal; penalized by 3.35x higher mass density than AlSi10Mg."
+    },
+    "Dielectric_Coolant": {
+      "material_id": "Dielectric_Coolant",
+      "category": "coolant_fluid",
+      "name": "Engineered Fluorocarbon Electronic Dielectric Coolant (FC-770 class, 300 K)",
+      "citation": "3M Fluorinert Electronic Liquid FC-770 Technical Datasheet (25-30 C properties)",
+      "properties": {
+        "model": "newtonian_coolant_fluid",
+        "k_W_mK": 0.063,
+        "rho_kg_m3": 1793.0,
+        "cp_J_kgK": 1038.0,
+        "mu_Pa_s": 0.00136,
+        "Pr": 22.4,
+        "c_sound_m_s": 595.0,
+        "visc_b": 1.85,
+        "visc_dT_ref_K": 145.0,
+        "forchheimer_cF": 0.38,
+        "t_max_safe_K": 358.15
+      },
+      "notes": "Direct-contact electrically insulating liquid coolant for power electronics (higher Pr, lower k than water)."
+    },
+    "SiC_Ceramic": {
+      "material_id": "SiC_Ceramic",
+      "category": "solid_ceramic",
+      "name": "Sintered Alpha-Silicon Carbide Ceramic",
+      "citation": "Munro, J. Phys. Chem. Ref. Data 26, 1195-1203 (1997) (300 K reference values)",
+      "properties": {
+        "model": "engineering_isotropic_solid",
+        "k_W_mK": 120.0,
+        "rho_kg_m3": 3100.0,
+        "cp_J_kgK": 715.0,
+        "E_GPa": 410.0,
+        "nu": 0.14,
+        "sigma_y_MPa": 380.0,
+        "cte_1e6_K": 4.0,
+        "min_feature_mm": 0.6
+      },
+      "notes": "Ultra-stiff, low-CTE, thermally conductive ceramic with coarser minimum manufacturable wall thickness."
+    },
+    "Ti6Al4V": {
+      "material_id": "Ti6Al4V",
+      "category": "solid_alloy",
+      "name": "Grade 5 Titanium Alloy (Ti-6Al-4V, LPBF annealed)",
+      "citation": "ASM Handbook Vol. 2; Incropera & DeWitt Table A.1 (300 K); MMPDS-14",
+      "properties": {
+        "model": "engineering_isotropic_solid",
+        "k_W_mK": 6.7,
+        "rho_kg_m3": 4430.0,
+        "cp_J_kgK": 526.0,
+        "E_GPa": 114.0,
+        "nu": 0.34,
+        "sigma_y_MPa": 880.0,
+        "cte_1e6_K": 8.6,
+        "min_feature_mm": 0.35
+      },
+      "notes": "High-yield structural aerospace alloy with fine LPBF printability but poor thermal conductivity."
+    },
+    "Water_300K": {
+      "material_id": "Water_300K",
+      "category": "coolant_fluid",
+      "name": "Liquid Water (300 K, 1 atm)",
+      "citation": "NIST Chemistry WebBook (IAPWS-95); Incropera & DeWitt Table A.6 (300 K)",
+      "properties": {
+        "model": "newtonian_coolant_fluid",
+        "k_W_mK": 0.613,
+        "rho_kg_m3": 997.0,
+        "cp_J_kgK": 4179.0,
+        "mu_Pa_s": 0.000855,
+        "Pr": 5.83,
+        "c_sound_m_s": 1497.0,
+        "visc_b": 2.45,
+        "visc_dT_ref_K": 135.0,
+        "forchheimer_cF": 0.35,
+        "t_max_safe_K": 363.15
+      },
+      "notes": "High heat-capacity liquid coolant with temperature-thinning viscosity (mu drops ~36% from 300 K to 330 K)."
+    }
+  }
+}

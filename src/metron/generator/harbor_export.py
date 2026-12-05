@@ -42,7 +42,6 @@ import tomllib
 from typing import Any
 import uuid
 
-from metron.generator.public_materials import export_public_materials_json
 from metron.generator.schema import (
     TRACK_BLACKBOX_DISCOVERY,
     TRACK_WHITEBOX_MULTIFIDELITY,
@@ -51,6 +50,9 @@ from metron.generator.schema import (
     OpenWorldTask,
     assert_method_neutral,
 )
+from metron.packs import discover_packs, load_pack_script, load_public_pack
+
+export_public_materials_json = load_pack_script("metamaterials", "materials_lib.py").export_public_materials_json
 
 _CANARY_NAMESPACE = uuid.UUID("7f31e9a4-4f2d-5b88-9e12-304a98f5c712")
 
@@ -154,6 +156,7 @@ def _render_instruction_md(
     has_public_materials: bool,
     has_public_constants: bool = False,
     has_low_fidelity_baseline: bool,
+    has_domain_pack: bool = False,
     oracle_budget_calls: int = 10,
 ) -> str:
     stmt_text = (
@@ -207,6 +210,10 @@ def _render_instruction_md(
         if has_low_fidelity_baseline:
             lines.append(
                 "- `/app/low_fidelity_baseline.py` — executable fast low-fidelity physical baseline you may inspect, run, and improve upon locally with unlimited local compute."
+            )
+        if has_domain_pack:
+            lines.append(
+                "- `/app/domain_pack/PACK.md` — concise physics conventions & directory index (`assets/` and `scripts/` available on demand)."
             )
         lines.extend(
             [
@@ -286,6 +293,7 @@ def _render_dockerfile(
     has_public_materials: bool,
     has_public_constants: bool = False,
     has_low_fidelity_baseline: bool,
+    has_domain_pack: bool = False,
     verifier_source: str | None = None,
 ) -> str:
     extra_pkgs = _detect_required_solver_packages(verifier_source)
@@ -322,6 +330,8 @@ def _render_dockerfile(
             lines.append("COPY public_constants.json /app/public_constants.json")
         if has_low_fidelity_baseline:
             lines.append("COPY low_fidelity_baseline.py /app/low_fidelity_baseline.py")
+        if has_domain_pack:
+            lines.append("COPY domain_pack /app/domain_pack")
     lines.append("")
     return "\n".join(lines)
 
@@ -545,6 +555,14 @@ def export_harbor_task(
     has_pub_mats = pub_mats is not None
     has_pub_consts = bool(has_pub_mats and is_non_meta)
     has_low_fid = bool(low_fid_src and low_fid_src.strip())
+    available_packs = {m.domain_id for m in discover_packs()}
+    resolved_pack_id = domain_id or ("pde_topology" if "pde" in task.subdomain.lower() else "metamaterials")
+    pub_pack = (
+        load_public_pack(resolved_pack_id)
+        if (track == TRACK_WHITEBOX_MULTIFIDELITY and resolved_pack_id in available_packs)
+        else None
+    )
+    has_dom_pack = pub_pack is not None
     canary_guid = _compute_canary_guid(task, track)
     eff_category = (
         f"{domain_id.replace('_', '-')}-inverse-design"
@@ -574,6 +592,7 @@ def export_harbor_task(
         has_public_materials=has_pub_mats,
         has_public_constants=has_pub_consts,
         has_low_fidelity_baseline=has_low_fid,
+        has_domain_pack=has_dom_pack,
         oracle_budget_calls=oracle_budget_calls,
     )
     (task_dir / "instruction.md").write_text(inst_text, encoding="utf-8")
@@ -583,6 +602,7 @@ def export_harbor_task(
         json.dumps(task.candidate_schema, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+    dom_pack_dst = env_dir / "domain_pack"
     if track == TRACK_WHITEBOX_MULTIFIDELITY:
         if pub_mats is not None:
             pub_json = json.dumps(pub_mats, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
@@ -594,12 +614,18 @@ def export_harbor_task(
         if has_low_fid and low_fid_src is not None:
             assert_method_neutral(low_fid_src, field_name="low_fidelity_baseline_source")
             (env_dir / "low_fidelity_baseline.py").write_text(low_fid_src, encoding="utf-8")
+        if dom_pack_dst.exists():
+            shutil.rmtree(dom_pack_dst)
+        if pub_pack is not None:
+            pub_pack.mount_into(dom_pack_dst)
     else:
         # Ensure clean Track B export never leaves stale Track A files if re-exporting to same path
         for stale in ("public_materials.json", "public_constants.json", "low_fidelity_baseline.py"):
             sp = env_dir / stale
             if sp.exists():
                 sp.unlink()
+        if dom_pack_dst.exists():
+            shutil.rmtree(dom_pack_dst)
 
     (env_dir / "Dockerfile").write_text(
         _render_dockerfile(
@@ -607,6 +633,7 @@ def export_harbor_task(
             has_public_materials=has_pub_mats,
             has_public_constants=has_pub_consts,
             has_low_fidelity_baseline=has_low_fid,
+            has_domain_pack=has_dom_pack,
             verifier_source=task.verifier_source,
         ),
         encoding="utf-8",
@@ -874,8 +901,8 @@ def validate_harbor_task_dir(
             if s.upper().startswith("COPY "):
                 parts = s.split()
                 if len(parts) >= 3:
-                    src_file = env_dir / parts[1]
-                    if not src_file.is_file():
+                    src_path = env_dir / parts[1]
+                    if not src_path.exists():
                         errors.append(f"Dockerfile COPY source missing: environment/{parts[1]}")
         if track == TRACK_BLACKBOX_DISCOVERY and (env_dir / "low_fidelity_baseline.py").exists():
             errors.append("Track B (blackbox_discovery) must NOT include environment/low_fidelity_baseline.py")
@@ -883,6 +910,13 @@ def validate_harbor_task_dir(
             errors.append("Track B (blackbox_discovery) must NOT include environment/public_materials.json")
         if track == TRACK_BLACKBOX_DISCOVERY and (env_dir / "public_constants.json").exists():
             errors.append("Track B (blackbox_discovery) must NOT include environment/public_constants.json")
+        if track == TRACK_BLACKBOX_DISCOVERY and (env_dir / "domain_pack").exists():
+            errors.append("Track B (blackbox_discovery) must NOT include environment/domain_pack")
+        for leaked_p in sorted(env_dir.rglob("*")):
+            rel_parts = [p.lower() for p in leaked_p.relative_to(env_dir).parts]
+            if any(bad in rel_parts for bad in ("private", "seeds.yaml", "rubric.md", "oracles")):
+                leakage_free = False
+                errors.append(f"Asymmetric pack isolation violation: private generator file leaked into environment/{leaked_p.relative_to(env_dir)}")
         if (
             track == TRACK_WHITEBOX_MULTIFIDELITY
             and not (env_dir / "public_materials.json").is_file()

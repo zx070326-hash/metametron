@@ -162,8 +162,116 @@ class ConceptPrimitive:
 
 
 @dataclass(frozen=True)
-class VerifierAuditReport:
-    """Deterministic verdict and evidence across all 5 verifier audit gates (G1-G5)."""
+class GoldenSeed:
+    """Real human-scientist or top-journal paper seed stored in `packs/<domain>/private/seeds.yaml`."""
+
+    seed_id: str
+    origin: str  # "human_scientist" | "human_scientist_direct" | "top_journal_paper" | "cross_paper_fusion"
+    title: str
+    subdomain: str
+    target_engine: str
+    literature_refs: tuple[str, ...]
+    raw_paper_problem: str
+    elevation_operators: tuple[str, ...]
+    t1_fidelity_gap: str
+    t2_taste_axes: tuple[str, ...]
+    t3_tradeoff_axes: tuple[str, ...]
+    concept_tags: tuple[str, ...] = ()
+    default_tightness: float = 0.94
+    default_perturbation: float = 0.05
+    human_ideal_spec: dict[str, Any] = field(default_factory=dict)
+    recommended_public_materials: tuple[str, ...] = ()
+    civilian_framing: dict[str, Any] = field(default_factory=dict)
+
+    def with_civilian_framing(self) -> GoldenSeed:
+        """Return a civilian-scientific framed copy preserving all exact physical specs."""
+        if not self.civilian_framing:
+            return self
+        cf = self.civilian_framing
+        return GoldenSeed(
+            seed_id=self.seed_id,
+            origin=self.origin,
+            title=str(cf.get("title", self.title)),
+            subdomain=str(cf.get("subdomain", self.subdomain)),
+            target_engine=self.target_engine,
+            literature_refs=tuple(str(x) for x in cf.get("literature_refs", self.literature_refs)),
+            raw_paper_problem=str(cf.get("raw_paper_problem", self.raw_paper_problem)),
+            elevation_operators=tuple(str(x) for x in cf.get("elevation_operators", self.elevation_operators)),
+            t1_fidelity_gap=str(cf.get("t1_fidelity_gap", self.t1_fidelity_gap)),
+            t2_taste_axes=tuple(str(x) for x in cf.get("t2_taste_axes", self.t2_taste_axes)),
+            t3_tradeoff_axes=tuple(str(x) for x in cf.get("t3_tradeoff_axes", self.t3_tradeoff_axes)),
+            concept_tags=tuple(str(x) for x in cf.get("concept_tags", self.concept_tags)),
+            default_tightness=self.default_tightness,
+            default_perturbation=self.default_perturbation,
+            human_ideal_spec=dict(cf.get("human_ideal_spec", self.human_ideal_spec)),
+            recommended_public_materials=self.recommended_public_materials,
+            civilian_framing={},
+        )
+
+    def to_concept_primitive(self) -> ConceptPrimitive:
+        return ConceptPrimitive(
+            concept_id=self.seed_id,
+            subdomain=self.subdomain,
+            name=self.title,
+            physics_principles=(self.t1_fidelity_gap,),
+            competing_objectives=self.t3_tradeoff_axes,
+            fabrication_realities=self.t2_taste_axes,
+            literature_ref="; ".join(self.literature_refs),
+            tags=self.concept_tags,
+            notes=f"origin={self.origin}; elevation={', '.join(self.elevation_operators)}",
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "seed_id": self.seed_id,
+            "origin": self.origin,
+            "title": self.title,
+            "subdomain": self.subdomain,
+            "target_engine": self.target_engine,
+            "literature_refs": list(self.literature_refs),
+            "raw_paper_problem": self.raw_paper_problem,
+            "elevation_operators": list(self.elevation_operators),
+            "t1_fidelity_gap": self.t1_fidelity_gap,
+            "t2_taste_axes": list(self.t2_taste_axes),
+            "t3_tradeoff_axes": list(self.t3_tradeoff_axes),
+            "concept_tags": list(self.concept_tags),
+            "default_tightness": self.default_tightness,
+            "default_perturbation": self.default_perturbation,
+        }
+        if self.human_ideal_spec:
+            payload["human_ideal_spec"] = self.human_ideal_spec
+        if self.recommended_public_materials:
+            payload["recommended_public_materials"] = list(self.recommended_public_materials)
+        if self.civilian_framing:
+            payload["civilian_framing"] = self.civilian_framing
+        return payload
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GoldenSeed:
+        return cls(
+            seed_id=str(data["seed_id"]),
+            origin=str(data.get("origin", "top_journal_paper")),
+            title=str(data["title"]),
+            subdomain=str(data["subdomain"]),
+            target_engine=str(data["target_engine"]),
+            literature_refs=tuple(str(x) for x in data.get("literature_refs", ())),
+            raw_paper_problem=str(data.get("raw_paper_problem", "")),
+            elevation_operators=tuple(str(x) for x in data.get("elevation_operators", ())),
+            t1_fidelity_gap=str(data.get("t1_fidelity_gap", "")),
+            t2_taste_axes=tuple(str(x) for x in data.get("t2_taste_axes", ())),
+            t3_tradeoff_axes=tuple(str(x) for x in data.get("t3_tradeoff_axes", ())),
+            concept_tags=tuple(str(x) for x in data.get("concept_tags", ())),
+            default_tightness=float(data.get("default_tightness", 0.94)),
+            default_perturbation=float(data.get("default_perturbation", 0.05)),
+            human_ideal_spec=dict(data.get("human_ideal_spec", {})),
+            recommended_public_materials=tuple(str(x) for x in data.get("recommended_public_materials", ())),
+            civilian_framing=dict(data.get("civilian_framing", {})),
+        )
+
+
+@dataclass(frozen=True)
+class TaskOracleAuditReport:
+    """Deterministic verdict and evidence across all 5 static TaskOracle (O_x) audit gates (G1-G5)."""
 
     g1_ast_safe: bool
     g2_self_test_passed: bool
@@ -253,6 +361,36 @@ class VerifierAuditReport:
             neighborhood_details=dict(data.get("neighborhood_details", {})),
             elapsed_sec=float(data.get("elapsed_sec", 0.0)),
         )
+
+
+# Backward-compatible alias for static physical TaskOracle (O_x) audit reports.
+VerifierAuditReport = TaskOracleAuditReport
+
+
+@dataclass(frozen=True)
+class TaskOraclePackage:
+    """Canonical static physical TaskOracle (O_x / 求) package distinct from EvolvingVerifier (V_t)."""
+
+    task_id: str
+    subdomain: str
+    candidate_schema: dict[str, Any]
+    oracle_source: str
+    witness_solution: dict[str, Any]
+    audit_report: TaskOracleAuditReport
+    track: str = TRACK_BLACKBOX_DISCOVERY
+
+    def to_dict(self, *, include_witness: bool = False) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "task_id": self.task_id,
+            "subdomain": self.subdomain,
+            "track": self.track,
+            "candidate_schema": self.candidate_schema,
+            "oracle_source": self.oracle_source,
+            "audit_report": self.audit_report.to_dict(),
+        }
+        if include_witness:
+            payload["witness_solution"] = self.witness_solution
+        return _sanitize_finite(payload)
 
 
 @dataclass(frozen=True)
@@ -583,6 +721,23 @@ class OpenWorldTask:
                 low_fidelity_baseline_source=self.low_fidelity_baseline_source,
             )
             object.__setattr__(self, "task_digest", digest)
+
+    @property
+    def oracle_source(self) -> str:
+        """Canonical alias for the static physical TaskOracle (`verify.py`) source code."""
+        return self.verifier_source
+
+    def to_task_oracle_package(self) -> TaskOraclePackage:
+        """Extract the static physical `TaskOraclePackage` (O_x) for this task."""
+        return TaskOraclePackage(
+            task_id=self.task_id,
+            subdomain=self.subdomain,
+            candidate_schema=self.candidate_schema,
+            oracle_source=self.verifier_source,
+            witness_solution=self.witness_solution,
+            audit_report=self.audit_report,
+            track=self.track,
+        )
 
     def to_public_dict(self) -> dict[str, Any]:
         """Serialize strictly public benchmark fields; NEVER includes `witness_solution`."""

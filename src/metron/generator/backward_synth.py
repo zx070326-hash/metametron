@@ -43,9 +43,11 @@ from metron.generator.engines import (
 )
 
 if TYPE_CHECKING:
-    from metron.packs.base import DomainContext
+    from metron.packs.loader import GeneratorDomainPack as DomainContext
 from metron.generator.external_solvers import cross_validate_task_physics
-from metron.generator.public_materials import export_public_materials_json
+from metron.packs import load_pack_script
+
+export_public_materials_json = load_pack_script("metamaterials", "materials_lib.py").export_public_materials_json
 from metron.generator.schema import (
     TIER_RANK,
     TRACK_BLACKBOX_DISCOVERY,

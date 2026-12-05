@@ -29,7 +29,7 @@ from metron.verifier.human_eval import (
     evaluate_mimic_human,
     evaluate_verifier_progression,
 )
-from metron.verifier.hybrid import HybridVerifier, evaluate_predicate, verify_predicate_sandbox
+from metron.verifier.hybrid import EvolvingVerifier, HybridVerifier, evaluate_predicate, verify_predicate_sandbox
 from metron.verifier.model_export import (
     evaluate_model_on_judgment_bench,
     export_dpo_distillation_pack,
@@ -60,6 +60,7 @@ __all__ = [
     "ALLOWED_PREDICATE_OPS",
     "ActorRouteTarget",
     "CandidateRecord",
+    "EvolvingVerifier",
     "ExecutableTasteChecker",
     "FidelityPairSample",
     "FidelityRouterStats",

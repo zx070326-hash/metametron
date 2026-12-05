@@ -37,17 +37,12 @@ from typing import TYPE_CHECKING, Any, Protocol, Sequence
 from metron.generator.bare_llm_probe import extract_json_object
 
 if TYPE_CHECKING:
-    from metron.packs.base import DomainContext
+    from metron.packs.loader import GeneratorDomainPack as DomainContext
 from metron.generator.coding_agent_probe import _default_codex_env, _resolve_codex_bin
 from metron.generator.dedup import ASTDeduplicationGate, DedupReport
-from metron.generator.golden_seeds import GoldenSeed
 from metron.generator.engines.base import (
     HardnessConfig,
     SynthesizedDraft,
-)
-from metron.generator.public_materials import (
-    PUBLIC_MATERIAL_CATALOG,
-    export_public_materials_json,
 )
 from metron.generator.schema import (
     TRACK_BLACKBOX_DISCOVERY,
@@ -55,12 +50,18 @@ from metron.generator.schema import (
     VALID_TRACKS,
     CodexAuditReport,
     ConceptPrimitive,
+    GoldenSeed,
     VerifierAuditReport,
     assert_method_neutral,
 )
 from metron.generator.verifier_audit import (
     audit_verifier_package,
 )
+from metron.packs import load_pack_script
+
+_MAT_LIB = load_pack_script("metamaterials", "materials_lib.py")
+PUBLIC_MATERIAL_CATALOG = _MAT_LIB.PUBLIC_MATERIAL_CATALOG
+export_public_materials_json = _MAT_LIB.export_public_materials_json
 
 VALID_SYNTHESIS_MODES: tuple[str, ...] = ("seed_grounded", "paper_free_autonomous")
 VALID_SOLVER_BACKENDS: tuple[str, ...] = ("numpy", "torcwa", "skfem")
@@ -112,6 +113,7 @@ def build_codex_audit_prompt(
     )
     physics_hint_line = (
         f"DOMAIN GOVERNING PHYSICS ({domain_context.display_name}): {domain_context.governing_physics_hint}\n"
+        + (f"PRIVATE DOMAIN AUDIT RUBRIC:\n{domain_context.rubric_md}\n" if getattr(domain_context, "rubric_md", "") else "")
         if domain_context is not None and domain_context.governing_physics_hint
         else ""
     )
