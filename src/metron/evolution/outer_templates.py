@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import threading
 import time
 from types import ModuleType
 from typing import Any
@@ -390,7 +391,8 @@ def load_router_policy_module(outer_dir: str | Path) -> ModuleType:
     rp = Path(outer_dir).resolve() / "router_policy.py"
     if not rp.is_file():
         raise FileNotFoundError(f"router_policy.py missing in {outer_dir}")
-    spec = importlib.util.spec_from_file_location(f"_metron_outer_router_{rp.parent.name}", str(rp))
+    mod_name = f"_metron_outer_router_{rp.parent.name}_{threading.get_ident()}_{time.monotonic_ns()}"
+    spec = importlib.util.spec_from_file_location(mod_name, str(rp))
     if spec is None or spec.loader is None:
         raise ImportError(f"Failed to load {rp}")
     mod = importlib.util.module_from_spec(spec)

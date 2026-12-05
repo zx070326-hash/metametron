@@ -6,6 +6,7 @@ Active subcommands:
   - `dual-evolve`:   Run one Dual-Evolution RSI step (Signal 1 Verifier + Recertify + Signal 2 Actor)
   - `evolve-harbor`:  Run Harbor-native Dual-Evolution RSI over real Harbor v1.0 task dirs
   - `evolve-archive`: Run Metron v3 4-layer archive evolution (Signal 1 + OO Inner + Outer VERSE)
+  - `evolve-outer`:   Run Milestone 3 2nd-order guarded Outer-Harness evolution (`O_0 -> O_1`)
   - `benchmark-rsi`:  Run the 10-arm Dual-Domain Real-Physics RSI Benchmark suite
   - `check-solvers`: Inspect installed physics solvers (`torcwa`, `skfem`, ...) and built-in engines
 """
@@ -76,6 +77,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_ea.add_argument("--timeout-sec", type=float, default=600.0)
     p_ea.add_argument("--model", default="gpt-6.2-sol")
     p_ea.add_argument("--reasoning-effort", default="high")
+
+    p_eo = sub.add_parser("evolve-outer", help="Run Milestone 3 2nd-order guarded Outer-Harness evolution (O0 -> O1).")
+    p_eo.add_argument("--out-dir", default="runs/milestone3_meta_evolve")
+    p_eo.add_argument("--workers", type=int, default=4)
+    p_eo.add_argument("--max-calls", type=int, default=10)
+    p_eo.add_argument("--timeout-sec", type=float, default=900.0)
+    p_eo.add_argument("--outer-timeout-sec", type=float, default=600.0)
+    p_eo.add_argument("--model", default="gpt-6.2-sol")
+    p_eo.add_argument("--reasoning-effort", default="high")
+    p_eo.add_argument("--resume", action="store_true")
+    p_eo.add_argument("--dry-run", action="store_true")
 
     p_br = sub.add_parser("benchmark-rsi", help="Run the 10-arm Dual-Domain Real-Physics RSI Benchmark.")
     p_br.add_argument("--seed", type=int, default=2026)
@@ -320,6 +332,17 @@ def main(argv: list[str] | None = None) -> int:
             model=args.model, reasoning_effort=args.reasoning_effort,
         )
         print(json.dumps({"ok": True, "out_dir": rep["out_dir"], "inner_ratchet": rep["inner_ratchet"]}, indent=2))
+        return 0
+    if args.cmd == "evolve-outer":
+        from pipelines.run_milestone3_meta_evolve import run_milestone3_meta_evolution
+
+        rep = run_milestone3_meta_evolution(
+            out_dir=args.out_dir, workers=int(args.workers), max_calls=int(args.max_calls),
+            timeout_sec=float(args.timeout_sec), outer_timeout_sec=float(args.outer_timeout_sec),
+            model=args.model, reasoning_effort=args.reasoning_effort,
+            resume=bool(args.resume), dry_run=bool(args.dry_run),
+        )
+        print(json.dumps({"ok": True, "out_dir": rep["out_dir"], "meta_ratchet": rep["meta_ratchet"]}, indent=2))
         return 0
     if args.cmd == "benchmark-rsi":
         from metron.loop import render_paper_report_markdown

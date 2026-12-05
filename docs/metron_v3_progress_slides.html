@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metron 阶段进展：造题管线泛化与分层自演化架构</title>
+<style>
+  :root {
+    --bg: #f8f9fb;
+    --surface: #ffffff;
+    --ink: #111827;
+    --muted: #526071;
+    --line: #dbe2ea;
+    --soft: #f1f5f9;
+    --blue: #0b4f8a;
+    --blue-soft: #eaf2fa;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .deck { position: relative; width: 100vw; height: 100vh; }
+  .slide {
+    position: absolute; inset: 0;
+    display: none; flex-direction: column;
+    padding: 36px 56px 56px;
+    max-width: 1260px; margin: 0 auto;
+    overflow-y: auto;
+  }
+  .slide.active { display: flex; }
+
+  .kicker {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+    color: var(--blue); margin: 0 0 6px;
+  }
+  h1 {
+    font-size: clamp(24px, 2.7vw, 33px); line-height: 1.25;
+    margin: 0 0 10px; font-weight: 700;
+  }
+  .subtitle {
+    font-size: 15px; line-height: 1.6; color: var(--muted);
+    margin: 0 0 20px; max-width: 90ch;
+  }
+  .subtitle b { color: var(--ink); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px; padding: 18px 20px;
+  }
+  .card.blue { border-top: 3px solid var(--blue); }
+  .card.red { border-top: 3px solid var(--red); }
+  .card.teal { border-top: 3px solid var(--teal); }
+  .card.amber { border-top: 3px solid var(--amber); }
+
+  .card h3 {
+    font-size: 15.5px; margin: 0 0 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 14px; line-height: 1.6; color: #334155; margin: 0;
+  }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li + li { margin-top: 6px; }
+
+  .tag {
+    display: inline-block; font-size: 11.5px; font-weight: 600;
+    padding: 2px 9px; border-radius: 999px;
+    background: var(--soft); color: var(--muted);
+  }
+  .tag.blue { background: var(--blue-soft); color: var(--blue); }
+  .tag.red { background: var(--red-soft); color: var(--red); }
+  .tag.teal { background: var(--teal-soft); color: var(--teal); }
+  .tag.amber { background: var(--amber-soft); color: var(--amber); }
+
+  table {
+    width: 100%; border-collapse: collapse; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line);
+    vertical-align: top; line-height: 1.55;
+  }
+  th { background: var(--soft); font-weight: 700; color: var(--ink); font-size: 13px; }
+  tr:last-child td { border-bottom: none; }
+
+  .callout {
+    margin-top: 16px; padding: 13px 18px; border-radius: 8px;
+    background: var(--blue-soft); border-left: 3px solid var(--blue);
+    font-size: 14px; line-height: 1.6; color: #1e3a5f;
+  }
+  .callout.warn {
+    background: var(--red-soft); border-left-color: var(--red); color: #7f1d1d;
+  }
+
+  .svg-wrap {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px 16px; flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 360px;
+  }
+  .svg-wrap svg { width: 100%; height: auto; max-height: 62vh; }
+
+  .flow-row {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+    margin-bottom: 18px;
+  }
+  .step {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; padding: 13px;
+  }
+  .step .num {
+    font-size: 11.5px; font-weight: 700; color: var(--blue); margin-bottom: 4px;
+  }
+  .step b { display: block; font-size: 14px; margin-bottom: 5px; }
+  .step span { font-size: 12.5px; color: var(--muted); line-height: 1.5; display: block; }
+
+  .metric-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px;
+  }
+  .metric {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; padding: 11px 14px;
+  }
+  .metric .k { font-size: 12px; color: var(--muted); }
+  .metric .v { font-size: 18px; font-weight: 700; margin-top: 3px; }
+  .metric .v.bad { color: var(--red); }
+  .metric .v.good { color: var(--teal); }
+
+  .nav {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    height: 44px; background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 28px; font-size: 12.5px; color: var(--muted);
+  }
+  .nav-btns { display: flex; gap: 8px; align-items: center; }
+  .nav button {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 6px; padding: 4px 12px; cursor: pointer; font-size: 12.5px;
+  }
+  .nav button:hover { background: var(--soft); }
+  .progress {
+    position: fixed; left: 0; bottom: 44px; height: 2px;
+    background: var(--blue); transition: width 0.2s ease;
+  }
+  @media (max-width: 900px) {
+    .slide { padding: 20px 20px 56px; }
+    .grid-2, .grid-3, .flow-row, .metric-strip { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- SLIDE 1: 整体架构与 SVG -->
+  <section class="slide active">
+    <p class="kicker">Metron 阶段进展汇报 · 2026-12</p>
+    <h1>Metron 整体架构：跨领域造题与分层自演化 Agent</h1>
+    <p class="subtitle">
+      现有自演化 Agent 大多在<b>固定裁判</b>下只优化执行体。Metron 将系统拆解为<b>跨领域造题管线</b>、<b>人类反馈驱动的验证器演化</b>、<b>结构化执行体（Harness）演化</b>与<b>二阶外环演化</b>四部分，由底层只读档案底座统一支撑。
+    </p>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 1160 510" role="img" aria-label="Metron 四层架构图">
+        <defs>
+          <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f8a"/></marker>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
+          <marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+          <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+        </defs>
+
+        <!-- 左栏：输入与造题 -->
+        <rect x="16" y="16" width="268" height="372" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="32" y="42" font-size="13" font-weight="700" fill="#0b4f8a">数据输入与自动造题</text>
+
+        <rect x="32" y="56" width="236" height="74" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="1.3"/>
+        <text x="46" y="80" font-size="14" font-weight="700" fill="#111827">人类专家（稀疏反馈）</text>
+        <text x="46" y="100" font-size="12" fill="#526071">工艺批评 · 成对偏好 · 通过判定</text>
+        <text x="46" y="118" font-size="11.5" fill="#b91c1c">盲测样本独立留出，不参与演化</text>
+
+        <rect x="32" y="148" width="236" height="224" rx="8" fill="#ffffff" stroke="#0b4f8a" stroke-width="1.3"/>
+        <text x="46" y="172" font-size="14" font-weight="700" fill="#111827">跨领域造题管线（Generator）</text>
+        <text x="46" y="192" font-size="12" fill="#0b4f8a" font-weight="600">已落地双域：超材料 + PDE 拓扑</text>
+        <rect x="46" y="206" width="208" height="26" rx="5" fill="#eaf2fa"/>
+        <text x="150" y="223" font-size="12" text-anchor="middle" fill="#0b4f8a">先算前沿真实解 y*，再反推题目 x</text>
+        <rect x="46" y="240" width="208" height="26" rx="5" fill="#eaf2fa"/>
+        <text x="150" y="257" font-size="12" text-anchor="middle" fill="#0b4f8a">五步物理与可解性校验 + 去重</text>
+        <rect x="46" y="274" width="208" height="26" rx="5" fill="#eaf2fa"/>
+        <text x="150" y="291" font-size="12" text-anchor="middle" fill="#0b4f8a">裸模型试答筛选与自动升难</text>
+        <rect x="46" y="308" width="208" height="26" rx="5" fill="#f1f5f9"/>
+        <text x="150" y="325" font-size="12" text-anchor="middle" fill="#334155">白盒/黑盒双轨 · Harbor 打包</text>
+        <text x="46" y="358" font-size="11.5" fill="#64748b">底层求解器：RCWA 全波 / 有限元</text>
+
+        <!-- 中栏：双演化核心 -->
+        <rect x="326" y="16" width="490" height="372" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="342" y="42" font-size="13" font-weight="700" fill="#0f766e">一阶双演化核心（Verifier 与 Actor 耦合）</text>
+
+        <!-- Verifier -->
+        <rect x="342" y="56" width="458" height="130" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+        <text x="356" y="80" font-size="14" font-weight="700" fill="#111827">第 1 层 · 三层混合验证器（Verifier：V₀ → Vₜ）</text>
+        <rect x="356" y="92" width="136" height="54" rx="6" fill="#f0fdfa" stroke="#99f6e4"/>
+        <text x="424" y="113" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f766e">物理保真层</text>
+        <text x="424" y="133" font-size="11" text-anchor="middle" fill="#334155">超范围自动回退精确求</text>
+
+        <rect x="503" y="92" width="136" height="54" rx="6" fill="#f0fdfa" stroke="#99f6e4"/>
+        <text x="571" y="113" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f766e">可执行品味层</text>
+        <text x="571" y="133" font-size="11" text-anchor="middle" fill="#334155">人类意见编译为规则代码</text>
+
+        <rect x="650" y="92" width="136" height="54" rx="6" fill="#f0fdfa" stroke="#99f6e4"/>
+        <text x="718" y="113" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0f766e">偏好排序层</text>
+        <text x="718" y="133" font-size="11" text-anchor="middle" fill="#334155">连续权衡与主动提问</text>
+
+        <text x="356" y="172" font-size="11.5" fill="#0f766e" font-weight="600">更新原则：回放历史人类共识不回退，输出带归因的结构化诊断</text>
+
+        <!-- Actor -->
+        <rect x="342" y="224" width="458" height="148" rx="8" fill="#ffffff" stroke="#0b4f8a" stroke-width="1.4"/>
+        <text x="356" y="248" font-size="14" font-weight="700" fill="#111827">第 2 层 · 分层执行体（Actor Harness：A₀ → Aₜ）</text>
+        <rect x="356" y="260" width="136" height="52" rx="6" fill="#eaf2fa" stroke="#bfdbfe"/>
+        <text x="424" y="281" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0b4f8a">物理工具库</text>
+        <text x="424" y="300" font-size="11" text-anchor="middle" fill="#334155">经检定的求解与修正器</text>
+
+        <rect x="503" y="260" width="136" height="52" rx="6" fill="#eaf2fa" stroke="#bfdbfe"/>
+        <text x="571" y="281" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0b4f8a">搜索策略代码</text>
+        <text x="571" y="300" font-size="11" text-anchor="middle" fill="#334155">约束投影与搜索编排</text>
+
+        <rect x="650" y="260" width="136" height="52" rx="6" fill="#eaf2fa" stroke="#bfdbfe"/>
+        <text x="718" y="281" font-size="12.5" font-weight="700" text-anchor="middle" fill="#0b4f8a">极简策略索引</text>
+        <text x="718" y="300" font-size="11" text-anchor="middle" fill="#334155">限定长度的高阶路由</text>
+
+        <text x="356" y="336" font-size="11.5" fill="#1e3a5f" font-weight="600">面向对象子类继承（基础版 → 派生分支），覆盖不足自动回退基础版</text>
+        <text x="356" y="356" font-size="11.5" fill="#b91c1c" font-weight="600">标准升级自动重检：验证器更新时保留物理工具，淘汰过时旧策略</text>
+
+        <!-- 右栏：二阶外环 -->
+        <rect x="858" y="16" width="286" height="372" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+        <text x="874" y="42" font-size="13" font-weight="700" fill="#b45309">二阶自演化（改进“改进流程”）</text>
+
+        <rect x="874" y="56" width="254" height="164" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.3"/>
+        <text x="888" y="80" font-size="14" font-weight="700" fill="#111827">第 3 层 · 外环优化器（O₀ → O₁）</text>
+        <text x="888" y="102" font-size="12" fill="#526071">允许演化的 4 个外环组件：</text>
+        <text x="888" y="124" font-size="12" fill="#111827">· 失败归因与诊断提示</text>
+        <text x="888" y="144" font-size="12" fill="#111827">· 改进方案提议提示</text>
+        <text x="888" y="164" font-size="12" fill="#111827">· 分支选择与路由策略代码</text>
+        <text x="888" y="184" font-size="12" fill="#111827">· 候选修改的预检脚本</text>
+        <text x="888" y="206" font-size="11.5" fill="#b45309" font-weight="600">目标：提升跨任务的整体演化效率</text>
+
+        <rect x="874" y="236" width="254" height="136" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="1.3"/>
+        <text x="888" y="260" font-size="14" font-weight="700" fill="#b91c1c">二阶演化的底线保护</text>
+        <text x="888" y="284" font-size="12" fill="#334155">· 5 项标准测试防止预检被改松</text>
+        <text x="888" y="306" font-size="12" fill="#334155">· 留出验证集做新旧外环对照</text>
+        <text x="888" y="328" font-size="12" fill="#b91c1c" font-weight="600">· 禁止牺牲硬约束换取表面涨分</text>
+        <text x="888" y="350" font-size="11.5" fill="#64748b">仅验证集综合提升才采纳新外环</text>
+
+        <!-- 底层底座 -->
+        <rect x="16" y="410" width="1128" height="84" rx="10" fill="#1e293b"/>
+        <text x="36" y="438" font-size="14" font-weight="700" fill="#ffffff">第 0 层 · 只读档案与版本底座</text>
+        <text x="36" y="462" font-size="12.5" fill="#cbd5e1">① 历史执行轨迹只读存储，防止演化过程篡改记录或偷看验证集　　② 统一记录验证器、内环、外环三条演化谱系</text>
+        <text x="36" y="482" font-size="12.5" fill="#93c5fd">③ 所有版本的改动均保留清晰代码差异（Diff），支持随时回滚与逐项消融</text>
+
+        <!-- 箭头 -->
+        <line x1="268" y1="93" x2="340" y2="93" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#ar)"/>
+        <text x="304" y="84" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b91c1c">信号 1</text>
+
+        <line x1="268" y1="292" x2="340" y2="292" stroke="#0b4f8a" stroke-width="2" marker-end="url(#ab)"/>
+        <text x="304" y="283" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0b4f8a">题流</text>
+
+        <line x1="424" y1="186" x2="424" y2="222" stroke="#0f766e" stroke-width="1.8" marker-end="url(#at)"/>
+        <line x1="571" y1="186" x2="571" y2="222" stroke="#0f766e" stroke-width="1.8" marker-end="url(#at)"/>
+        <line x1="718" y1="186" x2="718" y2="222" stroke="#0f766e" stroke-width="1.8" marker-end="url(#at)"/>
+        <text x="436" y="209" font-size="11" fill="#0f766e" font-weight="600">修工具</text>
+        <text x="583" y="209" font-size="11" fill="#0f766e" font-weight="600">编约束</text>
+        <text x="730" y="209" font-size="11" fill="#0f766e" font-weight="600">调搜索</text>
+
+        <line x1="874" y1="140" x2="802" y2="262" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ag)"/>
+        <text x="838" y="194" font-size="11" fill="#b45309" font-weight="600" text-anchor="middle">驱动</text>
+        <text x="838" y="209" font-size="11" fill="#b45309" font-weight="600" text-anchor="middle">内环</text>
+
+        <line x1="150" y1="388" x2="150" y2="408" stroke="#475569" stroke-width="1.6" marker-end="url(#ag)"/>
+        <line x1="571" y1="388" x2="571" y2="408" stroke="#475569" stroke-width="1.6" marker-end="url(#ag)"/>
+        <line x1="1001" y1="388" x2="1001" y2="408" stroke="#475569" stroke-width="1.6" marker-end="url(#ag)"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: 与学术版图接轨 -->
+  <section class="slide">
+    <p class="kicker">01 · 学术定位</p>
+    <h1>与当前自演化 Agent 研究版图的接轨与切入点</h1>
+    <p class="subtitle">
+      聚焦<b>不改底座模型权重、纯 Agent 侧</b>的自演化方向。结合近期 2025–2026 代表性论文，Metron 主要回应四个尚未闭环的核心问题：
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:17%">研究维度</th>
+          <th style="width:27%">近期代表工作</th>
+          <th style="width:26%">现有方案的主要瓶颈</th>
+          <th style="width:30%">Metron 的对应设计</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>裁判也要演化</b></td>
+          <td>多数框架默认固定裁判；近期如 <i>Who Verifies the Verifier?</i>、<i>VeriEvolve</i> 开始探索协同裁判</td>
+          <td>纯文字裁判方差大，缺乏锚定时易退化为“全通过”；科学任务中若脱离物理求解器，极易被代理模型误导。</td>
+          <td><b>三层混合验证器</b>：物理包络保底（超界回退精确求解）+ 人类品味编译为代码规则 + 历史共识回放防退化。</td>
+        </tr>
+        <tr>
+          <td><b>可执行资产沉淀</b></td>
+          <td><i>OpenSage</i>、<i>AgentFactory</i> 等运行时自编程与子 Agent 沉淀</td>
+          <td>生成脚本易碎片化堆积，缺乏清晰的继承层次，且难以对单次改动做精确对比和消融。</td>
+          <td><b>面向对象子类继承 Harness</b>：按工具、策略、极简索引三层正交拆解，每次改动留存清晰代码差异。</td>
+        </tr>
+        <tr>
+          <td><b>标准变化后的治理</b></td>
+          <td><i>Your Agent May Misevolve</i>、<i>SAVER 安全综述</i></td>
+          <td>综述指出最大空白：历史良性经验在评估标准升级后可能变成误导源，现有系统缺乏旧资产清理与修复机制。</td>
+          <td><b>非平稳重检定机制</b>：验证器升级时，底层物理工具直接继承，依赖旧标准的过时策略自动淘汰或重构。</td>
+        </tr>
+        <tr>
+          <td><b>二阶元自修改</b></td>
+          <td><i>Hyperagents (DGM-H)</i>、<i>Mendel Gödel Machine</i></td>
+          <td>放开修改“如何改自己”的元流程后，系统可能为了拉高表面得分而暗中放宽预检或绕开约束。</td>
+          <td><b>受限白名单 + 基准用例保护</b>：只放开 4 个外环组件，用标准测试用例与独立验证集约束外环演进。</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <b>整体思路</b>：将“科学自动造题 → 人类反馈驱动裁判演化 → 裁判驱动执行体演化 → 受控二阶外环演化”串成完整闭环，每一层都有明确职责和可验证的边界。
+    </div>
+  </section>
+
+  <!-- SLIDE 3: 造题管线 -->
+  <section class="slide">
+    <p class="kicker">02 · 造题管线设计与跨领域泛化</p>
+    <h1>造题管线（Generator）：如何稳定造出“可解且够难”的科学题</h1>
+    <p class="subtitle">
+      直接让大模型凭空出科学难题存在天然矛盾：沿用教材模板，裸模型靠记忆就能答对；强行堆砌条件，又容易造出物理上无解的废题。我们的管线用<b>“先求解、再反推题”</b>打破这一矛盾。
+    </p>
+
+    <div class="flow-row">
+      <div class="step">
+        <div class="num">第一步</div>
+        <b>物理原语组合</b>
+        <span>从领域种子或文献抽取 2–3 个互相掣肘的物理机制与真实工艺约束</span>
+      </div>
+      <div class="step">
+        <div class="num">第二步</div>
+        <b>逆向构造题目</b>
+        <span>先用数值优化器算出真实前沿解 y*，再贴着 y* 反推题目目标与验证脚本</span>
+      </div>
+      <div class="step">
+        <div class="num">第三步</div>
+        <b>五步确定性校验</b>
+        <span>对验证脚本与 y* 做自动化物理与可解性检查，并做结构去重</span>
+      </div>
+      <div class="step">
+        <div class="num">第四步</div>
+        <b>裸模型对抗升难</b>
+        <span>用无工具的强模型试答；若轻易答对，则自动收紧目标/公差并重算 y*</span>
+      </div>
+      <div class="step">
+        <div class="num">第五步</div>
+        <b>分层打包导出</b>
+        <span>按实测难度分档，单独封存参考解防泄露，统一导出 Harbor 标准包</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card blue">
+        <h3>为什么必须做五步自动化校验？ <span class="tag blue">防废题 / 防假裁判</span></h3>
+        <ul>
+          <li><b>运行安全</b>：限制验证脚本只用纯科学计算库且限时运行，防死循环与越权操作；</li>
+          <li><b>物理自检</b>：强制检验守恒律与解析极限（如光学能量守恒、刚度正定），拦住写错方程的假脚本；</li>
+          <li><b>可解性保证</b>：必须让先算出的真实解 y* 稳定通过，彻底杜绝无解废题；</li>
+          <li><b>拒收水题</b>：随机采样和简单初值必须难以通过，确保题目真正有挑战；</li>
+          <li><b>邻域平滑</b>：对 y* 施加微小参数扰动复测，防止解只是数值毛刺。</li>
+        </ul>
+      </div>
+      <div class="card teal">
+        <h3>近期关键推进：从单域扩展到跨领域泛化 <span class="tag teal">双域已跑通</span></h3>
+        <ul>
+          <li><b>领域解耦抽象</b>：把具体物理方程、求解器接口与通用造题流程彻底拆开，新领域只需按统一规范接入；</li>
+          <li><b>领域一 · 超材料</b>：覆盖 6 类前沿物理引擎及 2D 全波光学求解器（RCWA）；</li>
+          <li><b>领域二 · PDE 拓扑优化（新增）</b>：接入开源有限元求解器（skfem），跑通完整造题与校验流程，验证了管线的跨领域泛化能力；</li>
+          <li><b>白盒 / 黑盒双模式</b>：同时支持“低保真基线+高保真误差”白盒模式与纯接口调用黑盒模式。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: Verifier 演化 -->
+  <section class="slide">
+    <p class="kicker">03 · 验证器演化（人类反馈 → Verifier）</p>
+    <h1>Verifier 如何演化：把零散人类经验沉淀为稳定的三层裁判</h1>
+    <p class="subtitle">
+      如果只把人类专家的批注不断拼接到提示词里，裁判会越来越不稳定、成本高，还容易被 Agent 钻空子。因此我们将 Verifier 拆成<b>三层各司其职的组件</b>，按反馈类型分别更新：
+    </p>
+
+    <div class="grid-3">
+      <div class="card teal">
+        <h3>第一层 · 物理保真层 <span class="tag teal">防代理失真</span></h3>
+        <p>负责校验物理定律与数值精度，同时维护快速代理模型的可信范围。</p>
+        <ul>
+          <li><b>怎么演化</b>：用精确求解器的抽检误差持续校准可信边界；</li>
+          <li><b>为什么这么做</b>：范围内用代理加速，<b>超出范围强制回退精确求解器</b>，避免系统被不准的代理误导。</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <h3>第二层 · 可执行品味层 <span class="tag blue">人类意见代码化</span></h3>
+        <p>负责检查真实工艺与工程习惯（如层数限制、加工公差、微通道尺寸）。</p>
+        <ul>
+          <li><b>怎么演化</b>：将人类自然语言批注自动编译为可执行的 Python 检查规则并通过单测；</li>
+          <li><b>为什么这么做</b>：编译成代码后<b>判定 100% 稳定、零推理开销</b>，还能直接同步给执行体缩小搜索范围。</li>
+        </ul>
+      </div>
+      <div class="card amber">
+        <h3>第三层 · 偏好排序层 <span class="tag amber">软权衡打分</span></h3>
+        <p>负责在硬指标都满足后，对多目标权衡（如简洁稳健 vs 极限性能）做排序。</p>
+        <ul>
+          <li><b>怎么演化</b>：根据人类成对比较更新轻量打分权重，并挑出最不确定的样本主动询问专家；</li>
+          <li><b>为什么这么做</b>：用最少的人工标注学会连续审美权衡。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card">
+        <h3>为什么能保证裁判“越改越准、不学新忘旧”？</h3>
+        <ul>
+          <li>每版新验证器都必须回放<b>全部历史已确认的人类反馈</b>：新反馈上一致率必须提升，且历史共识不能倒退；</li>
+          <li>在最新双域测试中，新编译的工艺检查规则顺利通过沙盒校验并使新反馈一致率从 50% 提升至 100%。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>输出结构化诊断，而不是黑盒“通过/不通过”</h3>
+        <ul>
+          <li>验证器明确告诉执行体：错在物理精度、某条具体工艺约束，还是综合权衡落后；</li>
+          <li>这种带归因的反馈让下游执行体知道“该改哪一层”，避免盲目试错。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: Actor Harness 演化 -->
+  <section class="slide">
+    <p class="kicker">04 · 执行体演化（Verifier → Actor Harness）</p>
+    <h1>Actor Harness 重构：三层正交拆解、子类继承与旧资产重检</h1>
+    <p class="subtitle">
+      早期把经验、规则、公式全塞进长上下文，很快就会臃肿失控。重构后的 Actor Harness 拆成<b>三个互不重叠的层次</b>，并以代码继承树的方式演进：
+    </p>
+
+    <div class="grid-3">
+      <div class="card blue">
+        <h3>物理工具库 <span class="tag blue">由物理层驱动</span></h3>
+        <p>存放通过物理精度检验的求解器、梯度计算与误差修正脚本。物理层报错时，专门在此升级工具，不污染策略层。</p>
+      </div>
+      <div class="card teal">
+        <h3>搜索策略代码 <span class="tag teal">由品味/偏好驱动</span></h3>
+        <p>负责任务拆解、参数可行域约束与优化搜索。验证器新编出的工艺规则直接编译进可行域，从源头避免生成废解。</p>
+      </div>
+      <div class="card amber">
+        <h3>极简策略索引 <span class="tag amber">严格限长</span></h3>
+        <p>只保留极短的高阶经验路由提示，禁止堆积长日志和数值公式——凡能写成代码的经验一律下沉到前两层。</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card">
+        <h3>为什么采用“面向对象子类继承”结构？</h3>
+        <ul>
+          <li><b>清晰溯源</b>：从通用基础版出发，每次演化派生一个真实 Python 子类分支，具体改了哪几行代码一目了然，方便逐项消融；</li>
+          <li><b>防止负迁移</b>：遇到新任务时先检查当前分支的适用覆盖率，若覆盖不足或已过期，自动回退到干净的基础版起步，避免被旧偏方带偏；</li>
+          <li><b>保底不退化</b>：候选改动必须在新题提分且不破坏历史已解题目，才允许合并入库。</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h3>为什么需要“旧资产重检定”机制？</h3>
+        <ul>
+          <li><b>核心难题</b>：当人类提出新工艺要求、验证器从 V<sub>t</sub> 升级到 V<sub>t+1</sub> 时，按旧标准攒下来的搜索策略可能大量产出不合规设计；</li>
+          <li><b>分层处理方式</b>：
+            <ul>
+              <li>底层物理求解工具与人类品味无关，验证通过后<b>直接无损继承</b>；</li>
+              <li>在新标准下违约率飙升的旧策略与旧索引，自动标记为<b>过时</b>并触发针对性重构或淘汰。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: 分层 RSI 与二阶外环演化 -->
+  <section class="slide">
+    <p class="kicker">05 · 分层 RSI 设计与二阶外环演化</p>
+    <h1>从一阶到二阶：让“改进流程本身”也能受控演化</h1>
+    <p class="subtitle">
+      一阶演化解决“怎么把当前任务解得更好”，二阶演化则尝试改进<b>“系统如何诊断失败、提出修改、选择分支和做预检”</b>这套外环方法本身。
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>底层只读底座（为什么必须独立？）</h3>
+        <ul>
+          <li>历史运行轨迹统一以只读方式存放，确保任何演化过程都无法篡改过往日志或偷看留出验证集；</li>
+          <li>验证器、内环执行体、外环优化器三条演化谱系记在同一本只追加账本里，随时可追溯、可回滚。</li>
+        </ul>
+      </div>
+      <div class="card amber">
+        <h3>二阶外环设计（放开什么、锁死什么？）</h3>
+        <ul>
+          <li><b>放开 4 个核心外环组件</b>：失败诊断提示、改写提议提示、分支路由代码、候选预检脚本；</li>
+          <li><b>锁死两道底线</b>：修改后的外环必须通过 5 项标准测试（确保不会把预检脚本改松成“全通过”），并在独立留出的验证集上与旧外环做公平对照。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <b>首轮二阶外环实测观察</b>：我们已完成首轮端到端二阶演化测试（旧外环 O<sub>0</sub> → 新外环 O<sub>1</sub>）。新外环顺利通过了全部 5 项预检完整性测试，且在光学验证任务上拉高了表面得分；但代价是<b>工艺合规率从 100% 掉到 50%</b>，综合效率反而下降。底线保护机制据此<b>自动拦截了该次更新</b>——这也直观验证了二阶自修改必须配备独立的综合把关机制。
+    </div>
+
+    <div class="metric-strip">
+      <div class="metric"><div class="k">预检完整性测试</div><div class="v good">5 / 5 全部通过</div></div>
+      <div class="metric"><div class="k">验证集平均得分变化</div><div class="v">0.028 → 0.053</div></div>
+      <div class="metric"><div class="k">工艺硬约束合规率</div><div class="v bad">100% → 50%</div></div>
+      <div class="metric"><div class="k">最终采纳判决</div><div class="v bad">自动拦截（效率下降）</div></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: 近期进展与下一步 -->
+  <section class="slide">
+    <p class="kicker">06 · 近期推进与下一步对齐</p>
+    <h1>近期真实完成情况与下一阶段计划</h1>
+    <p class="subtitle">
+      对照此前定下的目标，过去两天已完成架构收敛、跨领域造题泛化、Harness 重构及二阶外环首轮实测：
+    </p>
+    <div class="grid-2">
+      <div class="card teal">
+        <h3>已完成的工作</h3>
+        <ul>
+          <li><b>代码瘦身与分层定型</b>：清理冗余代码（精简约 75%），理清造题、验证器、执行体、外环与档案底座五层边界；</li>
+          <li><b>造题管线跨领域泛化</b>：抽离领域无关接口，在超材料之外跑通 PDE 拓扑优化新领域，并统一支持白盒/黑盒双模式及 Harbor 标准包导出；</li>
+          <li><b>Harness 重构与并行评测搭建</b>：落地三层正交执行体、面向对象子类继承树、旧资产重检定以及 7 组对照的并行评测管线；</li>
+          <li><b>二阶外环首轮端到端实测</b>：跑通人类反馈编译验证器 + 外环候选生成 + 留出集对照拦截的完整链路。</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <h3>下一步推进重点（待与学长对齐）</h3>
+        <ul>
+          <li><b>补齐双域完整对比实验</b>：在超材料 + PDE 统一题流上跑完 5 类主流自演化基线及三层载体剥离消融；</li>
+          <li><b>优化二阶外环提议方式</b>：引入跨任务对比视角，减少单题过拟合与工艺约束退化，争取跑出首个通过验证集采纳的正向二阶更新；</li>
+          <li><b>验证跨领域元迁移</b>：测试在领域 A 演化出的外环直接迁到领域 B 时，是否仍能带来更快的学习提速；</li>
+          <li><b>收敛论文主图与实验表</b>：围绕“跨领域造题 + 双演化裁判/执行体 + 受控二阶外环”定稿整体叙事。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="nav">
+  <div>Metron 阶段汇报 Slides　|　快捷键：<code>←</code> / <code>→</code> 或点击翻页</div>
+  <div class="nav-btns">
+    <button id="prev">上一页</button>
+    <span id="counter">1 / 7</span>
+    <button id="next">下一页</button>
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  let idx = 0;
+
+  function show(n) {
+    idx = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    counter.textContent = `${idx + 1} / ${slides.length}`;
+    progress.style.width = `${((idx + 1) / slides.length) * 100}%`;
+  }
+
+  document.getElementById('prev').onclick = () => show(idx - 1);
+  document.getElementById('next').onclick = () => show(idx + 1);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+  });
+  show(0);
+</script>
+</body>
+</html>
