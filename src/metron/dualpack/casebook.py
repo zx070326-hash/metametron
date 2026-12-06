@@ -35,6 +35,11 @@ PROBLEMS = {
     "ontology_gap": "a valid task cannot be located because the commons vocabulary lacks its axis",
     "change_history_lost": "why past mechanism changes were made, and which plausible ones failed, is not machine-readable",
     "learned_what_physics_knows": "the solver spends episodes learning what a commons bound already decides",
+    "skill_preempts_default": "a shown skill displaces a default attempt from a fixed budget and can turn a success into a failure",
+    "precondition_conflates_quality": "a precondition test pools unproven items with proven ones, so item quality and applicability are confounded",
+    "coverage_unmeasured": "what the solver's verified designs already decide is not measured, so skill effects and task placement cannot be referred to it",
+    "single_family_law": "a regularity is established on one task family only",
+    "stale_state": "state left by an earlier run leaks into a new run with the same identity",
 }
 EVIDENCE = ("A", "B", "C")
 VERDICTS = ("pass", "falsified", "indeterminate", "not_met", "infra_ok", "infra_failed", "withdrawn")

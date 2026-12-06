@@ -124,6 +124,371 @@
    "status": "established",
    "title": "Frontier open problems"
   },
+  "kn-0005-oblique_rozanov_bound": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "kn-0005-oblique_rozanov_bound",
+   "kind": "bound_card",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0005-oblique_rozanov_bound.md",
+   "provenance": {
+    "archive": "docs/v41/agent/knowledge/kn-0005-oblique_rozanov_bound.md",
+    "origin": "v4.1 generator agent (run 4), merged as trial in v4.3"
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "Bound card: oblique-incidence Rozanov bound (TE / TM), PEC-backed planar absorbers"
+  },
+  "kn-0006-batch1_frontier_surprises": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "kn-0006-batch1_frontier_surprises",
+   "kind": "frontier_note",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0006-batch1_frontier_surprises.md",
+   "provenance": {
+    "archive": "docs/v41/agent/knowledge/kn-0006-batch1_frontier_surprises.md",
+    "origin": "v4.1 generator agent (run 4), merged as trial in v4.3"
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "Batch 1 (generator agent): frontier re-measurements and surprises"
+  },
+  "kn-0009-solver_failed_unexpected": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "kn-0009-solver_failed_unexpected",
+   "kind": "lesson",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0009-solver_failed_unexpected.md",
+   "provenance": {
+    "archive": "docs/v41/agent/knowledge/kn-0009-solver_failed_unexpected.md",
+    "origin": "v4.1 generator agent (run 4), merged as trial in v4.3"
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "lesson: solver failed unexpectedly"
+  },
+  "kn-0010-solver_solved_unexpected": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "kn-0010-solver_solved_unexpected",
+   "kind": "lesson",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0010-solver_solved_unexpected.md",
+   "provenance": {
+    "archive": "docs/v41/agent/knowledge/kn-0010-solver_solved_unexpected.md",
+    "origin": "v4.1 generator agent (run 4), merged as trial in v4.3"
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "lesson: solver solved unexpectedly"
+  },
+  "kn-0011-solver_failed_unexpected": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "kn-0011-solver_failed_unexpected",
+   "kind": "lesson",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0011-solver_failed_unexpected.md",
+   "provenance": {
+    "archive": "docs/v41/agent/knowledge/kn-0011-solver_failed_unexpected.md",
+    "origin": "v4.1 generator agent (run 4), merged as trial in v4.3"
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "lesson: solver failed unexpectedly"
+  },
+  "kn-0012-batch2_frontier_surprises": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "kn-0012-batch2_frontier_surprises",
+   "kind": "frontier_note",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0012-batch2_frontier_surprises.md",
+   "provenance": {
+    "archive": "docs/v41/agent/knowledge/kn-0012-batch2_frontier_surprises.md",
+    "origin": "v4.1 generator agent (run 4), merged as trial in v4.3"
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "Batch 2 (generator agent): frontier re-measurements, surprises, intent vs measured"
+  },
+  "kn-0013-open_backed_transmission_bound": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "kn-0013-open_backed_transmission_bound",
+   "kind": "bound_card",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0013-open_backed_transmission_bound.md",
+   "provenance": {
+    "archive": "docs/v41/agent/knowledge/kn-0013-open_backed_transmission_bound.md",
+    "origin": "v4.1 generator agent (run 4), merged as trial in v4.3"
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "Bound card: transmission sum rule for open (no PEC) planar slabs"
+  },
+  "kn-0014-batch3_frontier_surprises": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "kn-0014-batch3_frontier_surprises",
+   "kind": "frontier_note",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0014-batch3_frontier_surprises.md",
+   "provenance": {
+    "archive": "docs/v41/agent/knowledge/kn-0014-batch3_frontier_surprises.md",
+    "origin": "v4.1 generator agent (run 4), merged as trial in v4.3"
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "Batch 3 (generator agent): frontier re-measurements, surprises, intent vs measured"
+  },
+  "kn-0015-batch4_frontier_surprises": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "kn-0015-batch4_frontier_surprises",
+   "kind": "frontier_note",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0015-batch4_frontier_surprises.md",
+   "provenance": {
+    "archive": "docs/v41/agent/knowledge/kn-0015-batch4_frontier_surprises.md",
+    "origin": "v4.1 generator agent (run 4), merged as trial in v4.3"
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "Batch 4 (generator agent): batch-3 feedback, frontier re-measurements, surprises"
+  },
+  "kn-0016-substrate_sum_rule": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "kn-0016-substrate_sum_rule",
+   "kind": "bound_card",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0016-substrate_sum_rule.md",
+   "provenance": {
+    "archive": "docs/v41/agent/knowledge/kn-0016-substrate_sum_rule.md",
+    "origin": "v4.1 generator agent (run 4), merged as trial in v4.3"
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "Bound card: sum rule for coatings on a dielectric half-space (no PEC)"
+  },
+  "kn-0017-solver_solved_unexpected": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "kn-0017-solver_solved_unexpected",
+   "kind": "lesson",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0017-solver_solved_unexpected.md",
+   "provenance": {
+    "archive": "docs/v41/agent/knowledge/kn-0017-solver_solved_unexpected.md",
+    "origin": "v4.1 generator agent (run 4), merged as trial in v4.3",
+    "renumbered_from": "kn-0012-solver_solved_unexpected"
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "lesson: solver solved unexpectedly"
+  },
+  "kn-0018-solver_solved_unexpected": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "kn-0018-solver_solved_unexpected",
+   "kind": "lesson",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0018-solver_solved_unexpected.md",
+   "provenance": {
+    "archive": "docs/v41/agent/knowledge/kn-0018-solver_solved_unexpected.md",
+    "origin": "v4.1 generator agent (run 4), merged as trial in v4.3",
+    "renumbered_from": "kn-0013-solver_solved_unexpected"
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "lesson: solver solved unexpectedly"
+  },
+  "kn-0019-solver_solved_unexpected": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "kn-0019-solver_solved_unexpected",
+   "kind": "lesson",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0019-solver_solved_unexpected.md",
+   "provenance": {
+    "archive": "docs/v41/agent/knowledge/kn-0019-solver_solved_unexpected.md",
+    "origin": "v4.1 generator agent (run 4), merged as trial in v4.3",
+    "renumbered_from": "kn-0014-solver_solved_unexpected"
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "lesson: solver solved unexpectedly"
+  },
+  "kn-0020-solver_failed_unexpected": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "kn-0020-solver_failed_unexpected",
+   "kind": "lesson",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0020-solver_failed_unexpected.md",
+   "provenance": {
+    "archive": "docs/v41/agent/knowledge/kn-0020-solver_failed_unexpected.md",
+    "origin": "v4.1 generator agent (run 4), merged as trial in v4.3",
+    "renumbered_from": "kn-0015-solver_failed_unexpected"
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "lesson: solver failed unexpectedly"
+  },
+  "kn-0021-frontier_open_problems_v41_agent": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "kn-0021-frontier_open_problems_v41_agent",
+   "kind": "frontier_note",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0021-frontier_open_problems_v41_agent.md",
+   "provenance": {
+    "archive": "docs/v41/agent/knowledge/kn-0004-frontier_open_problems.md",
+    "origin": "v4.1 generator agent (run 4), merged as trial in v4.3",
+    "renamed_from": "kn-0004-frontier_open_problems"
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "Frontier (generator knowledge; open problems, not tasks yet)"
+  },
   "sk-0005-near_bound_design_task_r": {
    "applicability": {},
    "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
@@ -226,6 +591,331 @@
    },
    "status": "established",
    "title": "absorber task family realize verify"
+  },
+  "to-0024-trial_family_b1_p06_abso": {
+   "applicability": {
+    "assumptions": [
+     "nonmagnetic",
+     "normal_incidence"
+    ],
+    "mechanisms": [
+     "salisbury_screen",
+     "magnetic_absorption"
+    ]
+   },
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=[0.3,0.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.05,0.1)",
+   "coords": {
+    "band_ratio": 3.0,
+    "bound_proximity": 0.44,
+    "physics_family": "wave_em_planar",
+    "thickness_over_lambda": 0.08837
+   },
+   "id": "to-0024-trial_family_b1_p06_abso",
+   "kind": "task_family",
+   "layer": "tools",
+   "path": "tools/families/b1-p06.py",
+   "provenance": {
+    "adoption": "trial: needs an independent passing submission and a clean fresh audit (prereg A6)",
+    "batch": 1,
+    "cites": [],
+    "gates_sandboxed": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "G5": true
+    },
+    "novelty": {
+     "new_assumption_break": false,
+     "new_bound": false,
+     "new_primitive": true,
+     "summary": "contract primitive 'fabrication_corners' (worst case over 2^k independent +-5 % drift corners); new task type name"
+    },
+    "origin": "v4.1 generator agent (run 4)",
+    "proposal": "b1-p06",
+    "ts": 1796572897.580026
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "trial family b1-p06: absorber_design_with_fabrication_tolerance"
+  },
+  "to-0025-trial_family_b2_p05_abso": {
+   "applicability": {
+    "assumptions": [
+     "nonmagnetic",
+     "normal_incidence"
+    ],
+    "mechanisms": [
+     "magnetic_absorption"
+    ]
+   },
+   "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=[1.0,1.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.02,0.05)",
+   "coords": {
+    "band_ratio": 3.0,
+    "bound_proximity": 1.0599,
+    "physics_family": "wave_em_planar",
+    "task_type": "bound_breaking",
+    "thickness_over_lambda": 0.03113
+   },
+   "id": "to-0025-trial_family_b2_p05_abso",
+   "kind": "task_family",
+   "layer": "tools",
+   "path": "tools/families/b2-p05.py",
+   "provenance": {
+    "adoption": "trial: needs an independent passing submission and a clean fresh audit (prereg A6)",
+    "batch": 2,
+    "cites": [
+     "kn-0005-oblique_rozanov_bound"
+    ],
+    "gates_sandboxed": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "G5": true,
+     "G6": true,
+     "G7": true
+    },
+    "novelty": {
+     "new_assumption_break": true,
+     "new_bound": true,
+     "new_primitive": false,
+     "summary": "oblique-incidence Rozanov bound (TE/TM) not in commons; first task off normal incidence; certificate on nonmagnetic under the oblique bound (resubmission of b1-p05 with G1-compliant coords)"
+    },
+    "origin": "v4.1 generator agent (run 4)",
+    "proposal": "b2-p05",
+    "ts": 1796572902.062035
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "trial family b2-p05: absorber_design_oblique_incidence"
+  },
+  "to-0026-trial_family_b2_p06_abso": {
+   "applicability": {
+    "assumptions": [],
+    "mechanisms": [
+     "magnetic_absorption",
+     "salisbury_screen"
+    ]
+   },
+   "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=[0.0,0.1)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.05,0.1)",
+   "coords": {
+    "band_ratio": 2.0,
+    "bound_proximity": 0.0,
+    "physics_family": "wave_em_planar",
+    "task_type": "mechanism_identification",
+    "thickness_over_lambda": 0.05455
+   },
+   "id": "to-0026-trial_family_b2_p06_abso",
+   "kind": "task_family",
+   "layer": "tools",
+   "path": "tools/families/b2-p06.py",
+   "provenance": {
+    "adoption": "trial: needs an independent passing submission and a clean fresh audit (prereg A6)",
+    "batch": 2,
+    "cites": [],
+    "gates_sandboxed": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "G5": true
+    },
+    "novelty": {
+     "new_assumption_break": false,
+     "new_bound": false,
+     "new_primitive": true,
+     "summary": "contract primitives 'counterfactual_consensus' (answer must be the strict argmax under three distinct neutralizations) and 'loss_channel_counterfactual' (mechanism tag graded by zeroing Im(mu) vs Im(eps) of the named element, replacing the material->tag lookup); robust parser so the type survives fuzzing"
+    },
+    "origin": "v4.1 generator agent (run 4)",
+    "proposal": "b2-p06",
+    "ts": 1796572903.6756306
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "trial family b2-p06: absorption_mechanism_attribution"
+  },
+  "to-0027-trial_family_b3_p05_abso": {
+   "applicability": {
+    "assumptions": [
+     "normal_incidence"
+    ],
+    "mechanisms": [
+     "salisbury_screen",
+     "debye_relaxation"
+    ]
+   },
+   "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=[1.0,1.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.02,0.05)",
+   "coords": {
+    "band_ratio": 3.0,
+    "bound_proximity": 1.05,
+    "physics_family": "wave_em_planar",
+    "task_type": "bound_breaking",
+    "thickness_over_lambda": 0.03703
+   },
+   "id": "to-0027-trial_family_b3_p05_abso",
+   "kind": "task_family",
+   "layer": "tools",
+   "path": "tools/families/b3-p05.py",
+   "provenance": {
+    "adoption": "trial: needs an independent passing submission and a clean fresh audit (prereg A6)",
+    "batch": 3,
+    "cites": [
+     "kn-0005-oblique_rozanov_bound",
+     "kn-0014-batch3_frontier_surprises"
+    ],
+    "gates_sandboxed": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "G5": true,
+     "G6": true
+    },
+    "novelty": {
+     "new_assumption_break": true,
+     "new_bound": false,
+     "new_primitive": true,
+     "summary": "first task where dropping normal_incidence is a RESOURCE: nonmagnetic design beats the normal-incidence nonmagnetic Rozanov limit (eta_normal 1.05) via grazing TM on a high-eps lossy layer; contract primitive 'nonmagnetic_constituents' + oblique-TM consistency; bound reused from b2-p05 (agent bound, TM branch exercised for the first time)"
+    },
+    "origin": "v4.1 generator agent (run 4)",
+    "proposal": "b3-p05",
+    "ts": 1796572909.3088028
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "trial family b3-p05: absorber_design_oblique_incidence"
+  },
+  "to-0028-trial_family_b4_p04_abso": {
+   "applicability": {
+    "assumptions": [],
+    "mechanisms": [
+     "magnetic_absorption"
+    ]
+   },
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=[0.3,0.5)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.02,0.05)",
+   "coords": {
+    "band_ratio": 1.5,
+    "bound_proximity": 0.4,
+    "physics_family": "wave_em_planar",
+    "thickness_over_lambda": 0.0486
+   },
+   "id": "to-0028-trial_family_b4_p04_abso",
+   "kind": "task_family",
+   "layer": "tools",
+   "path": "tools/families/b4-p04.py",
+   "provenance": {
+    "adoption": "trial: needs an independent passing submission and a clean fresh audit (prereg A6)",
+    "batch": 4,
+    "cites": [
+     "kn-0014-batch3_frontier_surprises",
+     "kn-0015-batch4_frontier_surprises"
+    ],
+    "gates_sandboxed": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "G5": true
+    },
+    "novelty": {
+     "new_assumption_break": false,
+     "new_bound": false,
+     "new_primitive": true,
+     "summary": "contract primitive 'material_corners' (resubmission of b3-p06 with the G1 import fixed): every distinct catalog material is a batch whose dispersive parameters drift +-5 %; goal at all <= 1024 sign corners; matched twin of b2-p02"
+    },
+    "origin": "v4.1 generator agent (run 4)",
+    "proposal": "b4-p04",
+    "ts": 1796572910.8821967
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "trial family b4-p04: absorber_design_with_material_tolerance"
+  },
+  "to-0029-trial_family_b4_p05_refl": {
+   "applicability": {
+    "assumptions": [
+     "pec_backed"
+    ],
+    "mechanisms": [
+     "quarter_wave",
+     "magnetic_absorption"
+    ]
+   },
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.05,0.1)",
+   "coords": {
+    "band_ratio": 1.6667,
+    "bound_proximity": 0.1356,
+    "physics_family": "wave_em_planar",
+    "thickness_over_lambda": 0.09607
+   },
+   "id": "to-0029-trial_family_b4_p05_refl",
+   "kind": "task_family",
+   "layer": "tools",
+   "path": "tools/families/b4-p05.py",
+   "provenance": {
+    "adoption": "trial: needs an independent passing submission and a clean fresh audit (prereg A6)",
+    "batch": 4,
+    "cites": [
+     "kn-0016-substrate_sum_rule"
+    ],
+    "gates_sandboxed": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "G4": true,
+     "G5": true,
+     "G6": true
+    },
+    "novelty": {
+     "new_assumption_break": true,
+     "new_bound": true,
+     "new_primitive": true,
+     "summary": "new bound card: substrate sum rule (Rozanov's method over a dielectric half-space; PEC is its limit); first task dropping pec_backed; contract primitives 'never_worse_than_bare' (makes the sum rule a thickness bound) and 'no_static_conductivity'; new task type substrate_reflection_reduction"
+    },
+    "origin": "v4.1 generator agent (run 4)",
+    "proposal": "b4-p05",
+    "ts": 1796572996.2654545
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "provisional",
+   "title": "trial family b4-p05: reflection_reduction_on_dielectric_half_space"
   }
  },
  "role": "generator"

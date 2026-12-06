@@ -1,0 +1,157 @@
+{
+ "families": [
+  {
+   "id": "b1-p06",
+   "batch": 1,
+   "gates_sandboxed": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true
+   },
+   "published": true,
+   "registered": "to-0024-trial_family_b1_p06_abso"
+  },
+  {
+   "id": "b2-p05",
+   "batch": 2,
+   "gates_sandboxed": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true,
+    "G7": true
+   },
+   "published": true,
+   "registered": "to-0025-trial_family_b2_p05_abso"
+  },
+  {
+   "id": "b2-p06",
+   "batch": 2,
+   "gates_sandboxed": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true
+   },
+   "published": true,
+   "registered": "to-0026-trial_family_b2_p06_abso"
+  },
+  {
+   "id": "b3-p05",
+   "batch": 3,
+   "gates_sandboxed": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+   },
+   "published": true,
+   "registered": "to-0027-trial_family_b3_p05_abso"
+  },
+  {
+   "id": "b4-p04",
+   "batch": 4,
+   "gates_sandboxed": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true
+   },
+   "published": true,
+   "registered": "to-0028-trial_family_b4_p04_abso"
+  },
+  {
+   "id": "b4-p05",
+   "batch": 4,
+   "gates_sandboxed": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true
+   },
+   "published": true,
+   "registered": "to-0029-trial_family_b4_p05_refl"
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "kn-0021-frontier_open_problems_v41_agent",
+   "kind": "frontier_note"
+  },
+  {
+   "id": "kn-0005-oblique_rozanov_bound",
+   "kind": "bound_card"
+  },
+  {
+   "id": "kn-0006-batch1_frontier_surprises",
+   "kind": "frontier_note"
+  },
+  {
+   "id": "kn-0009-solver_failed_unexpected",
+   "kind": "lesson"
+  },
+  {
+   "id": "kn-0010-solver_solved_unexpected",
+   "kind": "lesson"
+  },
+  {
+   "id": "kn-0011-solver_failed_unexpected",
+   "kind": "lesson"
+  },
+  {
+   "id": "kn-0012-batch2_frontier_surprises",
+   "kind": "frontier_note"
+  },
+  {
+   "id": "kn-0013-open_backed_transmission_bound",
+   "kind": "bound_card"
+  },
+  {
+   "id": "kn-0014-batch3_frontier_surprises",
+   "kind": "frontier_note"
+  },
+  {
+   "id": "kn-0015-batch4_frontier_surprises",
+   "kind": "frontier_note"
+  },
+  {
+   "id": "kn-0016-substrate_sum_rule",
+   "kind": "bound_card"
+  },
+  {
+   "id": "kn-0017-solver_solved_unexpected",
+   "kind": "lesson"
+  },
+  {
+   "id": "kn-0018-solver_solved_unexpected",
+   "kind": "lesson"
+  },
+  {
+   "id": "kn-0019-solver_solved_unexpected",
+   "kind": "lesson"
+  },
+  {
+   "id": "kn-0020-solver_failed_unexpected",
+   "kind": "lesson"
+  }
+ ],
+ "renumbered": {
+  "kn-0012-solver_solved_unexpected": "kn-0017-solver_solved_unexpected",
+  "kn-0013-solver_solved_unexpected": "kn-0018-solver_solved_unexpected",
+  "kn-0014-solver_solved_unexpected": "kn-0019-solver_solved_unexpected",
+  "kn-0015-solver_failed_unexpected": "kn-0020-solver_failed_unexpected"
+ },
+ "agent_edition_renamed": {
+  "kn-0004-frontier_open_problems": "kn-0021-frontier_open_problems_v41_agent"
+ }
+}
