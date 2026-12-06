@@ -1,0 +1,24 @@
+{
+ "pb-0001": {
+  "helpful": 0,
+  "harmful": 0,
+  "tags": [
+   "task_design",
+   "frontier"
+  ]
+ },
+ "pb-0002": {
+  "helpful": 0,
+  "harmful": 0,
+  "tags": [
+   "calibration"
+  ]
+ },
+ "pb-0003": {
+  "helpful": 0,
+  "harmful": 0,
+  "tags": [
+   "linkage"
+  ]
+ }
+}

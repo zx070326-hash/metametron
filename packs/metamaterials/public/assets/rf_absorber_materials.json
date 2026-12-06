@@ -1,0 +1,12 @@
+{
+  "units": {"length": "mm", "frequency": "GHz"},
+  "note": "White-box causal, passive RF constituents for PEC-backed planar absorbers (commons). Models: const | debye | lorentz (see scripts/tmm_whitebox.py). Static values feed the Rozanov bound.",
+  "materials": {
+    "foam": {"eps": {"model": "const", "value": 1.05}, "mu": {"model": "const", "value": 1.0}},
+    "fr4_like": {"eps": {"model": "debye", "eps_inf": 4.2, "eps_s": 4.6, "f_relax_ghz": 20.0}, "mu": {"model": "const", "value": 1.0}},
+    "lossy_dielectric_A": {"eps": {"model": "debye", "eps_inf": 3.0, "eps_s": 14.0, "f_relax_ghz": 6.0}, "mu": {"model": "const", "value": 1.0}},
+    "ferrite_A": {"eps": {"model": "debye", "eps_inf": 10.0, "eps_s": 12.0, "f_relax_ghz": 30.0}, "mu": {"model": "lorentz", "x_inf": 1.0, "x_s": 4.0, "f0_ghz": 3.0, "gamma_ghz": 6.0}},
+    "ferrite_B": {"eps": {"model": "debye", "eps_inf": 8.0, "eps_s": 9.0, "f_relax_ghz": 30.0}, "mu": {"model": "lorentz", "x_inf": 1.0, "x_s": 2.5, "f0_ghz": 8.0, "gamma_ghz": 10.0}}
+  },
+  "sheet": {"g_min": 0.05, "g_max": 6.0, "note": "zero-thickness resistive sheet, normalized conductance g = Z0 * sigma_s (g = 1 is 377 ohm/sq)"}
+}

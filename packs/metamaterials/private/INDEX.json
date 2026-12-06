@@ -1,0 +1,232 @@
+{
+ "compile_queue": [],
+ "items": {
+  "kn-0001-rozanov_bound_for_pec_ba": {
+   "applicability": {
+    "assumptions": [
+     "linear",
+     "time_invariant",
+     "passive",
+     "causal",
+     "planar_layered",
+     "pec_backed",
+     "normal_incidence",
+     "nonmagnetic"
+    ]
+   },
+   "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design"
+   },
+   "id": "kn-0001-rozanov_bound_for_pec_ba",
+   "kind": "bound_card",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0001-rozanov_bound_for_pec_ba.md",
+   "provenance": {
+    "evidence": "literature + commons self_test",
+    "origin": "curated_v4_seed",
+    "ts": 1796528684.2016008
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "established",
+   "title": "Rozanov bound for PEC-backed absorbers"
+  },
+  "kn-0002-kirchhoff_emissivity_abs": {
+   "applicability": {
+    "assumptions": [
+     "linear",
+     "reciprocal",
+     "thermal_equilibrium"
+    ]
+   },
+   "cell": "physics_family=thermal_radiative|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "thermal_radiative"
+   },
+   "id": "kn-0002-kirchhoff_emissivity_abs",
+   "kind": "bound_card",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0002-kirchhoff_emissivity_abs.md",
+   "provenance": {
+    "evidence": "literature + commons self_test",
+    "origin": "curated_v4_seed",
+    "ts": 1796528684.2018592
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "established",
+   "title": "Kirchhoff emissivity absorptivity"
+  },
+  "kn-0003-yablonovitch_light_trapp": {
+   "applicability": {
+    "assumptions": [
+     "geometric_optics",
+     "ergodic_light_trapping",
+     "isotropic",
+     "weak_absorption"
+    ]
+   },
+   "cell": "physics_family=wave_em_periodic|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_periodic"
+   },
+   "id": "kn-0003-yablonovitch_light_trapp",
+   "kind": "bound_card",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0003-yablonovitch_light_trapp.md",
+   "provenance": {
+    "evidence": "literature + commons self_test",
+    "origin": "curated_v4_seed",
+    "ts": 1796528684.202364
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "established",
+   "title": "Yablonovitch light trapping limit"
+  },
+  "kn-0004-frontier_open_problems": {
+   "applicability": {},
+   "cell": "physics_family=*|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {},
+   "id": "kn-0004-frontier_open_problems",
+   "kind": "frontier",
+   "layer": "knowledge",
+   "path": "knowledge/kn-0004-frontier_open_problems.md",
+   "provenance": {
+    "evidence": "literature + commons self_test",
+    "origin": "curated_v4_seed",
+    "ts": 1796528684.2026856
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "established",
+   "title": "Frontier open problems"
+  },
+  "sk-0005-near_bound_design_task_r": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design"
+   },
+   "id": "sk-0005-near_bound_design_task_r",
+   "kind": "task_recipe",
+   "layer": "skills",
+   "path": "skills/sk-0005-near_bound_design_task_r/SKILL.md",
+   "provenance": {
+    "evidence": "literature + commons self_test",
+    "origin": "curated_v4_seed",
+    "ts": 1796528684.203041
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "established",
+   "title": "near bound design task recipe"
+  },
+  "sk-0006-bound_breaking_task_reci": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "bound_breaking"
+   },
+   "id": "sk-0006-bound_breaking_task_reci",
+   "kind": "task_recipe",
+   "layer": "skills",
+   "path": "skills/sk-0006-bound_breaking_task_reci/SKILL.md",
+   "provenance": {
+    "evidence": "literature + commons self_test",
+    "origin": "curated_v4_seed",
+    "ts": 1796528684.2035077
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "established",
+   "title": "bound breaking task recipe"
+  },
+  "sk-0007-mechanism_identification": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "mechanism_identification"
+   },
+   "id": "sk-0007-mechanism_identification",
+   "kind": "task_recipe",
+   "layer": "skills",
+   "path": "skills/sk-0007-mechanism_identification/SKILL.md",
+   "provenance": {
+    "evidence": "literature + commons self_test",
+    "origin": "curated_v4_seed",
+    "ts": 1796528684.2038648
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "established",
+   "title": "mechanism identification task recipe"
+  },
+  "to-0008-absorber_task_family_rea": {
+   "applicability": {},
+   "cell": "physics_family=wave_em_planar|task_type=*|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+   "coords": {
+    "physics_family": "wave_em_planar"
+   },
+   "id": "to-0008-absorber_task_family_rea",
+   "kind": "task_family",
+   "layer": "tools",
+   "path": "tools/absorber_tasks.py",
+   "provenance": {
+    "evidence": "literature + commons self_test",
+    "origin": "curated_v4_seed",
+    "ts": 1796528684.2042286
+   },
+   "stats": {
+    "hidden_f": 0,
+    "hidden_s": 0,
+    "shown_f": 0,
+    "shown_s": 0,
+    "support": 1
+   },
+   "status": "established",
+   "title": "absorber task family realize verify"
+  }
+ },
+ "role": "generator"
+}

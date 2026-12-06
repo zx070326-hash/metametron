@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "note": "Shared coordinate vocabulary (commons). Both packs index every item by these names; only the cartographer adds terms. Numeric axes are binned by `bins` (left-closed).",
+  "cell_axes": [
+    "physics_family",
+    "task_type",
+    "bound_proximity",
+    "band_ratio",
+    "thickness_over_lambda"
+  ],
+  "axes": {
+    "physics_family": {
+      "kind": "categorical",
+      "values": [
+        "wave_em_planar",
+        "wave_em_periodic",
+        "thermal_radiative",
+        "wave_acoustic",
+        "elastic_wave",
+        "static_mechanical",
+        "diffusive_thermal"
+      ]
+    },
+    "task_type": {
+      "kind": "categorical",
+      "values": [
+        "near_bound_design",
+        "bound_breaking",
+        "mechanism_identification",
+        "blackbox_identification",
+        "reduced_model",
+        "pareto_mapping",
+        "cross_domain_transfer",
+        "experiment_design"
+      ]
+    },
+    "info_regime": {
+      "kind": "categorical",
+      "values": [
+        "whitebox",
+        "blackbox_query"
+      ]
+    },
+    "bound_proximity": {
+      "kind": "numeric",
+      "bins": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.5,
+        0.8,
+        1.0,
+        1.5,
+        3.0
+      ],
+      "meaning": "required / available under the binding bound's assumptions; >1 means the task requires breaking an assumption"
+    },
+    "band_ratio": {
+      "kind": "numeric",
+      "bins": [
+        1.0,
+        1.5,
+        2.0,
+        4.0,
+        9.0
+      ],
+      "meaning": "lambda_hi / lambda_lo of the target band"
+    },
+    "thickness_over_lambda": {
+      "kind": "numeric",
+      "bins": [
+        0.0,
+        0.02,
+        0.05,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "meaning": "allowed thickness / lambda_hi"
+    },
+    "coupling_k": {
+      "kind": "numeric",
+      "bins": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "meaning": "number of interacting mechanisms the task needs"
+    },
+    "mechanism": {
+      "kind": "set",
+      "values": [
+        "salisbury_screen",
+        "jaumann_multisheet",
+        "fabry_perot",
+        "quarter_wave",
+        "debye_relaxation",
+        "magnetic_absorption",
+        "gradient_index",
+        "guided_mode_resonance",
+        "mie_resonance",
+        "fano_bic",
+        "plasmonic",
+        "effective_medium",
+        "phonon_polariton",
+        "thermochromic_transition",
+        "bistable_snapthrough",
+        "buckling",
+        "auxetic",
+        "helmholtz_resonance",
+        "time_modulation",
+        "nonreciprocity"
+      ]
+    },
+    "assumption": {
+      "kind": "set",
+      "values": [
+        "linear",
+        "time_invariant",
+        "passive",
+        "causal",
+        "reciprocal",
+        "nonmagnetic",
+        "normal_incidence",
+        "single_polarization",
+        "lossless",
+        "planar_layered",
+        "pec_backed",
+        "isotropic",
+        "geometric_optics",
+        "ergodic_light_trapping",
+        "weak_absorption",
+        "thermal_equilibrium",
+        "small_deformation",
+        "frequency_independent_material"
+      ]
+    }
+  },
+  "bounds": [
+    "rozanov",
+    "kirchhoff",
+    "yablonovitch"
+  ]
+}
