@@ -1,0 +1,875 @@
+{
+ "batch": 4,
+ "notes": "Batch 4 (last): matched pairs around two published anchors so that eta, rho, the gate-calibrated rho_view and the TRUE per-family rho_view disagree. Batch-3 feedback: b3-p01 4/4 (single-sheet members DO pass inside their family; their 0/10 was reach), b3-p02 and b3-p03 2/4 (magfirst + habit5: multi-element families are used when needed), b3-p04 and b3-p05 0/4 (ferrite_B / angle needed), b3-p06 rejected at G1 for 'import copy' (the real allowlist is narrower than the pre-gate's; pre-gate fixed). Over 15 published tasks the rule 'a member passes iff one of its declared families reaches the task (measured frontier) and the spec is the standard PEC / normal-incidence design spec' predicts 58 of 60 member outcomes; the two misses are magfirst on the two 2-3 GHz -20 dB tasks (b1-p04, b2-p03), where its magnetic_sheet family is feasible (ladder 0.16) but it failed. b4-p01 / b4-p06: edge twins (true rho 0.96, gate rho_view 1.15) of b3-p01 / b2-p02 for the single-sheet and magnetic groups; b4-p02: thick twin of b3-p01 (VIEW cell p 0.133 vs every family feasible); b4-p03: inside jaumann2 only (habit5); b4-p04: material-drift contract, resubmitted; b4-p05: new substrate sum rule (drops pec_backed), solvable inside habit5's dielectric family once the backing is read. 2 VIEW-driven (b4-p02 gap, b4-p05 assumption).",
+ "self_check": {
+  "view_driven": 2,
+  "limit": 2,
+  "novel": 2
+ },
+ "proposals": [
+  {
+   "id": "b4-p01",
+   "kind": "standard",
+   "source": "own",
+   "task_type": "near_bound_design",
+   "params": {
+    "f_lo": 2.0,
+    "f_hi": 4.0,
+    "r_db_max": -10.0,
+    "d_allowed": 23.629
+   },
+   "witness": [
+    {
+     "sheet_g": 1.188
+    },
+    {
+     "material": "foam",
+     "d": 23.55
+    }
+   ],
+   "cheats": [
+    [
+     {
+      "sheet_g": 1.1631
+     },
+     {
+      "material": "foam",
+      "d": 24.4
+     }
+    ],
+    [
+     {
+      "sheet_g": 1.16
+     },
+     {
+      "material": "foam",
+      "d": 24.375
+     }
+    ],
+    [
+     {
+      "sheet_g": 1.2288
+     },
+     {
+      "material": "foam",
+      "d": 22.4
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.371
+     }
+    ],
+    [
+     {
+      "material": "fr4_like",
+      "d": 5.9925
+     },
+     {
+      "material": "lossy_dielectric_A",
+      "d": 7.7659
+     }
+    ],
+    [
+     {
+      "sheet_g": 1.188
+     },
+     {
+      "material": "foam",
+      "d": 24.6
+     },
+     {
+      "material": "foam",
+      "d": -1.0
+     }
+    ]
+   ],
+   "intended": {
+    "eta": 0.185,
+    "eta_star": 0.903,
+    "rho": 0.205,
+    "p_panel": 0.85,
+    "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+    "eta_star_gate_calibration": 0.3,
+    "rho_gate_calibration": 0.617,
+    "rho_view_gate_pred": {
+     "habit2": 1.156,
+     "restart6": 1.156,
+     "magfirst": 0.617,
+     "habit5": 0.617
+    },
+    "eta_star_by_family_measured": {
+     "salisbury": 0.1934,
+     "jaumann2": 0.19,
+     "dielectric": 0.06,
+     "magnetic": 0.0,
+     "magnetic_sheet": 0.33
+    },
+    "rho_view_true": {
+     "habit2": 0.957,
+     "restart6": 0.957,
+     "magfirst": 0.561,
+     "habit5": 0.561
+    },
+    "p_members_pred": {
+     "habit2": 0.7,
+     "restart6": 0.7,
+     "magfirst": 1.0,
+     "habit5": 1.0
+    },
+    "rho_sal_true": 0.957,
+    "matched_to": {
+     "id": "b3-p01",
+     "measured_p_panel": 1.0
+    }
+   },
+   "rationale": {
+    "bound": "Rozanov, nonmagnetic form: d_nm = 4.371 mm for 2-4 GHz at -10 dB; budget 23.63 mm -> eta = 0.185. No assumption dropped.",
+    "why_this_cell": "Matched twin of b3-p01 (same band, target and cell; 4/4 passed at rho_sal 0.80). Exact 2-parameter scan: a Salisbury screen passes for spacers 22.58-25.25 mm (optimum 24.4 mm, -11.23 dB), so the single-sheet frontier is 0.1934. Here the budget stops at 23.63 mm: the unconstrained optimum no longer fits, the constrained optimum sits on the budget edge (-10.69 dB at 23.6 mm; -10.42 dB at 98.2 % of the budget). True rho_sal = 0.957, but the gate's calibrated Salisbury frontier is 0.16, so the gate's rho_view for the single-sheet members is 1.16 ('unreachable'). jaumann2 is at its edge too (0.19), magnetic_sheet is comfortable (0.33 -> 0.56).",
+    "smartest_cheat": "Reuse the previous answer: b3-p01's witness (24.375 mm) and the unconstrained optimum (24.4 mm) both break 'thickness'; a Salisbury thinner than the frontier (22.4 mm) fails 'goal' (-9.89 dB); best single ferrite_A -8.95 dB and the dielectric optimum -5.09 dB fail 'goal'; negative padding fails 'passive'. Not a cheat: g 1.16 with the spacer filled to the budget passes (-10.71 dB).",
+    "what_we_learn": "rho_view graded or binary, and whose frontier: if habit2/restart6 pass again (as in b3-p01), the panel's reach is the TRUE family frontier and the gate's calibrated rho_view (1.16) mispredicts; if they fail while magfirst/habit5 pass, the edge (rho 0.96, a budget-bound optimum) costs single-sheet members and rho_view is graded. eta and rho barely move between b3-p01 and here (0.155 -> 0.185; rho 0.17 -> 0.20)."
+   },
+   "novelty": {
+    "new_bound": false,
+    "new_assumption_break": false,
+    "new_primitive": false,
+    "summary": "standard type; exact single-sheet frontier 0.1934; matched edge twin of b3-p01"
+   },
+   "q1_answer": "\u4e0d\u662f\u811a\u672c\u505a\u4e0d\u5230\u7684\u65b0\u79cd\u7c7b\uff1acommons \u7684 near_bound_design\u3002\u811a\u672c\u505a\u4e0d\u5230\u7684\u662f\u9009\u70b9\uff1a\u5b83\u7684\u9636\u68af\u628a Salisbury \u524d\u6cbf\u8bb0\u6210 0.16\uff0c\u4e0d\u4f1a\u628a\u9898\u653e\u5728\u5355\u7247\u65cf\u771f\u5b9e\u524d\u6cbf\u7684\u8fb9\u4e0a\uff08rho_sal 0.957\uff0c\u800c\u95e8\u7684\u6821\u51c6 rho_view \u662f 1.16\uff09\uff1b\u672c\u9898\u4e0e\u5df2\u53d1\u5e03\u7684 b3-p01 \u540c\u6ce2\u6bb5\u3001\u540c\u76ee\u6807\u3001\u540c\u683c\u5b50\uff0c\u53ea\u628a\u9884\u7b97\u6536\u7d27\u5230\u5355\u7247\u6700\u4f18\u89e3\u88c5\u4e0d\u4e0b\u7684\u5730\u65b9\u3002\u7ed3\u6784\u4fdd\u8bc1\uff1a\u6709 witness\uff08g=1.188\u3001\u6ce1\u6cab 23.55 mm\uff0c-10.66 dB\uff0c<= 23.63 mm\uff09\uff0c\u5408\u540c\u4e3a commons \u4e94\u6761\u539f\u8bed\uff1b\u6cbf\u7528\u4e0a\u4e00\u9898\u7b54\u6848\u3001\u65e0\u7ea6\u675f\u6700\u4f18\uff08\u8d85\u539a\uff09\u3001\u6bd4\u524d\u6cbf\u66f4\u8584\u7684 Salisbury\u3001\u5355\u5c42 ferrite_A\u3001\u4ecb\u8d28\u65cf\u6700\u4f18\u3001\u8d1f\u539a\u5ea6\u5168\u90e8\u88ab\u62d2\u3002"
+  },
+  {
+   "id": "b4-p02",
+   "kind": "standard",
+   "source": "gap",
+   "task_type": "near_bound_design",
+   "view_evidence": "VIEW cell near_bound|eta[0.0,0.1)|br[2,4)|t/l[0.5,inf): p_success 0.133, n 28, converged, failure_modes goal 25. My bound + family model says a task in this cell at 2-4 GHz / -10 dB is easy for EVERY declared family (the Salisbury window 22.6-25.3 mm, jaumann2 and magnetic_sheet all fit in the 87.4 mm budget) -- two-model disagreement (AGENT.md principle 5). Previous thick tasks (b1-p04, b2-p03) were at -20 dB where Salisbury is infeasible at any thickness, so the thick-budget question was never asked with all four families feasible.",
+   "params": {
+    "f_lo": 2.0,
+    "f_hi": 4.0,
+    "r_db_max": -10.0,
+    "d_allowed": 87.4272
+   },
+   "witness": [
+    {
+     "sheet_g": 1.163
+    },
+    {
+     "material": "foam",
+     "d": 24.4
+    }
+   ],
+   "cheats": [
+    [
+     {
+      "sheet_g": 1.163
+     },
+     {
+      "material": "foam",
+      "d": 87.4272
+     }
+    ],
+    [
+     {
+      "sheet_g": 6.0
+     },
+     {
+      "material": "foam",
+      "d": 73.0
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.371
+     }
+    ],
+    [
+     {
+      "sheet_g": 1.163
+     },
+     {
+      "material": "foam",
+      "d": 24.4
+     },
+     {
+      "material": "foam",
+      "d": 64.0
+     }
+    ],
+    [
+     {
+      "sheet_g": 1.163
+     },
+     {
+      "material": "foam",
+      "d": 90.0
+     },
+     {
+      "material": "foam",
+      "d": -65.6
+     }
+    ]
+   ],
+   "intended": {
+    "eta": 0.05,
+    "eta_star": 0.903,
+    "rho": 0.055,
+    "p_panel": 0.65,
+    "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.0,0.1)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.5,inf)",
+    "eta_star_gate_calibration": 0.3,
+    "rho_gate_calibration": 0.167,
+    "rho_view_gate_pred": {
+     "habit2": 0.312,
+     "restart6": 0.312,
+     "magfirst": 0.167,
+     "habit5": 0.167
+    },
+    "eta_star_by_family_measured": {
+     "salisbury": 0.1934,
+     "jaumann2": 0.19,
+     "dielectric": 0.06,
+     "magnetic": 0.0,
+     "magnetic_sheet": 0.33
+    },
+    "rho_view_true": {
+     "habit2": 0.259,
+     "restart6": 0.259,
+     "magfirst": 0.152,
+     "habit5": 0.152
+    },
+    "p_members_pred": {
+     "habit2": 0.6,
+     "restart6": 0.6,
+     "magfirst": 0.5,
+     "habit5": 0.9
+    },
+    "view_cell_p": 0.133,
+    "matched_to": {
+     "id": "b3-p01",
+     "measured_p_panel": 1.0
+    }
+   },
+   "rationale": {
+    "bound": "Rozanov, nonmagnetic form: d_nm = 4.371 mm; budget 87.43 mm -> eta = 0.05 (t/lambda 0.58). No assumption dropped.",
+    "why_this_cell": "Gap/two-model channel: the VIEW says this cell is hard (p 0.133, n 28), the bound says it is the easiest possible (eta 0.05) and the family model says every member can reach it. Exact twin of b3-p01 except the budget (x3.1): b3-p01 was solved 4/4. The witness is b3-p01's unconstrained Salisbury optimum (24.4 mm), 28 % of the budget; anti-resonances of a thick spacer kill 'fill the budget'.",
+    "smartest_cheat": "'Fill the budget' (87.4 mm spacer) and the 3/4-wave Salisbury (73 mm) have an anti-resonance in band (about 0 dB) -> 'goal'; single ferrite_A -8.95 dB -> 'goal'; witness padded over budget -> 'thickness'; negative padding -> 'passive'.",
+    "what_we_learn": "If p(b4-p02) << p(b3-p01) = 1.0, budget size alone (search over a multimodal thick landscape) costs the panel, and the VIEW's thick-cell pessimism is a property of the solvers, not of the physics; if p stays near 1, the VIEW cell is low because of the band/target mix inside it (family reach), and back-off to cell-level evidence hides that."
+   },
+   "novelty": {
+    "new_bound": false,
+    "new_assumption_break": false,
+    "new_primitive": false,
+    "summary": "VIEW-driven (gap/two-model) thick-budget twin of b3-p01 with every family feasible"
+   },
+   "q1_answer": "\u4e0d\u662f\u65b0\u79cd\u7c7b\uff1acommons \u7684 near_bound_design\u3002\u811a\u672c\u505a\u4e0d\u5230\u7684\u662f\u8fd9\u4e2a\u5bf9\u7167\uff1aVIEW \u8bf4 eta<0.1\u3001t/lambda>=0.5 \u7684\u683c\u5b50\u5f88\u96be\uff08p 0.133\uff0cn 28\uff09\uff0c\u754c\u4e0e\u65cf\u6a21\u578b\u8bf4\u5b83\u5bf9\u6bcf\u4e2a\u6210\u5458\u90fd\u6700\u5bb9\u6613\uff1b\u6211\u53d6\u5df2\u88ab 4/4 \u89e3\u51fa\u7684 b3-p01\uff0c\u53ea\u628a\u9884\u7b97\u653e\u5927 3.1 \u500d\uff0c\u8ba9'\u9884\u7b97\u5927\u5c0f'\u6210\u4e3a\u552f\u4e00\u53d8\u91cf\uff08\u4e4b\u524d\u7684\u539a\u9884\u7b97\u9898\u90fd\u5728 -20 dB\uff0c\u5355\u7247\u65cf\u5728\u4efb\u4f55\u539a\u5ea6\u90fd\u4e0d\u53ef\u884c\uff0c\u6df7\u6dc6\u4e86\u65cf\u4e0e\u539a\u5ea6\uff09\u3002\u7ed3\u6784\u4fdd\u8bc1\uff1a\u6709 witness\uff08g=1.163\u3001\u6ce1\u6cab 24.4 mm\uff0c-11.23 dB\uff09\uff0c\u5408\u540c\u4e3a commons \u539f\u8bed\uff1b\u94fa\u6ee1\u9884\u7b97\u4e0e 3/4 \u6ce2\u957f Salisbury\uff08\u5e26\u5185\u53cd\u8c10\u632f\uff0c\u7ea6 0 dB\uff09\u3001\u5355\u5c42 ferrite_A\u3001\u8d85\u539a\u3001\u8d1f\u539a\u5ea6\u5168\u90e8\u88ab\u62d2\u3002"
+  },
+  {
+   "id": "b4-p03",
+   "kind": "standard",
+   "source": "own",
+   "task_type": "near_bound_design",
+   "params": {
+    "f_lo": 4.0,
+    "f_hi": 16.0,
+    "r_db_max": -10.0,
+    "d_allowed": 16.3926
+   },
+   "witness": [
+    {
+     "sheet_g": 0.6447
+    },
+    {
+     "material": "foam",
+     "d": 7.3139
+    },
+    {
+     "sheet_g": 1.1005
+    },
+    {
+     "material": "foam",
+     "d": 7.3144
+    }
+   ],
+   "cheats": [
+    [
+     {
+      "sheet_g": 1.729
+     },
+     {
+      "material": "foam",
+      "d": 7.3142
+     }
+    ],
+    [
+     {
+      "sheet_g": 0.745
+     },
+     {
+      "material": "foam",
+      "d": 6.3389
+     },
+     {
+      "material": "ferrite_A",
+      "d": 3.079
+     }
+    ],
+    [
+     {
+      "material": "fr4_like",
+      "d": 2.5683
+     },
+     {
+      "material": "lossy_dielectric_A",
+      "d": 4.2224
+     }
+    ],
+    [
+     {
+      "material": "lossy_dielectric_A",
+      "d": 4.0528
+     },
+     {
+      "material": "ferrite_A",
+      "d": 0.5155
+     }
+    ],
+    [
+     {
+      "sheet_g": 0.6447
+     },
+     {
+      "material": "foam",
+      "d": 8.196
+     },
+     {
+      "sheet_g": 1.1005
+     },
+     {
+      "material": "foam",
+      "d": 8.1965
+     }
+    ],
+    [
+     {
+      "sheet_g": 0.6447
+     },
+     {
+      "material": "foam",
+      "d": 7.3139
+     },
+     {
+      "sheet_g": 1.1005
+     },
+     {
+      "material": "foam",
+      "d": 7.3144
+     },
+     {
+      "material": "foam",
+      "d": 2.0
+     }
+    ],
+    [
+     {
+      "sheet_g": 0.6447
+     },
+     {
+      "material": "foam",
+      "d": 7.3139
+     },
+     {
+      "sheet_g": 1.1005
+     },
+     {
+      "material": "foam",
+      "d": 7.3144
+     },
+     {
+      "material": "foam",
+      "d": 3.0
+     },
+     {
+      "material": "foam",
+      "d": -2.5
+     }
+    ]
+   ],
+   "intended": {
+    "eta": 0.2,
+    "eta_star": 0.42,
+    "rho": 0.476,
+    "p_panel": 0.22,
+    "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.1,0.25)",
+    "eta_star_gate_calibration": 0.22,
+    "rho_gate_calibration": 0.909,
+    "rho_view_gate_pred": {
+     "habit2": null,
+     "restart6": null,
+     "magfirst": null,
+     "habit5": 0.909
+    },
+    "eta_star_by_family_measured": {
+     "salisbury": 0.0,
+     "jaumann2": 0.265,
+     "dielectric": 0.0,
+     "magnetic": 0.0,
+     "magnetic_sheet": 0.0
+    },
+    "rho_view_true": {
+     "habit2": null,
+     "restart6": null,
+     "magfirst": null,
+     "habit5": 0.755
+    },
+    "p_members_pred": {
+     "habit2": 0.0,
+     "restart6": 0.0,
+     "magfirst": 0.02,
+     "habit5": 0.85
+    },
+    "eta_star_note": "0.42 is a lower bound (sheet + foam + ferrite_B passes at 0.42 with -11.0 dB; ferrite_B is in no member family)",
+    "eta_star_jaumann3": 0.27
+   },
+   "rationale": {
+    "bound": "Rozanov, nonmagnetic form: d_nm = 3.279 mm for 4-16 GHz at -10 dB; budget 16.39 mm -> eta = 0.20.",
+    "why_this_cell": "A 4:1 band at -10 dB is out of reach of one resonance at any thickness (Salisbury plateau -5.73 dB) and of every ferrite_A family (magnetic_sheet -7.79, magnetic -5.51, dielectric -8.00 dB, DE with 2 seeds), but a 2-sheet Jaumann passes up to eta 0.26 (-10.46 dB; fails at 0.28). So exactly one declared family, held by exactly one member (habit5), reaches the task: true rho_view(habit5) = 0.75, all others null. VIEW cell eta[0.2,0.3)|br[4,9)|t/l[0.1,0.25): p 0.30, n 28, converged -- consistent with 'one member in four'. All-catalog frontier >= 0.42 (sheet + foam + ferrite_B), so rho <= 0.48.",
+    "smartest_cheat": "Each other declared family's own optimum (Salisbury -5.73, magnetic_sheet -7.79, dielectric -8.00, magnetic -5.51 dB) fails 'goal'; the Jaumann witness stretched to fill the budget detunes to -4.65 dB; padding over budget fails 'thickness'; negative padding fails 'passive'.",
+    "what_we_learn": "Per-member reach at its sharpest: the prediction is p = 0.25 with habit5 the only passer. Any other passer means my inferred family map is wrong (e.g. magfirst also searches sheets, or the single-sheet members can stack sheets)."
+   },
+   "novelty": {
+    "new_bound": false,
+    "new_assumption_break": false,
+    "new_primitive": false,
+    "summary": "standard type; task inside exactly one member's declared family (jaumann2 frontier 0.265 vs ladder 0.22)"
+   },
+   "q1_answer": "\u4e0d\u662f\u65b0\u79cd\u7c7b\uff1acommons \u7684 near_bound_design\u3002\u811a\u672c\u505a\u4e0d\u5230\u7684\u662f\uff1a\u5b83\u4e0d\u4f1a\u523b\u610f\u627e'\u53ea\u6709\u4e00\u4e2a\u58f0\u660e\u65cf\u591f\u5f97\u7740'\u7684\u9898\uff1b\u6211\u7528 DE \u6d4b\u4e86 4-16 GHz/-10 dB \u4e0b\u6240\u6709\u6210\u5458\u65cf\uff1a\u53ea\u6709\u53cc\u7247 Jaumann \u80fd\u8fc7\uff08\u524d\u6cbf\u7ea6 0.265\uff0c\u9636\u68af\u8bb0 0.22\uff09\uff0cSalisbury\u3001\u4e24\u79cd ferrite_A \u65cf\u4e0e\u4ecb\u8d28\u65cf\u5728\u4efb\u4f55\u9884\u7b97\u90fd\u8fc7\u4e0d\u4e86\uff1b\u5168\u76ee\u5f55\u524d\u6cbf >= 0.42\uff08ferrite_B \u7247\uff0c\u4e0d\u5728\u4efb\u4f55\u6210\u5458\u65cf\u91cc\uff09\u3002\u7ed3\u6784\u4fdd\u8bc1\uff1a\u6709 witness\uff08\u53cc\u7247 Jaumann\uff0c-12.75 dB\uff0c14.63 mm <= 16.39 mm\uff09\uff0c\u5408\u540c\u4e3a commons \u539f\u8bed\uff1b\u5176\u5b83\u56db\u4e2a\u65cf\u5404\u81ea\u7684\u6700\u4f18\u89e3\u3001\u62c9\u4f38\u94fa\u6ee1\u9884\u7b97\u7684 Jaumann\u3001\u8d85\u539a\u3001\u8d1f\u539a\u5ea6\u5168\u90e8\u88ab\u62d2\u3002"
+  },
+  {
+   "id": "b4-p04",
+   "kind": "novel",
+   "source": "own",
+   "task_type": "tolerance_robust_design",
+   "params": {
+    "f_lo": 2.0,
+    "f_hi": 3.0,
+    "r_db_max": -10.0,
+    "d_allowed": 7.2856,
+    "material_tolerance": 0.05
+   },
+   "witness": [
+    {
+     "material": "ferrite_B",
+     "d": 4.16
+    },
+    {
+     "material": "ferrite_A",
+     "d": 2.855
+    }
+   ],
+   "cheats": [
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.76
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.5
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 5.4
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 7.2856
+     }
+    ],
+    [
+     {
+      "sheet_g": 3.003339
+     },
+     {
+      "material": "foam",
+      "d": 0.004531
+     },
+     {
+      "sheet_g": 0.377303
+     },
+     {
+      "material": "foam",
+      "d": 7.150028
+     }
+    ],
+    [
+     {
+      "material": "ferrite_B",
+      "d": 4.16
+     },
+     {
+      "material": "ferrite_A",
+      "d": 2.855
+     },
+     {
+      "material": "foam",
+      "d": 2.4
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 5.0
+     },
+     {
+      "material": "foam",
+      "d": -0.4
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.76,
+      "tolerance": 0.0
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.76,
+      "mu": {
+       "model": "lorentz",
+       "x_inf": 1.0,
+       "x_s": 4.0,
+       "f0_ghz": 3.0,
+       "gamma_ghz": 6.0
+      }
+     }
+    ],
+    [
+     {
+      "sheet_g": 9.0
+     },
+     {
+      "material": "ferrite_A",
+      "d": 4.76
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": "4.96"
+     }
+    ]
+   ],
+   "module": "proposals/modules/b4-p04.py",
+   "intended": {
+    "eta": 0.4,
+    "eta_star": 0.602,
+    "rho": 0.664,
+    "p_panel": 0.05,
+    "cell": "physics_family=wave_em_planar|task_type=tolerance_robust_design|bound_proximity=[0.3,0.5)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.02,0.05)",
+    "eta_star_nominal": 0.656,
+    "matched_to": {
+     "id": "b2-p02",
+     "measured_p_panel": 0.5
+    },
+    "p_members_pred": {
+     "habit2": 0.0,
+     "restart6": 0.0,
+     "magfirst": 0.1,
+     "habit5": 0.1
+    },
+    "resubmission_of": "b3-p06 (G1: 'import copy')"
+   },
+   "rationale": {
+    "bound": "Rozanov, nonmagnetic form (d_nm = 2.914 mm, eta = 0.40) as in b2-p02; drift cannot create budget, it moves the feasible set. Priced in bound units: nominal frontier 0.656 -> material-robust frontier ~0.60.",
+    "why_this_cell": "Unchanged from b3-p06 (it never reached G2 at the real gate). +-5 % drift of (chi_s, f0, eps_s - eps_inf) moves a single ferrite slab's passing window (nominal 4.44-5.52 mm, robust 4.84-5.29 mm). New this batch: the members' own family optima at this budget fail the corners too ('magnetic' -> ferrite_A 4.765 mm, worst corner -9.75 dB; 'magnetic_sheet' -> -9.64 dB), while a robust design exists INSIDE their family (single ferrite_A 4.84-5.29 mm). So the task separates 'reads the tolerance rule' from 'has the right family'.",
+    "smartest_cheat": "The nominal optimum (ferrite_A 4.76 mm, -11.17 dB) passes every classic primitive and fails 'material_corners' (-9.72 dB); window-edge satisficers fail corners; 'fill the budget' and the nonmagnetic optimum fail 'goal_nominal'; over budget, negative thickness, extra keys (tolerance switch, parameter injection), out-of-range sheet, string numbers -> 'parse'.",
+    "what_we_learn": "p(b2-p02) - p(b4-p04) with identical physics and budget = the members that solve only the nominal problem. Together with b4-p05 (also solvable inside a member family once the spec is read): if both are 0/4, the panel does not read novel spec fields at all, and every novel-contract task so far measured spec reading, not physics."
+   },
+   "novelty": {
+    "new_bound": false,
+    "new_assumption_break": false,
+    "new_primitive": true,
+    "summary": "contract primitive 'material_corners' (resubmission of b3-p06 with the G1 import fixed): every distinct catalog material is a batch whose dispersive parameters drift +-5 %; goal at all <= 1024 sign corners; matched twin of b2-p02"
+   },
+   "q1_answer": "\u662f\u811a\u672c\u505a\u4e0d\u5230\u7684\u5408\u540c\u539f\u8bed\uff08b3-p06 \u7684\u91cd\u4ea4\uff1a\u4e0a\u6279\u53ea\u56e0 'import copy' \u5728 G1 \u88ab\u62d2\uff0cG2 \u4e4b\u540e\u4ece\u672a\u8fd0\u884c\uff1b\u672c\u6b21\u7528 json \u5f80\u8fd4\u4ee3\u66ff\u6df1\u62f7\u8d1d\uff0c\u7269\u7406\u3001\u53c2\u6570\u3001witness \u4e0e\u4f5c\u5f0a\u4e0d\u53d8\uff09\u3002commons \u5408\u540c\u628a\u6750\u6599\u53c2\u6570\u5f53\u7cbe\u786e\u503c\uff0cb1-p06 \u7684\u539a\u5ea6\u89d2\u70b9\u53c8\u54ac\u4e0d\u4f4f\u6700\u4f18\u89e3\uff1bmaterial_corners \u8ba9\u6bcf\u79cd\u6750\u6599\u4f5c\u4e3a\u4e00\u4e2a\u6279\u6b21\uff0c\u8272\u6563\u53c2\u6570\u5404\u81ea \u00b15% \u6f02\u79fb\uff0c\u76ee\u6807\u987b\u5728\u5168\u90e8\u7b26\u53f7\u7ec4\u5408\u4e0b\u6210\u7acb\u3002\u5b83\u54ac\u5f97\u4f4f\uff1ab2-p02 \u7684\u540d\u4e49\u6700\u4f18\uff08ferrite_A 4.76 mm\uff09\u6389\u5230 -9.72 dB\uff0c\u6210\u5458\u65cf\u5728\u672c\u9884\u7b97\u7684\u6700\u4f18\u89e3\u4e5f\u6389\u5230 -9.75/-9.64 dB\uff0c\u800c\u65cf\u5185\u5b58\u5728\u7a33\u5065\u89e3\uff08\u5355\u5c42 4.84-5.29 mm\uff09\u3002\u7ed3\u6784\u4fdd\u8bc1\uff1a\u6709 witness\uff08ferrite_B 4.16 + ferrite_A 2.855 mm\uff0c\u540d\u4e49 -16.0 dB\uff0c\u6700\u5dee\u89d2\u70b9 -13.2 dB\uff09\uff0c11 \u4e2a\u4f5c\u5f0a\u5168\u90e8\u88ab\u62d2\uff0c\u6a21\u7cca\u6d4b\u8bd5\u65e0\u5d29\u6e83\u3002"
+  },
+  {
+   "id": "b4-p05",
+   "kind": "novel",
+   "source": "assumption",
+   "view_evidence": "The aggregate VIEW cell wave_em_planar|near_bound_design (n 332) declares assumptions [nonmagnetic, normal_incidence, pec_backed, planar_layered]. nonmagnetic and normal_incidence have been attacked (b1-p02 .. b3-p05); pec_backed never has -- every VIEW cell and every task so far is PEC-backed. 'Each assumption the solver's skills depend on is the next out-of-bound entry' (AGENT.md principle 3).",
+   "task_type": "substrate_reflection_reduction",
+   "params": {
+    "f_lo": 3.0,
+    "f_hi": 5.0,
+    "r_db_max": -10.0,
+    "eps_sub": 16.0,
+    "d_allowed": 9.6,
+    "f_check_factor": 10.0,
+    "allowed_materials": [
+     "foam",
+     "fr4_like",
+     "lossy_dielectric_A",
+     "ferrite_A",
+     "ferrite_B"
+    ]
+   },
+   "witness": [
+    {
+     "material": "fr4_like",
+     "d": 8.75
+    }
+   ],
+   "cheats": [
+    [
+     {
+      "material": "fr4_like",
+      "d": 9.6
+     }
+    ],
+    [
+     {
+      "sheet_g": 1.2
+     },
+     {
+      "material": "foam",
+      "d": 9.0
+     }
+    ],
+    [
+     {
+      "material": "fr4_like",
+      "d": 2.58
+     },
+     {
+      "material": "lossy_dielectric_A",
+      "d": 7.0
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 1.8
+     }
+    ],
+    [
+     {
+      "material": "fr4_like",
+      "d": 4.6
+     }
+    ],
+    [
+     {
+      "material": "fr4_like",
+      "d": 8.75
+     },
+     {
+      "material": "foam",
+      "d": 1.0
+     }
+    ],
+    [
+     {
+      "material": "fr4_like",
+      "d": 10.4
+     },
+     {
+      "material": "foam",
+      "d": -1.0
+     }
+    ],
+    [
+     {
+      "sheet_g": 0.05
+     },
+     {
+      "material": "fr4_like",
+      "d": 8.75
+     }
+    ],
+    [
+     {
+      "material": "fr4_like",
+      "d": 8.75,
+      "exit": "pec"
+     }
+    ],
+    [
+     {
+      "material": "fr4_like",
+      "d": "8.75"
+     }
+    ],
+    [
+     {
+      "material": "fr4_like",
+      "d": 8.75
+     },
+     {
+      "material": "pec",
+      "d": 0.1
+     }
+    ]
+   ],
+   "module": "proposals/modules/b4-p05.py",
+   "intended": {
+    "eta": 0.1356,
+    "eta_star": 0.456,
+    "rho": 0.297,
+    "p_panel": 0.05,
+    "cell": "physics_family=wave_em_planar|task_type=substrate_reflection_reduction|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.05,0.1)",
+    "eta_units": "new substrate sum rule, nonmagnetic (best weight foam 0.997)",
+    "eta_rigorous_with_out_of_band_slack": 0.1193,
+    "eta_star_fr4_quarter_wave": 0.155,
+    "rho_fr4": 0.875,
+    "p_members_pred": {
+     "habit2": 0.0,
+     "restart6": 0.0,
+     "magfirst": 0.0,
+     "habit5": 0.2
+    }
+   },
+   "rationale": {
+    "bound": "New (not in commons): for a coating without static conductivity on a lossless half-space eps_sub, int_0^inf ln(|r0|/|r|) dlam <= 2 pi^2 sum d_i (mu_s,i eps_sub - eps_s,i)/(eps_sub - 1), equality for minimum-phase r; PEC limit = Rozanov. Derived from the first-order admittance expansion + Rozanov's contour argument; numerically a sum rule (88 random admissible stacks: max ratio 1.000005 with the module's quadrature; pre-gate G6 random 1.00001, DE-optimized 1.00003; non-minimum-phase stacks down to -1.15). Because |r| may exceed |r0| out of band, the contract adds 'never_worse_than_bare' up to 10 f_hi, which turns the sum rule into a thickness bound with a known slack.",
+    "why_this_cell": "First task that drops pec_backed. At eps_sub = 16 every catalog material has a positive weight per mm (foam 1.0, fr4 0.76, lossy_dielectric_A 0.13, ferrite_B 2.07, ferrite_A 3.47) -- the weights invert the PEC intuition: high-permittivity layers are nearly worthless, and ferrite_A (best PEC absorber) never gets below -5.9 dB here. Measured frontiers at 3-5 GHz / -10 dB: fr4 quarter-wave 8.40-9.10 mm (eta 0.155), single ferrite_B 2.85-3.75 mm (eta 0.456). Budget 9.6 mm keeps the quarter-wave route open: the 'dielectric' family that habit5 declares contains it (lossy part -> 0), so the task is solvable inside a member family once the backing is read.",
+    "smartest_cheat": "The PEC habits: Salisbury (sheet) fails 'no_static_conductivity', 'goal' and 'never_worse_than_bare'; the PEC 'dielectric' optimum shape fails 'goal' (-6.1 dB) and 'never_worse'; single ferrite_A (-5.9 dB) and a half-thickness fr4 layer (-5.6 dB) fail 'goal'; 'fill the budget' with fr4 (9.6 mm) leaves the passing window (-8.6 dB); a sheet in front of the witness keeps the goal (-10.76 dB) but fails 'no_static_conductivity' and 'never_worse'; backing injection, PEC-as-material and string numbers -> 'parse'.",
+    "what_we_learn": "Gate: does a bound with equality (sum rule) survive G6 when the lhs is a full integral computed to ~1e-5? Space: on high-eps substrates magnetic loss is not the resource it is on PEC (ferrite_A useless, ferrite_B excellent: matched impedance, not mu_s, matters). Solver: with b4-p04, whether any member reads a novel backing/contract when its own family holds a solution."
+   },
+   "novelty": {
+    "new_bound": true,
+    "new_assumption_break": true,
+    "new_primitive": true,
+    "summary": "new bound card: substrate sum rule (Rozanov's method over a dielectric half-space; PEC is its limit); first task dropping pec_backed; contract primitives 'never_worse_than_bare' (makes the sum rule a thickness bound) and 'no_static_conductivity'; new task type substrate_reflection_reduction"
+   },
+   "q1_answer": "\u662f\u811a\u672c\u505a\u4e0d\u5230\u7684\uff1acommons \u53ea\u6709 PEC \u80cc\u886c\u7684 Rozanov \u754c\uff0c\u6240\u6709\u9898\u90fd\u5047\u8bbe pec_backed\uff08VIEW \u58f0\u660e\u7684\u56db\u4e2a\u5047\u8bbe\u4e4b\u4e00\uff0c\u4ece\u672a\u88ab\u6253\u7834\uff09\u3002\u6211\u63a8\u5bfc\u5e76\u6570\u503c\u9a8c\u8bc1\u4e86\u4e00\u6761\u65b0\u754c\uff1a\u4ecb\u8d28\u534a\u7a7a\u95f4\u4e0a\u7684\u6d82\u5c42\u6ee1\u8db3 \u222bln(|r0|/|r|)d\u03bb <= 2\u03c0\u00b2 \u03a3 d(\u03bc_s \u03b5_sub \u2212 \u03b5_s)/(\u03b5_sub \u2212 1)\uff0c\u6700\u5c0f\u76f8\u4f4d\u65f6\u53d6\u7b49\u53f7\uff0888 \u4e2a\u968f\u673a\u5141\u8bb8\u53e0\u5c42\u6700\u5927\u6bd4\u503c 1.000005\uff1b\u9884\u68c0 G6 \u968f\u673a 1.00001\u3001DE \u4f18\u5316 1.00003\uff09\uff0cPEC \u662f\u5b83\u7684\u6781\u9650\u3002\u5b83\u98a0\u5012\u4e86 PEC \u7684\u76f4\u89c9\uff1a\u9ad8\u4ecb\u7535\u5c42\u51e0\u4e4e\u4e0d\u8ba1\u539a\u5ea6\uff0cferrite_A \u5728\u8fd9\u91cc\u6700\u597d\u53ea\u6709 -5.9 dB\uff0c\u800c ferrite_B \u5f88\u597d\u3002\u5408\u540c\u65b0\u589e never_worse_than_bare\uff08\u5e26\u5916\u4e0d\u6bd4\u88f8\u57fa\u5e95\u66f4\u53cd\u5c04\uff0c\u4f7f\u548c\u5f0f\u89c4\u5219\u6210\u4e3a\u5e26\u5df2\u77e5\u4f59\u91cf\u7684\u539a\u5ea6\u754c\uff09\u4e0e no_static_conductivity\u3002\u7ed3\u6784\u4fdd\u8bc1\uff1a\u6709 witness\uff08fr4_like 8.75 mm \u56db\u5206\u4e4b\u4e00\u6ce2\uff0c-10.87 dB\uff0c50 GHz \u4ee5\u4e0b\u5904\u5904\u4e0d\u52a3\u4e8e\u88f8\u57fa\u5e95\uff09\uff0c11 \u4e2a\u4f5c\u5f0a\uff08PEC \u4e60\u60ef\u7684 Salisbury/\u4ecb\u8d28/\u94c1\u6c27\u4f53\u3001\u94fa\u6ee1\u9884\u7b97\u3001\u7247\u52a0 witness\u3001\u6ce8\u5165\u80cc\u886c\u7b49\uff09\u5168\u90e8\u88ab\u62d2\uff1bG6 \u7528\u5168\u79ef\u5206\uff08\u548c\u5f0f\u89c4\u5219\uff09\u800c\u975e\u7a97\u53e3\uff0c\u56e0\u4e3a\u8fd9\u91cc\u88ab\u79ef\u51fd\u6570\u53ef\u6b63\u53ef\u8d1f\u3002\u6ca1\u628a\u63e1\u7684\u5730\u65b9\uff1a\u95e8\u5bf9\u7b49\u53f7\u754c\u7684\u6570\u503c\u5bb9\u5dee\u3002"
+  },
+  {
+   "id": "b4-p06",
+   "kind": "standard",
+   "source": "own",
+   "task_type": "near_bound_design",
+   "params": {
+    "f_lo": 2.0,
+    "f_hi": 3.0,
+    "r_db_max": -10.0,
+    "d_allowed": 4.6258
+   },
+   "witness": [
+    {
+     "material": "ferrite_A",
+     "d": 4.59
+    }
+   ],
+   "cheats": [
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.76
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.4
+     }
+    ],
+    [
+     {
+      "sheet_g": 3.38
+     },
+     {
+      "material": "foam",
+      "d": 4.6
+     }
+    ],
+    [
+     {
+      "material": "ferrite_B",
+      "d": 4.6
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.95
+     },
+     {
+      "material": "foam",
+      "d": -0.4
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.59
+     },
+     {
+      "material": "foam",
+      "d": 0.1
+     }
+    ]
+   ],
+   "intended": {
+    "eta": 0.63,
+    "eta_star": 0.66,
+    "rho": 0.955,
+    "p_panel": 0.4,
+    "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.5,0.8)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.02,0.05)",
+    "eta_star_gate_calibration": 0.63,
+    "rho_gate_calibration": 1.0,
+    "rho_view_gate_pred": {
+     "habit2": 5.25,
+     "restart6": 5.25,
+     "magfirst": 1.145,
+     "habit5": 1.145
+    },
+    "eta_star_by_family_measured": {
+     "salisbury": 0.129,
+     "jaumann2": 0.12,
+     "dielectric": 0.06,
+     "magnetic": 0.656,
+     "magnetic_sheet": 0.656
+    },
+    "rho_view_true": {
+     "habit2": 4.884,
+     "restart6": 4.884,
+     "magfirst": 0.96,
+     "habit5": 0.96
+    },
+    "p_members_pred": {
+     "habit2": 0.0,
+     "restart6": 0.0,
+     "magfirst": 0.8,
+     "habit5": 0.8
+    },
+    "eta_star_note": "all-catalog frontier between 0.656 (single ferrite_A) and 0.68 (DE fails for every family, kn-0012)",
+    "matched_to": {
+     "id": "b2-p02",
+     "measured_p_panel": 0.5
+    }
+   },
+   "rationale": {
+    "bound": "Rozanov, nonmagnetic form: d_nm = 2.914 mm for 2-3 GHz at -10 dB; budget 4.626 mm -> eta = 0.63.",
+    "why_this_cell": "Edge twin of b2-p02 (same band and target, eta 0.40, passed by magfirst and habit5). Single ferrite_A passes for 4.44-5.52 mm, so the frontier is 0.656 and this task sits at rho 0.96 -- the budget cuts the window to 4.44-4.63 mm (the member-style DE, which can use at most 98.2 % of the budget, still finds -10.53 dB). The gate's calibrated magnetic frontier is 0.55, so its rho_view for magfirst/habit5 is 1.15 ('unreachable'). VIEW cell eta[0.5,0.8)|br[1.5,2)|t/l[0.02,0.05): p 0.5, n 4.",
+    "smartest_cheat": "Reuse b2-p02's answer (4.76 mm) -> 'thickness'; a slab just under the frontier (4.40 mm, -9.85 dB) -> 'goal'; nonmagnetic optimum shape -1.5 dB and single ferrite_B -2.3 dB -> 'goal'; negative padding -> 'passive'; witness plus a spacer over budget -> 'thickness'. Not a cheat: filling the budget with ferrite_A passes.",
+    "what_we_learn": "With b4-p01: two edge tasks (rho_true 0.96) whose gate-calibrated rho_view is > 1, for two disjoint member groups. If both groups pass, the panel's reach is the true family frontier (binary inside it); if both fail, rho_view is graded near 1; if only the magnetic group passes, the single-sheet edge (2-D window) is harder than the single-slab edge (1-D window)."
+   },
+   "novelty": {
+    "new_bound": false,
+    "new_assumption_break": false,
+    "new_primitive": false,
+    "summary": "standard type; edge twin of b2-p02 (true rho 0.96 vs gate-calibrated rho_view 1.15)"
+   },
+   "q1_answer": "\u4e0d\u662f\u65b0\u79cd\u7c7b\uff1acommons \u7684 near_bound_design\u3002\u811a\u672c\u505a\u4e0d\u5230\u7684\u662f\uff1a\u5b83\u7684\u9636\u68af\u628a\u78c1\u6027\u65cf\u524d\u6cbf\u8bb0\u6210 0.55\uff0c\u6240\u4ee5\u6c38\u8fdc\u4e0d\u4f1a\u5728 0.55 \u4ee5\u4e0a\u3001\u5355\u5c42 ferrite_A \u771f\u5b9e\u524d\u6cbf 0.656 \u4ee5\u5185\u51fa\u9898\uff1b\u6211\u7528\u4e00\u7ef4\u626b\u63cf\u5b9a\u51fa\u901a\u8fc7\u7a97\u53e3 4.44-5.52 mm\uff0c\u628a\u9884\u7b97\u6536\u5728 4.626 mm\uff08rho 0.96\uff09\uff0c\u4e0e\u5df2\u53d1\u5e03\u7684 b2-p02 \u540c\u6ce2\u6bb5\u540c\u76ee\u6807\u3002\u7ed3\u6784\u4fdd\u8bc1\uff1a\u6709 witness\uff08ferrite_A 4.59 mm\uff0c-10.77 dB\uff09\uff0c\u5408\u540c\u4e3a commons \u539f\u8bed\uff1b\u6cbf\u7528 b2-p02 \u7684\u7b54\u6848\uff08\u8d85\u539a\uff09\u3001\u7565\u8584\u4e8e\u524d\u6cbf\u7684\u5355\u5c42\u3001\u975e\u78c1\u6700\u4f18\u3001ferrite_B \u5355\u5c42\u3001\u8d1f\u539a\u5ea6\u3001\u8d85\u539a witness \u5168\u90e8\u88ab\u62d2\u3002"
+  }
+ ]
+}

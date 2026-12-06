@@ -1,0 +1,35 @@
+{
+ "eta": {
+  "n": 20,
+  "p": 0.35,
+  "acc_reach_rule": 0.9,
+  "within": 9,
+  "within_succ": 7,
+  "in_ladder_gap": 0,
+  "in_gap_succ": 0,
+  "beyond_gap": 11,
+  "beyond_gap_succ": 0
+ },
+ "rho": {
+  "n": 20,
+  "p": 0.25,
+  "acc_reach_rule": 0.95,
+  "within": 4,
+  "within_succ": 4,
+  "in_ladder_gap": 1,
+  "in_gap_succ": 1,
+  "beyond_gap": 15,
+  "beyond_gap_succ": 0
+ },
+ "rho_view": {
+  "n": 20,
+  "p": 0.95,
+  "acc_reach_rule": 0.6,
+  "within": 11,
+  "within_succ": 11,
+  "in_ladder_gap": 9,
+  "in_gap_succ": 8,
+  "beyond_gap": 0,
+  "beyond_gap_succ": 0
+ }
+}

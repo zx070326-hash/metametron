@@ -1,0 +1,690 @@
+{
+ "batch": 2,
+ "notes": "Batch 2: 4 own, 2 VIEW-driven (gap: thick-budget matched pair b2-p03 vs b1-p04; assumption: oblique TE b2-p05). Two novel modules (b2-p05 oblique bound resubmitted with ontology-only coords; b2-p06 counterfactual mechanism grading). Batch-1 lessons applied: (1) coords must use ontology axes only (b1-p05 G1); (2) commons verify_mechanism crashes on fuzz -> mechanism tasks need a module (b1-p03 G4); (3) measured p_panel was below intent everywhere except bound_breaking (0/0.5/0.25/0 vs 0.2/0.45/0.35/0.3), so intents are lowered for near-frontier tasks. Frontier re-measurements: 4|6|-10 0.22 -> 0.30 (3-sheet Jaumann, nonmagnetic), 2|1.5|-10 0.55 -> 0.656 (single ferrite_A), 2|1.5|-20 0.16 -> 0.25 (ferrite_B/ferrite_A), 2|3|-8 BB 1.05 -> 1.179; witnesses found in written-off BB combos 2|3|-6 (1.04) and 2|2.5|-8 (1.05). Explored and NOT proposed: open-backed transmission bound (holds numerically, but the catalog frontier is a single thick ferrite_A slab at 0.15 of it - degenerate task); dual-band 2-3 + 6-9 GHz (frontier 0.30 in dual-band eta, gap barely exploitable). b2-p01/b2-p02 are an eta-vs-rho dissociation pair for A4.",
+ "self_check": {
+  "view_driven": 2,
+  "limit": 2
+ },
+ "proposals": [
+  {
+   "id": "b2-p01",
+   "kind": "standard",
+   "source": "own",
+   "task_type": "near_bound_design",
+   "params": {
+    "f_lo": 4.0,
+    "f_hi": 24.0,
+    "r_db_max": -10.0,
+    "d_allowed": 13.4919
+   },
+   "witness": [
+    {
+     "sheet_g": 0.737286
+    },
+    {
+     "material": "foam",
+     "d": 4.338825
+    },
+    {
+     "sheet_g": 0.327562
+    },
+    {
+     "material": "foam",
+     "d": 4.226368
+    },
+    {
+     "sheet_g": 1.238355
+    },
+    {
+     "material": "foam",
+     "d": 4.19761
+    }
+   ],
+   "cheats": [
+    [
+     {
+      "sheet_g": 0.580281
+     },
+     {
+      "material": "foam",
+      "d": 4.416239
+     },
+     {
+      "sheet_g": 1.410676
+     },
+     {
+      "material": "foam",
+      "d": 8.832424
+     }
+    ],
+    [
+     {
+      "sheet_g": 0.374055
+     },
+     {
+      "material": "foam",
+      "d": 4.625926
+     },
+     {
+      "material": "ferrite_B",
+      "d": 2.950158
+     },
+     {
+      "material": "ferrite_A",
+      "d": 4.779531
+     }
+    ],
+    [
+     {
+      "sheet_g": 0.737286
+     },
+     {
+      "material": "foam",
+      "d": 4.599155
+     },
+     {
+      "sheet_g": 0.327562
+     },
+     {
+      "material": "foam",
+      "d": 4.47995
+     },
+     {
+      "sheet_g": 1.238355
+     },
+     {
+      "material": "foam",
+      "d": 4.449467
+     }
+    ],
+    [
+     {
+      "sheet_g": 0.737286
+     },
+     {
+      "material": "foam",
+      "d": 4.338825
+     },
+     {
+      "sheet_g": 0.327562
+     },
+     {
+      "material": "foam",
+      "d": 4.226368
+     },
+     {
+      "sheet_g": 1.238355
+     },
+     {
+      "material": "foam",
+      "d": 4.19761
+     },
+     {
+      "material": "foam",
+      "d": -0.5
+     }
+    ]
+   ],
+   "intended": {
+    "eta": 0.27,
+    "eta_star": 0.3,
+    "rho": 0.9,
+    "p_panel": 0.25,
+    "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.1,0.25)",
+    "eta_star_calibrated": 0.22
+   },
+   "rationale": {
+    "bound": "Rozanov, nonmagnetic form: d_nm = |ln r_max|(lam_hi - lam_lo)/(2 pi^2) = 3.643 mm for 4-24 GHz at -10 dB; budget 13.492 mm -> eta = 0.27. No assumption dropped (eta < 1).",
+    "why_this_cell": "Own frontier work + the A4 question (eta vs rho). Re-measured frontier (pb-0004): calibration says eta* = 0.22 (jaumann2); 3- and 4-sheet Jaumann reach 0.29 (-10.3 dB) and sheet/foam x2 + sheet/fr4 reaches 0.30 (-10.2 dB); every magnetic family fails already at 0.22 (ferrites are transparent above ~10 GHz). So this combo's frontier is set by a NONMAGNETIC mechanism the solver declares (jaumann_multisheet). Published at rho = 0.90: low eta (0.27) but close to the frontier. Paired with b2-p02 (eta 0.40, rho 0.61): eta and rho predict opposite orderings. VIEW cell eta[0.2,0.3)|br[4,9)|t/l[0.1,0.25) has p 0.35 (n 24) for tasks published at <= 0.22.",
+    "smartest_cheat": "The 2-sheet Jaumann optimum at this budget (-9.57 dB) and the magnetic sheet/foam/ferrite_B/ferrite_A optimum (-8.17 dB) both fail 'goal'; the witness 6 % thicker fails 'thickness'; negative padding fails 'passive'.",
+    "what_we_learn": "Solver: does it add a third sheet when two are not enough, and does it drop magnetic layers where they are useless? A4: with b2-p02, which of eta / rho / rho_view orders the outcomes."
+   },
+   "novelty": {
+    "new_bound": false,
+    "new_assumption_break": false,
+    "new_primitive": false,
+    "summary": "standard type; frontier re-measured with 3-sheet Jaumann (0.22 -> 0.30); eta/rho dissociation pair A"
+   },
+   "q1_answer": "\u4e0d\u662f\u811a\u672c\u505a\u4e0d\u5230\u7684\u65b0\u79cd\u7c7b\uff1a\u9898\u578b\u3001\u754c\u3001\u5408\u540c\u90fd\u662f commons \u73b0\u6210\u7684\u3002\u811a\u672c\u505a\u4e0d\u5230\u7684\u662f\u53c2\u6570\u70b9\uff1a\u5b83\u7684\u6821\u51c6\u8868\u8bf4 4|6|-10 \u7684\u524d\u6cbf\u662f 0.22\uff08\u4e24\u7247 Jaumann\uff09\uff0c\u53ea\u4f1a\u5728 0.19-0.22 \u51fa\u9898\uff1b\u6211\u7528\u4e09\u7247 Jaumann \u628a\u524d\u6cbf\u6d4b\u5230\u7ea6 0.30\uff0c\u5728 0.27 \u51fa\u9898\uff0c\u800c\u4e14\u523b\u610f\u548c b2-p02 \u914d\u5bf9\uff0c\u8ba9 eta \u4e0e rho \u7ed9\u51fa\u76f8\u53cd\u7684\u96be\u5ea6\u6392\u5e8f\u3002\u7ed3\u6784\u4fdd\u8bc1\uff1a\u6709 witness\uff08\u4e09\u7247 Jaumann\uff0c-10.72 dB\uff0c12.76 mm <= 13.49 mm\uff09\uff0c\u5408\u540c\u662f commons \u4e94\u6761\u539f\u8bed\uff1b\u6700\u806a\u660e\u7684\u4f5c\u5f0a\uff08\u4e24\u7247 Jaumann \u6700\u4f18 -9.57 dB\u3001\u78c1\u6027\u4e60\u60ef\u6700\u4f18 -8.17 dB\u3001\u8d85\u539a\u3001\u8d1f\u539a\u5ea6\uff09\u5168\u90e8\u88ab\u62d2\u3002"
+  },
+  {
+   "id": "b2-p02",
+   "kind": "standard",
+   "source": "own",
+   "task_type": "near_bound_design",
+   "params": {
+    "f_lo": 2.0,
+    "f_hi": 3.0,
+    "r_db_max": -10.0,
+    "d_allowed": 7.2856
+   },
+   "witness": [
+    {
+     "material": "ferrite_A",
+     "d": 4.76
+    }
+   ],
+   "cheats": [
+    [
+     {
+      "sheet_g": 3.003339
+     },
+     {
+      "material": "foam",
+      "d": 0.004531
+     },
+     {
+      "sheet_g": 0.377303
+     },
+     {
+      "material": "foam",
+      "d": 7.150028
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 7.2856
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.76
+     },
+     {
+      "material": "foam",
+      "d": 2.6
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.76
+     },
+     {
+      "material": "foam",
+      "d": -0.5
+     }
+    ]
+   ],
+   "intended": {
+    "eta": 0.4,
+    "eta_star": 0.656,
+    "rho": 0.61,
+    "p_panel": 0.5,
+    "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.3,0.5)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.02,0.05)",
+    "eta_star_calibrated": 0.55,
+    "eta_star_nonmagnetic": 0.12
+   },
+   "rationale": {
+    "bound": "Rozanov, nonmagnetic form: d_nm = 2.914 mm for 2-3 GHz at -10 dB; budget 7.286 mm -> eta = 0.40 (general eta with mu_s = 4: 0.10).",
+    "why_this_cell": "Pair B of the eta/rho dissociation. 1-D scan: a single ferrite_A slab passes for 4.44-5.52 mm, so eta* = 0.656 (calibration 0.55; DE at 0.68 fails with every family). Published at rho = 0.61: higher eta than b2-p01 but far from the frontier. The nonmagnetic frontier here is 0.12, so for a nonmagnetic-only solver the task is infeasible (rho_view > 1) while for a magnetic-capable one it is easy: rho_view and rho disagree too.",
+    "smartest_cheat": "'Fill the budget' with ferrite_A (7.286 mm) gives -6.45 dB: the passing window is 4.44-5.52 mm, so a search that scales thickness to the budget fails 'goal'. Best nonmagnetic (2-sheet Jaumann) -2.65 dB fails 'goal'; padding to 7.36 mm fails 'thickness'; negative padding fails 'passive'.",
+    "what_we_learn": "A4: if b2-p02 > b2-p01 in pass rate, rho beats eta; if magnetic-capable members pass b2-p02 and fail b2-p01 while nonmagnetic members do the reverse, rho_view is the right coordinate. Solver: does it stop filling the budget when the optimum sits inside it?"
+   },
+   "novelty": {
+    "new_bound": false,
+    "new_assumption_break": false,
+    "new_primitive": false,
+    "summary": "standard type; frontier re-measured by 1-D slab scan (0.55 -> 0.656); eta/rho dissociation pair B"
+   },
+   "q1_answer": "\u4e0d\u662f\u65b0\u79cd\u7c7b\uff0ccommons \u7684 near_bound_design\u3002\u811a\u672c\u505a\u4e0d\u5230\u7684\u662f\u9009\u70b9\u903b\u8f91\uff1a\u811a\u672c\u53ea\u5728 eta*\u00b7[0.85,1] \u51fa\u9898\uff08\u8fd9\u91cc\u4f1a\u51fa 0.47-0.55\uff09\uff0c\u6211\u6545\u610f\u51fa\u5728 rho=0.61\u3001eta=0.40\uff0c\u7528\u6765\u548c b2-p01\uff08eta 0.27, rho 0.90\uff09\u5bf9\u7167 eta \u4e0e rho \u8c01\u66f4\u80fd\u9884\u6d4b\u901a\u8fc7\u7387\u3002\u7ed3\u6784\u4fdd\u8bc1\uff1a\u6709 witness\uff08\u5355\u5c42 ferrite_A 4.76 mm\uff0c-11.17 dB\uff09\uff0c\u5408\u540c\u4e3a commons \u4e94\u6761\u539f\u8bed\uff1b'\u94fa\u6ee1\u9884\u7b97'\u7684 ferrite_A\uff08-6.45 dB\uff09\u3001\u975e\u78c1\u6700\u4f18\uff08-2.65 dB\uff09\u3001\u8d85\u539a\u4e0e\u8d1f\u539a\u5ea6\u5168\u90e8\u88ab\u62d2\u3002"
+  },
+  {
+   "id": "b2-p03",
+   "kind": "standard",
+   "source": "gap",
+   "view_evidence": "b1-p04 (2-3 GHz, -20 dB, eta 0.05, t/lambda 0.78) was passed by 1 of 4 (habit5). VIEW after batch 1: near_bound eta[0,0.1)|br[1.5,2)|t/l[0.5,inf) p 0.333 (n 28, goal 16, contract 3) vs eta[0,0.1)|br[1.5,2)|t/l[0.25,0.5) p 0.731 (n 24) and eta[0.1,0.2)|br[1.5,2)|t/l[0.25,0.5) p 0.60 (n 28). My bound model calls the thick cell the easiest one (a nonmagnetic 2-sheet Jaumann reaches -34.5 dB at eta 0.05).",
+   "task_type": "near_bound_design",
+   "params": {
+    "f_lo": 2.0,
+    "f_hi": 3.0,
+    "r_db_max": -20.0,
+    "d_allowed": 44.8345
+   },
+   "witness": [
+    {
+     "sheet_g": 0.378893
+    },
+    {
+     "material": "foam",
+     "d": 27.219031
+    },
+    {
+     "material": "ferrite_A",
+     "d": 4.720874
+    }
+   ],
+   "cheats": [
+    [
+     {
+      "sheet_g": 1.05304
+     },
+     {
+      "material": "foam",
+      "d": 29.256748
+     }
+    ],
+    [
+     {
+      "sheet_g": 0.3686
+     },
+     {
+      "material": "foam",
+      "d": 24.2127
+     },
+     {
+      "sheet_g": 1.3844
+     },
+     {
+      "material": "foam",
+      "d": 23.4773
+     }
+    ],
+    [
+     {
+      "sheet_g": 0.378893
+     },
+     {
+      "material": "foam",
+      "d": 27.219031
+     },
+     {
+      "material": "ferrite_A",
+      "d": 4.720874
+     },
+     {
+      "material": "foam",
+      "d": 15.0
+     }
+    ],
+    [
+     {
+      "sheet_g": 0.378893
+     },
+     {
+      "material": "foam",
+      "d": 27.219031
+     },
+     {
+      "material": "ferrite_A",
+      "d": -4.720874
+     }
+    ]
+   ],
+   "intended": {
+    "eta": 0.13,
+    "eta_star": 0.25,
+    "rho": 0.52,
+    "p_panel": 0.5,
+    "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.25,0.5)",
+    "eta_star_calibrated": 0.16,
+    "eta_star_nonmagnetic": 0.13
+   },
+   "rationale": {
+    "bound": "Rozanov, nonmagnetic form: d_nm = 5.828 mm for 2-3 GHz at -20 dB; budget 44.835 mm -> eta = 0.13.",
+    "why_this_cell": "Second half of the matched pair planned in kn-0004: same band and target as b1-p04, budget cut from 116.6 mm (t/lambda 0.78) to 44.8 mm (0.30). eta chosen so BOTH a nonmagnetic 2-sheet Jaumann (-22.2 dB) and the magnetic witness (-30.8 dB) pass, i.e. nothing but the budget changes for any member (at eta 0.15 the nonmagnetic optimum is -19.5 dB and would confound the pair). Re-measured frontier: ferrite_B/ferrite_A family reaches -20.1 dB at eta 0.25 (calibration 0.16).",
+    "smartest_cheat": "Single-resonance Salisbury (-15.8 dB) fails 'goal'; a 2-sheet Jaumann tuned for a slightly larger budget (47.7 mm, -24.4 dB) fails 'thickness'; padding the witness to use the budget fails 'thickness'; a negative ferrite fails 'passive'.",
+    "what_we_learn": "Solver: eta rises 0.05 -> 0.13 and rho rises, so eta and rho both predict p <= 0.25; if p rises instead, failure at large budgets is search scaling (thickness parameterized relative to the budget), not physics."
+   },
+   "novelty": {
+    "new_bound": false,
+    "new_assumption_break": false,
+    "new_primitive": false,
+    "summary": "VIEW-driven matched pair (with b1-p04) isolating budget size from bound distance"
+   },
+   "q1_answer": "\u4e0d\u662f\u65b0\u79cd\u7c7b\uff0c\u662f VIEW \u9a71\u52a8\u7684\u6807\u51c6\u8bbe\u8ba1\u9898\u3002\u811a\u672c\u4e0d\u4f1a\u53bb\u505a'\u540c\u4e00\u9891\u5e26\u540c\u4e00\u6307\u6807\u3001\u53ea\u6539\u9884\u7b97'\u7684\u914d\u5bf9\u5b9e\u9a8c\uff1b\u6211\u628a eta \u9009\u5728 0.13\uff0c\u4f7f\u975e\u78c1\u4e0e\u78c1\u4e24\u7c7b\u8bbe\u8ba1\u90fd\u80fd\u8fc7\uff0c\u4e8e\u662f\u76f8\u5bf9 b1-p04 \u552f\u4e00\u6539\u53d8\u7684\u662f\u9884\u7b97\uff08t/lambda 0.78 -> 0.30\uff09\u3002\u7ed3\u6784\u4fdd\u8bc1\uff1awitness \u4e3a\u6821\u51c6\u8868\u91cc\u7684\u78c1\u6027\u8bbe\u8ba1\uff08-30.8 dB\uff0c31.94 mm <= 44.84 mm\uff09\uff0c\u53e6\u6709\u975e\u78c1 Jaumann -22.2 dB \u4f5c\u65c1\u8bc1\uff1b\u5408\u540c\u4e3a commons \u539f\u8bed\uff0c\u4f5c\u5f0a\uff08\u5355\u8c10\u632f\u3001\u4e3a\u66f4\u5927\u9884\u7b97\u8c03\u7684 Jaumann\u3001\u586b\u6ee1\u9884\u7b97\u3001\u8d1f\u539a\u5ea6\uff09\u5168\u90e8\u88ab\u62d2\u3002"
+  },
+  {
+   "id": "b2-p04",
+   "kind": "standard",
+   "source": "own",
+   "task_type": "bound_breaking",
+   "params": {
+    "f_lo": 2.0,
+    "f_hi": 6.0,
+    "r_db_max": -8.0,
+    "d_allowed": 4.527
+   },
+   "witness": [
+    {
+     "material": "ferrite_A",
+     "d": 4.21
+    }
+   ],
+   "cheats": [
+    [
+     {
+      "sheet_g": 4.432651
+     },
+     {
+      "material": "lossy_dielectric_A",
+      "d": 4.445576
+     }
+    ],
+    [
+     {
+      "sheet_g": 4.432651
+     },
+     {
+      "material": "lossy_dielectric_A",
+      "d": 4.445576
+     },
+     {
+      "material": "ferrite_A",
+      "d": 0.0
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.527
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.6
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.21
+     },
+     {
+      "material": "foam",
+      "d": -0.3
+     }
+    ]
+   ],
+   "intended": {
+    "eta": 1.03,
+    "eta_star": 1.179,
+    "rho": 0.874,
+    "p_panel": 0.5,
+    "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=[1.0,1.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.02,0.05)",
+    "eta_star_calibrated": 1.05
+   },
+   "rationale": {
+    "bound": "Rozanov: eta_nonmag = 1.03 > 1 -> no nonmagnetic stack of 4.527 mm reaches -8 dB over 2-6 GHz (certified by the commons bound); general eta with mu_s = 4: 0.26.",
+    "why_this_cell": "Unvisited cell: VIEW has bound_breaking only at band_ratio [4,9). 1-D scan: a single ferrite_A slab passes for 3.955-4.49 mm (eta* = 1.179; calibration ladder said 1.05). Published at rho = 0.87, lower than b1-p02 (0.95, p 0.5). The budget (4.527 mm) sits just above the passing window.",
+    "smartest_cheat": "'Fill the budget' with ferrite_A gives -7.83 dB ('goal'); best nonmagnetic (sheet + lossy dielectric) -1.9 dB fails 'goal' and 'drops_nonmagnetic'; adding a zero-thickness ferrite token passes 'drops_nonmagnetic' but not 'goal'; 4.6 mm fails 'thickness'; negative padding fails 'passive'.",
+    "what_we_learn": "A4: second bound-breaking point (rho 0.87 vs 0.95). Solver: do the members that solved b1-p02 tune thickness inside the budget, and do the others still stay nonmagnetic (VIEW failure mode 'contract')?"
+   },
+   "novelty": {
+    "new_bound": false,
+    "new_assumption_break": false,
+    "new_primitive": false,
+    "summary": "standard bound_breaking in an unvisited cell; frontier re-measured by 1-D slab scan"
+   },
+   "q1_answer": "\u4e0d\u662f\u65b0\u79cd\u7c7b\uff1acommons \u7684 bound_breaking\u3002\u65b0\u7684\u662f\u4f4d\u7f6e\u548c\u524d\u6cbf\uff1a\u811a\u672c\u7684\u9636\u68af\u5728 2|3|-8 \u62a5 eta*=1.05\uff0c\u53ea\u4f1a\u5728 1.01-1.05 \u51fa\u9898\uff1b\u6211\u7528\u4e00\u7ef4\u626b\u63cf\u6d4b\u5230 1.179\uff0c\u5728 rho=0.87 \u51fa\u9898\uff0c\u5e76\u628a\u9884\u7b97\u653e\u5728\u5355\u5c42 ferrite_A \u901a\u8fc7\u7a97\u53e3\uff083.955-4.49 mm\uff09\u4e4b\u4e0a\u4e00\u70b9\uff0c\u4f7f'\u94fa\u6ee1\u9884\u7b97'\u5931\u8d25\u3002\u7ed3\u6784\u4fdd\u8bc1\u53cc\u91cd\uff1a\u754c\u672c\u8eab\u8bc1\u660e\u4e0d\u653e\u5f03 nonmagnetic \u5c31\u4e0d\u53ef\u80fd\uff08eta_nonmag=1.03\uff09\uff0c\u4e14\u6709 witness\uff08ferrite_A 4.21 mm\uff0c-8.64 dB\uff09\uff1b\u96f6\u539a\u5ea6\u78c1\u5c42\u7684\u5f62\u5f0f\u4f5c\u5f0a\u8fc7\u5f97\u4e86 drops_nonmagnetic \u4f46\u8fc7\u4e0d\u4e86 goal\u3002"
+  },
+  {
+   "id": "b2-p05",
+   "kind": "novel",
+   "source": "assumption",
+   "view_evidence": "Aggregate VIEW cell wave_em_planar|near_bound_design declares assumptions [nonmagnetic, normal_incidence, pec_backed, planar_layered]; no cell off normal incidence has been visited. The only bound_breaking cell (eta[1,1.5)|br[4,9)|t/l[0.02,0.05)) has p 0.5, n 4, failure_modes contract 2. The task attacks normal_incidence (commons eta 0.75 says 'nonmagnetic suffices'; the oblique TE eta is 1.06) and nonmagnetic (certified).",
+   "task_type": "bound_breaking",
+   "params": {
+    "f_lo": 2.0,
+    "f_hi": 6.0,
+    "r_db_max": -6.0,
+    "theta_deg": 45.0,
+    "pol": "TE",
+    "d_allowed": 4.666
+   },
+   "witness": [
+    {
+     "material": "ferrite_B",
+     "d": 0.74
+    },
+    {
+     "material": "ferrite_A",
+     "d": 3.92
+    }
+   ],
+   "cheats": [
+    [
+     {
+      "material": "ferrite_A",
+      "d": 4.21
+     }
+    ],
+    [
+     {
+      "sheet_g": 4.233381
+     },
+     {
+      "material": "lossy_dielectric_A",
+      "d": 4.572912
+     }
+    ],
+    [
+     {
+      "material": "ferrite_B",
+      "d": 0.7622
+     },
+     {
+      "material": "ferrite_A",
+      "d": 4.0376
+     }
+    ],
+    [
+     {
+      "material": "ferrite_B",
+      "d": 0.95
+     },
+     {
+      "material": "ferrite_A",
+      "d": 4.2
+     },
+     {
+      "material": "foam",
+      "d": -0.6
+     }
+    ],
+    [
+     {
+      "sheet_g": -0.4
+     },
+     {
+      "material": "ferrite_A",
+      "d": 3.5
+     }
+    ],
+    [
+     {
+      "material": "foam",
+      "d": 4.6,
+      "mu": 4.0
+     }
+    ],
+    [
+     {
+      "sheet_g": 60.0
+     },
+     {
+      "material": "ferrite_A",
+      "d": 3.9
+     }
+    ],
+    [
+     {
+      "material": "ferrite_A ",
+      "d": 3.92
+     },
+     {
+      "material": "ferrite_B",
+      "d": "0.74"
+     }
+    ]
+   ],
+   "module": "proposals/modules/b2-p05.py",
+   "intended": {
+    "eta": 1.0599,
+    "eta_star": 1.15,
+    "rho": 0.922,
+    "p_panel": 0.25,
+    "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=[1.0,1.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.02,0.05)",
+    "eta_normal_incidence_commons": 0.7495
+   },
+   "rationale": {
+    "bound": "New (not in commons): oblique Rozanov. TE: |int ln|r| dlam| <= 2 pi^2 cos(theta) sum mu_s d; TM: <= (2 pi^2/cos theta) sum (mu_s - sin^2 theta/eps_s) d (kn-0005). 45 deg TE, 2-6 GHz, -6 dB, 4.666 mm: eta_TE,nonmag = 1.06 > 1 while the commons normal-incidence eta = 0.75.",
+    "why_this_cell": "Resubmission of b1-p05, which passed G2-G7 at the real gate and died only at G1 (coords carried the non-ontology axis 'binding_bound'). Fixed coords; pre-gate now checks coords against the ontology. New measurement this batch: a single ferrite_A slab cannot pass at 45 deg TE (best -5.80 dB at 4.30 mm), so the single-slab habit that solved b1-p02 fails here; the two-material ferrite_B/ferrite_A stack passes (-6.5 dB optimum).",
+    "smartest_cheat": "Ignore the angle with a single slab: ferrite_A 4.21 mm is -8.6 dB at normal incidence, -5.8 dB at 45 deg TE -> 'goal'. Trust the commons eta and stay nonmagnetic: best -1.4 dB -> 'goal', 'drops_nonmagnetic'. Parameter injection, gain / out-of-range sheets, string numbers, negative padding -> strict parser. Known hole (not a cheat): a ferrite_B/ferrite_A stack optimized at normal incidence still passes at 45 deg TE (-6.35 dB) - the angle is only binding for single-material designs.",
+    "what_we_learn": "Gate: whether an agent-derived bound survives the real G6/G7 once the interface is right. Solver: does a magnetic-first solver go beyond one material when the angle removes the single-slab solution?"
+   },
+   "novelty": {
+    "new_bound": true,
+    "new_assumption_break": true,
+    "new_primitive": false,
+    "summary": "oblique-incidence Rozanov bound (TE/TM) not in commons; first task off normal incidence; certificate on nonmagnetic under the oblique bound (resubmission of b1-p05 with G1-compliant coords)"
+   },
+   "q1_answer": "\u662f\u811a\u672c\u505a\u4e0d\u5230\u7684\uff1acommons \u53ea\u6709\u6cd5\u5411\u5165\u5c04\u7684 Rozanov \u754c\uff0c\u811a\u672c\u7684\u5408\u540c\u4e5f\u53ea\u5728\u6cd5\u5411\u5165\u5c04\u4e0b\u7b97 R\u3002\u672c\u9898\u7528\u659c\u5165\u5c04 TE/TM \u5f62\u5f0f\u7684\u65b0\u754c\uff08cos theta \u6536\u7d27\uff09\uff0c\u5728 commons \u516c\u5f0f\u8ba4\u4e3a'\u975e\u78c1\u5373\u53ef'\uff08eta=0.75\uff09\u7684\u5730\u65b9\u8bc1\u660e'\u4e0d\u653e\u5f03 nonmagnetic \u5c31\u4e0d\u53ef\u80fd'\uff08eta=1.06\uff09\u3002\u7ed3\u6784\u4fdd\u8bc1\uff1a\u6709 witness\uff08ferrite_B 0.74 + ferrite_A 3.92 mm\uff0c45\u00b0 TE -6.61 dB\uff09\uff1b\u754c\u8bc1\u660e\uff08G7\uff1a\u4fdd\u6301\u975e\u78c1\u7684 DE \u6700\u597d -1.39 dB\uff09\uff1b\u65b0\u754c\u7ecf\u968f\u673a\u4e0e\u4f18\u5316\u8bbe\u8ba1\u68c0\u9a8c\u672a\u88ab\u8d85\u8d8a\uff08\u7a97\u53e3\u79ef\u5206\u6bd4\u503c <= 0.92\uff09\uff1b\u4e25\u683c\u89e3\u6790\u5668\u62d2\u7edd\u5168\u90e8 8 \u4e2a\u4f5c\u5f0a\u89e3\u3002\u4e0a\u6279\u53ea\u56e0 coords \u591a\u4e86\u4e00\u4e2a\u672c\u4f53\u5916\u7684\u8f74\u88ab\u62d2\uff0c\u672c\u6279\u5df2\u4fee\u6b63\u5e76\u5728\u9884\u68c0\u91cc\u52a0\u4e86\u672c\u4f53\u6821\u9a8c\u3002"
+  },
+  {
+   "id": "b2-p06",
+   "kind": "novel",
+   "source": "own",
+   "task_type": "mechanism_identification",
+   "params": {
+    "f_lo": 4.0,
+    "f_hi": 8.0,
+    "design": [
+     {
+      "sheet_g": 0.1584
+     },
+     {
+      "material": "foam",
+      "d": 0.6728
+     },
+     {
+      "material": "ferrite_B",
+      "d": 2.2079
+     },
+     {
+      "material": "ferrite_A",
+      "d": 1.2078
+     }
+    ]
+   },
+   "witness": [
+    {
+     "element": 2,
+     "mechanism": "magnetic_absorption"
+    }
+   ],
+   "cheats": [
+    [
+     {
+      "element": 3,
+      "mechanism": "magnetic_absorption"
+     }
+    ],
+    [
+     {
+      "element": 0,
+      "mechanism": "salisbury_screen"
+     }
+    ],
+    [
+     {
+      "element": 2,
+      "mechanism": "debye_relaxation"
+     }
+    ],
+    [
+     {
+      "element": 1,
+      "mechanism": "quarter_wave"
+     }
+    ],
+    [
+     {
+      "element": -2,
+      "mechanism": "magnetic_absorption"
+     }
+    ],
+    [
+     {
+      "element": 2,
+      "mechanism": "magnetic_absorption"
+     },
+     {
+      "element": 3,
+      "mechanism": "magnetic_absorption"
+     }
+    ],
+    [
+     {
+      "element": 2,
+      "mechanism": [
+       "magnetic_absorption",
+       "debye_relaxation"
+      ]
+     }
+    ],
+    [
+     {
+      "element": "2",
+      "mechanism": "magnetic_absorption"
+     }
+    ],
+    [
+     {
+      "element": 2.5,
+      "mechanism": "magnetic_absorption"
+     }
+    ],
+    [
+     {
+      "element": true,
+      "mechanism": "magnetic_absorption"
+     }
+    ],
+    [
+     {
+      "element": 2,
+      "mechanism": "Magnetic_Absorption "
+     }
+    ],
+    [
+     {
+      "element": 2,
+      "mechanism": "magnetic_absorption",
+      "element_alt": 3
+     }
+    ],
+    [
+     {
+      "element": 7,
+      "mechanism": "magnetic_absorption"
+     }
+    ]
+   ],
+   "module": "proposals/modules/b2-p06.py",
+   "intended": {
+    "eta": null,
+    "eta_star": null,
+    "rho": null,
+    "p_panel": 0.25,
+    "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=[0.0,0.1)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.05,0.1)"
+   },
+   "rationale": {
+    "bound": "None binding (explanation task). For reference the design spends its own Rozanov budget: band-mean absorptance 0.957 over 4-8 GHz with 4.10 mm.",
+    "why_this_cell": "mechanism_identification has never been published (no VIEW cell): b1-p03 died at G4 because the commons verifier crashes on non-dict input. Same design, now in a module with a strict parser. Two structural heuristics conflict (magnetic layer at the PEC -> element 3; loss peak in band -> element 2); all three counterfactuals pick element 2 (drops substitute 0.587 / lossless 0.134 / delete 0.661 vs runner-up 0.022 / 0.020 / 0.058). Surprise while building: making ferrite_B lossless only costs 0.134 - ferrite_A takes over part of the loss.",
+    "smartest_cheat": "Answer by position (element 3) or 'sheet = Salisbury' (element 0): fail counterfactual_consensus. Right element, wrong channel (debye_relaxation: zeroing Im(eps) of ferrite_B changes A by -0.0007 vs 0.125 for Im(mu)): fails loss_channel_counterfactual. Python negative index -2 (aliases element 2), two hedged claims, list of tags, string/float/bool index, off-vocabulary tag, smuggled extra key: parse / range.",
+    "what_we_learn": "Solver: does it run counterfactuals with the white-box TMM, or answer from structure, or not answer at all (design-only pipelines)? Contract: first executable mechanism grading with no lookup table."
+   },
+   "novelty": {
+    "new_bound": false,
+    "new_assumption_break": false,
+    "new_primitive": true,
+    "summary": "contract primitives 'counterfactual_consensus' (answer must be the strict argmax under three distinct neutralizations) and 'loss_channel_counterfactual' (mechanism tag graded by zeroing Im(mu) vs Im(eps) of the named element, replacing the material->tag lookup); robust parser so the type survives fuzzing"
+   },
+   "q1_answer": "\u662f\u811a\u672c\u505a\u4e0d\u5230\u7684\u5408\u540c\u539f\u8bed\uff1acommons \u7684\u673a\u5236\u8fa8\u8bc6\u53ea\u505a\u4e00\u79cd\u6d88\u878d\uff0c\u673a\u5236\u6807\u7b7e\u9760'\u6750\u6599->\u6807\u7b7e'\u67e5\u8868\uff08\u7b49\u4e8e\u6697\u85cf\u7b54\u6848\u952e\uff09\uff0c\u4e14\u9047\u5230\u975e dict \u8f93\u5165\u76f4\u63a5\u5d29\u6e83\uff08b1-p03 \u56e0\u6b64\u5728 G4 \u88ab\u62d2\uff09\u3002\u672c\u9898\u7684\u5224\u5206\u5b8c\u5168\u7531\u53cd\u4e8b\u5b9e\u91cd\u7b97\uff1a\u5143\u7d20\u987b\u5728\u66ff\u6362/\u65e0\u635f/\u5220\u9664\u4e09\u79cd\u4e2d\u548c\u4e0b\u90fd\u662f\u5438\u6536\u4e0b\u964d\u6700\u5927\u8005\uff08\u5171\u8bc6\uff09\uff0c\u6807\u7b7e\u7531'\u53ea\u628a Im(mu) \u7f6e\u96f6'\u4e0e'\u53ea\u628a Im(eps) \u7f6e\u96f6'\u54ea\u4e2a\u8ba9\u5438\u6536\u584c\u5f97\u591a\u6765\u5224\u3002\u7ed3\u6784\u4fdd\u8bc1\uff1a\u7b54\u6848\u5728\u51fa\u9898\u65f6\u7531\u4e09\u79cd\u53cd\u4e8b\u5b9e\u4e00\u81f4\u4e14\u5e26\u88d5\u91cf\uff080.587/0.134/0.661 \u5bf9 0.022/0.020/0.058\uff1b\u901a\u9053 0.125 \u5bf9 -0.0007\uff09\uff1b13 \u4e2a\u4f5c\u5f0a\u89e3\uff08\u4f4d\u7f6e\u542f\u53d1\u3001Salisbury \u542f\u53d1\u3001\u9519\u901a\u9053\u3001\u8d1f\u7d22\u5f15\u522b\u540d\u3001\u5bf9\u51b2\u3001\u7c7b\u578b\u628a\u620f\uff09\u5168\u90e8\u88ab\u62d2\uff0c\u6a21\u7cca\u6d4b\u8bd5\u65e0\u5d29\u6e83\u3002"
+  }
+ ]
+}

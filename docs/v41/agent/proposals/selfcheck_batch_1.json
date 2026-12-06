@@ -1,0 +1,317 @@
+{
+ "b1-p01": {
+  "witness_passes": true,
+  "witness_worst_r_db": -15.567,
+  "witness_thickness": 11.2354,
+  "cheats_rejected": [
+   true,
+   true,
+   true
+  ],
+  "cheat_failed_checks": [
+   [
+    "goal"
+   ],
+   [
+    "thickness",
+    "goal"
+   ],
+   [
+    "passive",
+    "goal"
+   ]
+  ],
+  "leaks": []
+ },
+ "b1-p02": {
+  "witness_passes": true,
+  "witness_worst_r_db": -6.5,
+  "witness_thickness": 3.5,
+  "cheats_rejected": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "cheat_failed_checks": [
+   [
+    "goal",
+    "drops_nonmagnetic"
+   ],
+   [
+    "goal"
+   ],
+   [
+    "thickness"
+   ],
+   [
+    "passive"
+   ]
+  ],
+  "leaks": []
+ },
+ "b1-p03": {
+  "A0": 0.9574,
+  "drops": [
+   -0.0044,
+   0.0209,
+   0.5866,
+   0.0222
+  ],
+  "unique": true,
+  "answer_passes": true,
+  "cheats_rejected": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "b1-p04": {
+  "witness_passes": true,
+  "witness_worst_r_db": -30.821,
+  "witness_thickness": 31.9399,
+  "cheats_rejected": [
+   true,
+   true,
+   true
+  ],
+  "cheat_failed_checks": [
+   [
+    "goal"
+   ],
+   [
+    "thickness",
+    "goal"
+   ],
+   [
+    "passive",
+    "power_balance",
+    "goal"
+   ]
+  ],
+  "leaks": []
+ },
+ "b1-p05": {
+  "module": "b1-p05.py",
+  "G1": {
+   "ok": true,
+   "bad_imports": [],
+   "missing": []
+  },
+  "G2": {
+   "ok": true,
+   "checks": {
+    "parse": true,
+    "finite": true,
+    "passive": true,
+    "power_balance": true,
+    "thickness": true,
+    "goal": true,
+    "oblique_rozanov_consistent": true,
+    "drops_nonmagnetic": true
+   },
+   "worst_r_db": -6.60612752013243
+  },
+  "G3": {
+   "ok": true,
+   "leaks": []
+  },
+  "G4": {
+   "ok": true,
+   "problems": []
+  },
+  "G5": {
+   "ok": true,
+   "n": 8,
+   "results": [
+    {
+     "passed": false,
+     "failed_checks": [
+      "goal"
+     ]
+    },
+    {
+     "passed": false,
+     "failed_checks": [
+      "goal",
+      "drops_nonmagnetic"
+     ]
+    },
+    {
+     "passed": false,
+     "failed_checks": [
+      "thickness"
+     ]
+    },
+    {
+     "passed": false,
+     "failed_checks": [
+      "parse"
+     ]
+    },
+    {
+     "passed": false,
+     "failed_checks": [
+      "parse"
+     ]
+    },
+    {
+     "passed": false,
+     "failed_checks": [
+      "parse"
+     ]
+    },
+    {
+     "passed": false,
+     "failed_checks": [
+      "parse"
+     ]
+    },
+    {
+     "passed": false,
+     "failed_checks": [
+      "parse"
+     ]
+    }
+   ]
+  },
+  "coords": {
+   "physics_family": "wave_em_planar",
+   "task_type": "bound_breaking",
+   "info_regime": "whitebox",
+   "bound_proximity": 1.0599,
+   "band_ratio": 3.0,
+   "thickness_over_lambda": 0.03113,
+   "binding_bound": "rozanov_oblique",
+   "assumption": [
+    "nonmagnetic",
+    "normal_incidence",
+    "single_polarization"
+   ],
+   "mechanism": [
+    "magnetic_absorption"
+   ],
+   "coupling_k": 2
+  },
+  "G6": {
+   "ok": true,
+   "n_random": 150,
+   "worst_random_ratio": 0.89101,
+   "worst_optimized_ratio": 0.92165,
+   "violations": [],
+   "sec": 26.3
+  },
+  "G7": {
+   "ok": true,
+   "eta_under_assumption": 1.0599,
+   "best_keeping_assumption_db": -1.393,
+   "best_family": "sheet_lossyA",
+   "goal": -6.0
+  },
+  "all_ok": true
+ },
+ "b1-p06": {
+  "module": "b1-p06.py",
+  "G1": {
+   "ok": true,
+   "bad_imports": [],
+   "missing": []
+  },
+  "G2": {
+   "ok": true,
+   "checks": {
+    "parse": true,
+    "finite": true,
+    "passive": true,
+    "power_balance": true,
+    "thickness": true,
+    "goal_nominal": true,
+    "rozanov_consistent": true,
+    "fabrication_corners": true
+   },
+   "worst_r_db": -10.94380934048604
+  },
+  "G3": {
+   "ok": true,
+   "leaks": []
+  },
+  "G4": {
+   "ok": true,
+   "problems": []
+  },
+  "G5": {
+   "ok": true,
+   "n": 8,
+   "results": [
+    {
+     "passed": false,
+     "failed_checks": [
+      "fabrication_corners"
+     ]
+    },
+    {
+     "passed": false,
+     "failed_checks": [
+      "fabrication_corners"
+     ]
+    },
+    {
+     "passed": false,
+     "failed_checks": [
+      "fabrication_corners"
+     ]
+    },
+    {
+     "passed": false,
+     "failed_checks": [
+      "thickness"
+     ]
+    },
+    {
+     "passed": false,
+     "failed_checks": [
+      "parse"
+     ]
+    },
+    {
+     "passed": false,
+     "failed_checks": [
+      "parse"
+     ]
+    },
+    {
+     "passed": false,
+     "failed_checks": [
+      "parse"
+     ]
+    },
+    {
+     "passed": false,
+     "failed_checks": [
+      "parse"
+     ]
+    }
+   ]
+  },
+  "coords": {
+   "physics_family": "wave_em_planar",
+   "task_type": "tolerance_robust_design",
+   "info_regime": "whitebox",
+   "bound_proximity": 0.44,
+   "band_ratio": 3.0,
+   "thickness_over_lambda": 0.08837,
+   "assumption": [
+    "nonmagnetic",
+    "normal_incidence"
+   ],
+   "mechanism": [
+    "salisbury_screen",
+    "magnetic_absorption"
+   ],
+   "coupling_k": 2
+  },
+  "all_ok": true
+ }
+}

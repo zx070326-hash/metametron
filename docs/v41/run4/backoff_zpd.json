@@ -1,0 +1,583 @@
+{
+ "tasks_seed": 20261211,
+ "recipe": "zpd",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "seconds": 212.8,
+ "declared_start": [
+  {
+   "method": "dielectric",
+   "assumptions": [
+    "nonmagnetic",
+    "normal_incidence",
+    "planar_layered",
+    "pec_backed"
+   ],
+   "mechanisms": [
+    "debye_relaxation"
+   ]
+  },
+  {
+   "method": "salisbury",
+   "assumptions": [
+    "nonmagnetic",
+    "normal_incidence",
+    "planar_layered",
+    "pec_backed"
+   ],
+   "mechanisms": [
+    "salisbury_screen"
+   ]
+  }
+ ],
+ "per_seed": {
+  "1": {
+   "success": {
+    "frozen": 0.467,
+    "learn_A3": 0.483,
+    "learn_A4": 0.467
+   },
+   "late_success": {
+    "frozen": 0.467,
+    "learn_A3": 0.5,
+    "learn_A4": 0.467
+   },
+   "arms": {
+    "learn_A3": {
+     "skills": 3,
+     "established": 1,
+     "stale": 1,
+     "pooled_events": 0,
+     "final": {
+      "sk-0002-use_salisbury_for_near_b": {
+       "status": "established",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 23,
+        "shown_f": 7,
+        "hidden_s": 4,
+        "hidden_f": 4,
+        "support": 3
+       }
+      },
+      "sk-0006-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 6,
+        "shown_f": 2,
+        "hidden_s": 1,
+        "hidden_f": 0,
+        "support": 1
+       }
+      },
+      "sk-0013-use_ablation_for_mechani": {
+       "status": "provisional",
+       "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+       "stats": {
+        "shown_s": 0,
+        "shown_f": 0,
+        "hidden_s": 0,
+        "hidden_f": 0,
+        "support": 1
+       }
+      }
+     },
+     "heldout": [
+      {
+       "id": "sk-0002-use_salisbury_for_near_b",
+       "title": "use salisbury for near_bound_design",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+       "n": 23,
+       "gain": 0.043,
+       "shown_s": 15,
+       "hidden_s": 14
+      }
+     ],
+     "decided_fraction": 0.667
+    },
+    "learn_A4": {
+     "skills": 2,
+     "established": 0,
+     "stale": 1,
+     "pooled_events": 1,
+     "final": {
+      "sk-0002-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=*|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 6,
+        "shown_f": 2,
+        "hidden_s": 5,
+        "hidden_f": 3,
+        "support": 4
+       }
+      },
+      "sk-0006-use_ablation_for_mechani": {
+       "status": "provisional",
+       "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+       "stats": {
+        "shown_s": 0,
+        "shown_f": 0,
+        "hidden_s": 0,
+        "hidden_f": 0,
+        "support": 1
+       }
+      }
+     },
+     "heldout": [],
+     "decided_fraction": 0.5
+    }
+   }
+  },
+  "2": {
+   "success": {
+    "frozen": 0.467,
+    "learn_A3": 0.45,
+    "learn_A4": 0.467
+   },
+   "late_success": {
+    "frozen": 0.467,
+    "learn_A3": 0.433,
+    "learn_A4": 0.467
+   },
+   "arms": {
+    "learn_A3": {
+     "skills": 4,
+     "established": 0,
+     "stale": 3,
+     "pooled_events": 0,
+     "final": {
+      "sk-0002-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 6,
+        "shown_f": 2,
+        "hidden_s": 4,
+        "hidden_f": 3,
+        "support": 4
+       }
+      },
+      "sk-0005-use_magnetic_sheet_for_n": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.25,0.5)",
+       "stats": {
+        "shown_s": 3,
+        "shown_f": 2,
+        "hidden_s": 4,
+        "hidden_f": 1,
+        "support": 1
+       }
+      },
+      "sk-0008-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 6,
+        "shown_f": 2,
+        "hidden_s": 7,
+        "hidden_f": 4,
+        "support": 1
+       }
+      },
+      "sk-0015-use_ablation_for_mechani": {
+       "status": "provisional",
+       "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+       "stats": {
+        "shown_s": 0,
+        "shown_f": 0,
+        "hidden_s": 0,
+        "hidden_f": 0,
+        "support": 1
+       }
+      }
+     },
+     "heldout": [],
+     "decided_fraction": 0.75
+    },
+    "learn_A4": {
+     "skills": 2,
+     "established": 0,
+     "stale": 1,
+     "pooled_events": 2,
+     "final": {
+      "sk-0002-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=*|thickness_over_lambda=*",
+       "stats": {
+        "shown_s": 6,
+        "shown_f": 2,
+        "hidden_s": 7,
+        "hidden_f": 3,
+        "support": 6
+       }
+      },
+      "sk-0006-use_ablation_for_mechani": {
+       "status": "provisional",
+       "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+       "stats": {
+        "shown_s": 0,
+        "shown_f": 0,
+        "hidden_s": 0,
+        "hidden_f": 0,
+        "support": 1
+       }
+      }
+     },
+     "heldout": [],
+     "decided_fraction": 0.5
+    }
+   }
+  },
+  "3": {
+   "success": {
+    "frozen": 0.483,
+    "learn_A3": 0.567,
+    "learn_A4": 0.55
+   },
+   "late_success": {
+    "frozen": 0.467,
+    "learn_A3": 0.567,
+    "learn_A4": 0.533
+   },
+   "arms": {
+    "learn_A3": {
+     "skills": 5,
+     "established": 0,
+     "stale": 2,
+     "pooled_events": 0,
+     "final": {
+      "sk-0001-use_ablation_for_mechani": {
+       "status": "provisional",
+       "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+       "stats": {
+        "shown_s": 5,
+        "shown_f": 0,
+        "hidden_s": 0,
+        "hidden_f": 0,
+        "support": 3
+       }
+      },
+      "sk-0003-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 6,
+        "shown_f": 2,
+        "hidden_s": 8,
+        "hidden_f": 3,
+        "support": 3
+       }
+      },
+      "sk-0006-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 7,
+        "shown_f": 1,
+        "hidden_s": 5,
+        "hidden_f": 1,
+        "support": 2
+       }
+      },
+      "sk-0009-use_magnetic_sheet_for_n": {
+       "status": "provisional",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.3,0.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 1,
+        "shown_f": 1,
+        "hidden_s": 0,
+        "hidden_f": 3,
+        "support": 1
+       }
+      },
+      "sk-0011-use_magnetic_sheet_for_n": {
+       "status": "provisional",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.3,0.5)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 0,
+        "shown_f": 0,
+        "hidden_s": 0,
+        "hidden_f": 0,
+        "support": 1
+       }
+      }
+     },
+     "heldout": [],
+     "decided_fraction": 0.4
+    },
+    "learn_A4": {
+     "skills": 2,
+     "established": 0,
+     "stale": 1,
+     "pooled_events": 2,
+     "final": {
+      "sk-0001-use_ablation_for_mechani": {
+       "status": "provisional",
+       "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+       "stats": {
+        "shown_s": 5,
+        "shown_f": 0,
+        "hidden_s": 0,
+        "hidden_f": 0,
+        "support": 3
+       }
+      },
+      "sk-0003-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=*|band_ratio=*|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 1,
+        "shown_f": 1,
+        "hidden_s": 8,
+        "hidden_f": 4,
+        "support": 6
+       }
+      }
+     },
+     "heldout": [],
+     "decided_fraction": 0.5
+    }
+   }
+  },
+  "4": {
+   "success": {
+    "frozen": 0.45,
+    "learn_A3": 0.45,
+    "learn_A4": 0.45
+   },
+   "late_success": {
+    "frozen": 0.433,
+    "learn_A3": 0.433,
+    "learn_A4": 0.433
+   },
+   "arms": {
+    "learn_A3": {
+     "skills": 4,
+     "established": 0,
+     "stale": 3,
+     "pooled_events": 0,
+     "final": {
+      "sk-0002-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 1,
+        "shown_f": 2,
+        "hidden_s": 4,
+        "hidden_f": 3,
+        "support": 3
+       }
+      },
+      "sk-0006-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 7,
+        "shown_f": 1,
+        "hidden_s": 3,
+        "hidden_f": 1,
+        "support": 2
+       }
+      },
+      "sk-0007-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 4,
+        "shown_f": 1,
+        "hidden_s": 4,
+        "hidden_f": 0,
+        "support": 1
+       }
+      },
+      "sk-0011-use_magnetic_sheet_for_n": {
+       "status": "provisional",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.3,0.5)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 0,
+        "shown_f": 0,
+        "hidden_s": 0,
+        "hidden_f": 1,
+        "support": 1
+       }
+      }
+     },
+     "heldout": [],
+     "decided_fraction": 0.75
+    },
+    "learn_A4": {
+     "skills": 2,
+     "established": 0,
+     "stale": 1,
+     "pooled_events": 1,
+     "final": {
+      "sk-0002-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=*|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 6,
+        "shown_f": 2,
+        "hidden_s": 5,
+        "hidden_f": 4,
+        "support": 6
+       }
+      },
+      "sk-0005-use_magnetic_sheet_for_n": {
+       "status": "provisional",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.3,0.5)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 0,
+        "shown_f": 0,
+        "hidden_s": 0,
+        "hidden_f": 1,
+        "support": 1
+       }
+      }
+     },
+     "heldout": [],
+     "decided_fraction": 0.5
+    }
+   }
+  },
+  "5": {
+   "success": {
+    "frozen": 0.5,
+    "learn_A3": 0.517,
+    "learn_A4": 0.517
+   },
+   "late_success": {
+    "frozen": 0.533,
+    "learn_A3": 0.567,
+    "learn_A4": 0.567
+   },
+   "arms": {
+    "learn_A3": {
+     "skills": 5,
+     "established": 0,
+     "stale": 3,
+     "pooled_events": 0,
+     "final": {
+      "sk-0002-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 0,
+        "shown_f": 2,
+        "hidden_s": 2,
+        "hidden_f": 2,
+        "support": 2
+       }
+      },
+      "sk-0006-use_ablation_for_mechani": {
+       "status": "provisional",
+       "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+       "stats": {
+        "shown_s": 1,
+        "shown_f": 0,
+        "hidden_s": 0,
+        "hidden_f": 3,
+        "support": 2
+       }
+      },
+      "sk-0007-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 2,
+        "shown_f": 1,
+        "hidden_s": 3,
+        "hidden_f": 0,
+        "support": 2
+       }
+      },
+      "sk-0008-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 4,
+        "shown_f": 1,
+        "hidden_s": 4,
+        "hidden_f": 0,
+        "support": 2
+       }
+      },
+      "sk-0012-use_magnetic_sheet_for_n": {
+       "status": "provisional",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 3,
+        "shown_f": 0,
+        "hidden_s": 2,
+        "hidden_f": 1,
+        "support": 2
+       }
+      }
+     },
+     "heldout": [],
+     "decided_fraction": 0.6
+    },
+    "learn_A4": {
+     "skills": 4,
+     "established": 0,
+     "stale": 2,
+     "pooled_events": 1,
+     "final": {
+      "sk-0002-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 0,
+        "shown_f": 2,
+        "hidden_s": 2,
+        "hidden_f": 2,
+        "support": 2
+       }
+      },
+      "sk-0005-use_ablation_for_mechani": {
+       "status": "provisional",
+       "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+       "stats": {
+        "shown_s": 1,
+        "shown_f": 0,
+        "hidden_s": 0,
+        "hidden_f": 3,
+        "support": 2
+       }
+      },
+      "sk-0006-use_salisbury_for_near_b": {
+       "status": "stale",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=*|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 1,
+        "shown_f": 1,
+        "hidden_s": 4,
+        "hidden_f": 0,
+        "support": 4
+       }
+      },
+      "sk-0007-use_magnetic_sheet_for_n": {
+       "status": "provisional",
+       "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+       "stats": {
+        "shown_s": 3,
+        "shown_f": 0,
+        "hidden_s": 2,
+        "hidden_f": 1,
+        "support": 2
+       }
+      }
+     },
+     "heldout": [],
+     "decided_fraction": 0.5
+    }
+   }
+  }
+ }
+}

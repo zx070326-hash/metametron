@@ -1,0 +1,3904 @@
+{
+ "seed": 20261211,
+ "recipe": "zpd",
+ "S": [
+  {
+   "task_type": "mechanism_identification",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "design": [
+    {
+     "sheet_g": 1.4769071197111476
+    },
+    {
+     "material": "foam",
+     "d": 17.591008445655884
+    },
+    {
+     "sheet_g": 5.894552532061211
+    },
+    {
+     "material": "foam",
+     "d": 0.07283590913862793
+    }
+   ],
+   "eta_nonmag": 0.0,
+   "d_allowed": 17.663844354794513,
+   "_private_answer": 0,
+   "drops": [
+    0.914251694928848,
+    0.3971244634305078,
+    -1.527955851798879e-05,
+    -1.5933636632325943e-08
+   ],
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "mechanism_identification",
+    "bound_proximity": 0.0,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.11784,
+    "info_regime": "whitebox"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 1.5,
+   "r_db_max": -15.0,
+   "d_allowed": 66.08194520039365,
+   "eta_nonmag": 0.13230121749370646,
+   "eta_star": 0.22,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1323,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.22043,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|1.5|-15.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.6013691704259385,
+   "rho_view": 1.1025101457808872,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5048713606386908
+     },
+     {
+      "d": 31.742278212289452,
+      "material": "foam"
+     },
+     {
+      "d": 6.982624793702762,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -15.798504334655807,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 2.0,
+   "r_db_max": -10.0,
+   "d_allowed": 58.28600830685646,
+   "eta_nonmag": 0.14999692135953013,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.15,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.19442,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.4999897378651005,
+   "rho_view": 0.9374807584970634,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5130881409012795
+     },
+     {
+      "d": 21.843829962044808,
+      "material": "foam"
+     },
+     {
+      "d": 6.648771646849365,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -11.124208896509762,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 1.5,
+   "r_db_max": -10.0,
+   "d_allowed": 41.951618138039336,
+   "eta_nonmag": 0.13893340618546277,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1389,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.13994,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.25260619306447774,
+   "rho_view": 1.1577783848788563,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 1.2132741762094021,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 7.874514244796411,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.581010427777427,
+    "strategy": "magnetic"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 3.0,
+   "r_db_max": -10.0,
+   "d_allowed": 19.047573659553976,
+   "eta_nonmag": 0.152997996151236,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.153,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.12707,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.27817817482042906,
+   "rho_view": 1.2749833012603,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 0.001981449126379266,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 4.75432499033997,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.158187630304646,
+    "strategy": "magnetic"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -15.0,
+   "d_allowed": 18.33870159567115,
+   "eta_nonmag": 0.11918403490501463,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1192,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.24469,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-15.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.993200290875122,
+   "rho_view": 0.993200290875122,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.0560770066405043
+     },
+     {
+      "d": 14.627679308818331,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -15.802630673798827,
+    "strategy": "salisbury"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 4.0,
+   "r_db_max": -10.0,
+   "d_allowed": 38.20271234264789,
+   "eta_nonmag": 0.34327622051868545,
+   "eta_star": 0.4,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.3433,
+    "band_ratio": 4.0,
+    "thickness_over_lambda": 0.12743,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|4.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.8581905512967135,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5477246110260309
+     },
+     {
+      "d": 25.736582763330464,
+      "material": "foam"
+     },
+     {
+      "d": 6.4579851649633895,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.4,
+    "max_r_db": -12.019716559716327,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 3.0,
+   "r_db_max": -20.0,
+   "d_allowed": 41.77319988249867,
+   "eta_nonmag": 0.13952680712284984,
+   "eta_star": 0.16,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1395,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.27868,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|1.5|-20.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.8720425445178115,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.37889316067107176
+     },
+     {
+      "d": 27.219030988052378,
+      "material": "foam"
+     },
+     {
+      "d": 4.720873526139631,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -30.821151487814085,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -20.0,
+   "d_allowed": 24.944508067416695,
+   "eta_nonmag": 0.11682894661937616,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1168,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.33282,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-20.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9735745551614681,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.35915106906666716
+     },
+     {
+      "d": 12.168409628161909,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.361001532055277
+     },
+     {
+      "d": 11.600647107420533,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -23.960479321738603,
+    "strategy": "jaumann2"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 6.0,
+   "r_db_max": -10.0,
+   "d_allowed": 15.545965336827313,
+   "eta_nonmag": 0.37491922030099856,
+   "eta_star": 0.4,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.3749,
+    "band_ratio": 3.0,
+    "thickness_over_lambda": 0.10371,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|3.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9372980507524963,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.30588139259765856
+     },
+     {
+      "d": 10.03135845746801,
+      "material": "foam"
+     },
+     {
+      "d": 4.263741333559164,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.4,
+    "max_r_db": -10.53706631013185,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "mechanism_identification",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "design": [
+    {
+     "sheet_g": 1.4553834933080012
+    },
+    {
+     "material": "foam",
+     "d": 12.800942739656609
+    },
+    {
+     "sheet_g": 0.05
+    },
+    {
+     "material": "foam",
+     "d": 4.862926255889794
+    }
+   ],
+   "eta_nonmag": 0.0,
+   "d_allowed": 17.6638689955464,
+   "_private_answer": 0,
+   "drops": [
+    0.8968092471487144,
+    0.35505474776298296,
+    -0.0005281756228016077,
+    -0.004963775566167894
+   ],
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "mechanism_identification",
+    "bound_proximity": 0.0,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.11784,
+    "info_regime": "whitebox"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 3.0,
+   "r_db_max": -10.0,
+   "d_allowed": 21.03775641946643,
+   "eta_nonmag": 0.13852430569821836,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1385,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.14035,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.25186237399676065,
+   "rho_view": 1.1543692141518196,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 0.001981449126379266,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 4.75432499033997,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.158187630304646,
+    "strategy": "magnetic"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "r_db_max": -10.0,
+   "d_allowed": 28.03197172469723,
+   "eta_nonmag": 0.15594197030139337,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1559,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.18701,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.5198065676713113,
+   "rho_view": 0.9746373143837085,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.3147277042512322
+     },
+     {
+      "d": 10.042273501013922,
+      "material": "foam"
+     },
+     {
+      "d": 4.258675021926247,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -10.545744620346046,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 2.0,
+   "r_db_max": -10.0,
+   "d_allowed": 51.21856157769761,
+   "eta_nonmag": 0.17069440326046487,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1707,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.17085,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.5689813442015496,
+   "rho_view": 1.0668400203779054,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5130881409012795
+     },
+     {
+      "d": 21.843829962044808,
+      "material": "foam"
+     },
+     {
+      "d": 6.648771646849365,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -11.124208896509762,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -15.0,
+   "d_allowed": 18.21400375909265,
+   "eta_nonmag": 0.12,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.12,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.24302,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-15.0|near_bound_design",
+   "zpd": true,
+   "rho": 1.0,
+   "rho_view": 1.0,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.0560770066405043
+     },
+     {
+      "d": 14.627679308818331,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -15.802630673798827,
+    "strategy": "salisbury"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 1.5,
+   "r_db_max": -10.0,
+   "d_allowed": 52.52007840172329,
+   "eta_nonmag": 0.11097624718546502,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.111,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.17519,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.20177499488266365,
+   "rho_view": 0.9248020598788752,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 1.2132741762094021,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 7.874514244796411,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.581010427777427,
+    "strategy": "magnetic"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 1.5,
+   "r_db_max": -10.0,
+   "d_allowed": 10.89818408107759,
+   "eta_nonmag": 0.5348121448076456,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.5348,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.03635,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|1.5|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9723857178320828,
+   "rho_view": 4.456767873397047,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 1.2132741762094021,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 7.874514244796411,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.581010427777427,
+    "strategy": "magnetic"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 4.0,
+   "r_db_max": -10.0,
+   "d_allowed": 36.774585764073876,
+   "eta_nonmag": 0.35660721756812336,
+   "eta_star": 0.4,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.3566,
+    "band_ratio": 4.0,
+    "thickness_over_lambda": 0.12267,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|4.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.8915180439203083,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5477246110260309
+     },
+     {
+      "d": 25.736582763330464,
+      "material": "foam"
+     },
+     {
+      "d": 6.4579851649633895,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.4,
+    "max_r_db": -12.019716559716327,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 12.0,
+   "r_db_max": -10.0,
+   "d_allowed": 15.565554150323283,
+   "eta_nonmag": 0.1872236974868188,
+   "eta_star": 0.22,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1872,
+    "band_ratio": 3.0,
+    "thickness_over_lambda": 0.20768,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|3.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.8510168067582673,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.7847286765852962
+     },
+     {
+      "d": 7.246145505882996,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.1351070831158072
+     },
+     {
+      "d": 5.761648521791473,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -11.084174083294588,
+    "strategy": "jaumann2"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 8.0,
+   "r_db_max": -10.0,
+   "d_allowed": 14.923788825489497,
+   "eta_nonmag": 0.14645613635044363,
+   "eta_star": 0.16,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1465,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.19912,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|2.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9153508521902727,
+   "rho_view": 0.9153508521902727,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.1676599357216038
+     },
+     {
+      "d": 12.189877481542531,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -11.255017584581353,
+    "strategy": "salisbury"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "mechanism_identification",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "design": [
+    {
+     "sheet_g": 1.4662819902014779
+    },
+    {
+     "material": "foam",
+     "d": 17.634177297058542
+    },
+    {
+     "sheet_g": 5.076874905351193
+    },
+    {
+     "material": "foam",
+     "d": 0.029519021976079186
+    }
+   ],
+   "eta_nonmag": 0.0,
+   "d_allowed": 17.66369631903462,
+   "_private_answer": 0,
+   "drops": [
+    0.9156053299870187,
+    0.39845128353998405,
+    -2.0802278142273423e-06,
+    -1.1140238731499608e-09
+   ],
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "mechanism_identification",
+    "bound_proximity": 0.0,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.11784,
+    "info_regime": "whitebox"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "r_db_max": -10.0,
+   "d_allowed": 28.60722153645735,
+   "eta_nonmag": 0.15280620302853687,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1528,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.19085,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.5093540100951229,
+   "rho_view": 0.9550387689283554,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.3147277042512322
+     },
+     {
+      "d": 10.042273501013922,
+      "material": "foam"
+     },
+     {
+      "d": 4.258675021926247,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -10.545744620346046,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "r_db_max": -10.0,
+   "d_allowed": 21.202779463650543,
+   "eta_nonmag": 0.20616923878665877,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.2062,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.14145,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.6872307959555293,
+   "rho_view": 1.2885577424166172,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.3147277042512322
+     },
+     {
+      "d": 10.042273501013922,
+      "material": "foam"
+     },
+     {
+      "d": 4.258675021926247,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -10.545744620346046,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "r_db_max": -10.0,
+   "d_allowed": 24.174900554033677,
+   "eta_nonmag": 0.18082229097123856,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1808,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.16128,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.6027409699041285,
+   "rho_view": 1.1301393185702409,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.3147277042512322
+     },
+     {
+      "d": 10.042273501013922,
+      "material": "foam"
+     },
+     {
+      "d": 4.258675021926247,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -10.545744620346046,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 1.5,
+   "r_db_max": -10.0,
+   "d_allowed": 49.215291252655945,
+   "eta_nonmag": 0.11842825785563359,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1184,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.16416,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.21532410519206105,
+   "rho_view": 0.9869021487969466,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 1.2132741762094021,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 7.874514244796411,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.581010427777427,
+    "strategy": "magnetic"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -10.0,
+   "d_allowed": 12.14266917272843,
+   "eta_nonmag": 0.12,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.12,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.16201,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 1.0,
+   "rho_view": 1.0,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.1813691369815125
+     },
+     {
+      "d": 11.924079244463913,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868765854177822,
+    "strategy": "salisbury"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 3.0,
+   "r_db_max": -10.0,
+   "d_allowed": 30.154186295948495,
+   "eta_nonmag": 0.3865785762352181,
+   "eta_star": 0.4,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.3866,
+    "band_ratio": 3.0,
+    "thickness_over_lambda": 0.10058,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|3.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9664464405880452,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5691297781402577
+     },
+     {
+      "d": 22.135739644174247,
+      "material": "foam"
+     },
+     {
+      "d": 6.397902763713646,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.4,
+    "max_r_db": -10.839036093305053,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 6.0,
+   "r_db_max": -10.0,
+   "d_allowed": 70.59846251646682,
+   "eta_nonmag": 0.20639547219424836,
+   "eta_star": 0.22,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.2064,
+    "band_ratio": 6.0,
+    "thickness_over_lambda": 0.23549,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|6.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9381612372465835,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.40426866224497077
+     },
+     {
+      "d": 41.75088188284044,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.4167846931344672
+     },
+     {
+      "d": 20.726846989987106,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -10.22819878480821,
+    "strategy": "jaumann2"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -10.0,
+   "d_allowed": 12.624422937947314,
+   "eta_nonmag": 0.11542074500272835,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1154,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.16844,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.961839541689403,
+   "rho_view": 0.961839541689403,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.1813691369815125
+     },
+     {
+      "d": 11.924079244463913,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868765854177822,
+    "strategy": "salisbury"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 4.0,
+   "r_db_max": -10.0,
+   "d_allowed": 33.85768133523087,
+   "eta_nonmag": 0.38732961589135,
+   "eta_star": 0.4,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.3873,
+    "band_ratio": 4.0,
+    "thickness_over_lambda": 0.11294,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|4.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.968324039728375,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5477246110260309
+     },
+     {
+      "d": 25.736582763330464,
+      "material": "foam"
+     },
+     {
+      "d": 6.4579851649633895,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.4,
+    "max_r_db": -12.019716559716327,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "mechanism_identification",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "design": [
+    {
+     "sheet_g": 0.2988712204213686
+    },
+    {
+     "material": "foam",
+     "d": 13.201762106804424
+    },
+    {
+     "material": "ferrite_A",
+     "d": 4.418513598602253
+    }
+   ],
+   "eta_nonmag": 0.0,
+   "d_allowed": 17.620275705406677,
+   "_private_answer": 2,
+   "drops": [
+    0.030083827992135714,
+    0.14485937283789074,
+    0.34274006872056373
+   ],
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "mechanism_identification",
+    "bound_proximity": 0.0,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.11755,
+    "info_regime": "whitebox"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -10.0,
+   "d_allowed": 12.14266917272843,
+   "eta_nonmag": 0.12,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.12,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.16201,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 1.0,
+   "rho_view": 1.0,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.1813691369815125
+     },
+     {
+      "d": 11.924079244463913,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868765854177822,
+    "strategy": "salisbury"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 1.5,
+   "r_db_max": -15.0,
+   "d_allowed": 70.84754444786881,
+   "eta_nonmag": 0.12340190295229722,
+   "eta_star": 0.22,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1234,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.23632,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|1.5|-15.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.5609177406922601,
+   "rho_view": 1.0283491912691436,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5048713606386908
+     },
+     {
+      "d": 31.742278212289452,
+      "material": "foam"
+     },
+     {
+      "d": 6.982624793702762,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -15.798504334655807,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 3.0,
+   "r_db_max": -15.0,
+   "d_allowed": 36.82024576631235,
+   "eta_nonmag": 0.11872166551863947,
+   "eta_star": 0.16,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1187,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.24564,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|1.5|-15.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.7420104094914967,
+   "rho_view": 0.989347212655329,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.372827321248069
+     },
+     {
+      "d": 22.12356358874852,
+      "material": "foam"
+     },
+     {
+      "d": 4.705655896443311,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -19.972340475373052,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 2.0,
+   "r_db_max": -10.0,
+   "d_allowed": 44.32624868404756,
+   "eta_nonmag": 0.1972357703148216,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1972,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.14786,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.657452567716072,
+   "rho_view": 1.2327235644676349,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5130881409012795
+     },
+     {
+      "d": 21.843829962044808,
+      "material": "foam"
+     },
+     {
+      "d": 6.648771646849365,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -11.124208896509762,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -15.0,
+   "d_allowed": 18.21400375909265,
+   "eta_nonmag": 0.12,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.12,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.24302,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-15.0|near_bound_design",
+   "zpd": true,
+   "rho": 1.0,
+   "rho_view": 1.0,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.0560770066405043
+     },
+     {
+      "d": 14.627679308818331,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -15.802630673798827,
+    "strategy": "salisbury"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 4.0,
+   "r_db_max": -10.0,
+   "d_allowed": 33.32664515200648,
+   "eta_nonmag": 0.3935014354649842,
+   "eta_star": 0.4,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.3935,
+    "band_ratio": 4.0,
+    "thickness_over_lambda": 0.11117,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|4.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9837535886624604,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5477246110260309
+     },
+     {
+      "d": 25.736582763330464,
+      "material": "foam"
+     },
+     {
+      "d": 6.4579851649633895,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.4,
+    "max_r_db": -12.019716559716327,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 1.5,
+   "r_db_max": -20.0,
+   "d_allowed": 112.53889509136968,
+   "eta_nonmag": 0.1035816319002872,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1036,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.37539,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|1.5|-20.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.8631802658357267,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.35915106906666716
+     },
+     {
+      "d": 48.673638512647635,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.361001532055277
+     },
+     {
+      "d": 46.40258842968213,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -23.960479321738603,
+    "strategy": "jaumann2"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 2.0,
+   "r_db_max": -15.0,
+   "d_allowed": 50.94800515266045,
+   "eta_nonmag": 0.2574012989763133,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.2574,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.16994,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|2.0|-15.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.8580043299210444,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5049117225855939
+     },
+     {
+      "d": 36.55351785473641,
+      "material": "foam"
+     },
+     {
+      "d": 6.349956980229303,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -15.215240955514437,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 3.0,
+   "r_db_max": -20.0,
+   "d_allowed": 39.370428947821374,
+   "eta_nonmag": 0.14804210567871334,
+   "eta_star": 0.16,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.148,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.26265,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|1.5|-20.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9252631604919584,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.37889316067107176
+     },
+     {
+      "d": 27.219030988052378,
+      "material": "foam"
+     },
+     {
+      "d": 4.720873526139631,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -30.821151487814085,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "mechanism_identification",
+   "f_lo": 4.0,
+   "f_hi": 8.0,
+   "design": [
+    {
+     "sheet_g": 0.20222846999784955
+    },
+    {
+     "material": "foam",
+     "d": 5.176992618407884
+    },
+    {
+     "material": "ferrite_A",
+     "d": 3.5649951008266356
+    }
+   ],
+   "eta_nonmag": 0.0,
+   "d_allowed": 8.741987719234519,
+   "_private_answer": 2,
+   "drops": [
+    0.007996505107321195,
+    0.09385299632758504,
+    0.4356531863132032
+   ],
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "mechanism_identification",
+    "bound_proximity": 0.0,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.11664,
+    "info_regime": "whitebox"
+   },
+   "round": 5
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 2.0,
+   "r_db_max": -10.0,
+   "d_allowed": 51.6009130822238,
+   "eta_nonmag": 0.16942959498475005,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1694,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.17212,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.5647653166158335,
+   "rho_view": 1.0589349686546878,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5130881409012795
+     },
+     {
+      "d": 21.843829962044808,
+      "material": "foam"
+     },
+     {
+      "d": 6.648771646849365,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -11.124208896509762,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 5
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "r_db_max": -10.0,
+   "d_allowed": 21.229049200175215,
+   "eta_nonmag": 0.20591411612283392,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.2059,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.14162,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.686380387076113,
+   "rho_view": 1.286963225767712,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.3147277042512322
+     },
+     {
+      "d": 10.042273501013922,
+      "material": "foam"
+     },
+     {
+      "d": 4.258675021926247,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -10.545744620346046,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 5
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -10.0,
+   "d_allowed": 12.14266917272843,
+   "eta_nonmag": 0.12,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.12,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.16201,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 1.0,
+   "rho_view": 1.0,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.1813691369815125
+     },
+     {
+      "d": 11.924079244463913,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868765854177822,
+    "strategy": "salisbury"
+   },
+   "round": 5
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 2.0,
+   "r_db_max": -10.0,
+   "d_allowed": 54.15305350743529,
+   "eta_nonmag": 0.16144466910188324,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1614,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.18064,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.5381488970062774,
+   "rho_view": 1.0090291818867703,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5130881409012795
+     },
+     {
+      "d": 21.843829962044808,
+      "material": "foam"
+     },
+     {
+      "d": 6.648771646849365,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -11.124208896509762,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 5
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -10.0,
+   "d_allowed": 12.14266917272843,
+   "eta_nonmag": 0.12,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.12,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.16201,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 1.0,
+   "rho_view": 1.0,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.1813691369815125
+     },
+     {
+      "d": 11.924079244463913,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868765854177822,
+    "strategy": "salisbury"
+   },
+   "round": 5
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 1.5,
+   "r_db_max": -20.0,
+   "d_allowed": 111.7076103926172,
+   "eta_nonmag": 0.10435244621963291,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1044,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.37262,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|1.5|-20.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.869603718496941,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.35915106906666716
+     },
+     {
+      "d": 48.673638512647635,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.361001532055277
+     },
+     {
+      "d": 46.40258842968213,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -23.960479321738603,
+    "strategy": "jaumann2"
+   },
+   "round": 5
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 24.0,
+   "r_db_max": -10.0,
+   "d_allowed": 18.84699590215118,
+   "eta_nonmag": 0.19328283248593175,
+   "eta_star": 0.22,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1933,
+    "band_ratio": 6.0,
+    "thickness_over_lambda": 0.25147,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|6.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.878558329481508,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.40426866224497077
+     },
+     {
+      "d": 10.43772047071011,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.4167846931344672
+     },
+     {
+      "d": 5.181711747496776,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -10.22819878480821,
+    "strategy": "jaumann2"
+   },
+   "round": 5
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 2.0,
+   "r_db_max": -20.0,
+   "d_allowed": 123.75290069799432,
+   "eta_nonmag": 0.1412932020995636,
+   "eta_star": 0.16,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1413,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.4128,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|2.0|-20.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.8830825131222724,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.36971679731923396
+     },
+     {
+      "d": 48.654398185311145,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.4001207394578272
+     },
+     {
+      "d": 48.86002428932555,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -24.962815568963023,
+    "strategy": "jaumann2"
+   },
+   "round": 5
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 1.5,
+   "r_db_max": -10.0,
+   "d_allowed": 10.92063847415641,
+   "eta_nonmag": 0.5337124946222415,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.5337,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.03643,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|1.5|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9703863538586208,
+   "rho_view": 4.447604121852012,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 1.2132741762094021,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 7.874514244796411,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.581010427777427,
+    "strategy": "magnetic"
+   },
+   "round": 5
+  },
+  {
+   "task_type": "mechanism_identification",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "design": [
+    {
+     "sheet_g": 1.4725468585683772
+    },
+    {
+     "material": "foam",
+     "d": 17.34557468993734
+    },
+    {
+     "sheet_g": 0.30292793064585005
+    },
+    {
+     "material": "foam",
+     "d": 0.3183621184195604
+    }
+   ],
+   "eta_nonmag": 0.0,
+   "d_allowed": 17.6639368083569,
+   "_private_answer": 0,
+   "drops": [
+    0.9146275433710779,
+    0.3975856485647684,
+    -1.4524708671137532e-05,
+    -1.3996755823253437e-06
+   ],
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "mechanism_identification",
+    "bound_proximity": 0.0,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.11784,
+    "info_regime": "whitebox"
+   },
+   "round": 6
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 3.0,
+   "r_db_max": -10.0,
+   "d_allowed": 18.71978450416264,
+   "eta_nonmag": 0.15567703788506732,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1557,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.12488,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.28304915979103146,
+   "rho_view": 1.2973086490422276,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 0.001981449126379266,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 4.75432499033997,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.158187630304646,
+    "strategy": "magnetic"
+   },
+   "round": 6
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 3.0,
+   "r_db_max": -15.0,
+   "d_allowed": 36.75259966601449,
+   "eta_nonmag": 0.1189401822430667,
+   "eta_star": 0.16,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1189,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.24519,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|1.5|-15.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.7433761390191669,
+   "rho_view": 0.9911681853588892,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.372827321248069
+     },
+     {
+      "d": 22.12356358874852,
+      "material": "foam"
+     },
+     {
+      "d": 4.705655896443311,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -19.972340475373052,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 6
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -15.0,
+   "d_allowed": 18.21400375909265,
+   "eta_nonmag": 0.12,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.12,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.24302,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-15.0|near_bound_design",
+   "zpd": true,
+   "rho": 1.0,
+   "rho_view": 1.0,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.0560770066405043
+     },
+     {
+      "d": 14.627679308818331,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -15.802630673798827,
+    "strategy": "salisbury"
+   },
+   "round": 6
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "r_db_max": -10.0,
+   "d_allowed": 23.48287686437671,
+   "eta_nonmag": 0.18615099535839005,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1862,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.15666,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.6205033178613002,
+   "rho_view": 1.1634437209899378,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.3147277042512322
+     },
+     {
+      "d": 10.042273501013922,
+      "material": "foam"
+     },
+     {
+      "d": 4.258675021926247,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -10.545744620346046,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 6
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -10.0,
+   "d_allowed": 12.14266917272843,
+   "eta_nonmag": 0.12,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.12,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.16201,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 1.0,
+   "rho_view": 1.0,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.1813691369815125
+     },
+     {
+      "d": 11.924079244463913,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868765854177822,
+    "strategy": "salisbury"
+   },
+   "round": 6
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -10.0,
+   "d_allowed": 12.801699074536753,
+   "eta_nonmag": 0.11382241468444605,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1138,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.17081,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9485201223703839,
+   "rho_view": 0.9485201223703839,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.1813691369815125
+     },
+     {
+      "d": 11.924079244463913,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868765854177822,
+    "strategy": "salisbury"
+   },
+   "round": 6
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 2.0,
+   "r_db_max": -15.0,
+   "d_allowed": 43.7212575151745,
+   "eta_nonmag": 0.29994751870975234,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.2999,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.14584,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|2.0|-15.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9998250623658411,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5049117225855939
+     },
+     {
+      "d": 36.55351785473641,
+      "material": "foam"
+     },
+     {
+      "d": 6.349956980229303,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -15.215240955514437,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 6
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -20.0,
+   "d_allowed": 24.299667206165235,
+   "eta_nonmag": 0.11992923922494837,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1199,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.32422,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-20.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9994103268745698,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.35915106906666716
+     },
+     {
+      "d": 12.168409628161909,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.361001532055277
+     },
+     {
+      "d": 11.600647107420533,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -23.960479321738603,
+    "strategy": "jaumann2"
+   },
+   "round": 6
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 8.0,
+   "r_db_max": -10.0,
+   "d_allowed": 15.895381460472542,
+   "eta_nonmag": 0.137504120711183,
+   "eta_star": 0.16,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1375,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.21209,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|2.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.8594007544448937,
+   "rho_view": 0.8594007544448938,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.1676599357216038
+     },
+     {
+      "d": 12.189877481542531,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -11.255017584581353,
+    "strategy": "salisbury"
+   },
+   "round": 6
+  }
+ ],
+ "H": [
+  {
+   "task_type": "mechanism_identification",
+   "f_lo": 4.0,
+   "f_hi": 8.0,
+   "design": [
+    {
+     "sheet_g": 1.4654496492238274
+    },
+    {
+     "material": "foam",
+     "d": 7.566737241573125
+    },
+    {
+     "sheet_g": 0.05
+    },
+    {
+     "material": "foam",
+     "d": 1.26521848524719
+    }
+   ],
+   "eta_nonmag": 0.0,
+   "d_allowed": 8.831955726820315,
+   "_private_answer": 0,
+   "drops": [
+    0.9102036427184842,
+    0.3741101972050811,
+    -0.0001484607075112887,
+    -0.0006997136695324757
+   ],
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "mechanism_identification",
+    "bound_proximity": 0.0,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.11784,
+    "info_regime": "whitebox"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 2.0,
+   "r_db_max": -10.0,
+   "d_allowed": 43.08723812629995,
+   "eta_nonmag": 0.20290745437749494,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.2029,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.14372,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.6763581812583165,
+   "rho_view": 1.2681715898593433,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5130881409012795
+     },
+     {
+      "d": 21.843829962044808,
+      "material": "foam"
+     },
+     {
+      "d": 6.648771646849365,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -11.124208896509762,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 3.0,
+   "r_db_max": -10.0,
+   "d_allowed": 26.961949876191458,
+   "eta_nonmag": 0.10808716041817958,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1081,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.17987,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.19652210985123558,
+   "rho_view": 0.9007263368181632,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 0.001981449126379266,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 4.75432499033997,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.158187630304646,
+    "strategy": "magnetic"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 1.5,
+   "r_db_max": -15.0,
+   "d_allowed": 73.63872793923014,
+   "eta_nonmag": 0.11872450881524385,
+   "eta_star": 0.22,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1187,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.24563,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|1.5|-15.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.5396568582511084,
+   "rho_view": 0.9893709067936988,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5048713606386908
+     },
+     {
+      "d": 31.742278212289452,
+      "material": "foam"
+     },
+     {
+      "d": 6.982624793702762,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -15.798504334655807,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 3.0,
+   "r_db_max": -10.0,
+   "d_allowed": 19.24356643857754,
+   "eta_nonmag": 0.1514397349761867,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1514,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.12838,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.2753449726839758,
+   "rho_view": 1.2619977914682226,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 0.001981449126379266,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 4.75432499033997,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.158187630304646,
+    "strategy": "magnetic"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -10.0,
+   "d_allowed": 12.14266917272843,
+   "eta_nonmag": 0.12,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.12,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.16201,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 1.0,
+   "rho_view": 1.0,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.1813691369815125
+     },
+     {
+      "d": 11.924079244463913,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868765854177822,
+    "strategy": "salisbury"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 3.0,
+   "r_db_max": -10.0,
+   "d_allowed": 5.808484732832325,
+   "eta_nonmag": 0.5017213155407203,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.5017,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.03875,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|1.5|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9122205737104006,
+   "rho_view": 4.181010962839336,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 0.001981449126379266,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 4.75432499033997,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.158187630304646,
+    "strategy": "magnetic"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "r_db_max": -15.0,
+   "d_allowed": 33.791457440069145,
+   "eta_nonmag": 0.19404434877964633,
+   "eta_star": 0.22,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.194,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.22543,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|2.0|-15.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.8820197671802106,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.42553545786641506
+     },
+     {
+      "d": 22.642989241165978,
+      "material": "foam"
+     },
+     {
+      "d": 4.642439157869016,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -20.36524899221801,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 24.0,
+   "r_db_max": -10.0,
+   "d_allowed": 18.938240065233245,
+   "eta_nonmag": 0.19235159863170018,
+   "eta_star": 0.22,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1924,
+    "band_ratio": 6.0,
+    "thickness_over_lambda": 0.25268,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|6.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.8743254483259099,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.40426866224497077
+     },
+     {
+      "d": 10.43772047071011,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.4167846931344672
+     },
+     {
+      "d": 5.181711747496776,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -10.22819878480821,
+    "strategy": "jaumann2"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "r_db_max": -10.0,
+   "d_allowed": 16.346649202818586,
+   "eta_nonmag": 0.2674163278324036,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.2674,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.10905,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|2.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.8913877594413453,
+   "rho_view": 1.6713520489525224,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.3147277042512322
+     },
+     {
+      "d": 10.042273501013922,
+      "material": "foam"
+     },
+     {
+      "d": 4.258675021926247,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -10.545744620346046,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 1
+  },
+  {
+   "task_type": "mechanism_identification",
+   "f_lo": 4.0,
+   "f_hi": 8.0,
+   "design": [
+    {
+     "sheet_g": 0.1738081907519871
+    },
+    {
+     "material": "foam",
+     "d": 5.248505055622602
+    },
+    {
+     "material": "ferrite_A",
+     "d": 3.566913348673021
+    }
+   ],
+   "eta_nonmag": 0.0,
+   "d_allowed": 8.815418404295624,
+   "_private_answer": 2,
+   "drops": [
+    0.008554520157745604,
+    0.0899482486571408,
+    0.4822808848356205
+   ],
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "mechanism_identification",
+    "bound_proximity": 0.0,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.11762,
+    "info_regime": "whitebox"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 2.0,
+   "r_db_max": -10.0,
+   "d_allowed": 59.12180452172945,
+   "eta_nonmag": 0.14787643704534076,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1479,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.19721,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.49292145681780253,
+   "rho_view": 0.9242277315333797,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5130881409012795
+     },
+     {
+      "d": 21.843829962044808,
+      "material": "foam"
+     },
+     {
+      "d": 6.648771646849365,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -11.124208896509762,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 2.0,
+   "r_db_max": -10.0,
+   "d_allowed": 57.27970140406555,
+   "eta_nonmag": 0.15263211207563898,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1526,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.19106,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.5087737069187966,
+   "rho_view": 0.9539507004727437,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5130881409012795
+     },
+     {
+      "d": 21.843829962044808,
+      "material": "foam"
+     },
+     {
+      "d": 6.648771646849365,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -11.124208896509762,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 3.0,
+   "r_db_max": -10.0,
+   "d_allowed": 20.732175274860214,
+   "eta_nonmag": 0.1405660796717566,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1406,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.13831,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.2555746903122847,
+   "rho_view": 1.1713839972646385,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 0.001981449126379266,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 4.75432499033997,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.158187630304646,
+    "strategy": "magnetic"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -10.0,
+   "d_allowed": 12.14266917272843,
+   "eta_nonmag": 0.12,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.12,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.16201,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 1.0,
+   "rho_view": 1.0,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.1813691369815125
+     },
+     {
+      "d": 11.924079244463913,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868765854177822,
+    "strategy": "salisbury"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 8.0,
+   "r_db_max": -10.0,
+   "d_allowed": 13.80765032497639,
+   "eta_nonmag": 0.15829488722910967,
+   "eta_star": 0.16,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1583,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.18423,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.9893430451819354,
+   "rho_view": 0.9893430451819354,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.1676599357216038
+     },
+     {
+      "d": 12.189877481542531,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -11.255017584581353,
+    "strategy": "salisbury"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 8.0,
+   "r_db_max": -20.0,
+   "d_allowed": 31.166393823576502,
+   "eta_nonmag": 0.1402587969248923,
+   "eta_star": 0.16,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1403,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.41584,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|2.0|-20.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.8766174807805769,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.36971679731923396
+     },
+     {
+      "d": 12.163599546327786,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.4001207394578272
+     },
+     {
+      "d": 12.215006072331388,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -24.962815568963023,
+    "strategy": "jaumann2"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 4.0,
+   "r_db_max": -10.0,
+   "d_allowed": 33.24954598463199,
+   "eta_nonmag": 0.3944138880154351,
+   "eta_star": 0.4,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.3944,
+    "band_ratio": 4.0,
+    "thickness_over_lambda": 0.11091,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|4.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9860347200385877,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5477246110260309
+     },
+     {
+      "d": 25.736582763330464,
+      "material": "foam"
+     },
+     {
+      "d": 6.4579851649633895,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.4,
+    "max_r_db": -12.019716559716327,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 6.0,
+   "r_db_max": -10.0,
+   "d_allowed": 14.852803784934007,
+   "eta_nonmag": 0.3924162257379167,
+   "eta_star": 0.4,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.3924,
+    "band_ratio": 3.0,
+    "thickness_over_lambda": 0.09909,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|3.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9810405643447916,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.30588139259765856
+     },
+     {
+      "d": 10.03135845746801,
+      "material": "foam"
+     },
+     {
+      "d": 4.263741333559164,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.4,
+    "max_r_db": -10.53706631013185,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 1.5,
+   "r_db_max": -15.0,
+   "d_allowed": 40.83405482751289,
+   "eta_nonmag": 0.21410368970935165,
+   "eta_star": 0.22,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.2141,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.13621,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|1.5|-15.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.973198589587962,
+   "rho_view": 1.784197414244597,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5048713606386908
+     },
+     {
+      "d": 31.742278212289452,
+      "material": "foam"
+     },
+     {
+      "d": 6.982624793702762,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -15.798504334655807,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 2
+  },
+  {
+   "task_type": "mechanism_identification",
+   "f_lo": 4.0,
+   "f_hi": 8.0,
+   "design": [
+    {
+     "sheet_g": 1.4735421384167215
+    },
+    {
+     "material": "foam",
+     "d": 8.79120881254464
+    },
+    {
+     "sheet_g": 2.6566367244483433
+    },
+    {
+     "material": "foam",
+     "d": 0.040757027595394284
+    }
+   ],
+   "eta_nonmag": 0.0,
+   "d_allowed": 8.831965840140034,
+   "_private_answer": 0,
+   "drops": [
+    0.9147736732092923,
+    0.38092169838965884,
+    -8.443963422033463e-06,
+    -2.260252918162564e-08
+   ],
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "mechanism_identification",
+    "bound_proximity": 0.0,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.11784,
+    "info_regime": "whitebox"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 2.0,
+   "r_db_max": -10.0,
+   "d_allowed": 42.43041333673024,
+   "eta_nonmag": 0.2060484712930255,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.206,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.14153,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.6868282376434184,
+   "rho_view": 1.2878029455814093,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5130881409012795
+     },
+     {
+      "d": 21.843829962044808,
+      "material": "foam"
+     },
+     {
+      "d": 6.648771646849365,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -11.124208896509762,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 2.0,
+   "r_db_max": -10.0,
+   "d_allowed": 45.68106309944543,
+   "eta_nonmag": 0.19138612832481572,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1914,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.15238,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.6379537610827191,
+   "rho_view": 1.1961633020300981,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5130881409012795
+     },
+     {
+      "d": 21.843829962044808,
+      "material": "foam"
+     },
+     {
+      "d": 6.648771646849365,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -11.124208896509762,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 1.5,
+   "r_db_max": -10.0,
+   "d_allowed": 40.73295092658345,
+   "eta_nonmag": 0.14309007990643316,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1431,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.13587,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.26016378164806025,
+   "rho_view": 1.1924173325536096,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 1.2132741762094021,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 7.874514244796411,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.581010427777427,
+    "strategy": "magnetic"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "r_db_max": -10.0,
+   "d_allowed": 21.981469361148186,
+   "eta_nonmag": 0.19886572778016962,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1989,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.14664,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.662885759267232,
+   "rho_view": 1.2429107986260601,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.3147277042512322
+     },
+     {
+      "d": 10.042273501013922,
+      "material": "foam"
+     },
+     {
+      "d": 4.258675021926247,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -10.545744620346046,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 3.0,
+   "r_db_max": -10.0,
+   "d_allowed": 25.531070278813186,
+   "eta_nonmag": 0.1141448662210291,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1141,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.17032,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.20753612040187105,
+   "rho_view": 0.9512072185085758,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 0.001981449126379266,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 4.75432499033997,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.158187630304646,
+    "strategy": "magnetic"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 3.0,
+   "r_db_max": -15.0,
+   "d_allowed": 46.39365498902279,
+   "eta_nonmag": 0.3768929956664586,
+   "eta_star": 0.4,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.3769,
+    "band_ratio": 3.0,
+    "thickness_over_lambda": 0.15475,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|3.0|-15.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9422324891661465,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5009753624793652
+     },
+     {
+      "d": 36.15659335768545,
+      "material": "foam"
+     },
+     {
+      "d": 6.387673164591218,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.4,
+    "max_r_db": -15.152672962446873,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 12.0,
+   "r_db_max": -10.0,
+   "d_allowed": 15.550644832946581,
+   "eta_nonmag": 0.1874031998519141,
+   "eta_star": 0.22,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1874,
+    "band_ratio": 3.0,
+    "thickness_over_lambda": 0.20749,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|3.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.8518327265996095,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.7847286765852962
+     },
+     {
+      "d": 7.246145505882996,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.1351070831158072
+     },
+     {
+      "d": 5.761648521791473,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -11.084174083294588,
+    "strategy": "jaumann2"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 6.0,
+   "r_db_max": -10.0,
+   "d_allowed": 77.36025497122883,
+   "eta_nonmag": 0.18835515747321818,
+   "eta_star": 0.22,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1884,
+    "band_ratio": 6.0,
+    "thickness_over_lambda": 0.25805,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|6.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.8561598066964463,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.40426866224497077
+     },
+     {
+      "d": 41.75088188284044,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.4167846931344672
+     },
+     {
+      "d": 20.726846989987106,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -10.22819878480821,
+    "strategy": "jaumann2"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 6.0,
+   "r_db_max": -15.0,
+   "d_allowed": 45.61615248084387,
+   "eta_nonmag": 0.19165846589178923,
+   "eta_star": 0.22,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1917,
+    "band_ratio": 3.0,
+    "thickness_over_lambda": 0.30432,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|3.0|-15.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.8711748449626783,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5106372109280695
+     },
+     {
+      "d": 18.336881123251654,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.2690706135442629
+     },
+     {
+      "d": 18.193998237538384,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -16.796293631479642,
+    "strategy": "jaumann2"
+   },
+   "round": 3
+  },
+  {
+   "task_type": "mechanism_identification",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "design": [
+    {
+     "sheet_g": 0.35736276940486544
+    },
+    {
+     "material": "foam",
+     "d": 13.229582153521983
+    },
+    {
+     "material": "ferrite_A",
+     "d": 4.413379465039911
+    }
+   ],
+   "eta_nonmag": 0.0,
+   "d_allowed": 17.642961618561895,
+   "_private_answer": 2,
+   "drops": [
+    0.030594592445114643,
+    0.15265419380594658,
+    0.2778925397821844
+   ],
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "mechanism_identification",
+    "bound_proximity": 0.0,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.1177,
+    "info_regime": "whitebox"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 1.5,
+   "r_db_max": -10.0,
+   "d_allowed": 42.03671783654418,
+   "eta_nonmag": 0.13865214752429406,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1387,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.14022,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.2520948136805346,
+   "rho_view": 1.1554345627024505,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 1.2132741762094021,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 7.874514244796411,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.581010427777427,
+    "strategy": "magnetic"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 4.0,
+   "r_db_max": -10.0,
+   "d_allowed": 22.24869336320088,
+   "eta_nonmag": 0.19647719669742145,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1965,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.14843,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.6549239889914048,
+   "rho_view": 1.227982479358884,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.3147277042512322
+     },
+     {
+      "d": 10.042273501013922,
+      "material": "foam"
+     },
+     {
+      "d": 4.258675021926247,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -10.545744620346046,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 1.5,
+   "r_db_max": -10.0,
+   "d_allowed": 47.84191313428906,
+   "eta_nonmag": 0.12182792913296524,
+   "eta_star": 0.55,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1218,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.15958,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.2215053256963004,
+   "rho_view": 1.0152327427747103,
+   "_private_witness": {
+    "design": [
+     {
+      "d": 1.2132741762094021,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 7.874514244796411,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.581010427777427,
+    "strategy": "magnetic"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 2.0,
+   "r_db_max": -10.0,
+   "d_allowed": 46.006624303425994,
+   "eta_nonmag": 0.190031803826855,
+   "eta_star": 0.3,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.19,
+    "band_ratio": 2.0,
+    "thickness_over_lambda": 0.15346,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|2.0|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 0.6334393460895167,
+   "rho_view": 1.1876987739178437,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5130881409012795
+     },
+     {
+      "d": 21.843829962044808,
+      "material": "foam"
+     },
+     {
+      "d": 6.648771646849365,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -11.124208896509762,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -10.0,
+   "d_allowed": 12.14266917272843,
+   "eta_nonmag": 0.12,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.12,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.16201,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-10.0|near_bound_design",
+   "zpd": true,
+   "rho": 1.0,
+   "rho_view": 1.0,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.1813691369815125
+     },
+     {
+      "d": 11.924079244463913,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868765854177822,
+    "strategy": "salisbury"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 4.0,
+   "f_hi": 6.0,
+   "r_db_max": -10.0,
+   "d_allowed": 12.488203378467183,
+   "eta_nonmag": 0.11667973819515584,
+   "eta_star": 0.12,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1167,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.16662,
+    "info_regime": "whitebox"
+   },
+   "combo": "4.0|1.5|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9723311516262987,
+   "rho_view": 0.9723311516262987,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 1.1813691369815125
+     },
+     {
+      "d": 11.924079244463913,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868765854177822,
+    "strategy": "salisbury"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 1.0,
+   "f_hi": 3.0,
+   "r_db_max": -15.0,
+   "d_allowed": 45.83760716603995,
+   "eta_nonmag": 0.3814650172595291,
+   "eta_star": 0.4,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.3815,
+    "band_ratio": 3.0,
+    "thickness_over_lambda": 0.1529,
+    "info_regime": "whitebox"
+   },
+   "combo": "1.0|3.0|-15.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9536625431488226,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.5009753624793652
+     },
+     {
+      "d": 36.15659335768545,
+      "material": "foam"
+     },
+     {
+      "d": 6.387673164591218,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.4,
+    "max_r_db": -15.152672962446873,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 12.0,
+   "r_db_max": -10.0,
+   "d_allowed": 33.60935161964339,
+   "eta_nonmag": 0.21677304537404107,
+   "eta_star": 0.22,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.2168,
+    "band_ratio": 6.0,
+    "thickness_over_lambda": 0.22422,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|6.0|-10.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9853320244274594,
+   "rho_view": null,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.40426866224497077
+     },
+     {
+      "d": 20.87544094142022,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.4167846931344672
+     },
+     {
+      "d": 10.363423494993553,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -10.22819878480821,
+    "strategy": "jaumann2"
+   },
+   "round": 4
+  },
+  {
+   "task_type": "near_bound_design",
+   "f_lo": 2.0,
+   "f_hi": 3.0,
+   "r_db_max": -15.0,
+   "d_allowed": 29.0220461633931,
+   "eta_nonmag": 0.1506220780427275,
+   "eta_star": 0.16,
+   "coords": {
+    "physics_family": "wave_em_planar",
+    "task_type": "near_bound_design",
+    "bound_proximity": 0.1506,
+    "band_ratio": 1.5,
+    "thickness_over_lambda": 0.19361,
+    "info_regime": "whitebox"
+   },
+   "combo": "2.0|1.5|-15.0|near_bound_design",
+   "zpd": false,
+   "rho": 0.9413879877670469,
+   "rho_view": 1.2551839836893959,
+   "_private_witness": {
+    "design": [
+     {
+      "sheet_g": 0.372827321248069
+     },
+     {
+      "d": 22.12356358874852,
+      "material": "foam"
+     },
+     {
+      "d": 4.705655896443311,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -19.972340475373052,
+    "strategy": "magnetic_sheet"
+   },
+   "round": 4
+  }
+ ]
+}

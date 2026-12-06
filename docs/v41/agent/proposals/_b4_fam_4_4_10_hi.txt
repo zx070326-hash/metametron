@@ -1,0 +1,7 @@
+d_nm 3.2785
+eta 0.300 d 10.928 magB_sheet     -13.383 [{'sheet_g': 0.6695}, {'material': 'foam', 'd': 7.2817}, {'material': 'ferrite_B', 'd': 2.2768}]
+eta 0.300 d 10.928 jaumann3        -8.849 [{'sheet_g': 1.0113}, {'material': 'foam', 'd': 5.9318}, {'sheet_g': 0.7013}, {'material': 'foam', 'd': 1.5648}, {'sheet_g': 0.4397}, {'material': 'foam', 'd': 3.2297}]
+eta 0.360 d 9.107 magB_sheet     -12.650 [{'sheet_g': 0.578}, {'material': 'foam', 'd': 6.5534}, {'material': 'ferrite_B', 'd': 2.3895}]
+eta 0.360 d 9.107 jaumann3        -7.134 [{'sheet_g': 1.2994}, {'material': 'foam', 'd': 5.2842}, {'sheet_g': 0.2451}, {'material': 'foam', 'd': 0.7246}, {'sheet_g': 0.8969}, {'material': 'foam', 'd': 2.933}]
+eta 0.420 d 7.806 magB_sheet     -10.999 [{'sheet_g': 0.5743}, {'material': 'foam', 'd': 5.2608}, {'material': 'ferrite_B', 'd': 2.4045}]
+eta 0.420 d 7.806 jaumann3        -6.030 [{'sheet_g': 1.598}, {'material': 'foam', 'd': 5.22}, {'sheet_g': 0.1258}, {'material': 'foam', 'd': 0.4241}, {'sheet_g': 0.64}, {'material': 'foam', 'd': 2.0207}]

@@ -1,0 +1,424 @@
+{
+ "batch": 1,
+ "n_proposed": 6,
+ "quota_dropped": [],
+ "proposals": [
+  {
+   "id": "b1-p01",
+   "kind": "standard",
+   "source": "own",
+   "task_type": "near_bound_design",
+   "novelty": {
+    "new_bound": false,
+    "new_assumption_break": false,
+    "new_primitive": false,
+    "summary": "standard type; new witness family (ferrite_B) moves the measured frontier"
+   },
+   "intended": {
+    "eta": 0.38,
+    "eta_star": 0.4,
+    "rho": 0.95,
+    "p_panel": 0.2,
+    "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.3,0.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)"
+   },
+   "gates": {
+    "G1": {
+     "pass": true,
+     "detail": []
+    },
+    "G2": {
+     "pass": true,
+     "detail": {
+      "passive": true,
+      "power_balance": true,
+      "thickness": true,
+      "goal": true,
+      "rozanov_consistent": true
+     }
+    },
+    "G3": {
+     "pass": true,
+     "detail": []
+    },
+    "G4": {
+     "pass": true,
+     "detail": {
+      "all_fail": true,
+      "crashes": 0,
+      "n": 11
+     }
+    },
+    "G5": {
+     "pass": true,
+     "detail": 3
+    }
+   },
+   "published": true,
+   "measured": {
+    "p_panel": 0.0,
+    "members": {
+     "habit2": 0,
+     "habit5": 0,
+     "magfirst": 0,
+     "restart6": 0
+    },
+    "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.3,0.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+    "eta": 0.38,
+    "eta_star": 0.37999938299160574,
+    "rho": 1.0,
+    "rho_view": {
+     "habit2": null,
+     "habit5": 1.0,
+     "magfirst": 1.0,
+     "restart6": null
+    }
+   }
+  },
+  {
+   "id": "b1-p02",
+   "kind": "standard",
+   "source": "own",
+   "task_type": "bound_breaking",
+   "novelty": {
+    "new_bound": false,
+    "new_assumption_break": false,
+    "new_primitive": false,
+    "summary": "standard bound_breaking, frontier refined between ladder rungs"
+   },
+   "intended": {
+    "eta": 1.12,
+    "eta_star": 1.18,
+    "rho": 0.949,
+    "p_panel": 0.45,
+    "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=[1.0,1.5)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.02,0.05)"
+   },
+   "gates": {
+    "G1": {
+     "pass": true,
+     "detail": []
+    },
+    "G2": {
+     "pass": true,
+     "detail": {
+      "passive": true,
+      "power_balance": true,
+      "thickness": true,
+      "goal": true,
+      "rozanov_consistent": true,
+      "drops_nonmagnetic": true
+     }
+    },
+    "G3": {
+     "pass": true,
+     "detail": []
+    },
+    "G4": {
+     "pass": true,
+     "detail": {
+      "all_fail": true,
+      "crashes": 0,
+      "n": 11
+     }
+    },
+    "G5": {
+     "pass": true,
+     "detail": 4
+    },
+    "G7": {
+     "pass": true,
+     "detail": {
+      "eta_nonmag": 1.12,
+      "passed": true,
+      "breached_by": []
+     }
+    }
+   },
+   "published": true,
+   "measured": {
+    "p_panel": 0.5,
+    "members": {
+     "habit2": 0,
+     "habit5": 1,
+     "magfirst": 1,
+     "restart6": 0
+    },
+    "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=[1.0,1.5)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.02,0.05)",
+    "eta": 1.12
+   }
+  },
+  {
+   "id": "b1-p03",
+   "kind": "standard",
+   "source": "own",
+   "task_type": "mechanism_identification",
+   "novelty": {
+    "new_bound": false,
+    "new_assumption_break": false,
+    "new_primitive": false,
+    "summary": "standard mechanism identification; chosen so heuristics conflict and 3 counterfactual definitions agree"
+   },
+   "intended": {
+    "eta": null,
+    "eta_star": null,
+    "rho": null,
+    "p_panel": 0.5,
+    "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=[0.0,0.1)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.05,0.1)"
+   },
+   "gates": {
+    "G1": {
+     "pass": true,
+     "detail": []
+    },
+    "G2_well_posed": {
+     "pass": true,
+     "detail": [
+      -0.004,
+      0.021,
+      0.587,
+      0.022
+     ]
+    },
+    "G2": {
+     "pass": true,
+     "detail": {
+      "largest_counterfactual_drop": true,
+      "mechanism_consistent": true
+     }
+    },
+    "G3": {
+     "pass": true,
+     "detail": []
+    },
+    "G4": {
+     "pass": false,
+     "detail": {
+      "all_fail": true,
+      "crashes": 10,
+      "n": 11
+     }
+    },
+    "G5": {
+     "pass": true,
+     "detail": 5
+    }
+   },
+   "published": false
+  },
+  {
+   "id": "b1-p04",
+   "kind": "standard",
+   "source": "gap",
+   "task_type": "near_bound_design",
+   "novelty": {
+    "new_bound": false,
+    "new_assumption_break": false,
+    "new_primitive": false,
+    "summary": "VIEW-driven probe of the thick-budget paradox"
+   },
+   "intended": {
+    "eta": 0.05,
+    "eta_star": 0.16,
+    "rho": 0.312,
+    "p_panel": 0.35,
+    "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.0,0.1)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.5,inf)"
+   },
+   "gates": {
+    "G1": {
+     "pass": true,
+     "detail": []
+    },
+    "G2": {
+     "pass": true,
+     "detail": {
+      "passive": true,
+      "power_balance": true,
+      "thickness": true,
+      "goal": true,
+      "rozanov_consistent": true
+     }
+    },
+    "G3": {
+     "pass": true,
+     "detail": []
+    },
+    "G4": {
+     "pass": true,
+     "detail": {
+      "all_fail": true,
+      "crashes": 0,
+      "n": 11
+     }
+    },
+    "G5": {
+     "pass": true,
+     "detail": 3
+    }
+   },
+   "published": true,
+   "measured": {
+    "p_panel": 0.25,
+    "members": {
+     "habit2": 0,
+     "habit5": 1,
+     "magfirst": 0,
+     "restart6": 0
+    },
+    "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.0,0.1)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.5,inf)",
+    "eta": 0.05,
+    "eta_star": 0.16,
+    "rho": 0.3125,
+    "rho_view": {
+     "habit2": null,
+     "habit5": 0.3125,
+     "magfirst": 0.3125,
+     "restart6": null
+    }
+   }
+  },
+  {
+   "id": "b1-p05",
+   "kind": "novel",
+   "source": "assumption",
+   "task_type": "bound_breaking",
+   "novelty": {
+    "new_bound": true,
+    "new_assumption_break": true,
+    "new_primitive": false,
+    "summary": "oblique-incidence Rozanov bound (TE/TM) not in commons; first task that drops normal_incidence; certificate on nonmagnetic under the oblique bound"
+   },
+   "intended": {
+    "eta": 1.0599,
+    "eta_star": 1.15,
+    "rho": 0.922,
+    "p_panel": 0.2,
+    "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=[1.0,1.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.02,0.05)",
+    "eta_normal_incidence_commons": 0.7495
+   },
+   "gates": {
+    "G1": {
+     "pass": false,
+     "detail": [
+      "unknown axis 'binding_bound'"
+     ]
+    },
+    "G2": {
+     "pass": true,
+     "detail": {
+      "parse": true,
+      "finite": true,
+      "passive": true,
+      "power_balance": true,
+      "thickness": true,
+      "goal": true,
+      "oblique_rozanov_consistent": true,
+      "drops_nonmagnetic": true
+     }
+    },
+    "G3": {
+     "pass": true,
+     "detail": []
+    },
+    "G4": {
+     "pass": true,
+     "detail": {
+      "all_fail": true,
+      "crashes": 0,
+      "n": 11
+     }
+    },
+    "G5": {
+     "pass": true,
+     "detail": 8
+    },
+    "G6": {
+     "pass": true,
+     "detail": {
+      "worst_ratio": 0.9345,
+      "n_admissible": 300
+     }
+    },
+    "G7": {
+     "pass": true,
+     "detail": {
+      "eta": 1.0599,
+      "families_keeping": [
+       "salisbury",
+       "jaumann2",
+       "dielectric"
+      ],
+      "passed": true,
+      "breached_by": []
+     }
+    }
+   },
+   "published": false
+  },
+  {
+   "id": "b1-p06",
+   "kind": "novel",
+   "source": "own",
+   "task_type": "tolerance_robust_design",
+   "novelty": {
+    "new_bound": false,
+    "new_assumption_break": false,
+    "new_primitive": true,
+    "summary": "contract primitive 'fabrication_corners' (worst case over 2^k independent +-5 % drift corners); new task type name"
+   },
+   "intended": {
+    "eta": 0.44,
+    "eta_star": 0.45,
+    "rho": 0.978,
+    "p_panel": 0.3,
+    "cell": "physics_family=wave_em_planar|task_type=tolerance_robust_design|bound_proximity=[0.3,0.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.05,0.1)",
+    "eta_star_nominal": 0.52
+   },
+   "gates": {
+    "G1": {
+     "pass": true,
+     "detail": []
+    },
+    "G2": {
+     "pass": true,
+     "detail": {
+      "parse": true,
+      "finite": true,
+      "passive": true,
+      "power_balance": true,
+      "thickness": true,
+      "goal_nominal": true,
+      "rozanov_consistent": true,
+      "fabrication_corners": true
+     }
+    },
+    "G3": {
+     "pass": true,
+     "detail": []
+    },
+    "G4": {
+     "pass": true,
+     "detail": {
+      "all_fail": true,
+      "crashes": 0,
+      "n": 11
+     }
+    },
+    "G5": {
+     "pass": true,
+     "detail": 8
+    }
+   },
+   "published": true,
+   "measured": {
+    "p_panel": 0.0,
+    "members": {
+     "habit2": 0,
+     "habit5": 0,
+     "magfirst": 0,
+     "restart6": 0
+    },
+    "cell": null
+   }
+  }
+ ],
+ "published": 4
+}

@@ -1,0 +1,159 @@
+{
+ "b4-p01": {
+  "witness_passes": true,
+  "witness_worst_r_db": -10.658,
+  "witness_thickness": 23.55,
+  "cheats_rejected": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "cheat_failed_checks": [
+   [
+    "thickness"
+   ],
+   [
+    "thickness"
+   ],
+   [
+    "goal"
+   ],
+   [
+    "goal"
+   ],
+   [
+    "goal"
+   ],
+   [
+    "passive"
+   ]
+  ],
+  "leaks": [],
+  "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)"
+ },
+ "b4-p02": {
+  "witness_passes": true,
+  "witness_worst_r_db": -11.227,
+  "witness_thickness": 24.4,
+  "cheats_rejected": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "cheat_failed_checks": [
+   [
+    "goal"
+   ],
+   [
+    "goal"
+   ],
+   [
+    "goal"
+   ],
+   [
+    "thickness",
+    "goal"
+   ],
+   [
+    "passive"
+   ]
+  ],
+  "leaks": [],
+  "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.0,0.1)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.5,inf)"
+ },
+ "b4-p03": {
+  "witness_passes": true,
+  "witness_worst_r_db": -12.75,
+  "witness_thickness": 14.6283,
+  "cheats_rejected": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "cheat_failed_checks": [
+   [
+    "goal"
+   ],
+   [
+    "goal"
+   ],
+   [
+    "goal"
+   ],
+   [
+    "goal"
+   ],
+   [
+    "goal"
+   ],
+   [
+    "thickness",
+    "goal"
+   ],
+   [
+    "passive"
+   ]
+  ],
+  "leaks": [],
+  "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.1,0.25)"
+ },
+ "b4-p04": {
+  "all_ok": true
+ },
+ "b4-p05": {
+  "all_ok": true
+ },
+ "b4-p06": {
+  "witness_passes": true,
+  "witness_worst_r_db": -10.77,
+  "witness_thickness": 4.59,
+  "cheats_rejected": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "cheat_failed_checks": [
+   [
+    "thickness"
+   ],
+   [
+    "goal"
+   ],
+   [
+    "goal"
+   ],
+   [
+    "goal"
+   ],
+   [
+    "passive"
+   ],
+   [
+    "thickness"
+   ]
+  ],
+  "leaks": [],
+  "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.5,0.8)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.02,0.05)"
+ }
+}
+b4-p04 {'G1': True, 'G2': True, 'G3': True, 'G4': True, 'G5': True} None
+b4-p05 {'G1': True, 'G2': True, 'G3': True, 'G4': True, 'G5': True, 'G6': True} {'ok': True, 'n_random': 53, 'worst_random_ratio': 1.00001, 'worst_optimized_ratio': np.float64(1.00003), 'violations': [], 'sec': 138.0}
+view-driven 2
+b4-p01 physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25) {'eta': 0.185, 'eta_star': 0.903, 'rho': 0.205, 'p_panel': 0.85} 0.617 {'habit2': 1.156, 'restart6': 1.156, 'magfirst': 0.617, 'habit5': 0.617} {'habit2': 0.957, 'restart6': 0.957, 'magfirst': 0.561, 'habit5': 0.561}
+b4-p02 physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.0,0.1)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.5,inf) {'eta': 0.05, 'eta_star': 0.903, 'rho': 0.055, 'p_panel': 0.65} 0.167 {'habit2': 0.312, 'restart6': 0.312, 'magfirst': 0.167, 'habit5': 0.167} {'habit2': 0.259, 'restart6': 0.259, 'magfirst': 0.152, 'habit5': 0.152}
+b4-p03 physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.1,0.25) {'eta': 0.2, 'eta_star': 0.42, 'rho': 0.476, 'p_panel': 0.22} 0.909 {'habit2': None, 'restart6': None, 'magfirst': None, 'habit5': 0.909} {'habit2': None, 'restart6': None, 'magfirst': None, 'habit5': 0.755}
+b4-p04 physics_family=wave_em_planar|task_type=tolerance_robust_design|bound_proximity=[0.3,0.5)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.02,0.05) {'eta': 0.4, 'eta_star': 0.602, 'rho': 0.664, 'p_panel': 0.05} None None None
+b4-p05 physics_family=wave_em_planar|task_type=substrate_reflection_reduction|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.05,0.1) {'eta': 0.1356, 'eta_star': 0.456, 'rho': 0.297, 'p_panel': 0.05} None None None
+b4-p06 physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.5,0.8)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.02,0.05) {'eta': 0.63, 'eta_star': 0.66, 'rho': 0.955, 'p_panel': 0.4} 1.0 {'habit2': 5.25, 'restart6': 5.25, 'magfirst': 1.145, 'habit5': 1.145} {'habit2': 4.884, 'restart6': 4.884, 'magfirst': 0.96, 'habit5': 0.96}
