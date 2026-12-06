@@ -42,6 +42,7 @@ TOOLS_RULE = {
                 "然后靠推理和手算给出提交。不要调用 Bash、PowerShell、Write、Edit 或任何会执行代码、写文件的工具。"),
 }
 READ_ONLY_TOOLS = {"Read", "Glob", "Grep"}
+HANDBACK = "SubagentHandback"  # harness channel for the final report: the final message, not an action (fixed after the seal, see cb-0061)
 COMMONS_FILES = ("PACK.md", "assets/materials.json", "assets/ontology.json", "assets/rf_absorber_materials.json",
                  "scripts/tmm_whitebox.py", "scripts/bounds.py", "scripts/invariants.py", "scripts/materials_lib.py")
 
@@ -109,8 +110,12 @@ def read_transcript(p: Path) -> tuple[list[dict], str]:
             if texts and any(t.strip() for t in texts):
                 final = "\n".join(texts)
             for c in msg["content"]:
-                if c.get("type") == "tool_use":
-                    calls.append({"tool": c.get("name"), "input": c.get("input", {})})
+                if c.get("type") != "tool_use":
+                    continue
+                if c.get("name") == HANDBACK:  # the agent's final message travels as the hand-back tool's argument
+                    final = str(c.get("input", {}).get("message", ""))
+                    continue
+                calls.append({"tool": c.get("name"), "input": c.get("input", {})})
     return calls, final
 
 
@@ -124,7 +129,20 @@ def extract_submission(final: str):
         return None, f"json error: {e}"
 
 
-_PATH = re.compile(r"([A-Za-z]:[\\/][^\s\"'`;|&<>)]*|/[a-z]/[^\s\"'`;|&<>)]*)")
+# A drive letter must not follow a word character (else Python like "if e:" + newline reads as a path; fixed after the
+# seal, cb-0061); the audit scans the raw string values of a call, not its JSON dump.
+_PATH = re.compile(r"(?<![A-Za-z0-9_.])([A-Za-z]:[\\/][^\s\"'`;|&<>)]*|/[a-z]/[^\s\"'`;|&<>)]*)")
+
+
+def _strings(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for v in x.values():
+            yield from _strings(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from _strings(v)
 
 
 def audit(calls: list[dict], ws: Path, arm: str) -> dict:
@@ -136,8 +154,7 @@ def audit(calls: list[dict], ws: Path, arm: str) -> dict:
     for c in calls:
         if arm == "notools" and c["tool"] not in READ_ONLY_TOOLS:
             nonread.append(c["tool"])
-        blob = json.dumps(c["input"], ensure_ascii=False)
-        for m in _PATH.findall(blob.replace("\\\\", "\\")):
+        for m in (m for t in _strings(c["input"]) for m in _PATH.findall(t)):
             n = m.replace("\\", "/").lower().rstrip(".,")
             if n.startswith(wsn) or n.startswith(wsp) or n in ("/c/", "/d/"):
                 continue
