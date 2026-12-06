@@ -1,0 +1,3264 @@
+{
+ "tasks_seed": 20261212,
+ "seed": 16,
+ "probe_db": 8.0,
+ "necessity": true,
+ "strict": {
+  "confirm_window": 24,
+  "confirm_alpha": 0.05,
+  "confirm_min_pairs": 8,
+  "confirm_max_tries": 2,
+  "ablate_p": 0.2,
+  "reconfirm_every": 10
+ },
+ "seconds": 87.7,
+ "S": {
+  "success": {
+   "frozen": 0.267,
+   "A3": 0.4,
+   "S": 0.4,
+   "W": 0.433,
+   "L": 0.767,
+   "LS": 0.75
+  },
+  "late_success": {
+   "frozen": 0.2,
+   "A3": 0.4,
+   "S": 0.4,
+   "W": 0.367,
+   "L": 0.933,
+   "LS": 0.933
+  },
+  "per_task": {
+   "frozen": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "A3": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "S": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "W": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "L": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "LS": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "arms": {
+   "A3": {
+    "skills": 7,
+    "established": 2,
+    "stale": 2,
+    "decided_fraction": 0.571,
+    "confirms": [],
+    "via_successes": {
+     "habit": 9,
+     "skill": 15
+    },
+    "via_task": [
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "skill",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "habit",
+     "habit",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "habit",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "habit",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "habit",
+     "habit",
+     "skill",
+     "skill",
+     "skill"
+    ],
+    "laws": 0,
+    "final": {
+     "sk-0002-use_jaumann2_for_near_bo": {
+      "status": "established",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 11,
+       "shown_f": 3,
+       "hidden_s": 2,
+       "hidden_f": 2,
+       "support": 2
+      },
+      "history": [
+       {
+        "ts": 1796558916.8480704,
+        "to": "established",
+        "why": "p_gain=0.91 shown=4 hidden=4"
+       }
+      ]
+     },
+     "sk-0004-use_jaumann2_for_near_bo": {
+      "status": "established",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 5,
+       "shown_f": 7,
+       "hidden_s": 0,
+       "hidden_f": 3,
+       "support": 2
+      },
+      "history": [
+       {
+        "ts": 1796558924.5517993,
+        "to": "established",
+        "why": "p_gain=0.93 shown=3 hidden=3"
+       }
+      ]
+     },
+     "sk-0005-use_guess_thickest_for_m": {
+      "status": "provisional",
+      "title": "use guess_thickest for mechanism_identification",
+      "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 4,
+       "hidden_f": 0,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0007-use_salisbury_for_near_b": {
+      "status": "stale",
+      "title": "use salisbury for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.25,0.5)",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 1,
+       "hidden_s": 3,
+       "hidden_f": 1,
+       "support": 1
+      },
+      "history": [
+       {
+        "ts": 1796558912.7443945,
+        "to": "stale",
+        "why": "p_gain=0.29 shown=2 hidden=4"
+       }
+      ]
+     },
+     "sk-0008-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 2,
+       "shown_f": 3,
+       "hidden_s": 4,
+       "hidden_f": 5,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0009-use_jaumann2_for_near_bo": {
+      "status": "stale",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 2,
+       "shown_f": 6,
+       "hidden_s": 1,
+       "hidden_f": 4,
+       "support": 2
+      },
+      "history": [
+       {
+        "ts": 1796558948.3408153,
+        "to": "stale",
+        "why": "p_gain=0.54 shown=8 hidden=5"
+       }
+      ]
+     },
+     "sk-0012-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 0,
+       "support": 1
+      },
+      "history": []
+     }
+    },
+    "heldout": [
+     {
+      "id": "sk-0002-use_jaumann2_for_near_bo",
+      "title": "use jaumann2 for near_bound_design",
+      "n": 17,
+      "gain": 0.294,
+      "b": 5,
+      "c": 0
+     },
+     {
+      "id": "sk-0004-use_jaumann2_for_near_bo",
+      "title": "use jaumann2 for near_bound_design",
+      "n": 20,
+      "gain": 0.2,
+      "b": 4,
+      "c": 0
+     }
+    ],
+    "probe_split": []
+   },
+   "S": {
+    "skills": 8,
+    "established": 2,
+    "stale": 2,
+    "decided_fraction": 0.5,
+    "confirms": [
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "title": "use jaumann2 for near_bound_design",
+      "n": 24,
+      "b": 7,
+      "c": 0
+     },
+     {
+      "item": "sk-0004-use_jaumann2_for_near_bo",
+      "title": "use jaumann2 for near_bound_design",
+      "n": 24,
+      "b": 5,
+      "c": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "title": "use jaumann2 for near_bound_design",
+      "n": 24,
+      "b": 3,
+      "c": 0
+     }
+    ],
+    "via_successes": {
+     "habit": 9,
+     "skill": 15
+    },
+    "via_task": [
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "skill",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "habit",
+     "habit",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "habit",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "habit",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "habit",
+     "habit",
+     "skill",
+     "skill",
+     "skill"
+    ],
+    "laws": 0,
+    "final": {
+     "sk-0002-use_jaumann2_for_near_bo": {
+      "status": "established",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 11,
+       "shown_f": 3,
+       "hidden_s": 2,
+       "hidden_f": 2,
+       "support": 2
+      },
+      "history": [
+       {
+        "ts": 1796558921.9240763,
+        "to": "established",
+        "why": "confirmed b=7 c=0 p=0.0078 (online p_gain=0.91)"
+       }
+      ]
+     },
+     "sk-0004-use_jaumann2_for_near_bo": {
+      "status": "established",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 5,
+       "shown_f": 7,
+       "hidden_s": 0,
+       "hidden_f": 3,
+       "support": 2
+      },
+      "history": [
+       {
+        "ts": 1796558930.5689352,
+        "to": "established",
+        "why": "confirmed b=5 c=0 p=0.0312 (online p_gain=0.93)"
+       }
+      ]
+     },
+     "sk-0005-use_guess_thickest_for_m": {
+      "status": "provisional",
+      "title": "use guess_thickest for mechanism_identification",
+      "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 4,
+       "hidden_f": 0,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0007-use_salisbury_for_near_b": {
+      "status": "stale",
+      "title": "use salisbury for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.25,0.5)",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 1,
+       "hidden_s": 3,
+       "hidden_f": 1,
+       "support": 1
+      },
+      "history": [
+       {
+        "ts": 1796558912.7956133,
+        "to": "stale",
+        "why": "p_gain=0.29 shown=2 hidden=4"
+       }
+      ]
+     },
+     "sk-0008-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 2,
+       "shown_f": 3,
+       "hidden_s": 4,
+       "hidden_f": 5,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0009-use_jaumann2_for_near_bo": {
+      "status": "stale",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 3,
+       "hidden_s": 1,
+       "hidden_f": 2,
+       "support": 1
+      },
+      "history": [
+       {
+        "ts": 1796558930.967403,
+        "to": "stale",
+        "why": "p_gain=0.21 shown=3 hidden=3"
+       }
+      ]
+     },
+     "sk-0012-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 0,
+       "support": 1
+      },
+      "history": []
+     },
+     "sk-0014-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 1,
+       "hidden_s": 0,
+       "hidden_f": 0,
+       "support": 1
+      },
+      "history": []
+     }
+    },
+    "heldout": [
+     {
+      "id": "sk-0002-use_jaumann2_for_near_bo",
+      "title": "use jaumann2 for near_bound_design",
+      "n": 17,
+      "gain": 0.294,
+      "b": 5,
+      "c": 0
+     },
+     {
+      "id": "sk-0004-use_jaumann2_for_near_bo",
+      "title": "use jaumann2 for near_bound_design",
+      "n": 20,
+      "gain": 0.2,
+      "b": 4,
+      "c": 0
+     }
+    ],
+    "probe_split": []
+   },
+   "W": {
+    "skills": 6,
+    "established": 0,
+    "stale": 1,
+    "decided_fraction": 0.167,
+    "confirms": [],
+    "via_successes": {
+     "habit": 8,
+     "span_exact": 9,
+     "skill": 3,
+     "span_rescaled": 6
+    },
+    "via_task": [
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "span_exact",
+     "habit",
+     "habit",
+     "habit",
+     "skill",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "span_exact",
+     "habit",
+     "span_rescaled",
+     "skill",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "span_rescaled",
+     "span_exact",
+     "span_exact",
+     "skill",
+     "habit",
+     "span_exact",
+     "habit",
+     "skill",
+     "span_exact",
+     "habit",
+     "span_exact",
+     "skill",
+     "habit",
+     "habit",
+     "skill",
+     "habit",
+     "skill",
+     "span_exact",
+     "habit",
+     "habit",
+     "habit",
+     "skill",
+     "skill",
+     "skill",
+     "habit",
+     "span_rescaled",
+     "skill",
+     "span_rescaled",
+     "skill",
+     "habit",
+     "span_rescaled",
+     "span_exact",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "skill",
+     "skill",
+     "span_rescaled"
+    ],
+    "laws": 21,
+    "final": {
+     "sk-0002-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 3,
+       "shown_f": 2,
+       "hidden_s": 0,
+       "hidden_f": 2,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0004-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 3,
+       "hidden_s": 0,
+       "hidden_f": 6,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0005-use_guess_thickest_for_m": {
+      "status": "provisional",
+      "title": "use guess_thickest for mechanism_identification",
+      "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 4,
+       "hidden_f": 0,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0007-use_salisbury_for_near_b": {
+      "status": "provisional",
+      "title": "use salisbury for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.25,0.5)",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 3,
+       "hidden_s": 1,
+       "hidden_f": 6,
+       "support": 1
+      },
+      "history": []
+     },
+     "sk-0008-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 5,
+       "hidden_s": 0,
+       "hidden_f": 3,
+       "support": 4
+      },
+      "history": []
+     },
+     "sk-0009-use_salisbury_for_near_b": {
+      "status": "stale",
+      "title": "use salisbury for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 3,
+       "hidden_s": 1,
+       "hidden_f": 2,
+       "support": 2
+      },
+      "history": [
+       {
+        "ts": 1796558941.175117,
+        "to": "stale",
+        "why": "p_gain=0.21 shown=3 hidden=3"
+       }
+      ]
+     }
+    },
+    "heldout": [],
+    "probe_split": []
+   },
+   "L": {
+    "skills": 3,
+    "established": 2,
+    "stale": 0,
+    "decided_fraction": 0.667,
+    "confirms": [],
+    "via_successes": {
+     "habit": 8,
+     "span_exact": 17,
+     "skill": 11,
+     "span_rescaled": 10
+    },
+    "via_task": [
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "span_exact",
+     "habit",
+     "habit",
+     "skill",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "span_rescaled",
+     "span_exact",
+     "habit",
+     "span_rescaled",
+     "skill",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "span_rescaled",
+     "span_rescaled",
+     "span_exact",
+     "skill",
+     "habit",
+     "span_exact",
+     "skill",
+     "skill",
+     "span_rescaled",
+     "habit",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "span_exact",
+     "span_rescaled",
+     "habit",
+     "skill",
+     "span_exact",
+     "span_exact",
+     "span_rescaled",
+     "skill",
+     "span_rescaled",
+     "skill",
+     "span_rescaled",
+     "span_exact",
+     "habit",
+     "span_rescaled",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "skill",
+     "skill"
+    ],
+    "laws": 42,
+    "final": {
+     "sk-0002-use_jaumann2_for_near_bo": {
+      "status": "established",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 10,
+       "shown_f": 3,
+       "hidden_s": 1,
+       "hidden_f": 4,
+       "support": 12
+      },
+      "history": [
+       {
+        "ts": 1796558932.5225623,
+        "to": "established",
+        "why": "p_gain=0.92 shown=6 hidden=5"
+       }
+      ]
+     },
+     "sk-0004-use_guess_thickest_for_m": {
+      "status": "provisional",
+      "title": "use guess_thickest for mechanism_identification",
+      "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 4,
+       "hidden_f": 0,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0005-use_magnetic_sheet_for_n": {
+      "status": "established",
+      "title": "use magnetic_sheet for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 10,
+       "shown_f": 3,
+       "hidden_s": 0,
+       "hidden_f": 1,
+       "support": 7
+      },
+      "history": [
+       {
+        "ts": 1796558912.9128842,
+        "to": "established",
+        "why": "p_gain=0.94 shown=3 hidden=1"
+       }
+      ]
+     }
+    },
+    "heldout": [
+     {
+      "id": "sk-0002-use_jaumann2_for_near_bo",
+      "title": "use jaumann2 for near_bound_design",
+      "n": 19,
+      "gain": 0.0,
+      "b": 0,
+      "c": 0
+     },
+     {
+      "id": "sk-0005-use_magnetic_sheet_for_n",
+      "title": "use magnetic_sheet for near_bound_design",
+      "n": 17,
+      "gain": 0.118,
+      "b": 2,
+      "c": 0
+     }
+    ],
+    "probe_split": [
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 1,
+      "margin": -1.326,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 2,
+      "margin": 2.282,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 3,
+      "margin": -0.139,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 4,
+      "margin": 4.257,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 5,
+      "margin": -0.139,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 6,
+      "margin": 4.086,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 7,
+      "margin": 2.282,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 8,
+      "margin": 3.953,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 9,
+      "margin": 2.282,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 11,
+      "margin": 4.067,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 12,
+      "margin": 4.46,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 13,
+      "margin": -3.571,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 14,
+      "margin": -7.202,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 15,
+      "margin": 5.073,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 16,
+      "margin": 5.094,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 17,
+      "margin": 4.109,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 18,
+      "margin": -1.878,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 19,
+      "margin": -0.139,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 21,
+      "margin": -1.878,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 22,
+      "margin": 4.195,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 23,
+      "margin": 4.429,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 24,
+      "margin": -2.317,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 25,
+      "margin": -2.363,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 26,
+      "margin": 5.147,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 27,
+      "margin": 5.267,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 28,
+      "margin": 6.51,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 29,
+      "margin": 8.96,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 31,
+      "margin": 3.968,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 32,
+      "margin": -2.098,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 33,
+      "margin": -5.098,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 34,
+      "margin": -5.144,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 35,
+      "margin": -2.353,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 36,
+      "margin": -0.139,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 37,
+      "margin": -5.144,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 38,
+      "margin": 5.156,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 39,
+      "margin": 2.282,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 1,
+      "margin": 3.696,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 2,
+      "margin": 8.609,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 3,
+      "margin": 6.075,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 4,
+      "margin": -1.128,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 5,
+      "margin": 5.708,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 6,
+      "margin": -1.761,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 7,
+      "margin": 8.609,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 8,
+      "margin": -1.694,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 9,
+      "margin": 8.609,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 11,
+      "margin": 0.031,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 12,
+      "margin": -0.356,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 13,
+      "margin": -2.632,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 14,
+      "margin": 6.813,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 15,
+      "margin": -0.043,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 16,
+      "margin": -0.671,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 17,
+      "margin": -1.406,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 18,
+      "margin": 3.239,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 19,
+      "margin": 6.283,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 21,
+      "margin": 3.239,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 22,
+      "margin": -2.082,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 23,
+      "margin": -0.905,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 24,
+      "margin": 3.609,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 25,
+      "margin": 1.17,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 26,
+      "margin": -2.215,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 27,
+      "margin": 0.341,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 28,
+      "margin": 1.196,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 29,
+      "margin": -1.35,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 31,
+      "margin": -2.473,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 32,
+      "margin": 1.237,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 33,
+      "margin": 8.231,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 34,
+      "margin": 6.104,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 35,
+      "margin": 3.824,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 36,
+      "margin": 5.083,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 37,
+      "margin": 6.104,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 38,
+      "margin": -0.558,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 39,
+      "margin": 8.609,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     }
+    ]
+   },
+   "LS": {
+    "skills": 3,
+    "established": 2,
+    "stale": 0,
+    "decided_fraction": 0.667,
+    "confirms": [
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "title": "use magnetic_sheet for near_bound_design",
+      "n": 24,
+      "b": 16,
+      "c": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "title": "use jaumann2 for near_bound_design",
+      "n": 24,
+      "b": 5,
+      "c": 0
+     }
+    ],
+    "via_successes": {
+     "habit": 8,
+     "span_exact": 16,
+     "skill": 11,
+     "span_rescaled": 10
+    },
+    "via_task": [
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "span_exact",
+     "habit",
+     "habit",
+     "skill",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "span_rescaled",
+     "span_exact",
+     "habit",
+     "span_rescaled",
+     "skill",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "span_rescaled",
+     "span_rescaled",
+     "span_exact",
+     "skill",
+     "habit",
+     "span_exact",
+     "skill",
+     "skill",
+     "span_rescaled",
+     "habit",
+     "span_exact",
+     "span_exact",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "skill",
+     "span_exact",
+     "span_rescaled",
+     "habit",
+     "skill",
+     "span_exact",
+     "span_exact",
+     "span_rescaled",
+     "skill",
+     "span_rescaled",
+     "skill",
+     "span_rescaled",
+     "span_exact",
+     "habit",
+     "span_rescaled",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "skill",
+     "skill"
+    ],
+    "laws": 41,
+    "final": {
+     "sk-0002-use_jaumann2_for_near_bo": {
+      "status": "established",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 10,
+       "shown_f": 3,
+       "hidden_s": 1,
+       "hidden_f": 5,
+       "support": 12
+      },
+      "history": [
+       {
+        "ts": 1796558937.670797,
+        "to": "established",
+        "why": "confirmed b=5 c=0 p=0.0312 (online p_gain=0.92)"
+       }
+      ]
+     },
+     "sk-0004-use_guess_thickest_for_m": {
+      "status": "provisional",
+      "title": "use guess_thickest for mechanism_identification",
+      "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 4,
+       "hidden_f": 0,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0005-use_magnetic_sheet_for_n": {
+      "status": "established",
+      "title": "use magnetic_sheet for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 10,
+       "shown_f": 2,
+       "hidden_s": 0,
+       "hidden_f": 3,
+       "support": 10
+      },
+      "history": [
+       {
+        "ts": 1796558916.704334,
+        "to": "established",
+        "why": "confirmed b=16 c=0 p=0.0 (online p_gain=0.94)"
+       }
+      ]
+     }
+    },
+    "heldout": [
+     {
+      "id": "sk-0002-use_jaumann2_for_near_bo",
+      "title": "use jaumann2 for near_bound_design",
+      "n": 19,
+      "gain": 0.0,
+      "b": 0,
+      "c": 0
+     },
+     {
+      "id": "sk-0005-use_magnetic_sheet_for_n",
+      "title": "use magnetic_sheet for near_bound_design",
+      "n": 17,
+      "gain": 0.118,
+      "b": 2,
+      "c": 0
+     }
+    ],
+    "probe_split": [
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 1,
+      "margin": -1.326,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 2,
+      "margin": 2.282,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 3,
+      "margin": -0.139,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 4,
+      "margin": 4.257,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 5,
+      "margin": -0.139,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 6,
+      "margin": 4.086,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 7,
+      "margin": 2.282,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 8,
+      "margin": 3.953,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 9,
+      "margin": 2.282,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 11,
+      "margin": 4.067,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 12,
+      "margin": 4.46,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 13,
+      "margin": -3.571,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 14,
+      "margin": -7.202,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 15,
+      "margin": 5.073,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 16,
+      "margin": 5.094,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 17,
+      "margin": 4.109,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 18,
+      "margin": -1.878,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 19,
+      "margin": -0.139,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 21,
+      "margin": -1.878,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 22,
+      "margin": 4.195,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 23,
+      "margin": 4.429,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 24,
+      "margin": -2.317,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 25,
+      "margin": -2.363,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 26,
+      "margin": 5.147,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 27,
+      "margin": 5.267,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 28,
+      "margin": 6.51,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 29,
+      "margin": 8.96,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 31,
+      "margin": 3.968,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 32,
+      "margin": -2.098,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 33,
+      "margin": -5.098,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 34,
+      "margin": -5.144,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 35,
+      "margin": -2.353,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 36,
+      "margin": -0.139,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 37,
+      "margin": -5.144,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 38,
+      "margin": 5.156,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 39,
+      "margin": 2.282,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 1,
+      "margin": 3.715,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 2,
+      "margin": 8.626,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 3,
+      "margin": 6.075,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 4,
+      "margin": -1.126,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 5,
+      "margin": 5.708,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 6,
+      "margin": -1.762,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 7,
+      "margin": 8.626,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 8,
+      "margin": -1.692,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 9,
+      "margin": 8.626,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 11,
+      "margin": 0.031,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 12,
+      "margin": -0.356,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 13,
+      "margin": -2.634,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 14,
+      "margin": 6.808,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 15,
+      "margin": -0.043,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 16,
+      "margin": -0.671,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 17,
+      "margin": -1.404,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 18,
+      "margin": 3.238,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 19,
+      "margin": 6.283,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 21,
+      "margin": 3.238,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 22,
+      "margin": -2.082,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 23,
+      "margin": -0.905,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 24,
+      "margin": 3.626,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 25,
+      "margin": 1.165,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 26,
+      "margin": -2.215,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 27,
+      "margin": 0.341,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 28,
+      "margin": 1.196,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 29,
+      "margin": -1.35,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 31,
+      "margin": -2.473,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 32,
+      "margin": 1.232,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 33,
+      "margin": 8.237,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 34,
+      "margin": 6.104,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 35,
+      "margin": 3.825,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 36,
+      "margin": 3.272,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 37,
+      "margin": 6.104,
+      "default_margin": Infinity,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 38,
+      "margin": -0.558,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 39,
+      "margin": 8.626,
+      "default_margin": Infinity,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     }
+    ]
+   }
+  }
+ },
+ "B": {
+  "success": {
+   "frozen": 0.067,
+   "A3": 0.833,
+   "W": 0.9,
+   "R": 1.0,
+   "L": 1.0
+  },
+  "late_success": {
+   "frozen": null,
+   "A3": null,
+   "W": null,
+   "R": null,
+   "L": null
+  },
+  "per_task": {
+   "frozen": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "A3": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "W": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "R": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "L": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "arms": {
+   "A3": {
+    "skills": 3,
+    "established": 1,
+    "stale": 2,
+    "decided_fraction": 1.0,
+    "confirms": [],
+    "via_successes": {
+     "habit": 1,
+     "skill": 24
+    },
+    "via_task": [
+     "habit",
+     "habit",
+     "habit",
+     "skill",
+     "habit",
+     "habit",
+     "habit",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill",
+     "skill"
+    ],
+    "laws": 0,
+    "final": {
+     "sk-0002-use_magnetic_sheet_for_b": {
+      "status": "established",
+      "title": "use magnetic_sheet for bound_breaking",
+      "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=[1.0,1.5)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.02,0.05)",
+      "stats": {
+       "shown_s": 24,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 3,
+       "support": 4
+      },
+      "history": [
+       {
+        "ts": 1796558978.293753,
+        "to": "established",
+        "why": "p_gain=0.99 shown=3 hidden=3"
+       }
+      ]
+     },
+     "sk-0004-use_magnetic_sheet_for_b": {
+      "status": "stale",
+      "title": "use magnetic_sheet for bound_breaking",
+      "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=[1.0,1.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.02,0.05)",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 0,
+       "hidden_s": 5,
+       "hidden_f": 0,
+       "support": 2
+      },
+      "history": [
+       {
+        "ts": 1796558979.3965929,
+        "to": "stale",
+        "why": "p_gain=0.25 shown=1 hidden=5"
+       }
+      ]
+     },
+     "sk-0005-use_magnetic_sheet_for_b": {
+      "status": "stale",
+      "title": "use magnetic_sheet for bound_breaking",
+      "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=[1.0,1.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.02,0.05)",
+      "stats": {
+       "shown_s": 8,
+       "shown_f": 0,
+       "hidden_s": 2,
+       "hidden_f": 0,
+       "support": 1
+      },
+      "history": [
+       {
+        "ts": 1796558987.41561,
+        "to": "stale",
+        "why": "p_gain=0.76 shown=8 hidden=2"
+       }
+      ]
+     }
+    }
+   },
+   "W": {
+    "skills": 2,
+    "established": 0,
+    "stale": 0,
+    "decided_fraction": 0.0,
+    "confirms": [],
+    "via_successes": {
+     "habit": 1,
+     "span_rescaled": 11,
+     "span_exact": 13,
+     "skill": 2
+    },
+    "via_task": [
+     "habit",
+     "habit",
+     "habit",
+     "span_rescaled",
+     "span_rescaled",
+     "span_exact",
+     "span_rescaled",
+     "span_rescaled",
+     "span_rescaled",
+     "span_rescaled",
+     "habit",
+     "span_rescaled",
+     "span_exact",
+     "span_exact",
+     "skill",
+     "span_rescaled",
+     "span_exact",
+     "span_exact",
+     "skill",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_rescaled",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_rescaled",
+     "span_rescaled"
+    ],
+    "laws": 27,
+    "final": {
+     "sk-0002-use_magnetic_sheet_for_b": {
+      "status": "provisional",
+      "title": "use magnetic_sheet for bound_breaking",
+      "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=[1.0,1.5)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.02,0.05)",
+      "stats": {
+       "shown_s": 2,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 1,
+       "support": 3
+      },
+      "history": []
+     },
+     "sk-0003-use_magnetic_sheet_for_b": {
+      "status": "provisional",
+      "title": "use magnetic_sheet for bound_breaking",
+      "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=[1.0,1.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.02,0.05)",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 0,
+       "hidden_s": 1,
+       "hidden_f": 1,
+       "support": 1
+      },
+      "history": []
+     }
+    }
+   },
+   "R": {
+    "skills": 1,
+    "established": 0,
+    "stale": 1,
+    "decided_fraction": 1.0,
+    "confirms": [],
+    "via_successes": {
+     "habit": 25,
+     "skill": 5
+    },
+    "via_task": [
+     "habit",
+     "skill",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "skill",
+     "habit",
+     "habit",
+     "skill",
+     "skill",
+     "habit",
+     "skill",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit",
+     "habit"
+    ],
+    "laws": 31,
+    "final": {
+     "sk-0001-use_magnetic_for_bound_b": {
+      "status": "stale",
+      "title": "use magnetic for bound_breaking",
+      "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=[1.0,1.5)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.02,0.05)",
+      "stats": {
+       "shown_s": 8,
+       "shown_f": 0,
+       "hidden_s": 10,
+       "hidden_f": 0,
+       "support": 1
+      },
+      "history": [
+       {
+        "ts": 1796558985.8920848,
+        "to": "stale",
+        "why": "p_gain=0.46 shown=8 hidden=10"
+       }
+      ]
+     }
+    }
+   },
+   "L": {
+    "skills": 1,
+    "established": 0,
+    "stale": 0,
+    "decided_fraction": 0.0,
+    "confirms": [],
+    "via_successes": {
+     "habit": 2,
+     "skill": 2,
+     "span_exact": 16,
+     "span_rescaled": 10
+    },
+    "via_task": [
+     "habit",
+     "skill",
+     "span_exact",
+     "span_rescaled",
+     "habit",
+     "span_exact",
+     "span_rescaled",
+     "span_rescaled",
+     "span_rescaled",
+     "span_rescaled",
+     "span_rescaled",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_rescaled",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "skill",
+     "span_exact",
+     "span_rescaled",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_exact",
+     "span_rescaled",
+     "span_rescaled"
+    ],
+    "laws": 31,
+    "final": {
+     "sk-0001-use_magnetic_for_bound_b": {
+      "status": "provisional",
+      "title": "use magnetic for bound_breaking",
+      "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 2,
+       "shown_f": 0,
+       "hidden_s": 1,
+       "hidden_f": 0,
+       "support": 1
+      },
+      "history": []
+     }
+    }
+   }
+  }
+ }
+}

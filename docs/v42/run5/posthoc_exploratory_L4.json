@@ -1,0 +1,142 @@
+{
+ "admitted_all": {
+  "n": 298,
+  "gain": 0.124,
+  "b": 40,
+  "c": 3,
+  "p_shown": 0.517,
+  "p_hidden": 0.393
+ },
+ "rejected_all": {
+  "n": 278,
+  "gain": 0.0,
+  "b": 0,
+  "c": 0,
+  "p_shown": 0.669,
+  "p_hidden": 0.669
+ },
+ "admitted_by_status": {
+  "provisional": {
+   "n": 83,
+   "gain": 0.048,
+   "b": 5,
+   "c": 1,
+   "p_shown": 0.373,
+   "p_hidden": 0.325
+  },
+  "established": {
+   "n": 136,
+   "gain": 0.25,
+   "b": 35,
+   "c": 1,
+   "p_shown": 0.61,
+   "p_hidden": 0.36
+  },
+  "stale": {
+   "n": 79,
+   "gain": -0.013,
+   "b": 0,
+   "c": 1,
+   "p_shown": 0.506,
+   "p_hidden": 0.519
+  }
+ },
+ "admitted_by_family": {
+  "jaumann2": {
+   "n": 61,
+   "gain": 0.082,
+   "b": 5,
+   "c": 0,
+   "p_shown": 0.656,
+   "p_hidden": 0.574
+  },
+  "magnetic": {
+   "n": 120,
+   "gain": -0.017,
+   "b": 0,
+   "c": 2,
+   "p_shown": 0.4,
+   "p_hidden": 0.417
+  },
+  "magnetic_sheet": {
+   "n": 117,
+   "gain": 0.291,
+   "b": 35,
+   "c": 1,
+   "p_shown": 0.564,
+   "p_hidden": 0.274
+  }
+ },
+ "admitted_by_margin_db": {
+  "(0,2]": {
+   "n": 23,
+   "gain": 0.783,
+   "b": 18,
+   "c": 0,
+   "p_shown": 1.0,
+   "p_hidden": 0.217
+  },
+  "(2,4]": {
+   "n": 110,
+   "gain": 0.155,
+   "b": 18,
+   "c": 1,
+   "p_shown": 0.7,
+   "p_hidden": 0.545
+  },
+  "(4,6]": {
+   "n": 60,
+   "gain": 0.067,
+   "b": 4,
+   "c": 0,
+   "p_shown": 0.533,
+   "p_hidden": 0.467
+  },
+  "(6,8]": {
+   "n": 105,
+   "gain": -0.019,
+   "b": 0,
+   "c": 2,
+   "p_shown": 0.21,
+   "p_hidden": 0.229
+  }
+ },
+ "inside_span": {
+  "n": 166,
+  "gain": 0.0,
+  "b": 0,
+  "c": 0,
+  "p_shown": 1.0,
+  "p_hidden": 1.0
+ },
+ "hurt_cases": [
+  {
+   "seed": 19,
+   "family": "magnetic",
+   "task": 36,
+   "margin": 7.289,
+   "default_margin": 8.466,
+   "status": "stale"
+  },
+  {
+   "seed": 19,
+   "family": "magnetic_sheet",
+   "task": 36,
+   "margin": 3.28,
+   "default_margin": 8.466,
+   "status": "established"
+  },
+  {
+   "seed": 19,
+   "family": "magnetic",
+   "task": 36,
+   "margin": 7.289,
+   "default_margin": 8.466,
+   "status": "provisional"
+  }
+ ],
+ "exploration_families": [
+  "jaumann2",
+  "magnetic_sheet"
+ ]
+}

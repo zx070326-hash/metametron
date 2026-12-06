@@ -1,0 +1,787 @@
+{
+ "prereg": {
+  "file": "docs/METRON_V4_PREREG_A5.md",
+  "sha256": "e9874011e12eb837d70db8dd2fac7e2f4ca02aa71b11ba745c05384a2d47f539",
+  "commit": "ff0b961"
+ },
+ "run": "docs/v42/run5/run5.json",
+ "tasks_seed": 20261212,
+ "solver_seeds": [
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "verdicts": {
+  "S1": {
+   "verdict": "pass",
+   "value": {
+    "S_null": 0,
+    "S_measured": 4,
+    "S_null_share": 0.0,
+    "A3_null": 7,
+    "A3_measured": 11,
+    "A3_null_share": 0.636
+   },
+   "note": null
+  },
+  "S2": {
+   "verdict": "pass",
+   "value": {
+    "S_positive": 4,
+    "A3_positive": 4
+   },
+   "note": null
+  },
+  "S3": {
+   "verdict": "pass",
+   "value": {
+    "mean_late_S_minus_A3": 0.0
+   },
+   "note": null
+  },
+  "L1": {
+   "verdict": "pass",
+   "value": {
+    "mean_late_L_minus_A3": 0.21,
+    "seeds_L_gt_A3": 8,
+    "seeds_L_lt_A3": 0
+   },
+   "note": null
+  },
+  "L2": {
+   "verdict": "pass",
+   "value": {
+    "mean_late_W_minus_A3": 0.0567
+   },
+   "note": null
+  },
+  "L3": {
+   "verdict": "pass",
+   "value": {
+    "mean_late_L_minus_W": 0.1533
+   },
+   "note": null
+  },
+  "L4": {
+   "verdict": "falsified",
+   "value": {
+    "admitted_n": 298,
+    "admitted_gain": 0.1242,
+    "admitted_b_c": [
+     40,
+     3
+    ],
+    "rejected_n": 278,
+    "rejected_gain": 0.0,
+    "rejected_b_c": [
+     0,
+     0
+    ]
+   },
+   "note": null
+  },
+  "L5": {
+   "verdict": "pass",
+   "value": {
+    "inside_span_n": 166,
+    "shown_gt_hidden": 0,
+    "hidden_gt_shown": 0
+   },
+   "note": null
+  },
+  "L6": {
+   "verdict": "pass",
+   "value": {
+    "L_skills": 29,
+    "A3_skills": 64,
+    "L_measured": 8,
+    "L_null": 1,
+    "L_positive": 7
+   },
+   "note": null
+  },
+  "R1": {
+   "verdict": "pass",
+   "value": {
+    "round1": {
+     "frozen": 0.05,
+     "A3": 0.16,
+     "W": 0.25,
+     "R": 1.0,
+     "L": 1.0
+    },
+    "overall": {
+     "frozen": 0.0365,
+     "A3": 0.3932,
+     "W": 0.44,
+     "R": 0.9901,
+     "L": 1.0
+    }
+   },
+   "note": null
+  }
+ },
+ "reported": {
+  "late_mean": {
+   "frozen": 0.2232,
+   "A3": 0.3033,
+   "S": 0.3033,
+   "W": 0.36,
+   "L": 0.5133,
+   "LS": 0.5033
+  },
+  "late_per_seed": {
+   "frozen": [
+    0.233,
+    0.233,
+    0.233,
+    0.2,
+    0.233,
+    0.2,
+    0.233,
+    0.2,
+    0.267,
+    0.2
+   ],
+   "A3": [
+    0.333,
+    0.2,
+    0.3,
+    0.2,
+    0.333,
+    0.4,
+    0.267,
+    0.2,
+    0.4,
+    0.4
+   ],
+   "S": [
+    0.333,
+    0.267,
+    0.3,
+    0.2,
+    0.333,
+    0.4,
+    0.267,
+    0.2,
+    0.4,
+    0.333
+   ],
+   "W": [
+    0.4,
+    0.333,
+    0.367,
+    0.2,
+    0.367,
+    0.367,
+    0.333,
+    0.2,
+    0.6,
+    0.433
+   ],
+   "L": [
+    0.4,
+    0.4,
+    0.533,
+    0.2,
+    0.533,
+    0.933,
+    0.4,
+    0.2,
+    0.567,
+    0.967
+   ],
+   "LS": [
+    0.4,
+    0.4,
+    0.533,
+    0.2,
+    0.5,
+    0.933,
+    0.4,
+    0.2,
+    0.567,
+    0.9
+   ]
+  },
+  "success_mean": {
+   "frozen": 0.2567,
+   "A3": 0.3015,
+   "S": 0.3016,
+   "W": 0.3482,
+   "L": 0.4382,
+   "LS": 0.4316
+  },
+  "LS_minus_L": -0.01,
+  "LS_minus_S": 0.2,
+  "promotions": {
+   "A3": [
+    {
+     "title": "use salisbury for near_bound_design",
+     "n": 6,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0,
+     "seed": 11
+    },
+    {
+     "title": "use salisbury for near_bound_design",
+     "n": 17,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0,
+     "seed": 12
+    },
+    {
+     "title": "use salisbury for near_bound_design",
+     "n": 11,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0,
+     "seed": 12
+    },
+    {
+     "title": "use salisbury for near_bound_design",
+     "n": 6,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0,
+     "seed": 12
+    },
+    {
+     "title": "use salisbury for near_bound_design",
+     "n": 6,
+     "gain": 0.167,
+     "b": 1,
+     "c": 0,
+     "seed": 14
+    },
+    {
+     "title": "use salisbury for near_bound_design",
+     "n": 17,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0,
+     "seed": 15
+    },
+    {
+     "title": "use salisbury for near_bound_design",
+     "n": 6,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0,
+     "seed": 15
+    },
+    {
+     "title": "use jaumann2 for near_bound_design",
+     "n": 17,
+     "gain": 0.294,
+     "b": 5,
+     "c": 0,
+     "seed": 16
+    },
+    {
+     "title": "use jaumann2 for near_bound_design",
+     "n": 20,
+     "gain": 0.2,
+     "b": 4,
+     "c": 0,
+     "seed": 16
+    },
+    {
+     "title": "use salisbury for near_bound_design",
+     "n": 11,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0,
+     "seed": 18
+    },
+    {
+     "title": "use jaumann2 for near_bound_design",
+     "n": 12,
+     "gain": 0.25,
+     "b": 3,
+     "c": 0,
+     "seed": 20
+    }
+   ],
+   "S": [
+    {
+     "title": "use jaumann2 for near_bound_design",
+     "n": 11,
+     "gain": 0.364,
+     "b": 4,
+     "c": 0,
+     "seed": 12
+    },
+    {
+     "title": "use jaumann2 for near_bound_design",
+     "n": 17,
+     "gain": 0.294,
+     "b": 5,
+     "c": 0,
+     "seed": 16
+    },
+    {
+     "title": "use jaumann2 for near_bound_design",
+     "n": 20,
+     "gain": 0.2,
+     "b": 4,
+     "c": 0,
+     "seed": 16
+    },
+    {
+     "title": "use jaumann2 for near_bound_design",
+     "n": 12,
+     "gain": 0.25,
+     "b": 3,
+     "c": 0,
+     "seed": 20
+    }
+   ],
+   "W": [],
+   "L": [
+    {
+     "title": "use magnetic_sheet for near_bound_design",
+     "n": 14,
+     "gain": 0.429,
+     "b": 6,
+     "c": 0,
+     "seed": 11
+    },
+    {
+     "title": "use magnetic_sheet for near_bound_design",
+     "n": 17,
+     "gain": 0.353,
+     "b": 6,
+     "c": 0,
+     "seed": 13
+    },
+    {
+     "title": "use magnetic_sheet for near_bound_design",
+     "n": 16,
+     "gain": 0.312,
+     "b": 5,
+     "c": 0,
+     "seed": 15
+    },
+    {
+     "title": "use jaumann2 for near_bound_design",
+     "n": 19,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0,
+     "seed": 16
+    },
+    {
+     "title": "use magnetic_sheet for near_bound_design",
+     "n": 17,
+     "gain": 0.118,
+     "b": 2,
+     "c": 0,
+     "seed": 16
+    },
+    {
+     "title": "use magnetic_sheet for near_bound_design",
+     "n": 15,
+     "gain": 0.533,
+     "b": 8,
+     "c": 0,
+     "seed": 17
+    },
+    {
+     "title": "use magnetic_sheet for near_bound_design",
+     "n": 20,
+     "gain": 0.4,
+     "b": 8,
+     "c": 0,
+     "seed": 19
+    },
+    {
+     "title": "use magnetic_sheet for near_bound_design",
+     "n": 18,
+     "gain": 0.167,
+     "b": 3,
+     "c": 0,
+     "seed": 20
+    }
+   ],
+   "LS": [
+    {
+     "title": "use magnetic_sheet for near_bound_design",
+     "n": 14,
+     "gain": 0.429,
+     "b": 6,
+     "c": 0,
+     "seed": 11
+    },
+    {
+     "title": "use magnetic_sheet for near_bound_design",
+     "n": 17,
+     "gain": 0.353,
+     "b": 6,
+     "c": 0,
+     "seed": 13
+    },
+    {
+     "title": "use magnetic_sheet for near_bound_design",
+     "n": 17,
+     "gain": 0.353,
+     "b": 6,
+     "c": 0,
+     "seed": 15
+    },
+    {
+     "title": "use jaumann2 for near_bound_design",
+     "n": 19,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0,
+     "seed": 16
+    },
+    {
+     "title": "use magnetic_sheet for near_bound_design",
+     "n": 17,
+     "gain": 0.118,
+     "b": 2,
+     "c": 0,
+     "seed": 16
+    },
+    {
+     "title": "use magnetic_sheet for near_bound_design",
+     "n": 15,
+     "gain": 0.533,
+     "b": 8,
+     "c": 0,
+     "seed": 17
+    },
+    {
+     "title": "use magnetic_sheet for near_bound_design",
+     "n": 20,
+     "gain": 0.4,
+     "b": 8,
+     "c": 0,
+     "seed": 19
+    },
+    {
+     "title": "use magnetic_sheet for near_bound_design",
+     "n": 19,
+     "gain": 0.263,
+     "b": 5,
+     "c": 0,
+     "seed": 20
+    }
+   ]
+  },
+  "skills": {
+   "A3": 64,
+   "S": 65,
+   "W": 63,
+   "L": 29,
+   "LS": 29
+  },
+  "via_successes": {
+   "A3": {
+    "habit": 103,
+    "skill": 78
+   },
+   "S": {
+    "habit": 107,
+    "skill": 74
+   },
+   "W": {
+    "habit": 84,
+    "span_exact": 67,
+    "span_rescaled": 48,
+    "skill": 10
+   },
+   "L": {
+    "habit": 84,
+    "span_exact": 81,
+    "span_rescaled": 59,
+    "skill": 39
+   },
+   "LS": {
+    "habit": 83,
+    "span_exact": 80,
+    "span_rescaled": 59,
+    "skill": 37
+   }
+  },
+  "pool_used": {
+   "S": [
+    48,
+    95,
+    0,
+    24,
+    72,
+    72,
+    0,
+    24,
+    0,
+    48
+   ],
+   "LS": [
+    24,
+    0,
+    24,
+    0,
+    24,
+    48,
+    24,
+    0,
+    24,
+    24
+   ]
+  },
+  "confirm_windows": {
+   "S": [
+    [
+     11,
+     "use salisbury for near_bound_design",
+     24,
+     1,
+     0
+    ],
+    [
+     11,
+     "use salisbury for near_bound_design",
+     24,
+     1,
+     0
+    ],
+    [
+     12,
+     "use salisbury for near_bound_design",
+     24,
+     0,
+     0
+    ],
+    [
+     12,
+     "use salisbury for near_bound_design",
+     24,
+     0,
+     0
+    ],
+    [
+     12,
+     "use salisbury for near_bound_design",
+     24,
+     1,
+     0
+    ],
+    [
+     12,
+     "use salisbury for near_bound_design",
+     7,
+     0,
+     0
+    ],
+    [
+     12,
+     "use jaumann2 for near_bound_design",
+     16,
+     10,
+     0
+    ],
+    [
+     14,
+     "use salisbury for near_bound_design",
+     24,
+     1,
+     0
+    ],
+    [
+     15,
+     "use salisbury for near_bound_design",
+     24,
+     1,
+     0
+    ],
+    [
+     15,
+     "use salisbury for near_bound_design",
+     24,
+     0,
+     0
+    ],
+    [
+     15,
+     "use salisbury for near_bound_design",
+     24,
+     0,
+     0
+    ],
+    [
+     16,
+     "use jaumann2 for near_bound_design",
+     24,
+     7,
+     0
+    ],
+    [
+     16,
+     "use jaumann2 for near_bound_design",
+     24,
+     5,
+     0
+    ],
+    [
+     16,
+     "use jaumann2 for near_bound_design",
+     24,
+     3,
+     0
+    ],
+    [
+     18,
+     "use salisbury for near_bound_design",
+     24,
+     0,
+     0
+    ],
+    [
+     20,
+     "use jaumann2 for near_bound_design",
+     24,
+     4,
+     0
+    ],
+    [
+     20,
+     "use jaumann2 for near_bound_design",
+     24,
+     4,
+     0
+    ]
+   ],
+   "LS": [
+    [
+     11,
+     "use magnetic_sheet for near_bound_design",
+     24,
+     16,
+     2
+    ],
+    [
+     13,
+     "use magnetic_sheet for near_bound_design",
+     24,
+     18,
+     0
+    ],
+    [
+     15,
+     "use magnetic_sheet for near_bound_design",
+     24,
+     20,
+     0
+    ],
+    [
+     16,
+     "use magnetic_sheet for near_bound_design",
+     24,
+     16,
+     0
+    ],
+    [
+     16,
+     "use jaumann2 for near_bound_design",
+     24,
+     5,
+     0
+    ],
+    [
+     17,
+     "use magnetic_sheet for near_bound_design",
+     24,
+     19,
+     0
+    ],
+    [
+     19,
+     "use magnetic_sheet for near_bound_design",
+     24,
+     8,
+     1
+    ],
+    [
+     20,
+     "use magnetic_sheet for near_bound_design",
+     24,
+     13,
+     0
+    ]
+   ]
+  },
+  "laws": {
+   "W": [
+    15,
+    13,
+    14,
+    9,
+    16,
+    21,
+    15,
+    9,
+    22,
+    24
+   ],
+   "L": [
+    16,
+    16,
+    20,
+    10,
+    22,
+    42,
+    18,
+    10,
+    22,
+    46
+   ],
+   "LS": [
+    16,
+    16,
+    20,
+    10,
+    21,
+    41,
+    18,
+    10,
+    22,
+    44
+   ]
+  },
+  "reconfirm_events": {
+   "S": 0,
+   "LS": 0
+  },
+  "B_late_rounds23": {
+   "frozen": 0.03,
+   "A3": 0.51,
+   "W": 0.535,
+   "R": 0.985,
+   "L": 1.0
+  },
+  "seconds": [
+   60.8,
+   71.0,
+   53.9,
+   39.3,
+   89.5,
+   87.7,
+   70.3,
+   38.4,
+   75.0,
+   60.5
+  ]
+ }
+}
