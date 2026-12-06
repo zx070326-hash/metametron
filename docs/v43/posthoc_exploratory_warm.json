@@ -1,0 +1,74 @@
+{
+ "label": "POST-HOC EXPLORATORY (after the A6 verdicts; changes no verdict)",
+ "script": "pipelines/dualpack_v43_posthoc.py",
+ "question": "K3/K3r failed: is the warm start anchoring the appended attempt? Same pairs replayed with warm off.",
+ "streams": {
+  "oblique_confirmatory": {
+   "pairs": 179,
+   "warm_beats_cold": 2,
+   "cold_beats_warm": 0,
+   "bins": {
+    "(0,4]": {
+     "n": 83,
+     "gain_warm": 0.0723,
+     "gain_cold": 0.0482
+    },
+    "(4,8]": {
+     "n": 71,
+     "gain_warm": 0.0,
+     "gain_cold": 0.0
+    },
+    "(8,inf)": {
+     "n": 25,
+     "gain_warm": 0.0,
+     "gain_cold": 0.0
+    }
+   }
+  },
+  "normal_confirmatory": {
+   "pairs": 288,
+   "warm_beats_cold": 20,
+   "cold_beats_warm": 12,
+   "bins": {
+    "(0,4]": {
+     "n": 56,
+     "gain_warm": 0.3214,
+     "gain_cold": 0.2143
+    },
+    "(4,8]": {
+     "n": 194,
+     "gain_warm": 0.2062,
+     "gain_cold": 0.2062
+    },
+    "(8,inf)": {
+     "n": 38,
+     "gain_warm": 0.2105,
+     "gain_cold": 0.1579
+    }
+   }
+  },
+  "normal_run5_exploration": {
+   "pairs": 584,
+   "warm_beats_cold": 50,
+   "cold_beats_warm": 12,
+   "bins": {
+    "(0,4]": {
+     "n": 156,
+     "gain_warm": 0.6795,
+     "gain_cold": 0.4487
+    },
+    "(4,8]": {
+     "n": 238,
+     "gain_warm": 0.1261,
+     "gain_cold": 0.1261
+    },
+    "(8,inf)": {
+     "n": 190,
+     "gain_warm": 0.0526,
+     "gain_cold": 0.0421
+    }
+   }
+  }
+ },
+ "reading": "The warm start never anchors (warm >= cold on the same pairs on every stream). Its own contribution is confined to probe margin <= 4 dB (+0.23 run-5, +0.11 normal, +0.02 oblique) and ~0 beyond. The steep gain-vs-margin gradient seen in exploration was carried mostly by the cold attempt (0.45 / 0.13 / 0.04): tasks near M's witness are tasks M can solve from scratch. On the confirmatory streams that selection gradient is flat (normal cold 0.21 / 0.21 / 0.16), so K3/K3r fail."
+}

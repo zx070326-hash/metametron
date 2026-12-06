@@ -184,7 +184,7 @@ def adopt(judged: Path, out: Path) -> dict:
         if v.get("kind") != "task_family" or v["status"] != "provisional" or "proposal" not in v["provenance"]:
             continue
         fid = v["provenance"]["proposal"]
-        indep = [r for r in J["rows"] if r["family"] == fid and r.get("passed")]
+        indep = [r for r in J["rows"] if r["family"] == fid and r.get("passed_primary")]
         aud = fresh_audit(fid)
         if aud["breaches"]:
             store.set_status(iid, "stale", f"retired: fresh audit breach {aud['breaches']}")

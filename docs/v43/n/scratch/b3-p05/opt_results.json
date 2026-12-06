@@ -1,0 +1,259 @@
+[
+ {
+  "val": -10.779419725710769,
+  "t": [
+   "S",
+   "lossy_dielectric_A",
+   "S",
+   "lossy_dielectric_A"
+  ],
+  "des": [
+   {
+    "sheet_g": 5.949997457903857
+   },
+   {
+    "material": "lossy_dielectric_A",
+    "d": 0.020000120598272275
+   },
+   {
+    "sheet_g": 0.4886666607493235
+   },
+   {
+    "material": "lossy_dielectric_A",
+    "d": 5.4799998766437525
+   }
+  ]
+ },
+ {
+  "val": -10.779419564423957,
+  "t": [
+   "S",
+   "lossy_dielectric_A",
+   "S",
+   "lossy_dielectric_A",
+   "S",
+   "lossy_dielectric_A"
+  ],
+  "des": [
+   {
+    "sheet_g": 5.949999899457422
+   },
+   {
+    "material": "lossy_dielectric_A",
+    "d": 0.020000886080118185
+   },
+   {
+    "sheet_g": 0.4887188465548329
+   },
+   {
+    "material": "lossy_dielectric_A",
+    "d": 5.459791987171245
+   },
+   {
+    "sheet_g": 0.06439641225247117
+   },
+   {
+    "material": "lossy_dielectric_A",
+    "d": 0.020207121887739987
+   }
+  ]
+ },
+ {
+  "val": -10.762241123715214,
+  "t": [
+   "S",
+   "fr4_like",
+   "S",
+   "lossy_dielectric_A"
+  ],
+  "des": [
+   {
+    "sheet_g": 5.94999983581298
+   },
+   {
+    "material": "fr4_like",
+    "d": 0.020000000642959925
+   },
+   {
+    "sheet_g": 0.49583859354228865
+   },
+   {
+    "material": "lossy_dielectric_A",
+    "d": 5.4799999981940815
+   }
+  ]
+ },
+ {
+  "val": -10.74114413614794,
+  "t": [
+   "S",
+   "foam",
+   "S",
+   "lossy_dielectric_A"
+  ],
+  "des": [
+   {
+    "sheet_g": 5.9499719781047
+   },
+   {
+    "material": "foam",
+    "d": 0.020000000722483424
+   },
+   {
+    "sheet_g": 0.5013197742134907
+   },
+   {
+    "material": "lossy_dielectric_A",
+    "d": 5.479999999211047
+   }
+  ]
+ },
+ {
+  "val": -10.708889217408826,
+  "t": [
+   "S",
+   "lossy_dielectric_A"
+  ],
+  "des": [
+   {
+    "sheet_g": 5.94999998773384
+   },
+   {
+    "material": "lossy_dielectric_A",
+    "d": 5.499999999994549
+   }
+  ]
+ },
+ {
+  "val": -10.701997279448465,
+  "t": [
+   "S",
+   "lossy_dielectric_A",
+   "S",
+   "fr4_like"
+  ],
+  "des": [
+   {
+    "sheet_g": 5.949999986073596
+   },
+   {
+    "material": "lossy_dielectric_A",
+    "d": 5.479999995015933
+   },
+   {
+    "sheet_g": 5.9497125195027065
+   },
+   {
+    "material": "fr4_like",
+    "d": 0.020000001321001104
+   }
+  ]
+ },
+ {
+  "val": -10.634020159537354,
+  "t": [
+   "lossy_dielectric_A",
+   "S",
+   "lossy_dielectric_A"
+  ],
+  "des": [
+   {
+    "material": "lossy_dielectric_A",
+    "d": 0.020000000992435485
+   },
+   {
+    "sheet_g": 5.94999998813849
+   },
+   {
+    "material": "lossy_dielectric_A",
+    "d": 5.479999998417689
+   }
+  ]
+ },
+ {
+  "val": -10.625479715272835,
+  "t": [
+   "fr4_like",
+   "S",
+   "lossy_dielectric_A"
+  ],
+  "des": [
+   {
+    "material": "fr4_like",
+    "d": 0.020000000697625087
+   },
+   {
+    "sheet_g": 5.949999978320546
+   },
+   {
+    "material": "lossy_dielectric_A",
+    "d": 5.479999992354541
+   }
+  ]
+ },
+ {
+  "val": -8.370856804600177,
+  "t": [
+   "S",
+   "fr4_like",
+   "S",
+   "fr4_like"
+  ],
+  "des": [
+   {
+    "sheet_g": 5.949999284687306
+   },
+   {
+    "material": "fr4_like",
+    "d": 0.020000004852155584
+   },
+   {
+    "sheet_g": 1.754622874850303
+   },
+   {
+    "material": "fr4_like",
+    "d": 5.479999992067238
+   }
+  ]
+ },
+ {
+  "val": -7.919459029367646,
+  "t": [
+   "S",
+   "fr4_like"
+  ],
+  "des": [
+   {
+    "sheet_g": 5.949999989379252
+   },
+   {
+    "material": "fr4_like",
+    "d": 5.499999999631067
+   }
+  ]
+ },
+ {
+  "val": -0.7954671883212315,
+  "t": [
+   "lossy_dielectric_A"
+  ],
+  "des": [
+   {
+    "material": "lossy_dielectric_A",
+    "d": 5.499999999201625
+   }
+  ]
+ },
+ {
+  "val": -0.026535369690334328,
+  "t": [
+   "fr4_like"
+  ],
+  "des": [
+   {
+    "material": "fr4_like",
+    "d": 5.499999997287794
+   }
+  ]
+ }
+]

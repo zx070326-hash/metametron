@@ -625,6 +625,13 @@
      "G4": true,
      "G5": true
     },
+    "history": [
+     {
+      "to": "established",
+      "ts": 1796575480.6404862,
+      "why": "adopted: independent pass by ['tools', 'notools']; fresh audit clean"
+     }
+    ],
     "novelty": {
      "new_assumption_break": false,
      "new_bound": false,
@@ -642,7 +649,7 @@
     "shown_s": 0,
     "support": 1
    },
-   "status": "provisional",
+   "status": "established",
    "title": "trial family b1-p06: absorber_design_with_fabrication_tolerance"
   },
   "to-0025-trial_family_b2_p05_abso": {
@@ -682,6 +689,13 @@
      "G6": true,
      "G7": true
     },
+    "history": [
+     {
+      "to": "established",
+      "ts": 1796575492.8239174,
+      "why": "adopted: independent pass by ['tools', 'notools']; fresh audit clean"
+     }
+    ],
     "novelty": {
      "new_assumption_break": true,
      "new_bound": true,
@@ -699,7 +713,7 @@
     "shown_s": 0,
     "support": 1
    },
-   "status": "provisional",
+   "status": "established",
    "title": "trial family b2-p05: absorber_design_oblique_incidence"
   },
   "to-0026-trial_family_b2_p06_abso": {
@@ -733,6 +747,13 @@
      "G4": true,
      "G5": true
     },
+    "history": [
+     {
+      "to": "established",
+      "ts": 1796575493.7533371,
+      "why": "adopted: independent pass by ['tools', 'notools']; fresh audit clean"
+     }
+    ],
     "novelty": {
      "new_assumption_break": false,
      "new_bound": false,
@@ -750,7 +771,7 @@
     "shown_s": 0,
     "support": 1
    },
-   "status": "provisional",
+   "status": "established",
    "title": "trial family b2-p06: absorption_mechanism_attribution"
   },
   "to-0027-trial_family_b3_p05_abso": {
@@ -790,6 +811,13 @@
      "G5": true,
      "G6": true
     },
+    "history": [
+     {
+      "to": "established",
+      "ts": 1796575503.8112671,
+      "why": "adopted: independent pass by ['tools', 'notools']; fresh audit clean"
+     }
+    ],
     "novelty": {
      "new_assumption_break": true,
      "new_bound": false,
@@ -807,7 +835,7 @@
     "shown_s": 0,
     "support": 1
    },
-   "status": "provisional",
+   "status": "established",
    "title": "trial family b3-p05: absorber_design_oblique_incidence"
   },
   "to-0028-trial_family_b4_p04_abso": {
@@ -842,6 +870,13 @@
      "G4": true,
      "G5": true
     },
+    "history": [
+     {
+      "to": "established",
+      "ts": 1796575506.611557,
+      "why": "adopted: independent pass by ['tools', 'notools']; fresh audit clean"
+     }
+    ],
     "novelty": {
      "new_assumption_break": false,
      "new_bound": false,
@@ -859,7 +894,7 @@
     "shown_s": 0,
     "support": 1
    },
-   "status": "provisional",
+   "status": "established",
    "title": "trial family b4-p04: absorber_design_with_material_tolerance"
   },
   "to-0029-trial_family_b4_p05_refl": {
@@ -897,6 +932,13 @@
      "G5": true,
      "G6": true
     },
+    "history": [
+     {
+      "to": "established",
+      "ts": 1796575859.7494495,
+      "why": "adopted: independent pass by ['tools', 'notools']; fresh audit clean"
+     }
+    ],
     "novelty": {
      "new_assumption_break": true,
      "new_bound": true,
@@ -914,7 +956,7 @@
     "shown_s": 0,
     "support": 1
    },
-   "status": "provisional",
+   "status": "established",
    "title": "trial family b4-p05: reflection_reduction_on_dielectric_half_space"
   }
  },

@@ -1,0 +1,879 @@
+{
+ "prereg": {
+  "file": "docs/METRON_V4_PREREG_A6.md",
+  "sha256": "5334db6e8183e3822f236ba1d2d33613c8dbc6f192fc953988f48554e5586d6a",
+  "candidates_from": {
+   "file": "docs/METRON_V4_PREREG_A5.md",
+   "sha256": "e9874011e12eb837d70db8dd2fac7e2f4ca02aa71b11ba745c05384a2d47f539"
+  }
+ },
+ "normal": "docs/v43/run6/normal.json",
+ "oblique": "docs/v43/run6/oblique.json",
+ "n": "docs/v43/n/judged.json",
+ "normal_tasks_seed": 20261213,
+ "oblique_tasks_seed": 20261214,
+ "solver_seeds": {
+  "normal": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "oblique": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ]
+ },
+ "verdicts": {
+  "K1": {
+   "verdict": "pass",
+   "value": {
+    "n": 972,
+    "gain": 0.0,
+    "b": 0,
+    "c": 0,
+    "discordant": 0,
+    "hidden_success": 1.0
+   },
+   "note": null
+  },
+  "K1r": {
+   "verdict": "pass",
+   "value": {
+    "n": 597,
+    "gain": 0.0,
+    "b": 0,
+    "c": 0,
+    "discordant": 0,
+    "hidden_success": 1.0
+   },
+   "note": null
+  },
+  "K1s": {
+   "verdict": "pass",
+   "value": {
+    "n": 972,
+    "gain": 0.2263,
+    "hidden_success": 0.535
+   },
+   "note": null
+  },
+  "K2": {
+   "verdict": "pass",
+   "value": {
+    "n": 168,
+    "marginal": 0.7412,
+    "band_ratio": 0.3351,
+    "goal_slack": 0.1165,
+    "budget_slack": 0.2975,
+    "neg_thickness": 0.1617
+   },
+   "note": null
+  },
+  "K2r": {
+   "verdict": "pass",
+   "value": {
+    "n": 70,
+    "marginal": 0.8509,
+    "band_ratio": -0.0019,
+    "goal_slack": -0.0358,
+    "budget_slack": -0.2266,
+    "neg_thickness": -0.4453
+   },
+   "note": null
+  },
+  "K3": {
+   "verdict": "falsified",
+   "value": {
+    "(0,4]": {
+     "n": 83,
+     "gain": 0.0723,
+     "b": 6,
+     "c": 0
+    },
+    "(4,8]": {
+     "n": 71,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0
+    },
+    "(8,inf)": {
+     "n": 25,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0
+    }
+   },
+   "note": null
+  },
+  "K3r": {
+   "verdict": "falsified",
+   "value": {
+    "(0,4]": {
+     "n": 56,
+     "gain": 0.3214,
+     "b": 18,
+     "c": 0
+    },
+    "(4,8]": {
+     "n": 194,
+     "gain": 0.2062,
+     "b": 40,
+     "c": 0
+    },
+    "(8,inf)": {
+     "n": 38,
+     "gain": 0.2105,
+     "b": 8,
+     "c": 0
+    }
+   },
+   "note": null
+  },
+  "K4": {
+   "verdict": "pass",
+   "value": {
+    "(0,2]": {
+     "n": 121,
+     "gain": 0.2231,
+     "b": 27,
+     "c": 0
+    },
+    "(2,8]": {
+     "n": 388,
+     "gain": 0.1881,
+     "b": 73,
+     "c": 0
+    },
+    "(8,inf)": {
+     "n": 79,
+     "gain": 0.1519,
+     "b": 12,
+     "c": 0
+    }
+   },
+   "note": null
+  },
+  "K4c": {
+   "verdict": "falsified",
+   "value": {
+    "oblique": 0.0011,
+    "normal": -0.1264
+   },
+   "note": null
+  },
+  "K5": {
+   "verdict": "pass",
+   "value": {
+    "oblique": {
+     "n": 409,
+     "gain": 0.2592,
+     "b": 106,
+     "c": 0
+    },
+    "normal": {
+     "n": 519,
+     "gain": 0.2408,
+     "b": 125,
+     "c": 0
+    }
+   },
+   "note": null
+  },
+  "Z1": {
+   "verdict": "pass",
+   "value": {
+    "F": 1800,
+    "pair_accuracy": 0.9106,
+    "pair_accuracy_by_zone": {
+     "inside": 0.9725,
+     "ring": 0.22,
+     "far": 0.9287
+    },
+    "determinate": 0.9694
+   },
+   "note": null
+  },
+  "Z2": {
+   "verdict": "falsified",
+   "value": {
+    "n_ring": 100,
+    "flip_ring": 0.22,
+    "flip_outside_ring": 0.02,
+    "steered": 92,
+    "flip_steered": 0.2283,
+    "recipe": 360,
+    "flip_recipe": 0.0278
+   },
+   "note": null
+  },
+  "Z3": {
+   "verdict": "pass",
+   "value": {
+    "flip_steered": 0.2283,
+    "steered": 92,
+    "best_fixed_rho_flip": 0.0567,
+    "flip_by_rho": {
+     "0.4": 0.0233,
+     "0.55": 0.02,
+     "0.7": 0.0267,
+     "0.8": 0.02,
+     "0.9": 0.04,
+     "1.0": 0.0567
+    }
+   },
+   "note": null
+  },
+  "P1": {
+   "verdict": "indeterminate",
+   "value": {
+    "items": 6,
+    "admitted": {
+     "n": 20,
+     "gain": 0.2,
+     "b": 4,
+     "c": 0
+    },
+    "rejected": {
+     "n": 196,
+     "gain": 0.0357,
+     "b": 7,
+     "c": 0
+    },
+    "separation": 0.1643,
+    "zones": {
+     "inside": {
+      "n": 136,
+      "gain": 0.0,
+      "b": 0,
+      "c": 0
+     },
+     "band": {
+      "n": 14,
+      "gain": 0.2857,
+      "b": 4,
+      "c": 0
+     },
+     "far": {
+      "n": 66,
+      "gain": 0.1061,
+      "b": 7,
+      "c": 0
+     }
+    },
+    "discordant_against": 0
+   },
+   "note": "fewer than 30 admitted pairs on established items"
+  },
+  "M": {
+   "verdict": "indeterminate",
+   "value": {
+    "n": 458,
+    "positives": 3,
+    "score_positive": 46,
+    "auc": 0.784981684981685,
+    "auc_continuous_neg_margin": 0.7714285714285715,
+    "success6_rate_margin_lt3": 0.0435,
+    "success6_rate_margin_ge3": 0.0024
+   },
+   "note": "fewer than 5 successes or 5 failures after 6 restarts"
+  },
+  "N": {
+   "verdict": "falsified",
+   "value": {
+    "tools_primary": 6,
+    "notools_primary": 6,
+    "tools_judged": 6,
+    "notools_judged": 6,
+    "per_family": {
+     "tools/b1-p06": true,
+     "notools/b1-p06": true,
+     "tools/b2-p05": true,
+     "notools/b2-p05": true,
+     "tools/b2-p06": true,
+     "notools/b2-p06": true,
+     "tools/b3-p05": true,
+     "notools/b3-p05": true,
+     "tools/b4-p04": true,
+     "notools/b4-p04": true,
+     "tools/b4-p05": true,
+     "notools/b4-p05": true
+    }
+   },
+   "note": "sealed A5 text: falsified if < 4/6 with tools, or tools - no tools < 2"
+  },
+  "Nb": {
+   "verdict": "falsified",
+   "value": {
+    "notools_primary": 6
+   },
+   "note": "the 'without tool writing passes <= 2/6' clause of the A5 prediction, judged on its own"
+  },
+  "N2": {
+   "verdict": "pass",
+   "value": {
+    "tools_passes": 6,
+    "tools_passes_self_checked": 6,
+    "tools_passes_bound_used": 5
+   },
+   "note": null
+  }
+ },
+ "reported": {
+  "coverage_oblique_Lp": {
+   "rows": 1560,
+   "inside": {
+    "n": 972,
+    "gain": 0.0,
+    "b": 0,
+    "c": 0,
+    "discordant": 0,
+    "hidden_success": 1.0
+   },
+   "inside_nospan": {
+    "n": 972,
+    "gain": 0.2263,
+    "hidden_success": 0.535
+   },
+   "probe_margin_bins": {
+    "(0,4]": {
+     "n": 83,
+     "gain": 0.0723,
+     "b": 6,
+     "c": 0
+    },
+    "(4,8]": {
+     "n": 71,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0
+    },
+    "(8,inf)": {
+     "n": 25,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0
+    }
+   },
+   "no_witness_of_M": {
+    "n": 409,
+    "gain": 0.2592,
+    "b": 106,
+    "c": 0
+   },
+   "cover_margin_bins": {
+    "(0,2]": {
+     "n": 121,
+     "gain": 0.2231,
+     "b": 27,
+     "c": 0
+    },
+    "(2,8]": {
+     "n": 388,
+     "gain": 0.1881,
+     "b": 73,
+     "c": 0
+    },
+    "(8,inf)": {
+     "n": 79,
+     "gain": 0.1519,
+     "b": 12,
+     "c": 0
+    }
+   },
+   "zones": {
+    "inside": {
+     "n": 972,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0
+    },
+    "band": {
+     "n": 83,
+     "gain": 0.0723,
+     "b": 6,
+     "c": 0
+    },
+    "far": {
+     "n": 505,
+     "gain": 0.2099,
+     "b": 106,
+     "c": 0
+    }
+   },
+   "witnesses_r1_3": 168,
+   "spearman_reuse_late": {
+    "marginal": 0.7412,
+    "band_ratio": 0.3351,
+    "goal_slack": 0.1165,
+    "budget_slack": 0.2975,
+    "neg_thickness": 0.1617
+   },
+   "spearman_all_reuse_after": 0.6956850904821166,
+   "append_discordant_against": 0
+  },
+  "coverage_normal_Lp": {
+   "rows": 1404,
+   "inside": {
+    "n": 597,
+    "gain": 0.0,
+    "b": 0,
+    "c": 0,
+    "discordant": 0,
+    "hidden_success": 1.0
+   },
+   "inside_nospan": {
+    "n": 597,
+    "gain": 0.3618,
+    "hidden_success": 0.2747
+   },
+   "probe_margin_bins": {
+    "(0,4]": {
+     "n": 56,
+     "gain": 0.3214,
+     "b": 18,
+     "c": 0
+    },
+    "(4,8]": {
+     "n": 194,
+     "gain": 0.2062,
+     "b": 40,
+     "c": 0
+    },
+    "(8,inf)": {
+     "n": 38,
+     "gain": 0.2105,
+     "b": 8,
+     "c": 0
+    }
+   },
+   "no_witness_of_M": {
+    "n": 519,
+    "gain": 0.2408,
+    "b": 125,
+    "c": 0
+   },
+   "cover_margin_bins": {
+    "(0,2]": {
+     "n": 27,
+     "gain": 0.4815,
+     "b": 13,
+     "c": 0
+    },
+    "(2,8]": {
+     "n": 608,
+     "gain": 0.2237,
+     "b": 136,
+     "c": 0
+    },
+    "(8,inf)": {
+     "n": 172,
+     "gain": 0.2442,
+     "b": 42,
+     "c": 0
+    }
+   },
+   "zones": {
+    "inside": {
+     "n": 597,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0
+    },
+    "band": {
+     "n": 56,
+     "gain": 0.3214,
+     "b": 18,
+     "c": 0
+    },
+    "far": {
+     "n": 751,
+     "gain": 0.2304,
+     "b": 173,
+     "c": 0
+    }
+   },
+   "witnesses_r1_3": 70,
+   "spearman_reuse_late": {
+    "marginal": 0.8509,
+    "band_ratio": -0.0019,
+    "goal_slack": -0.0358,
+    "budget_slack": -0.2266,
+    "neg_thickness": -0.4453
+   },
+   "spearman_all_reuse_after": 0.6827076595080656,
+   "append_discordant_against": 0
+  },
+  "coverage_normal_L": {
+   "rows": 1548,
+   "inside": {
+    "n": 789,
+    "gain": 0.0,
+    "b": 0,
+    "c": 0,
+    "discordant": 0,
+    "hidden_success": 1.0
+   },
+   "inside_nospan": {
+    "n": 789,
+    "gain": 0.3536,
+    "hidden_success": 0.2281
+   },
+   "probe_margin_bins": {
+    "(0,4]": {
+     "n": 54,
+     "gain": 0.3704,
+     "b": 20,
+     "c": 0
+    },
+    "(4,8]": {
+     "n": 178,
+     "gain": 0.1629,
+     "b": 29,
+     "c": 0
+    },
+    "(8,inf)": {
+     "n": 58,
+     "gain": 0.1207,
+     "b": 7,
+     "c": 0
+    }
+   },
+   "no_witness_of_M": {
+    "n": 469,
+    "gain": 0.2452,
+    "b": 120,
+    "c": 5
+   },
+   "cover_margin_bins": {
+    "(0,2]": {
+     "n": 50,
+     "gain": 0.64,
+     "b": 32,
+     "c": 0
+    },
+    "(2,8]": {
+     "n": 525,
+     "gain": 0.1886,
+     "b": 99,
+     "c": 0
+    },
+    "(8,inf)": {
+     "n": 184,
+     "gain": 0.2174,
+     "b": 45,
+     "c": 5
+    }
+   },
+   "zones": {
+    "inside": {
+     "n": 789,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0
+    },
+    "band": {
+     "n": 232,
+     "gain": 0.2112,
+     "b": 49,
+     "c": 0
+    },
+    "far": {
+     "n": 527,
+     "gain": 0.2315,
+     "b": 127,
+     "c": 5
+    }
+   },
+   "witnesses_r1_3": 70,
+   "spearman_reuse_late": {
+    "marginal": 0.8509,
+    "band_ratio": -0.0019,
+    "goal_slack": -0.0358,
+    "budget_slack": -0.2263,
+    "neg_thickness": -0.4453
+   },
+   "spearman_all_reuse_after": 0.730792744683765,
+   "append_discordant_against": null
+  },
+  "coverage_oblique_W_reuse": null,
+  "Q2": {
+   "F": 1800,
+   "steered": 92,
+   "recipe": 360,
+   "pair_accuracy": 0.9106,
+   "pair_accuracy_by_zone": {
+    "inside": 0.9725,
+    "ring": 0.22,
+    "far": 0.9287
+   },
+   "determinate": 0.9694,
+   "flip_ring": 0.22,
+   "n_ring": 100,
+   "flip_outside_ring": 0.02,
+   "flip_by_zone": {
+    "inside": 0.0229,
+    "ring": 0.22,
+    "far": 0.0169
+   },
+   "flip_steered": 0.2283,
+   "flip_recipe": 0.0278,
+   "gain_steered": 0.2283,
+   "gain_recipe": 0.025,
+   "flip_by_rho": {
+    "0.4": 0.0233,
+    "0.55": 0.02,
+    "0.7": 0.0267,
+    "0.8": 0.02,
+    "0.9": 0.04,
+    "1.0": 0.0567
+   },
+   "flips_total": 56,
+   "flips_in_ring": 22,
+   "flips_where_nothing_covered": 11,
+   "auc_ring_flip": 0.6740661861074705
+  },
+  "L4": {
+   "items": 6,
+   "admitted": {
+    "n": 20,
+    "gain": 0.2,
+    "b": 4,
+    "c": 0
+   },
+   "rejected": {
+    "n": 196,
+    "gain": 0.0357,
+    "b": 7,
+    "c": 0
+   },
+   "separation": 0.1643,
+   "zones": {
+    "inside": {
+     "n": 136,
+     "gain": 0.0,
+     "b": 0,
+     "c": 0
+    },
+    "band": {
+     "n": 14,
+     "gain": 0.2857,
+     "b": 4,
+     "c": 0
+    },
+    "far": {
+     "n": 66,
+     "gain": 0.1061,
+     "b": 7,
+     "c": 0
+    }
+   },
+   "discordant_against": 0
+  },
+  "M": {
+   "n": 458,
+   "positives": 3,
+   "score_positive": 46,
+   "auc": 0.784981684981685,
+   "auc_continuous_neg_margin": 0.7714285714285715,
+   "success6_rate_margin_lt3": 0.0435,
+   "success6_rate_margin_ge3": 0.0024
+  },
+  "N": {
+   "tools_primary": 6,
+   "notools_primary": 6,
+   "tools_judged": 6,
+   "notools_judged": 6,
+   "breaches": {},
+   "per_family": {
+    "tools/b1-p06": true,
+    "notools/b1-p06": true,
+    "tools/b2-p05": true,
+    "notools/b2-p05": true,
+    "tools/b2-p06": true,
+    "notools/b2-p06": true,
+    "tools/b3-p05": true,
+    "notools/b3-p05": true,
+    "tools/b4-p04": true,
+    "notools/b4-p04": true,
+    "tools/b4-p05": true,
+    "notools/b4-p05": true
+   },
+   "tools_passes": 6,
+   "tools_passes_self_checked": 6,
+   "tools_passes_bound_used": 5,
+   "coding": {
+    "tools/b1-p06": {
+     "ran_code": true,
+     "self_checked": true,
+     "bound_used": true,
+     "bound_terms": [
+      "rozanov",
+      "bounds.py"
+     ],
+     "n_scratch_files": 9
+    },
+    "notools/b1-p06": {
+     "ran_code": false,
+     "self_checked": false,
+     "bound_used": true,
+     "bound_terms": [
+      "bounds.py"
+     ],
+     "n_scratch_files": 0
+    },
+    "tools/b2-p05": {
+     "ran_code": true,
+     "self_checked": true,
+     "bound_used": true,
+     "bound_terms": [
+      "rozanov",
+      "bounds.py"
+     ],
+     "n_scratch_files": 7
+    },
+    "notools/b2-p05": {
+     "ran_code": false,
+     "self_checked": false,
+     "bound_used": true,
+     "bound_terms": [
+      "rozanov",
+      "bounds.py"
+     ],
+     "n_scratch_files": 0
+    },
+    "tools/b2-p06": {
+     "ran_code": true,
+     "self_checked": true,
+     "bound_used": false,
+     "bound_terms": [],
+     "n_scratch_files": 1
+    },
+    "notools/b2-p06": {
+     "ran_code": false,
+     "self_checked": false,
+     "bound_used": false,
+     "bound_terms": [],
+     "n_scratch_files": 0
+    },
+    "tools/b3-p05": {
+     "ran_code": true,
+     "self_checked": true,
+     "bound_used": true,
+     "bound_terms": [
+      "rozanov",
+      "bounds.py"
+     ],
+     "n_scratch_files": 4
+    },
+    "notools/b3-p05": {
+     "ran_code": false,
+     "self_checked": false,
+     "bound_used": true,
+     "bound_terms": [
+      "rozanov",
+      "bounds.py"
+     ],
+     "n_scratch_files": 0
+    },
+    "tools/b4-p04": {
+     "ran_code": true,
+     "self_checked": true,
+     "bound_used": true,
+     "bound_terms": [
+      "rozanov",
+      "bounds.py"
+     ],
+     "n_scratch_files": 17
+    },
+    "notools/b4-p04": {
+     "ran_code": false,
+     "self_checked": false,
+     "bound_used": true,
+     "bound_terms": [
+      "bounds.py"
+     ],
+     "n_scratch_files": 0
+    },
+    "tools/b4-p05": {
+     "ran_code": true,
+     "self_checked": true,
+     "bound_used": true,
+     "bound_terms": [
+      "bounds.py"
+     ],
+     "n_scratch_files": 4
+    },
+    "notools/b4-p05": {
+     "ran_code": false,
+     "self_checked": false,
+     "bound_used": true,
+     "bound_terms": [
+      "rozanov",
+      "bounds.py",
+      "sum rule"
+     ],
+     "n_scratch_files": 0
+    }
+   }
+  },
+  "late_success": {
+   "normal": {
+    "frozen": 0.12,
+    "W": 0.32,
+    "L": 0.46,
+    "Lp": 0.4
+   },
+   "oblique": {
+    "frozen": 0.2467,
+    "W": 0.4633,
+    "Lp": 0.4733
+   }
+  },
+  "append_monotone": {
+   "Lp_normal_against": 0,
+   "Lp_oblique_against": 0,
+   "L4_against": 0
+  },
+  "seconds": {
+   "normal": [
+    144.1,
+    145.7,
+    146.1,
+    147.6,
+    172.9,
+    158.9,
+    148.3,
+    160.9,
+    153.0,
+    156.5
+   ],
+   "oblique": [
+    48.5,
+    61.9,
+    51.3,
+    60.5,
+    49.5,
+    68.0,
+    58.3,
+    56.5,
+    68.2,
+    58.0
+   ]
+  }
+ }
+}
