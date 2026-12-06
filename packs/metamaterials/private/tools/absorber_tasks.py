@@ -190,7 +190,7 @@ def realize(intent: dict, rng: np.random.Generator, calibration: dict | None = N
         cal[key] = {"eta_star": eta_star, "witness": wit, "fails": rec.get("fails", 0)}
     lo, hi = _bin_pick(base.get("bound_proximity", "*"), (0.0, 9.0))
     eta = eta_star * float(rng.uniform(0.85, 1.0)) if ttype != "bound_breaking" else max(1.01, eta_star * float(rng.uniform(0.9, 1.0)))
-    if not (lo <= eta < hi) and intent.get("source") == "gap":
+    if not (lo <= eta < hi) and (intent.get("source") == "gap" or intent.get("zpd")):
         if lo > eta_star:
             return None  # the requested cell lies beyond what the generator can witness today
         eta = float(rng.uniform(max(lo, 1e-3), min(hi, eta_star)))  # thicker than the witness -> witness stays valid

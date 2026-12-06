@@ -145,6 +145,32 @@ def template_distiller(ep: dict) -> dict | None:
 
 
 # ============================ generator side (private + VIEW only) ============================
+def generator_distiller(ep: dict) -> dict | None:
+    """Generator lesson when its model of the solver was wrong about a cell (no LLM)."""
+    verb = "solved" if ep["success"] else "failed"
+    body = (f"# lesson: solver {verb} unexpectedly\n\nCell `{ep['cell_hint']}`; intent source `{ep.get('approach')}`; "
+            f"task {ep['task_id']}. Revisit publish fraction / channel for this cell.\n")
+    return {"layer": "knowledge", "kind": "lesson", "title": f"solver {verb} unexpectedly {ep['coords'].get('task_type')} {ep['cell_hint'][-40:]}",
+            "body": body, "distiller": "template_no_llm"}
+
+
+def zpd_intents(gen_cap: CapabilityMap, n: int, rng) -> list[dict]:
+    """Own intents steered to the bound-proximity bins where the generator's model of the solver is most
+    uncertain (predicted success closest to 0.5). Needs data; returns [] before the model has any."""
+    bins = gen_cap.ontology.axes["bound_proximity"]["bins"]
+    cands = []
+    for lo, hi in zip(bins[:-1], bins[1:]):
+        if lo >= 1.0:
+            break
+        cell = f"physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[{lo},{hi})|band_ratio=*|thickness_over_lambda=*"
+        rec = gen_cap.cells.get(cell)
+        if rec and rec["s"] + rec["f"] >= 2:
+            cands.append((abs(gen_cap.predict(cell) - 0.5), f"[{lo},{hi})"))
+    if not cands:
+        return []
+    cands.sort()
+    return [{"source": "own", "task_type": "near_bound_design", "zpd": True, "base": {"bound_proximity": cands[i % min(2, len(cands))][1]}} for i in range(n)]
+
 def generate_round(A, intents: list[dict], n: int, rng, cal: dict, counter: Counter) -> tuple[list[dict], Counter]:
     tasks, sources = [], Counter()
     queue = list(intents)
@@ -180,6 +206,7 @@ def main() -> None:
         return _ff(*args, **kw)
     A.feasibility_frontier = counted
     gen = generator_store(wd)
+    gen_cap = CapabilityMap.load(gen.root / "meta" / "capability.json", gen.ontology)
     cal_p = wd / "private" / "meta" / "calibration.json"
     cal: dict = json.loads(cal_p.read_text()) if cal_p.exists() else {}
     sol = solver_store(wd).init()
@@ -187,15 +214,19 @@ def main() -> None:
     learner, frozen = ScriptedSolver(commons, sol), ScriptedSolver(commons, None)
     grng = np.random.default_rng([a.seed, 7])
     rounds: list[dict] = []
+    zpd_log: list[list[bool]] = []
     for r in range(a.rounds):
         t0 = time.time(); searches0 = counter["frontier_searches"]
-        own = [{"source": "own", "task_type": "mechanism_identification"}] + [{"source": "own", "task_type": "near_bound_design"} for _ in range(a.tasks - 1)]
+        zpd = zpd_intents(gen_cap, (a.tasks - 1) // 2, grng)
+        own = ([{"source": "own", "task_type": "mechanism_identification"}] + zpd
+               + [{"source": "own", "task_type": "near_bound_design"} for _ in range(a.tasks - 1 - len(zpd))])
         view = read_solver_view(wd) if r > 0 else {"cells": {}}
         intents = plan_next(view, own, a.tasks, A.BREAKABLE, LinkPolicy())
         link_share = sum(i["source"] != "own" for i in intents) / a.tasks
         tasks, sources = generate_round(A, intents, a.tasks, grng, cal, counter)
         res = {"learning": [], "frozen": []}
         by_type: dict = {}
+        zpd_outcomes: list[bool] = []
         for i, task in enumerate(tasks):
             spec = A.public_spec(task)
             for arm, solver in (("learning", learner), ("frozen", frozen)):
@@ -210,6 +241,12 @@ def main() -> None:
                           "failure_mode": fm, "used_items": [{"id": u["id"], "shown": u["shown"]} for u in info["used"]],
                           "cell_hint": sol.ontology.cell(info["coords"])}
                     ingest_episode(sol, cap, ep, template_distiller, Policy())
+            g_ep = {"task_id": task["task_id"], "coords": task["coords"], "success": res["learning"][-1],
+                    "approach": task["intent"].get("source", "own") if isinstance(task.get("intent"), dict) else "own",
+                    "used_items": [], "cell_hint": gen.ontology.cell(task["coords"])}
+            ingest_episode(gen, gen_cap, g_ep, generator_distiller, Policy())
+            if isinstance(task.get("intent"), dict) and task["intent"].get("zpd"):
+                zpd_outcomes.append(res["learning"][-1])
         write_view(sol, cap)
         items = sol.items(("provisional", "established", "stale"))
         rounds.append({
@@ -225,7 +262,10 @@ def main() -> None:
             "frontier_searches_per_task": round((counter["frontier_searches"] - searches0) / max(1, len(tasks)), 3),
             "attempts_cumulative": {k: v for k, v in counter.items() if k.startswith("attempt_")},
             "convergence_fraction": round(cap.convergence_fraction(Policy().converge_k), 3),
-            "compile_queue": list(sol.index()["compile_queue"]), "seconds": round(time.time() - t0, 1)})
+            "compile_queue": list(sol.index()["compile_queue"]), "seconds": round(time.time() - t0, 1),
+            "zpd_intents": len(zpd), "zpd_success": [int(x) for x in zpd_outcomes],
+            "generator_items": dict(Counter(f"{it.layer}:{it.status}" for it in gen.items(("provisional", "established", "stale"))))})
+        zpd_log.append(zpd_outcomes)
         print(json.dumps(rounds[-1], ensure_ascii=False))
     cal_p.write_text(json.dumps(cal, indent=1, sort_keys=True, default=str))
     # ---------------- prereg section A evaluation ----------------
