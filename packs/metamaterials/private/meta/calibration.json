@@ -1,4 +1,466 @@
 {
+ "1.0|1.5|-10.0|near_bound_design": {
+  "eta_star": 0.55,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.12,
+   "magnetic": 0.55,
+   "magnetic_sheet": 0.55,
+   "salisbury": 0.12
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "d": 1.2132741762094021,
+     "material": "lossy_dielectric_A"
+    },
+    {
+     "d": 7.874514244796411,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 0.55,
+   "max_r_db": -11.581010427777427,
+   "strategy": "magnetic"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 1.1751395718769984
+     },
+     {
+      "d": 46.59135710166466,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 0.05
+     },
+     {
+      "d": 1.1052453170777317,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868859545979973,
+    "strategy": "jaumann2"
+   },
+   "magnetic": {
+    "design": [
+     {
+      "d": 1.2132741762094021,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 7.874514244796411,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.581010427777427,
+    "strategy": "magnetic"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.28120105878939033
+     },
+     {
+      "d": 0.006398413332882004,
+      "material": "foam"
+     },
+     {
+      "d": 9.164800899704279,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -13.037642217467758,
+    "strategy": "magnetic_sheet"
+   },
+   "salisbury": {
+    "design": [
+     {
+      "sheet_g": 1.1813691369815125
+     },
+     {
+      "d": 47.69631697785565,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868765854177822,
+    "strategy": "salisbury"
+   }
+  }
+ },
+ "1.0|1.5|-15.0|near_bound_design": {
+  "eta_star": 0.22,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.12,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.22,
+   "salisbury": 0.12
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.5048713606386908
+    },
+    {
+     "d": 31.742278212289452,
+     "material": "foam"
+    },
+    {
+     "d": 6.982624793702762,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 0.22,
+   "max_r_db": -15.798504334655807,
+   "strategy": "magnetic_sheet"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.6258102585430376
+     },
+     {
+      "d": 41.21929450853007,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.2516374050897991
+     },
+     {
+      "d": 30.230456732787726,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -18.479124451809234,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.5048713606386908
+     },
+     {
+      "d": 31.742278212289452,
+      "material": "foam"
+     },
+     {
+      "d": 6.982624793702762,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -15.798504334655807,
+    "strategy": "magnetic_sheet"
+   },
+   "salisbury": {
+    "design": [
+     {
+      "sheet_g": 1.0560770066405043
+     },
+     {
+      "d": 58.510717235273326,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -15.802630673798827,
+    "strategy": "salisbury"
+   }
+  }
+ },
+ "1.0|1.5|-20.0|near_bound_design": {
+  "eta_star": 0.12,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.12,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.12,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.35915106906666716
+    },
+    {
+     "d": 48.673638512647635,
+     "material": "foam"
+    },
+    {
+     "sheet_g": 1.361001532055277
+    },
+    {
+     "d": 46.40258842968213,
+     "material": "foam"
+    }
+   ],
+   "eta": 0.12,
+   "max_r_db": -23.960479321738603,
+   "strategy": "jaumann2"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.35915106906666716
+     },
+     {
+      "d": 48.673638512647635,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.361001532055277
+     },
+     {
+      "d": 46.40258842968213,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -23.960479321738603,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.4866682679656051
+     },
+     {
+      "d": 61.96665147848854,
+      "material": "foam"
+     },
+     {
+      "d": 28.608391962217873,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -22.715424874034525,
+    "strategy": "magnetic_sheet"
+   }
+  }
+ },
+ "1.0|2.0|-10.0|near_bound_design": {
+  "eta_star": 0.3,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.16,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.3,
+   "salisbury": 0.16
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.5130881409012795
+    },
+    {
+     "d": 21.843829962044808,
+     "material": "foam"
+    },
+    {
+     "d": 6.648771646849365,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 0.3,
+   "max_r_db": -11.124208896509762,
+   "strategy": "magnetic_sheet"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.9634026254857525
+     },
+     {
+      "d": 37.74920936319155,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.3801029125216782
+     },
+     {
+      "d": 15.873512593049767,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -12.307290643304981,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.5130881409012795
+     },
+     {
+      "d": 21.843829962044808,
+      "material": "foam"
+     },
+     {
+      "d": 6.648771646849365,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -11.124208896509762,
+    "strategy": "magnetic_sheet"
+   },
+   "salisbury": {
+    "design": [
+     {
+      "sheet_g": 1.1676599357216038
+     },
+     {
+      "d": 48.759509926170125,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -11.255017584581353,
+    "strategy": "salisbury"
+   }
+  }
+ },
+ "1.0|2.0|-15.0|near_bound_design": {
+  "eta_star": 0.3,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.16,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.3,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.5049117225855939
+    },
+    {
+     "d": 36.55351785473641,
+     "material": "foam"
+    },
+    {
+     "d": 6.349956980229303,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 0.3,
+   "max_r_db": -15.215240955514437,
+   "strategy": "magnetic_sheet"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.4343940487167021
+     },
+     {
+      "d": 40.636619125609016,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.29140770793973
+     },
+     {
+      "d": 39.80130725107627,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -19.137179603169677,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.5049117225855939
+     },
+     {
+      "d": 36.55351785473641,
+      "material": "foam"
+     },
+     {
+      "d": 6.349956980229303,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -15.215240955514437,
+    "strategy": "magnetic_sheet"
+   }
+  }
+ },
+ "1.0|2.0|-20.0|near_bound_design": {
+  "eta_star": 0.16,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.16,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.36971679731923396
+    },
+    {
+     "d": 48.654398185311145,
+     "material": "foam"
+    },
+    {
+     "sheet_g": 1.4001207394578272
+    },
+    {
+     "d": 48.86002428932555,
+     "material": "foam"
+    }
+   ],
+   "eta": 0.16,
+   "max_r_db": -24.962815568963023,
+   "strategy": "jaumann2"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.36971679731923396
+     },
+     {
+      "d": 48.654398185311145,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.4001207394578272
+     },
+     {
+      "d": 48.86002428932555,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -24.962815568963023,
+    "strategy": "jaumann2"
+   }
+  }
+ },
  "1.0|2.5|-5.0|bound_breaking": {
   "fails": 2
  },
@@ -7,6 +469,157 @@
  },
  "1.0|2.5|-8.0|bound_breaking": {
   "fails": 2
+ },
+ "1.0|3.0|-10.0|near_bound_design": {
+  "eta_star": 0.4,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.22,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.4,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.5691297781402577
+    },
+    {
+     "d": 22.135739644174247,
+     "material": "foam"
+    },
+    {
+     "d": 6.397902763713646,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 0.4,
+   "max_r_db": -10.839036093305053,
+   "strategy": "magnetic_sheet"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.7847286765852962
+     },
+     {
+      "d": 28.984582023531985,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.1351070831158072
+     },
+     {
+      "d": 23.046594087165893,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -11.084174083294588,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.5691297781402577
+     },
+     {
+      "d": 22.135739644174247,
+      "material": "foam"
+     },
+     {
+      "d": 6.397902763713646,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.4,
+    "max_r_db": -10.839036093305053,
+    "strategy": "magnetic_sheet"
+   }
+  }
+ },
+ "1.0|3.0|-15.0|near_bound_design": {
+  "eta_star": 0.4,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.22,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.4,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.5009753624793652
+    },
+    {
+     "d": 36.15659335768545,
+     "material": "foam"
+    },
+    {
+     "d": 6.387673164591218,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 0.4,
+   "max_r_db": -15.152672962446873,
+   "strategy": "magnetic_sheet"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.5106372109280695
+     },
+     {
+      "d": 36.67376224650331,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.2690706135442629
+     },
+     {
+      "d": 36.38799647507677,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -16.796293631479642,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.5009753624793652
+     },
+     {
+      "d": 36.15659335768545,
+      "material": "foam"
+     },
+     {
+      "d": 6.387673164591218,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.4,
+    "max_r_db": -15.152672962446873,
+    "strategy": "magnetic_sheet"
+   }
+  }
+ },
+ "1.0|3.0|-20.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
  },
  "1.0|3.0|-5.0|bound_breaking": {
   "fails": 2
@@ -36,6 +649,98 @@
  "1.0|3.0|-8.0|bound_breaking": {
   "fails": 2
  },
+ "1.0|4.0|-10.0|near_bound_design": {
+  "eta_star": 0.4,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.22,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.4,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.5477246110260309
+    },
+    {
+     "d": 25.736582763330464,
+     "material": "foam"
+    },
+    {
+     "d": 6.4579851649633895,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 0.4,
+   "max_r_db": -12.019716559716327,
+   "strategy": "magnetic_sheet"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.640263903081735
+     },
+     {
+      "d": 29.031699993293145,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.0942095729606578
+     },
+     {
+      "d": 29.48555471603178,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -12.734631072020699,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.5477246110260309
+     },
+     {
+      "d": 25.736582763330464,
+      "material": "foam"
+     },
+     {
+      "d": 6.4579851649633895,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.4,
+    "max_r_db": -12.019716559716327,
+    "strategy": "magnetic_sheet"
+   }
+  }
+ },
+ "1.0|4.0|-15.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "1.0|4.0|-20.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
  "1.0|4.0|-5.0|bound_breaking": {
   "eta_star": 1.05,
   "fails": 0,
@@ -64,6 +769,620 @@
  "1.0|4.0|-8.0|bound_breaking": {
   "fails": 2
  },
+ "1.0|6.0|-10.0|near_bound_design": {
+  "eta_star": 0.22,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.22,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.40426866224497077
+    },
+    {
+     "d": 41.75088188284044,
+     "material": "foam"
+    },
+    {
+     "sheet_g": 1.4167846931344672
+    },
+    {
+     "d": 20.726846989987106,
+     "material": "foam"
+    }
+   ],
+   "eta": 0.22,
+   "max_r_db": -10.22819878480821,
+   "strategy": "jaumann2"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.40426866224497077
+     },
+     {
+      "d": 41.75088188284044,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.4167846931344672
+     },
+     {
+      "d": 20.726846989987106,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -10.22819878480821,
+    "strategy": "jaumann2"
+   }
+  }
+ },
+ "1.0|6.0|-15.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "1.0|6.0|-20.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "1.0|9.0|-10.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "1.0|9.0|-15.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "1.0|9.0|-20.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "2.0|1.5|-10.0|near_bound_design": {
+  "eta_star": 0.55,
+  "eta_star_by_family": {
+   "dielectric": 0.06,
+   "jaumann2": 0.12,
+   "magnetic": 0.55,
+   "magnetic_sheet": 0.55,
+   "salisbury": 0.12
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "d": 0.001981449126379266,
+     "material": "lossy_dielectric_A"
+    },
+    {
+     "d": 4.75432499033997,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 0.55,
+   "max_r_db": -11.158187630304646,
+   "strategy": "magnetic"
+  },
+  "witness_by_family": {
+   "dielectric": {
+    "design": [
+     {
+      "d": 11.373999537859413,
+      "material": "fr4_like"
+     },
+     {
+      "d": 24.785424719310804,
+      "material": "lossy_dielectric_A"
+     }
+    ],
+    "eta": 0.06,
+    "max_r_db": -10.007248152216878,
+    "strategy": "dielectric"
+   },
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 1.1751395718769984
+     },
+     {
+      "d": 23.29567855083233,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 0.05
+     },
+     {
+      "d": 0.5526226585388658,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868859545979973,
+    "strategy": "jaumann2"
+   },
+   "magnetic": {
+    "design": [
+     {
+      "d": 0.001981449126379266,
+      "material": "lossy_dielectric_A"
+     },
+     {
+      "d": 4.75432499033997,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -11.158187630304646,
+    "strategy": "magnetic"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.05
+     },
+     {
+      "d": 0.0031903463297987163,
+      "material": "foam"
+     },
+     {
+      "d": 4.785385330354925,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.55,
+    "max_r_db": -10.792373580245249,
+    "strategy": "magnetic_sheet"
+   },
+   "salisbury": {
+    "design": [
+     {
+      "sheet_g": 1.1813691369815125
+     },
+     {
+      "d": 23.848158488927826,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868765854177822,
+    "strategy": "salisbury"
+   }
+  }
+ },
+ "2.0|1.5|-15.0|near_bound_design": {
+  "eta_star": 0.16,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.12,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.16,
+   "salisbury": 0.12
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.372827321248069
+    },
+    {
+     "d": 22.12356358874852,
+     "material": "foam"
+    },
+    {
+     "d": 4.705655896443311,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 0.16,
+   "max_r_db": -19.972340475373052,
+   "strategy": "magnetic_sheet"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.6258102585430376
+     },
+     {
+      "d": 20.609647254265035,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.2516374050897991
+     },
+     {
+      "d": 15.115228366393863,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -18.479124451809234,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.372827321248069
+     },
+     {
+      "d": 22.12356358874852,
+      "material": "foam"
+     },
+     {
+      "d": 4.705655896443311,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -19.972340475373052,
+    "strategy": "magnetic_sheet"
+   },
+   "salisbury": {
+    "design": [
+     {
+      "sheet_g": 1.0560770066405043
+     },
+     {
+      "d": 29.255358617636663,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -15.802630673798827,
+    "strategy": "salisbury"
+   }
+  }
+ },
+ "2.0|1.5|-20.0|near_bound_design": {
+  "eta_star": 0.16,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.12,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.16,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.37889316067107176
+    },
+    {
+     "d": 27.219030988052378,
+     "material": "foam"
+    },
+    {
+     "d": 4.720873526139631,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 0.16,
+   "max_r_db": -30.821151487814085,
+   "strategy": "magnetic_sheet"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.35915106906666716
+     },
+     {
+      "d": 24.336819256323817,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.361001532055277
+     },
+     {
+      "d": 23.201294214841067,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -23.960479321738603,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.37889316067107176
+     },
+     {
+      "d": 27.219030988052378,
+      "material": "foam"
+     },
+     {
+      "d": 4.720873526139631,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -30.821151487814085,
+    "strategy": "magnetic_sheet"
+   }
+  }
+ },
+ "2.0|2.0|-10.0|near_bound_design": {
+  "eta_star": 0.3,
+  "eta_star_by_family": {
+   "dielectric": 0.06,
+   "jaumann2": 0.16,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.3,
+   "salisbury": 0.16
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.3147277042512322
+    },
+    {
+     "d": 10.042273501013922,
+     "material": "foam"
+    },
+    {
+     "d": 4.258675021926247,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 0.3,
+   "max_r_db": -10.545744620346046,
+   "strategy": "magnetic_sheet"
+  },
+  "witness_by_family": {
+   "dielectric": {
+    "design": [
+     {
+      "d": 10.118097522779836,
+      "material": "fr4_like"
+     },
+     {
+      "d": 45.658271393921105,
+      "material": "lossy_dielectric_A"
+     }
+    ],
+    "eta": 0.06,
+    "max_r_db": -10.460170996540462,
+    "strategy": "dielectric"
+   },
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.9634026254857525
+     },
+     {
+      "d": 18.874604681595773,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.3801029125216782
+     },
+     {
+      "d": 7.936756296524884,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -12.307290643304981,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.3147277042512322
+     },
+     {
+      "d": 10.042273501013922,
+      "material": "foam"
+     },
+     {
+      "d": 4.258675021926247,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -10.545744620346046,
+    "strategy": "magnetic_sheet"
+   },
+   "salisbury": {
+    "design": [
+     {
+      "sheet_g": 1.1676599357216038
+     },
+     {
+      "d": 24.379754963085063,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -11.255017584581353,
+    "strategy": "salisbury"
+   }
+  }
+ },
+ "2.0|2.0|-15.0|near_bound_design": {
+  "eta_star": 0.22,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.16,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.22,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.42553545786641506
+    },
+    {
+     "d": 22.642989241165978,
+     "material": "foam"
+    },
+    {
+     "d": 4.642439157869016,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 0.22,
+   "max_r_db": -20.36524899221801,
+   "strategy": "magnetic_sheet"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.4343940487167021
+     },
+     {
+      "d": 20.318309562804508,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.29140770793973
+     },
+     {
+      "d": 19.900653625538133,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -19.137179603169677,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.42553545786641506
+     },
+     {
+      "d": 22.642989241165978,
+      "material": "foam"
+     },
+     {
+      "d": 4.642439157869016,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -20.36524899221801,
+    "strategy": "magnetic_sheet"
+   }
+  }
+ },
+ "2.0|2.0|-20.0|near_bound_design": {
+  "eta_star": 0.3,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.16,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.3,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.42269576269336356
+    },
+    {
+     "d": 22.626164332175378,
+     "material": "foam"
+    },
+    {
+     "d": 4.649087203200012,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 0.3,
+   "max_r_db": -20.375493150491476,
+   "strategy": "magnetic_sheet"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.36971679731923396
+     },
+     {
+      "d": 24.327199092655572,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.4001207394578272
+     },
+     {
+      "d": 24.430012144662776,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -24.962815568963023,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.42269576269336356
+     },
+     {
+      "d": 22.626164332175378,
+      "material": "foam"
+     },
+     {
+      "d": 4.649087203200012,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.3,
+    "max_r_db": -20.375493150491476,
+    "strategy": "magnetic_sheet"
+   }
+  }
+ },
  "2.0|2.5|-5.0|bound_breaking": {
   "fails": 2
  },
@@ -72,6 +1391,142 @@
  },
  "2.0|2.5|-8.0|bound_breaking": {
   "fails": 2
+ },
+ "2.0|3.0|-10.0|near_bound_design": {
+  "eta_star": 0.4,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.22,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.4,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.30588139259765856
+    },
+    {
+     "d": 10.03135845746801,
+     "material": "foam"
+    },
+    {
+     "d": 4.263741333559164,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 0.4,
+   "max_r_db": -10.53706631013185,
+   "strategy": "magnetic_sheet"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.7847286765852962
+     },
+     {
+      "d": 14.492291011765992,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.1351070831158072
+     },
+     {
+      "d": 11.523297043582946,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -11.084174083294588,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.30588139259765856
+     },
+     {
+      "d": 10.03135845746801,
+      "material": "foam"
+     },
+     {
+      "d": 4.263741333559164,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.4,
+    "max_r_db": -10.53706631013185,
+    "strategy": "magnetic_sheet"
+   }
+  }
+ },
+ "2.0|3.0|-15.0|near_bound_design": {
+  "eta_star": 0.22,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.22,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.5106372109280695
+    },
+    {
+     "d": 18.336881123251654,
+     "material": "foam"
+    },
+    {
+     "sheet_g": 1.2690706135442629
+    },
+    {
+     "d": 18.193998237538384,
+     "material": "foam"
+    }
+   ],
+   "eta": 0.22,
+   "max_r_db": -16.796293631479642,
+   "strategy": "jaumann2"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.5106372109280695
+     },
+     {
+      "d": 18.336881123251654,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.2690706135442629
+     },
+     {
+      "d": 18.193998237538384,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -16.796293631479642,
+    "strategy": "jaumann2"
+   }
+  }
+ },
+ "2.0|3.0|-20.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
  },
  "2.0|3.0|-5.0|bound_breaking": {
   "fails": 2
@@ -97,6 +1552,98 @@
    "max_r_db": -8.632655185135913,
    "strategy": "magnetic"
   }
+ },
+ "2.0|4.0|-10.0|near_bound_design": {
+  "eta_star": 0.4,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.22,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.4,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.39577310221399803
+    },
+    {
+     "d": 11.74737123772482,
+     "material": "foam"
+    },
+    {
+     "d": 4.327974836167052,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 0.4,
+   "max_r_db": -11.411292110221511,
+   "strategy": "magnetic_sheet"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.640263903081735
+     },
+     {
+      "d": 14.515849996646573,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.0942095729606578
+     },
+     {
+      "d": 14.74277735801589,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -12.734631072020699,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.39577310221399803
+     },
+     {
+      "d": 11.74737123772482,
+      "material": "foam"
+     },
+     {
+      "d": 4.327974836167052,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.4,
+    "max_r_db": -11.411292110221511,
+    "strategy": "magnetic_sheet"
+   }
+  }
+ },
+ "2.0|4.0|-15.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "2.0|4.0|-20.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
  },
  "2.0|4.0|-5.0|bound_breaking": {
   "eta_star": 1.05,
@@ -138,5 +1685,894 @@
  },
  "2.0|4.0|-8.0|bound_breaking": {
   "fails": 2
+ },
+ "2.0|6.0|-10.0|near_bound_design": {
+  "eta_star": 0.22,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.22,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.40426866224497077
+    },
+    {
+     "d": 20.87544094142022,
+     "material": "foam"
+    },
+    {
+     "sheet_g": 1.4167846931344672
+    },
+    {
+     "d": 10.363423494993553,
+     "material": "foam"
+    }
+   ],
+   "eta": 0.22,
+   "max_r_db": -10.22819878480821,
+   "strategy": "jaumann2"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.40426866224497077
+     },
+     {
+      "d": 20.87544094142022,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.4167846931344672
+     },
+     {
+      "d": 10.363423494993553,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -10.22819878480821,
+    "strategy": "jaumann2"
+   }
+  }
+ },
+ "2.0|6.0|-15.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "2.0|6.0|-20.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "2.0|9.0|-10.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "2.0|9.0|-15.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "2.0|9.0|-20.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "4.0|1.5|-10.0|near_bound_design": {
+  "eta_star": 0.12,
+  "eta_star_by_family": {
+   "dielectric": 0.06,
+   "jaumann2": 0.12,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.12,
+   "salisbury": 0.12
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 1.1813691369815125
+    },
+    {
+     "d": 11.924079244463913,
+     "material": "foam"
+    }
+   ],
+   "eta": 0.12,
+   "max_r_db": -10.868765854177822,
+   "strategy": "salisbury"
+  },
+  "witness_by_family": {
+   "dielectric": {
+    "design": [
+     {
+      "d": 5.292376046114183,
+      "material": "fr4_like"
+     },
+     {
+      "d": 13.76297596792819,
+      "material": "lossy_dielectric_A"
+     }
+    ],
+    "eta": 0.06,
+    "max_r_db": -14.032768844396353,
+    "strategy": "dielectric"
+   },
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 1.1751395718769984
+     },
+     {
+      "d": 11.647839275416166,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 0.05
+     },
+     {
+      "d": 0.2763113292694329,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868859545979973,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 1.1810358759958466
+     },
+     {
+      "d": 11.917174813124209,
+      "material": "foam"
+     },
+     {
+      "d": 0.006671878230470934,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.865539163310743,
+    "strategy": "magnetic_sheet"
+   },
+   "salisbury": {
+    "design": [
+     {
+      "sheet_g": 1.1813691369815125
+     },
+     {
+      "d": 11.924079244463913,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -10.868765854177822,
+    "strategy": "salisbury"
+   }
+  }
+ },
+ "4.0|1.5|-15.0|near_bound_design": {
+  "eta_star": 0.12,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.12,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.12,
+   "salisbury": 0.12
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 1.0560770066405043
+    },
+    {
+     "d": 14.627679308818331,
+     "material": "foam"
+    }
+   ],
+   "eta": 0.12,
+   "max_r_db": -15.802630673798827,
+   "strategy": "salisbury"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.6258102585430376
+     },
+     {
+      "d": 10.304823627132517,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.2516374050897991
+     },
+     {
+      "d": 7.5576141831969315,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -18.479124451809234,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.7264060056933278
+     },
+     {
+      "d": 13.045779003134346,
+      "material": "foam"
+     },
+     {
+      "d": 2.6348411940305865,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -16.11059441535478,
+    "strategy": "magnetic_sheet"
+   },
+   "salisbury": {
+    "design": [
+     {
+      "sheet_g": 1.0560770066405043
+     },
+     {
+      "d": 14.627679308818331,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -15.802630673798827,
+    "strategy": "salisbury"
+   }
+  }
+ },
+ "4.0|1.5|-20.0|near_bound_design": {
+  "eta_star": 0.12,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.12,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.35915106906666716
+    },
+    {
+     "d": 12.168409628161909,
+     "material": "foam"
+    },
+    {
+     "sheet_g": 1.361001532055277
+    },
+    {
+     "d": 11.600647107420533,
+     "material": "foam"
+    }
+   ],
+   "eta": 0.12,
+   "max_r_db": -23.960479321738603,
+   "strategy": "jaumann2"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.35915106906666716
+     },
+     {
+      "d": 12.168409628161909,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.361001532055277
+     },
+     {
+      "d": 11.600647107420533,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.12,
+    "max_r_db": -23.960479321738603,
+    "strategy": "jaumann2"
+   }
+  }
+ },
+ "4.0|2.0|-10.0|near_bound_design": {
+  "eta_star": 0.16,
+  "eta_star_by_family": {
+   "dielectric": 0.09,
+   "jaumann2": 0.16,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.16,
+   "salisbury": 0.16
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 1.1676599357216038
+    },
+    {
+     "d": 12.189877481542531,
+     "material": "foam"
+    }
+   ],
+   "eta": 0.16,
+   "max_r_db": -11.255017584581353,
+   "strategy": "salisbury"
+  },
+  "witness_by_family": {
+   "dielectric": {
+    "design": [
+     {
+      "d": 4.356499094591354,
+      "material": "fr4_like"
+     },
+     {
+      "d": 14.540438552099419,
+      "material": "lossy_dielectric_A"
+     }
+    ],
+    "eta": 0.09,
+    "max_r_db": -11.841870289414494,
+    "strategy": "dielectric"
+   },
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.9634026254857525
+     },
+     {
+      "d": 9.437302340797887,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.3801029125216782
+     },
+     {
+      "d": 3.968378148262442,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -12.307290643304981,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.6562324580191367
+     },
+     {
+      "d": 10.380674123566479,
+      "material": "foam"
+     },
+     {
+      "d": 3.0255297527308103,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -11.803705286937632,
+    "strategy": "magnetic_sheet"
+   },
+   "salisbury": {
+    "design": [
+     {
+      "sheet_g": 1.1676599357216038
+     },
+     {
+      "d": 12.189877481542531,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -11.255017584581353,
+    "strategy": "salisbury"
+   }
+  }
+ },
+ "4.0|2.0|-15.0|near_bound_design": {
+  "eta_star": 0.16,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.16,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.16,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.4343940487167021
+    },
+    {
+     "d": 10.159154781402254,
+     "material": "foam"
+    },
+    {
+     "sheet_g": 1.29140770793973
+    },
+    {
+     "d": 9.950326812769067,
+     "material": "foam"
+    }
+   ],
+   "eta": 0.16,
+   "max_r_db": -19.137179603169677,
+   "strategy": "jaumann2"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.4343940487167021
+     },
+     {
+      "d": 10.159154781402254,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.29140770793973
+     },
+     {
+      "d": 9.950326812769067,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -19.137179603169677,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.5045741804884886
+     },
+     {
+      "d": 13.816465467767488,
+      "material": "foam"
+     },
+     {
+      "d": 3.6239002277692607,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -17.078631090425503,
+    "strategy": "magnetic_sheet"
+   }
+  }
+ },
+ "4.0|2.0|-20.0|near_bound_design": {
+  "eta_star": 0.16,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.16,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.36971679731923396
+    },
+    {
+     "d": 12.163599546327786,
+     "material": "foam"
+    },
+    {
+     "sheet_g": 1.4001207394578272
+    },
+    {
+     "d": 12.215006072331388,
+     "material": "foam"
+    }
+   ],
+   "eta": 0.16,
+   "max_r_db": -24.962815568963023,
+   "strategy": "jaumann2"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.36971679731923396
+     },
+     {
+      "d": 12.163599546327786,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.4001207394578272
+     },
+     {
+      "d": 12.215006072331388,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.16,
+    "max_r_db": -24.962815568963023,
+    "strategy": "jaumann2"
+   }
+  }
+ },
+ "4.0|3.0|-10.0|near_bound_design": {
+  "eta_star": 0.22,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.22,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.22,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.7847286765852962
+    },
+    {
+     "d": 7.246145505882996,
+     "material": "foam"
+    },
+    {
+     "sheet_g": 1.1351070831158072
+    },
+    {
+     "d": 5.761648521791473,
+     "material": "foam"
+    }
+   ],
+   "eta": 0.22,
+   "max_r_db": -11.084174083294588,
+   "strategy": "jaumann2"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.7847286765852962
+     },
+     {
+      "d": 7.246145505882996,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.1351070831158072
+     },
+     {
+      "d": 5.761648521791473,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -11.084174083294588,
+    "strategy": "jaumann2"
+   },
+   "magnetic_sheet": {
+    "design": [
+     {
+      "sheet_g": 0.7226386774492747
+     },
+     {
+      "d": 9.287393653255611,
+      "material": "foam"
+     },
+     {
+      "d": 2.8469194900919783,
+      "material": "ferrite_A"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -10.354068619374761,
+    "strategy": "magnetic_sheet"
+   }
+  }
+ },
+ "4.0|3.0|-15.0|near_bound_design": {
+  "eta_star": 0.22,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.22,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.5106372109280695
+    },
+    {
+     "d": 9.168440561625827,
+     "material": "foam"
+    },
+    {
+     "sheet_g": 1.2690706135442629
+    },
+    {
+     "d": 9.096999118769192,
+     "material": "foam"
+    }
+   ],
+   "eta": 0.22,
+   "max_r_db": -16.796293631479642,
+   "strategy": "jaumann2"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.5106372109280695
+     },
+     {
+      "d": 9.168440561625827,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.2690706135442629
+     },
+     {
+      "d": 9.096999118769192,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -16.796293631479642,
+    "strategy": "jaumann2"
+   }
+  }
+ },
+ "4.0|3.0|-20.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "4.0|4.0|-10.0|near_bound_design": {
+  "eta_star": 0.22,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.22,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.640263903081735
+    },
+    {
+     "d": 7.257924998323286,
+     "material": "foam"
+    },
+    {
+     "sheet_g": 1.0942095729606578
+    },
+    {
+     "d": 7.371388679007945,
+     "material": "foam"
+    }
+   ],
+   "eta": 0.22,
+   "max_r_db": -12.734631072020699,
+   "strategy": "jaumann2"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.640263903081735
+     },
+     {
+      "d": 7.257924998323286,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.0942095729606578
+     },
+     {
+      "d": 7.371388679007945,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -12.734631072020699,
+    "strategy": "jaumann2"
+   }
+  }
+ },
+ "4.0|4.0|-15.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "4.0|4.0|-20.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "4.0|6.0|-10.0|near_bound_design": {
+  "eta_star": 0.22,
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.22,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.40426866224497077
+    },
+    {
+     "d": 10.43772047071011,
+     "material": "foam"
+    },
+    {
+     "sheet_g": 1.4167846931344672
+    },
+    {
+     "d": 5.181711747496776,
+     "material": "foam"
+    }
+   ],
+   "eta": 0.22,
+   "max_r_db": -10.22819878480821,
+   "strategy": "jaumann2"
+  },
+  "witness_by_family": {
+   "jaumann2": {
+    "design": [
+     {
+      "sheet_g": 0.40426866224497077
+     },
+     {
+      "d": 10.43772047071011,
+      "material": "foam"
+     },
+     {
+      "sheet_g": 1.4167846931344672
+     },
+     {
+      "d": 5.181711747496776,
+      "material": "foam"
+     }
+    ],
+    "eta": 0.22,
+    "max_r_db": -10.22819878480821,
+    "strategy": "jaumann2"
+   }
+  }
+ },
+ "4.0|6.0|-15.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "4.0|6.0|-20.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "4.0|9.0|-10.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "4.0|9.0|-15.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
+ },
+ "4.0|9.0|-20.0|near_bound_design": {
+  "eta_star_by_family": {
+   "dielectric": 0.0,
+   "jaumann2": 0.0,
+   "magnetic": 0.0,
+   "magnetic_sheet": 0.0,
+   "salisbury": 0.0
+  },
+  "fails": 0,
+  "witness_by_family": {}
  }
 }

@@ -69,6 +69,29 @@ class Ontology:
                 dist += 1.0
         return dist
 
+    @staticmethod
+    def _parts(cell: str) -> dict[str, str]:
+        return dict(p.split("=", 1) for p in cell.split("|"))
+
+    def covers(self, general: str, specific: str) -> bool:
+        """True if every axis of `general` is a wildcard or equals `specific` (general is an ancestor-or-self)."""
+        g, s = self._parts(general), self._parts(specific)
+        return all(g.get(a, "*") in ("*", s.get(a, "*")) for a in self.cell_axes)
+
+    def join(self, a: str, b: str, max_new_wildcards: int) -> str | None:
+        """Least general cell covering both (differing axes become '*'), or None if that needs more than
+        `max_new_wildcards` axes wildcarded beyond those already wildcarded in both (v4.1 evidence back-off)."""
+        pa, pb = self._parts(a), self._parts(b)
+        out, new = [], 0
+        for ax in self.cell_axes:
+            va, vb = pa.get(ax, "*"), pb.get(ax, "*")
+            if va == vb:
+                out.append(f"{ax}={va}")
+            else:
+                new += 1
+                out.append(f"{ax}=*")
+        return "|".join(out) if new <= max_new_wildcards else None
+
     def parent(self, cell: str) -> str | None:
         """Back-off: wildcard the last non-wildcard axis (used when a cell has too little data)."""
         parts = cell.split("|")

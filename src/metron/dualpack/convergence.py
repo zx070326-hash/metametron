@@ -35,6 +35,10 @@ class Policy:
     provisional_ttl_shown: int = 8      # expire undecided provisional items after this many showings
     compile_min_uses: int = 5           # established skills reused this often enter the compile queue
     converge_k: int = 5                 # consecutive no-change episodes for a cell to count as converged
+    # v4.1 (prereg A4) evidence back-off; the defaults reproduce A1-A3 behaviour exactly.
+    pool_siblings: bool = False         # a same-title candidate from a sibling cell is pooled into the PROVISIONAL item,
+                                        # whose scope widens to the joint parent cell (one claim, one evidence pool)
+    pool_max_wildcards: int = 2         # how far a pooled item may widen (axes wildcarded beyond the episode cell)
 
 
 Distiller = Callable[[dict[str, Any]], "dict[str, Any] | None"]
@@ -102,11 +106,24 @@ def ingest_episode(store: LayeredStore, cap: CapabilityMap, episode: dict[str, A
     if surprise >= policy.surprise_bits_min or episode.get("force_distill"):
         cand = distiller(episode)
         if cand:
-            same_cell = [it for it in store.items(("provisional", "established")) if it.cell == cell and it.layer == cand["layer"]]
+            ont = store.ontology
+            same_cell = [it for it in store.items(("provisional", "established")) if it.layer == cand["layer"]
+                         and (it.cell == cell or (policy.pool_siblings and ont.covers(it.cell, cell)))]
             dup = next((it for it in same_cell if _jaccard(it.title, cand["title"]) >= policy.dedupe_jaccard), None)
+            sib = None
+            if dup is None and policy.pool_siblings:  # evidence back-off: pool into a provisional sibling's parent cell
+                sib = next((it for it in store.items(("provisional",)) if it.layer == cand["layer"]
+                            and _jaccard(it.title, cand["title"]) >= policy.dedupe_jaccard
+                            and ont.join(it.cell, cell, policy.pool_max_wildcards)), None)
             if dup is not None:
                 dup.stats["support"] += 1; store.put(dup)
                 admitted = {"merged_into": dup.id}
+            elif sib is not None:
+                sib.cell = ont.join(sib.cell, cell, policy.pool_max_wildcards)  # type: ignore[assignment]
+                sib.stats["support"] += 1
+                sib.provenance.setdefault("pooled_from", []).append({"cell": cell, "episode": episode["task_id"]})
+                store.put(sib)
+                admitted = {"pooled_into": sib.id, "cell": sib.cell}
             else:
                 prov = sorted([it for it in same_cell if it.status == "provisional"], key=lambda it: (p_gain(it.stats), -it.provenance["ts"]))
                 if len(prov) >= policy.max_provisional_per_cell:

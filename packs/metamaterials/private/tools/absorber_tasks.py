@@ -152,6 +152,50 @@ def sweep_feasibility(ttype: str, calibration: dict, seeds: tuple[int, ...] = (1
     return calibration
 
 
+NB_COMBOS = [(f, r, d) for f in (1.0, 2.0, 4.0) for r in (1.5, 2.0, 3.0, 4.0, 6.0, 9.0) for d in (-10.0, -15.0, -20.0)]
+
+
+def family_frontier(strategy: str, f_lo: float, f_hi: float, r_db: float, ladder: tuple[float, ...] = NB_LADDER,
+                    seeds: tuple[int, ...] = (11, 23)) -> tuple[float, dict | None]:
+    """v4.1: frontier of ONE strategy family: the largest ladder eta it reaches (a rung counts as failed only after
+    every seed fails). Gives eta*_F per family, so the generator can measure distance to the frontier reachable
+    with a given set of mechanisms (e.g. the ones a solver declares in its VIEW). 0.0 = not even the first rung."""
+    d_nm = bounds.rozanov_min_thickness_nonmagnetic(r_db, tmm.C_MM_GHZ / f_hi, tmm.C_MM_GHZ / f_lo)
+    best: tuple[float, dict | None] = (0.0, None)
+    for eta in ladder:
+        hit = None
+        for sd in seeds:
+            design, v = witness(strategy, f_lo, f_hi, d_nm / eta, sd)
+            if v <= r_db and sum(e.get("d", 0.0) for e in design) <= d_nm / eta * (1 + 1e-9):
+                hit = {"strategy": strategy, "design": design, "max_r_db": v, "eta": eta}
+                break
+        if hit is None:
+            break
+        best = (eta, hit)
+    return best
+
+
+def sweep_family_frontiers(calibration: dict, combos: list[tuple] | None = None) -> dict:
+    """Add eta_star_by_family (and the all-family eta_star = max over families) to near-bound calibration entries."""
+    for c in combos or NB_COMBOS:
+        key = _key(c, "near_bound_design")
+        rec = _cal_get(calibration, key)
+        if rec.get("eta_star_by_family"):
+            continue
+        by_fam, wits = {}, {}
+        for s in NONMAG + MAG:
+            eta_s, wit = family_frontier(s, c[0], c[0] * c[1], c[2])
+            by_fam[s] = eta_s
+            if wit:
+                wits[s] = wit
+        best = max(by_fam, key=lambda s: by_fam[s])
+        rec = dict(rec, eta_star_by_family=by_fam, witness_by_family=wits, fails=rec.get("fails", 0))
+        if by_fam[best] > 0:
+            rec.update(eta_star=by_fam[best], witness=wits[best])
+        calibration[key] = rec
+    return calibration
+
+
 def realize(intent: dict, rng: np.random.Generator, calibration: dict | None = None) -> dict | None:
     """Intent -> task with a private witness, published just inside the measured feasibility frontier.
 

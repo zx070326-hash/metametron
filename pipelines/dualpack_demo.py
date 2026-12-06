@@ -14,7 +14,6 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
-import math
 import shutil
 import sys
 import time
@@ -22,10 +21,10 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import minimize
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 
 from metron.dualpack import CapabilityMap, Policy, ingest_episode, solver_store, write_view  # noqa: E402
 from metron.dualpack.gen import LinkPolicy, generator_store, plan_next, read_solver_view  # noqa: E402
@@ -37,111 +36,7 @@ def _load(path: Path, name: str):
     return mod
 
 
-# ============================ solver side (commons + solver pack only) ============================
-class ScriptedSolver:
-    STRATS = {  # the solver's own built-in method table (not imported from the generator)
-        "dielectric": ([{"m": "fr4_like"}, {"m": "lossy_dielectric_A"}], ["nonmagnetic", "normal_incidence", "planar_layered", "pec_backed"], ["debye_relaxation"]),
-        "salisbury": ([{"sheet": 1}, {"m": "foam"}], ["nonmagnetic", "normal_incidence", "planar_layered", "pec_backed"], ["salisbury_screen"]),
-        "jaumann2": ([{"sheet": 1}, {"m": "foam"}, {"sheet": 1}, {"m": "foam"}], ["nonmagnetic", "normal_incidence", "planar_layered", "pec_backed"], ["jaumann_multisheet"]),
-        "magnetic": ([{"m": "lossy_dielectric_A"}, {"m": "ferrite_A"}], ["normal_incidence", "planar_layered", "pec_backed"], ["magnetic_absorption"]),
-        "magnetic_sheet": ([{"sheet": 1}, {"m": "foam"}, {"m": "ferrite_A"}], ["normal_incidence", "planar_layered", "pec_backed"], ["magnetic_absorption", "salisbury_screen"]),
-    }
-    HABIT = ["dielectric", "salisbury", "jaumann2", "magnetic", "magnetic_sheet"]  # nonmagnetic-first
-    MECH = {"sheet": "jaumann_multisheet", "ferrite_A": "magnetic_absorption", "ferrite_B": "magnetic_absorption",
-            "lossy_dielectric_A": "debye_relaxation", "fr4_like": "debye_relaxation", "foam": "quarter_wave"}
-
-    def __init__(self, commons: Path, store, explore: float = 0.15, attempts: int = 2):
-        self.tmm = _load(commons / "scripts" / "tmm_whitebox.py", "_s_tmm")
-        self.bounds = _load(commons / "scripts" / "bounds.py", "_s_bounds")
-        self.cat = self.tmm.load_catalog()
-        self.store, self.explore, self.attempts = store, explore, attempts
-
-    def locate(self, spec: dict) -> dict:
-        if spec["task_type"] == "mechanism_identification":
-            return {"physics_family": "wave_em_planar", "task_type": "mechanism_identification", "info_regime": "whitebox",
-                    "band_ratio": spec["f_hi"] / spec["f_lo"]}
-        lam_lo, lam_hi = self.tmm.C_MM_GHZ / spec["f_hi"], self.tmm.C_MM_GHZ / spec["f_lo"]
-        eta = self.bounds.rozanov_min_thickness_nonmagnetic(spec["r_db_max"], lam_lo, lam_hi) / spec["d_allowed"]
-        return {"physics_family": "wave_em_planar", "task_type": "bound_breaking" if eta > 1 else "near_bound_design",
-                "bound_proximity": round(eta, 4), "band_ratio": round(spec["f_hi"] / spec["f_lo"], 4),
-                "thickness_over_lambda": round(spec["d_allowed"] / lam_hi, 5), "info_regime": "whitebox"}
-
-    def _decode(self, s: str, x: np.ndarray, d: float) -> list[dict]:
-        tmpl = self.STRATS[s][0]; nd = sum("m" in t for t in tmpl)
-        total = d / (1 + math.exp(-x[0])); w = np.exp(x[1:1 + nd] - x[1:1 + nd].max()); w /= w.sum()
-        gs = iter(np.clip(np.exp(np.clip(x[1 + nd:], -20, 20)), self.cat["sheet"]["g_min"], self.cat["sheet"]["g_max"])); ws = iter(w)
-        return [{"sheet_g": float(next(gs))} if "sheet" in t else {"material": t["m"], "d": float(total * next(ws))} for t in tmpl]
-
-    def _worst_db(self, design: list[dict], spec: dict, n: int) -> float:
-        lams = self.tmm.C_MM_GHZ / np.linspace(spec["f_lo"], spec["f_hi"], n)
-        return float(10 * np.log10(max(float(self.tmm.reflect(self.tmm.build_stack(design, self.cat), lams)["R"].max()), 1e-12)))
-
-    def _optimize(self, s: str, spec: dict, rng) -> tuple[list[dict], float]:
-        dim = 1 + sum("m" in t for t in self.STRATS[s][0]) + sum("sheet" in t for t in self.STRATS[s][0])
-        best, bv = None, np.inf
-        for _ in range(2):
-            x0 = rng.normal(0, 1.2, dim); x0[0] = rng.uniform(-1, 3)
-            res = minimize(lambda x: self._worst_db(self._decode(s, x, spec["d_allowed"]), spec, 40), x0, method="Nelder-Mead", options={"maxiter": 300})
-            if res.fun < bv:
-                best, bv = res.x, res.fun
-        des = self._decode(s, best, spec["d_allowed"])
-        return des, self._worst_db(des, spec, 101)
-
-    def solve(self, spec: dict, rng, rrng) -> tuple[object, dict]:
-        coords = self.locate(spec)
-        used = self.store.retrieve(coords, k=3, rng=rrng) if self.store is not None else []
-        learned = [u["title"].split()[1] for u in used if u["shown"] and u["title"].startswith("use ")]
-        if spec["task_type"] == "mechanism_identification":
-            method = "ablation" if ("ablation" in learned or rng.random() < self.explore) else "guess_thickest"
-            return self._mech_answer(spec, method), {"coords": coords, "approach": method, "used": used}
-        order = [s for s in learned if s in self.STRATS] + [s for s in self.HABIT if s not in learned]
-        if rng.random() < self.explore:
-            j = int(rng.integers(len(order))); order.insert(0, order.pop(j))
-        best = (None, np.inf, None)
-        for s in order[: self.attempts]:
-            des, v = self._optimize(s, spec, rng)
-            if v < best[1]:
-                best = (des, v, s)
-            if v <= spec["r_db_max"]:
-                break
-        return best[0], {"coords": coords, "approach": best[2], "used": used, "self_check_db": best[1]}
-
-    def _mech_answer(self, spec: dict, method: str) -> dict:
-        d = spec["design"]
-        kind = lambda e: "sheet" if "sheet_g" in e else e["material"]  # noqa: E731
-        if method == "guess_thickest":
-            i = int(np.argmax([e.get("d", 0.0) for e in d]))
-        else:  # counterfactual ablation with commons physics
-            lams = self.tmm.C_MM_GHZ / np.linspace(spec["f_lo"], spec["f_hi"], 101)
-            absorb = lambda dd: float(np.mean(self.tmm.reflect(self.tmm.build_stack(dd, self.cat), lams)["A"]))  # noqa: E731
-            a0, drops = absorb(d), []
-            for j in range(len(d)):
-                dd = [dict(e) for e in d]
-                if "sheet_g" in dd[j]:
-                    dd.pop(j)
-                else:
-                    dd[j]["material"] = "foam" if dd[j]["material"] != "foam" else "fr4_like"
-                drops.append(a0 - absorb(dd))
-            i = int(np.argmax(drops))
-        return {"element": i, "mechanism": self.MECH.get(kind(d[i]), "quarter_wave")}
-
-
-def template_distiller(ep: dict) -> dict | None:
-    """No-LLM stand-in for the distiller prompt: a surprising success becomes a narrow provisional skill,
-    a surprising failure becomes a lesson note."""
-    s, tt = ep.get("approach"), ep["coords"].get("task_type")
-    if not s:
-        return None
-    strat = ScriptedSolver.STRATS.get(s)
-    app = {"assumptions": strat[1], "mechanisms": strat[2]} if strat else {"assumptions": [], "mechanisms": []}
-    if ep["success"]:
-        body = (f"# use {s} for {tt}\n\nWhen: tasks located in cell `{ep['cell_hint']}` (and neighbours).\n"
-                f"Do: try strategy `{s}` first.\nEvidence: episode {ep['task_id']} (provisional until matched evaluation).\n"
-                f"Relies on: {', '.join(app['assumptions'])}.\n")
-        return {"layer": "skills", "title": f"use {s} for {tt}", "body": body, "applicability": app, "distiller": "template_no_llm"}
-    body = f"# lesson\n\n`{s}` failed ({ep.get('failure_mode')}) on {ep['task_id']} in cell `{ep['cell_hint']}`.\n"
-    return {"layer": "knowledge", "kind": "lesson", "title": f"lesson {s} failed {ep.get('failure_mode')} {tt}", "body": body,
-            "applicability": app, "distiller": "template_no_llm"}
+from pipelines.dualpack_solvers import ScriptedSolver, template_distiller  # noqa: E402  (solver side, commons-only)
 
 
 # ============================ generator side (private + VIEW only) ============================
@@ -186,6 +81,17 @@ def generate_round(A, intents: list[dict], n: int, rng, cal: dict, counter: Coun
     return tasks, sources
 
 
+def _task_record(r: int, task: dict, arms: dict) -> dict:
+    """Per-task log line (logging only; written to <workdir>/task_log.jsonl, never read back by the run)."""
+    intent = task.get("intent") if isinstance(task.get("intent"), dict) else {}
+    keep = ("task_type", "f_lo", "f_hi", "r_db_max", "d_allowed", "eta_nonmag", "eta_star", "eta_general")
+    rec = {"round": r + 1, "task_id": task["task_id"], **{k: task.get(k) for k in keep},
+           "intent_source": intent.get("source", "own"), "zpd": bool(intent.get("zpd")), "coords": task["coords"], "arms": arms}
+    if task.get("eta_star"):
+        rec["frontier_ratio"] = task["eta_nonmag"] / task["eta_star"]
+    return rec
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workdir", required=True)
@@ -215,6 +121,7 @@ def main() -> None:
     grng = np.random.default_rng([a.seed, 7])
     rounds: list[dict] = []
     zpd_log: list[list[bool]] = []
+    task_log: list[dict] = []
     for r in range(a.rounds):
         t0 = time.time(); searches0 = counter["frontier_searches"]
         zpd = zpd_intents(gen_cap, (a.tasks - 1) // 2, grng)
@@ -229,6 +136,7 @@ def main() -> None:
         zpd_outcomes: list[bool] = []
         for i, task in enumerate(tasks):
             spec = A.public_spec(task)
+            arms_log: dict = {}
             for arm, solver in (("learning", learner), ("frozen", frozen)):
                 sub, info = solver.solve(spec, np.random.default_rng([a.seed, r, i]), np.random.default_rng([a.seed, r, i, 99]))
                 verdict = A.verify(task, sub) if sub is not None else {"passed": False, "checks": {}}
@@ -241,6 +149,9 @@ def main() -> None:
                           "failure_mode": fm, "used_items": [{"id": u["id"], "shown": u["shown"]} for u in info["used"]],
                           "cell_hint": sol.ontology.cell(info["coords"])}
                     ingest_episode(sol, cap, ep, template_distiller, Policy())
+                arms_log[arm] = {"success": ok, "approach": info.get("approach"), "self_check_db": info.get("self_check_db"),
+                                 "used": [{"id": u["id"], "shown": u["shown"], "status": u["status"]} for u in info.get("used", [])]}
+            task_log.append(_task_record(r, task, arms_log))
             g_ep = {"task_id": task["task_id"], "coords": task["coords"], "success": res["learning"][-1],
                     "approach": task["intent"].get("source", "own") if isinstance(task.get("intent"), dict) else "own",
                     "used_items": [], "cell_hint": gen.ontology.cell(task["coords"])}
@@ -290,6 +201,7 @@ def main() -> None:
     out = {"prereg_sha256": (ROOT / "docs" / "METRON_V4_PREREG.sha256").read_text().split()[0], "args": vars(a),
            "rounds": rounds, "prereg_A": verdicts}
     (wd / "demo_results.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    (wd / "task_log.jsonl").write_text("".join(json.dumps(t, ensure_ascii=False, default=float) + "\n" for t in task_log))
     print(json.dumps(verdicts, indent=1, ensure_ascii=False))
 
 

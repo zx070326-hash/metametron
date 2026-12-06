@@ -176,7 +176,8 @@ class LayeredStore:
         outcomes give a matched with/without comparison (online paired evaluation)."""
         rng = rng or np.random.default_rng()
         cell = self.ontology.cell(coords)
-        cands = [(self.ontology.cell_distance(cell, it.cell), it) for it in self.items() if it.layer == layer]
+        cands = [(0.0 if self.ontology.covers(it.cell, cell) else self.ontology.cell_distance(cell, it.cell), it)
+                 for it in self.items() if it.layer == layer]  # an item scoped to an ancestor cell covers the task
         cands = sorted([c for c in cands if c[0] <= max_dist], key=lambda x: (x[0], x[1].status != "established", -x[1].uses))[:k]
         out = []
         for _, it in cands:
