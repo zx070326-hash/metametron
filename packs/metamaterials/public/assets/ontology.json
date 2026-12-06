@@ -136,6 +136,50 @@
         "small_deformation",
         "frequency_independent_material"
       ]
+    },
+    "incidence_angle_deg": {
+      "kind": "numeric",
+      "bins": [
+        0.0,
+        15.0,
+        30.0,
+        45.0,
+        60.0,
+        75.0,
+        90.0
+      ],
+      "meaning": "plane-wave incidence angle from the stack normal (v4.2; not a cell axis, so v4.1 cell keys are unchanged)"
+    },
+    "polarization": {
+      "kind": "categorical",
+      "values": [
+        "TE",
+        "TM",
+        "unpolarized"
+      ],
+      "meaning": "v4.2; not a cell axis"
+    },
+    "backing": {
+      "kind": "categorical",
+      "values": [
+        "pec",
+        "dielectric_halfspace",
+        "free_space"
+      ],
+      "meaning": "what terminates the stack (v4.2; not a cell axis)"
+    },
+    "binding_bound": {
+      "kind": "categorical",
+      "values": [
+        "rozanov",
+        "rozanov_oblique_te",
+        "rozanov_oblique_tm",
+        "substrate_sum_rule",
+        "kirchhoff",
+        "yablonovitch",
+        "none"
+      ],
+      "meaning": "which bound sets the task's difficulty (v4.2; run-4 proposal b1-p05 was rejected at G1 for lacking this axis); not a cell axis"
     }
   },
   "bounds": [

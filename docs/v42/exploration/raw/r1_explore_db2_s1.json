@@ -1,0 +1,3007 @@
+{
+ "tasks_seed": 20261210,
+ "seed": 1,
+ "probe_db": 2.0,
+ "seconds": 64.6,
+ "S": {
+  "success": {
+   "frozen": 0.167,
+   "A3": 0.3,
+   "S": 0.3,
+   "L": 0.217,
+   "LS": 0.217
+  },
+  "late_success": {
+   "frozen": 0.233,
+   "A3": 0.367,
+   "S": 0.367,
+   "L": 0.333,
+   "LS": 0.333
+  },
+  "per_task": {
+   "frozen": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "A3": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "S": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "L": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "LS": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "arms": {
+   "A3": {
+    "skills": 11,
+    "established": 2,
+    "stale": 2,
+    "decided_fraction": 0.364,
+    "confirms": [],
+    "via_successes": {
+     "habit": 6,
+     "skill": 12
+    },
+    "laws": 0,
+    "final": {
+     "sk-0002-use_jaumann2_for_near_bo": {
+      "status": "established",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.25,0.5)",
+      "stats": {
+       "shown_s": 9,
+       "shown_f": 3,
+       "hidden_s": 1,
+       "hidden_f": 2,
+       "support": 4
+      },
+      "history": [
+       {
+        "ts": 1796557968.3183222,
+        "to": "established",
+        "why": "p_gain=0.94 shown=3 hidden=3"
+       }
+      ]
+     },
+     "sk-0003-use_salisbury_for_near_b": {
+      "status": "stale",
+      "title": "use salisbury for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 3,
+       "hidden_s": 2,
+       "hidden_f": 1,
+       "support": 1
+      },
+      "history": [
+       {
+        "ts": 1796557976.0437422,
+        "to": "stale",
+        "why": "p_gain=0.07 shown=3 hidden=3"
+       }
+      ]
+     },
+     "sk-0004-use_guess_thickest_for_m": {
+      "status": "provisional",
+      "title": "use guess_thickest for mechanism_identification",
+      "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 2,
+       "hidden_f": 1,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0005-use_jaumann2_for_near_bo": {
+      "status": "stale",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.25,0.5)",
+      "stats": {
+       "shown_s": 2,
+       "shown_f": 3,
+       "hidden_s": 2,
+       "hidden_f": 1,
+       "support": 2
+      },
+      "history": [
+       {
+        "ts": 1796557976.7244868,
+        "to": "stale",
+        "why": "p_gain=0.26 shown=5 hidden=3"
+       }
+      ]
+     },
+     "sk-0006-use_jaumann2_for_near_bo": {
+      "status": "established",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.25,0.5)",
+      "stats": {
+       "shown_s": 4,
+       "shown_f": 3,
+       "hidden_s": 0,
+       "hidden_f": 1,
+       "support": 1
+      },
+      "history": [
+       {
+        "ts": 1796557979.2019556,
+        "to": "established",
+        "why": "p_gain=0.94 shown=3 hidden=1"
+       }
+      ]
+     },
+     "sk-0009-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 4,
+       "hidden_s": 0,
+       "hidden_f": 3,
+       "support": 1
+      },
+      "history": []
+     },
+     "sk-0010-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.25,0.5)",
+      "stats": {
+       "shown_s": 2,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 1,
+       "support": 1
+      },
+      "history": []
+     },
+     "sk-0011-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 2,
+       "hidden_f": 1,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0012-use_magnetic_sheet_for_n": {
+      "status": "provisional",
+      "title": "use magnetic_sheet for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.3,0.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 3,
+       "support": 1
+      },
+      "history": []
+     },
+     "sk-0013-use_ablation_for_mechani": {
+      "status": "provisional",
+      "title": "use ablation for mechanism_identification",
+      "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 0,
+       "support": 1
+      },
+      "history": []
+     },
+     "sk-0015-use_magnetic_sheet_for_n": {
+      "status": "provisional",
+      "title": "use magnetic_sheet for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.3,0.5)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 1,
+       "support": 1
+      },
+      "history": []
+     }
+    },
+    "heldout": [
+     {
+      "id": "sk-0002-use_jaumann2_for_near_bo",
+      "title": "use jaumann2 for near_bound_design",
+      "n": 18,
+      "gain": 0.222,
+      "b": 4,
+      "c": 0
+     },
+     {
+      "id": "sk-0006-use_jaumann2_for_near_bo",
+      "title": "use jaumann2 for near_bound_design",
+      "n": 10,
+      "gain": 0.3,
+      "b": 3,
+      "c": 0
+     }
+    ],
+    "probe_split": []
+   },
+   "S": {
+    "skills": 10,
+    "established": 0,
+    "stale": 2,
+    "decided_fraction": 0.2,
+    "confirms": [
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "title": "use jaumann2 for near_bound_design",
+      "n": 16,
+      "b": 4,
+      "c": 0
+     }
+    ],
+    "via_successes": {
+     "habit": 8,
+     "skill": 10
+    },
+    "laws": 0,
+    "final": {
+     "sk-0002-use_jaumann2_for_near_bo": {
+      "status": "stale",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.25,0.5)",
+      "stats": {
+       "shown_s": 6,
+       "shown_f": 2,
+       "hidden_s": 4,
+       "hidden_f": 2,
+       "support": 4
+      },
+      "history": [
+       {
+        "ts": 1796557985.0584302,
+        "to": "stale",
+        "why": "p_gain=0.64 shown=8 hidden=6"
+       }
+      ]
+     },
+     "sk-0003-use_salisbury_for_near_b": {
+      "status": "stale",
+      "title": "use salisbury for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 2,
+       "hidden_s": 2,
+       "hidden_f": 2,
+       "support": 1
+      },
+      "history": [
+       {
+        "ts": 1796557976.2259424,
+        "to": "stale",
+        "why": "p_gain=0.17 shown=2 hidden=4"
+       }
+      ]
+     },
+     "sk-0004-use_guess_thickest_for_m": {
+      "status": "provisional",
+      "title": "use guess_thickest for mechanism_identification",
+      "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 2,
+       "hidden_f": 1,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0005-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.25,0.5)",
+      "stats": {
+       "shown_s": 4,
+       "shown_f": 2,
+       "hidden_s": 3,
+       "hidden_f": 3,
+       "support": 3
+      },
+      "history": []
+     },
+     "sk-0006-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.25,0.5)",
+      "stats": {
+       "shown_s": 2,
+       "shown_f": 0,
+       "hidden_s": 2,
+       "hidden_f": 4,
+       "support": 1
+      },
+      "history": []
+     },
+     "sk-0009-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.2,0.3)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 4,
+       "hidden_s": 0,
+       "hidden_f": 3,
+       "support": 1
+      },
+      "history": []
+     },
+     "sk-0010-use_salisbury_for_near_b": {
+      "status": "provisional",
+      "title": "use salisbury for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.1,0.2)|band_ratio=[1.5,2.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 2,
+       "hidden_f": 1,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0011-use_magnetic_sheet_for_n": {
+      "status": "provisional",
+      "title": "use magnetic_sheet for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.3,0.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 1,
+       "hidden_s": 0,
+       "hidden_f": 2,
+       "support": 1
+      },
+      "history": []
+     },
+     "sk-0012-use_ablation_for_mechani": {
+      "status": "provisional",
+      "title": "use ablation for mechanism_identification",
+      "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 0,
+       "support": 1
+      },
+      "history": []
+     },
+     "sk-0014-use_magnetic_sheet_for_n": {
+      "status": "provisional",
+      "title": "use magnetic_sheet for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=[0.3,0.5)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.1,0.25)",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 1,
+       "support": 1
+      },
+      "history": []
+     }
+    },
+    "heldout": [],
+    "probe_split": []
+   },
+   "L": {
+    "skills": 5,
+    "established": 0,
+    "stale": 0,
+    "decided_fraction": 0.0,
+    "confirms": [],
+    "via_successes": {
+     "habit": 6,
+     "span_exact": 3,
+     "span_rescaled": 3,
+     "skill": 1
+    },
+    "laws": 11,
+    "final": {
+     "sk-0002-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 1,
+       "hidden_f": 0,
+       "support": 3
+      },
+      "history": []
+     },
+     "sk-0003-use_salisbury_for_near_b": {
+      "status": "provisional",
+      "title": "use salisbury for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 0,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0004-use_guess_thickest_for_m": {
+      "status": "provisional",
+      "title": "use guess_thickest for mechanism_identification",
+      "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 2,
+       "hidden_f": 1,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0005-use_magnetic_sheet_for_n": {
+      "status": "provisional",
+      "title": "use magnetic_sheet for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 0,
+       "support": 5
+      },
+      "history": []
+     },
+     "sk-0006-use_ablation_for_mechani": {
+      "status": "provisional",
+      "title": "use ablation for mechanism_identification",
+      "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 0,
+       "support": 1
+      },
+      "history": []
+     }
+    },
+    "heldout": [],
+    "probe_split": [
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 1,
+      "margin": 1.608,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 2,
+      "margin": 3.443,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 3,
+      "margin": 8.827,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 4,
+      "margin": 1.207,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 5,
+      "margin": 4.145,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 6,
+      "margin": 5.139,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 7,
+      "margin": 3.443,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 8,
+      "margin": 13.53,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 9,
+      "margin": 1.058,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 11,
+      "margin": 3.443,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 12,
+      "margin": 4.674,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 13,
+      "margin": 4.865,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 14,
+      "margin": 4.999,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 15,
+      "margin": 4.34,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 16,
+      "margin": 7.457,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 17,
+      "margin": 4.681,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 18,
+      "margin": 8.756,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 19,
+      "margin": 8.831,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 21,
+      "margin": -1.032,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 22,
+      "margin": 3.443,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 23,
+      "margin": -1.557,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 24,
+      "margin": 8.366,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 25,
+      "margin": -0.635,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 26,
+      "margin": 13.53,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 27,
+      "margin": 3.753,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 28,
+      "margin": 8.917,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 29,
+      "margin": 13.53,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 31,
+      "margin": 5.373,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 32,
+      "margin": 0.385,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 33,
+      "margin": 9.699,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 34,
+      "margin": 4.137,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 35,
+      "margin": 3.443,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 36,
+      "margin": 12.455,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 37,
+      "margin": 7.435,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 38,
+      "margin": 0.536,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 39,
+      "margin": 5.1,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 1,
+      "margin": -1.84,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 2,
+      "margin": 4.99,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 3,
+      "margin": 8.948,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 4,
+      "margin": -2.649,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 5,
+      "margin": 5.217,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 6,
+      "margin": 4.259,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 7,
+      "margin": 4.99,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 8,
+      "margin": 10.376,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 9,
+      "margin": -2.958,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 11,
+      "margin": 4.99,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 12,
+      "margin": 8.517,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 13,
+      "margin": 8.517,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 14,
+      "margin": 8.42,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 15,
+      "margin": 5.217,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 16,
+      "margin": 9.917,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 17,
+      "margin": 9.987,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 18,
+      "margin": 8.878,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 19,
+      "margin": 10.217,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 21,
+      "margin": 0.376,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 22,
+      "margin": 4.99,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 23,
+      "margin": -0.01,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 24,
+      "margin": 10.376,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 25,
+      "margin": -0.01,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 26,
+      "margin": 10.376,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 27,
+      "margin": 4.99,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 28,
+      "margin": 9.037,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 29,
+      "margin": 10.376,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 31,
+      "margin": 4.612,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 32,
+      "margin": -4.425,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 33,
+      "margin": 10.376,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 34,
+      "margin": -0.01,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 35,
+      "margin": 4.99,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 36,
+      "margin": 14.987,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 37,
+      "margin": 8.517,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 38,
+      "margin": -4.084,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 39,
+      "margin": 4.199,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 1,
+      "margin": -0.345,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 2,
+      "margin": 4.837,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 3,
+      "margin": 7.758,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 4,
+      "margin": -0.984,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 5,
+      "margin": -1.153,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 6,
+      "margin": 1.292,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 7,
+      "margin": 4.837,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 8,
+      "margin": 4.837,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 9,
+      "margin": -1.223,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 11,
+      "margin": 4.837,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 12,
+      "margin": -2.323,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 13,
+      "margin": -2.323,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 14,
+      "margin": -2.127,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 15,
+      "margin": -0.649,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 16,
+      "margin": 6.454,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 17,
+      "margin": 4.547,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 18,
+      "margin": 7.51,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 19,
+      "margin": 4.069,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 21,
+      "margin": -1.374,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 22,
+      "margin": 4.837,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 23,
+      "margin": -0.709,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 24,
+      "margin": 6.277,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 25,
+      "margin": -0.709,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 26,
+      "margin": 6.442,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 27,
+      "margin": -2.664,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 28,
+      "margin": 7.777,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 29,
+      "margin": 4.837,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 31,
+      "margin": -0.578,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 32,
+      "margin": -2.313,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 33,
+      "margin": 5.325,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 34,
+      "margin": -7.814,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 35,
+      "margin": -2.664,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 36,
+      "margin": 9.547,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 37,
+      "margin": 3.89,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 38,
+      "margin": -2.067,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 39,
+      "margin": 1.202,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 0
+     }
+    ]
+   },
+   "LS": {
+    "skills": 5,
+    "established": 0,
+    "stale": 0,
+    "decided_fraction": 0.0,
+    "confirms": [],
+    "via_successes": {
+     "habit": 6,
+     "span_exact": 3,
+     "span_rescaled": 3,
+     "skill": 1
+    },
+    "laws": 11,
+    "final": {
+     "sk-0002-use_jaumann2_for_near_bo": {
+      "status": "provisional",
+      "title": "use jaumann2 for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 1,
+       "hidden_f": 0,
+       "support": 3
+      },
+      "history": []
+     },
+     "sk-0003-use_salisbury_for_near_b": {
+      "status": "provisional",
+      "title": "use salisbury for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 0,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0004-use_guess_thickest_for_m": {
+      "status": "provisional",
+      "title": "use guess_thickest for mechanism_identification",
+      "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 2,
+       "hidden_f": 1,
+       "support": 2
+      },
+      "history": []
+     },
+     "sk-0005-use_magnetic_sheet_for_n": {
+      "status": "provisional",
+      "title": "use magnetic_sheet for near_bound_design",
+      "cell": "physics_family=wave_em_planar|task_type=near_bound_design|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 0,
+       "support": 5
+      },
+      "history": []
+     },
+     "sk-0006-use_ablation_for_mechani": {
+      "status": "provisional",
+      "title": "use ablation for mechanism_identification",
+      "cell": "physics_family=wave_em_planar|task_type=mechanism_identification|bound_proximity=*|band_ratio=[2.0,4.0)|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 0,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 0,
+       "support": 1
+      },
+      "history": []
+     }
+    },
+    "heldout": [],
+    "probe_split": [
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 1,
+      "margin": 1.608,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 2,
+      "margin": 3.443,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 3,
+      "margin": 8.827,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 4,
+      "margin": 1.207,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 5,
+      "margin": 4.145,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 6,
+      "margin": 5.139,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 7,
+      "margin": 3.443,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 8,
+      "margin": 13.53,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 9,
+      "margin": 1.058,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 11,
+      "margin": 3.443,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 12,
+      "margin": 4.674,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 13,
+      "margin": 4.865,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 14,
+      "margin": 4.999,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 15,
+      "margin": 4.34,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 16,
+      "margin": 7.457,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 17,
+      "margin": 4.681,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 18,
+      "margin": 8.756,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 19,
+      "margin": 8.831,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 21,
+      "margin": -1.032,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 22,
+      "margin": 3.443,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 23,
+      "margin": -1.557,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 24,
+      "margin": 8.366,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 25,
+      "margin": -0.635,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 26,
+      "margin": 13.53,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 27,
+      "margin": 3.753,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 28,
+      "margin": 8.917,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 29,
+      "margin": 13.53,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 31,
+      "margin": 5.373,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 32,
+      "margin": 0.385,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 33,
+      "margin": 9.699,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 34,
+      "margin": 4.137,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 35,
+      "margin": 3.443,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 36,
+      "margin": 12.455,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 37,
+      "margin": 7.435,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 38,
+      "margin": 0.536,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0002-use_jaumann2_for_near_bo",
+      "family": "jaumann2",
+      "task": 39,
+      "margin": 5.1,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 1,
+      "margin": -1.84,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 2,
+      "margin": 4.99,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 3,
+      "margin": 8.948,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 4,
+      "margin": -2.649,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 5,
+      "margin": 5.217,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 6,
+      "margin": 4.259,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 7,
+      "margin": 4.99,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 8,
+      "margin": 10.376,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 9,
+      "margin": -2.958,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 11,
+      "margin": 4.99,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 12,
+      "margin": 8.517,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 13,
+      "margin": 8.517,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 14,
+      "margin": 8.42,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 15,
+      "margin": 5.217,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 16,
+      "margin": 9.917,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 17,
+      "margin": 9.987,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 18,
+      "margin": 8.878,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 19,
+      "margin": 10.217,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 21,
+      "margin": 0.376,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 22,
+      "margin": 4.99,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 23,
+      "margin": -0.01,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 24,
+      "margin": 10.376,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 25,
+      "margin": -0.01,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 26,
+      "margin": 10.376,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 27,
+      "margin": 4.99,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 28,
+      "margin": 9.037,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 29,
+      "margin": 10.376,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 31,
+      "margin": 4.612,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 32,
+      "margin": -4.425,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 33,
+      "margin": 10.376,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 34,
+      "margin": -0.01,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 35,
+      "margin": 4.99,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 36,
+      "margin": 14.987,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 37,
+      "margin": 8.517,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 38,
+      "margin": -4.084,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0003-use_salisbury_for_near_b",
+      "family": "salisbury",
+      "task": 39,
+      "margin": 4.199,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 1,
+      "margin": -0.345,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 2,
+      "margin": 4.837,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 3,
+      "margin": 7.758,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 4,
+      "margin": -0.984,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 5,
+      "margin": -1.153,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 6,
+      "margin": 1.292,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 7,
+      "margin": 4.837,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 8,
+      "margin": 4.837,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 9,
+      "margin": -1.223,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 11,
+      "margin": 4.837,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 12,
+      "margin": -2.323,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 13,
+      "margin": -2.323,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 14,
+      "margin": -2.127,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 15,
+      "margin": -0.649,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 16,
+      "margin": 6.454,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 17,
+      "margin": 4.547,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 18,
+      "margin": 7.51,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 19,
+      "margin": 4.069,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 21,
+      "margin": -1.374,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 22,
+      "margin": 4.837,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 23,
+      "margin": -0.709,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 24,
+      "margin": 6.277,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 25,
+      "margin": -0.709,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 26,
+      "margin": 6.442,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 27,
+      "margin": -2.664,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 28,
+      "margin": 7.777,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 29,
+      "margin": 4.837,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 31,
+      "margin": -0.578,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 32,
+      "margin": -2.313,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 33,
+      "margin": 5.325,
+      "admitted": false,
+      "shown": 1,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 34,
+      "margin": -7.814,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 35,
+      "margin": -2.664,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 36,
+      "margin": 9.547,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 37,
+      "margin": 3.89,
+      "admitted": false,
+      "shown": 0,
+      "hidden": 0
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 38,
+      "margin": -2.067,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 1
+     },
+     {
+      "item": "sk-0005-use_magnetic_sheet_for_n",
+      "family": "magnetic_sheet",
+      "task": 39,
+      "margin": 1.202,
+      "admitted": true,
+      "shown": 1,
+      "hidden": 0
+     }
+    ]
+   }
+  }
+ },
+ "B": {
+  "success": {
+   "frozen": 0.033,
+   "A3": 0.633,
+   "L": 1.0
+  },
+  "late_success": {
+   "frozen": null,
+   "A3": null,
+   "L": null
+  },
+  "per_task": {
+   "frozen": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "A3": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "L": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "arms": {
+   "A3": {
+    "skills": 2,
+    "established": 1,
+    "stale": 1,
+    "decided_fraction": 1.0,
+    "confirms": [],
+    "via_successes": {
+     "habit": 1,
+     "skill": 18
+    },
+    "laws": 0,
+    "final": {
+     "sk-0002-use_magnetic_sheet_for_b": {
+      "status": "established",
+      "title": "use magnetic_sheet for bound_breaking",
+      "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=[1.0,1.5)|band_ratio=[4.0,9.0)|thickness_over_lambda=[0.02,0.05)",
+      "stats": {
+       "shown_s": 18,
+       "shown_f": 0,
+       "hidden_s": 0,
+       "hidden_f": 8,
+       "support": 5
+      },
+      "history": [
+       {
+        "ts": 1796558017.633125,
+        "to": "established",
+        "why": "p_gain=1.00 shown=3 hidden=8"
+       }
+      ]
+     },
+     "sk-0003-use_magnetic_sheet_for_b": {
+      "status": "stale",
+      "title": "use magnetic_sheet for bound_breaking",
+      "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=[1.0,1.5)|band_ratio=[2.0,4.0)|thickness_over_lambda=[0.02,0.05)",
+      "stats": {
+       "shown_s": 8,
+       "shown_f": 0,
+       "hidden_s": 4,
+       "hidden_f": 0,
+       "support": 4
+      },
+      "history": [
+       {
+        "ts": 1796558020.24659,
+        "to": "stale",
+        "why": "p_gain=0.65 shown=8 hidden=4"
+       }
+      ]
+     }
+    }
+   },
+   "L": {
+    "skills": 1,
+    "established": 0,
+    "stale": 0,
+    "decided_fraction": 0.0,
+    "confirms": [],
+    "via_successes": {
+     "habit": 2,
+     "span_exact": 16,
+     "skill": 1,
+     "span_rescaled": 11
+    },
+    "laws": 31,
+    "final": {
+     "sk-0001-use_magnetic_for_bound_b": {
+      "status": "provisional",
+      "title": "use magnetic for bound_breaking",
+      "cell": "physics_family=wave_em_planar|task_type=bound_breaking|bound_proximity=*|band_ratio=*|thickness_over_lambda=*",
+      "stats": {
+       "shown_s": 1,
+       "shown_f": 0,
+       "hidden_s": 1,
+       "hidden_f": 0,
+       "support": 1
+      },
+      "history": []
+     }
+    }
+   }
+  }
+ }
+}

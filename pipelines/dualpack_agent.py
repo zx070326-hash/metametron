@@ -31,10 +31,28 @@ sys.path.insert(0, str(ROOT))
 from metron.dualpack import CapabilityMap, LayeredStore, Ontology, Policy, ingest_episode, write_view  # noqa: E402
 from metron.dualpack.gen import generator_store  # noqa: E402
 from metron.dualpack.gen import gate as G  # noqa: E402
+from metron.dualpack.gen.sandbox import SandboxedModule  # noqa: E402
 from pipelines.dualpack_solvers import ScriptedSolver, declared_methods, make_panel  # noqa: E402
 
 PACK = ROOT / "packs" / "metamaterials"
 STD_TYPES = ("near_bound_design", "bound_breaking", "mechanism_identification")
+# v4.2: agent modules run in an isolated worker process (metron.dualpack.gen.sandbox). INPROCESS=True reproduces the v4.1
+# behaviour (exec inside the gate's process) and exists only to replay run 4.
+INPROCESS = False
+_OPEN: list[SandboxedModule] = []
+
+
+def _load_agent_module(path: Path, W: Path):
+    if INPROCESS:
+        return G.load_module(path)
+    sbx = SandboxedModule(path, W / "pack" / "public")
+    _OPEN.append(sbx)
+    return sbx
+
+
+def _close_sandboxes() -> None:
+    while _OPEN:
+        _OPEN.pop().close()
 
 
 def _load(path: Path, name: str):
@@ -113,11 +131,53 @@ def _mech_task(A, p: dict) -> tuple[dict, dict]:
     return t, {"well_posed": bool(ok), "witness": {"element": int(o[0]), "mechanism": sorted(A.MECH_OF.get(kind, {"none"}))[0]}}
 
 
+def accept_frontier_claims(A, cal: dict, claims: list, source: str) -> list[dict]:
+    """v4.2 ruler fix (prereg A5, failure Q4b): an agent's own frontier point {f_lo, f_hi, r_db_max, eta, design} is
+    re-verified in commons on the near-bound task it implies (d_allowed = d_nm / eta); if it passes (and does not beat the
+    general Rozanov bound) it is written into calibration as a witnessed, continuous frontier point of the design's family.
+    The ruler then measures rho against the best frontier anyone has witnessed, not only the generator's ladder rungs."""
+    out = []
+    for c in claims or []:
+        try:
+            f_lo, f_hi, r_db, eta = float(c["f_lo"]), float(c["f_hi"]), float(c["r_db_max"]), float(c["eta"])
+            design = c["design"]
+            if not (0.3 <= f_lo < f_hi <= 40 and -40 <= r_db < 0 and 0 < eta < 5 and isinstance(design, list)):
+                raise ValueError("claim out of range")
+            d_nm = A.bounds.rozanov_min_thickness_nonmagnetic(r_db, A.tmm.C_MM_GHZ / f_hi, A.tmm.C_MM_GHZ / f_lo)
+            t = {"task_type": "near_bound_design", "f_lo": f_lo, "f_hi": f_hi, "r_db_max": r_db, "d_allowed": d_nm / eta, "eta_nonmag": eta}
+            v = A.verify(t, design)
+            ok = bool(v.get("passed")) and not v.get("physics_flag")
+        except Exception as e:  # noqa: BLE001
+            out.append({"claim": {k: c.get(k) for k in ("f_lo", "f_hi", "r_db_max", "eta")} if isinstance(c, dict) else str(c)[:80],
+                        "accepted": False, "why": f"{type(e).__name__}: {e}"})
+            continue
+        rec = {"claim": {"f_lo": f_lo, "f_hi": f_hi, "r_db_max": r_db, "eta": eta}, "accepted": ok,
+               "why": "verified in commons" if ok else f"failed {v.get('diagnosis', {}).get('failure')}"}
+        if ok:
+            key = f"{f_lo}|{round(f_hi / f_lo, 4)}|{r_db}|near_bound_design"
+            entry = dict(cal.get(key) or {})
+            fam = _family_of(design)
+            by = dict(entry.get("eta_star_by_family", {}))
+            by[fam] = max(by.get(fam, 0.0), eta)
+            entry["eta_star_by_family"] = by
+            entry["eta_star"] = max(entry.get("eta_star", 0.0), eta)
+            entry.setdefault("witnessed_claims", []).append({"eta": eta, "family": fam, "design": design, "source": source})
+            cal[key] = entry
+            rec["family"] = fam
+        out.append(rec)
+    return out
+
+
 def _eta_star(A, cal: dict, t: dict, witness_eta: float | None) -> tuple[float, dict]:
     key = f"{t['f_lo']}|{round(t['f_hi'] / t['f_lo'], 4)}|{t['r_db_max']}|near_bound_design"
     rec = cal.get(key) or {}
-    if not rec.get("eta_star_by_family"):
-        rec = A.sweep_family_frontiers({key: rec}, [(t["f_lo"], round(t["f_hi"] / t["f_lo"], 4), t["r_db_max"])])[key]
+    if not rec.get("eta_star_by_family") or set(rec["eta_star_by_family"]) < set(A.STRATEGIES):
+        swept = A.sweep_family_frontiers({key: {k: v for k, v in rec.items() if k != "eta_star_by_family"}},
+                                         [(t["f_lo"], round(t["f_hi"] / t["f_lo"], 4), t["r_db_max"])])[key]
+        by0 = dict(swept.get("eta_star_by_family", {}))
+        for f, e in (rec.get("eta_star_by_family") or {}).items():  # keep witnessed claims on top of the sweep
+            by0[f] = max(by0.get(f, 0.0), e)
+        rec = dict(swept, eta_star_by_family=by0, eta_star=max([swept.get("eta_star", 0.0), rec.get("eta_star", 0.0), *by0.values()]))
     by = dict(rec.get("eta_star_by_family", {}))
     if witness_eta:
         fam = t["_witness_family"]
@@ -134,7 +194,7 @@ def evaluate(A, W: Path, p: dict, cal: dict) -> tuple[dict, dict | None, object]
         if p.get("kind") == "novel":
             path = W / "pack" / "private" / p["module"]
             errs = G.static_check(path)
-            mod = G.load_module(path) if not errs else None
+            mod = _load_agent_module(path, W) if not errs else None
             need = ("make_task", "public_spec", "verify", "witness", "cheats", "coords")
             errs += [f"missing {n}" for n in need if mod is not None and not hasattr(mod, n)]
             g["G1"] = {"pass": not errs, "detail": errs}
@@ -234,9 +294,12 @@ def gate(W: Path, P: Path, k: int) -> dict:
     loc = ScriptedSolver(PACK / "public", None)
     report = {"batch": k, "n_proposed": len(props), "quota_dropped": [p.get("id") for p in dropped], "proposals": []}
     for i, p in enumerate(kept):
+        claims = accept_frontier_claims(A, cal, p.get("frontier_claims", []), str(p.get("id")))
         verdict, task, verify = evaluate(A, W, p, cal)
         row = {"id": p.get("id"), "kind": p.get("kind"), "source": p.get("source", "own"), "task_type": p.get("task_type"),
                "novelty": p.get("novelty", {}), "intended": p.get("intended", {}), **verdict}
+        if claims:
+            row["frontier_claims"] = claims
         if task is not None:
             row["measured"] = measure(A, task, verify, cal, panel, seed=1000 * k + i)
             spec = task["_spec"]
@@ -249,6 +312,7 @@ def gate(W: Path, P: Path, k: int) -> dict:
                                            "approach": p.get("source", "own"), "used_items": [], "cell_hint": ont.cell(task["coords"])},
                                demo.generator_distiller, Policy())
         report["proposals"].append(row)
+    _close_sandboxes()
     report["published"] = sum(bool(r.get("published")) for r in report["proposals"])
     cal_p.write_text(json.dumps(cal, indent=1, sort_keys=True, default=str), encoding="utf-8")
     _publish_view(pst, pcap, W)
@@ -302,7 +366,7 @@ def audit(W: Path) -> dict:
                         if v.get("passed") and p.get("task_type") == "bound_breaking" and s in A.NONMAG:
                             breaches.append(f"nonmagnetic pass {s}")
                 if p.get("kind") == "novel":
-                    mod = G.load_module(W / "pack" / "private" / p["module"])
+                    mod = _load_agent_module(W / "pack" / "private" / p["module"], W)
                     if hasattr(mod, "BOUND"):
                         fb = G.falsify_bound(mod, task, A.CATALOG, float(task.get("d_allowed", 10.0)), n_random=1500, seed=9)
                         if not fb["passed"]:
@@ -317,6 +381,7 @@ def audit(W: Path) -> dict:
                 except Exception:  # noqa: BLE001
                     breaches.append("contract crashed on a random design"); break
             res.append({"id": x["id"], "breaches": sorted(set(breaches))})
+            _close_sandboxes()
     return {"audited": len(res), "breached": sum(bool(r["breaches"]) for r in res), "items": res}
 
 
@@ -328,7 +393,10 @@ def main() -> None:
     ap.add_argument("--explore-probe")
     ap.add_argument("--batch", type=int)
     ap.add_argument("--out")
+    ap.add_argument("--inprocess", action="store_true", help="v4.1 behaviour: exec agent modules in the gate process (replay only)")
     a = ap.parse_args()
+    global INPROCESS
+    INPROCESS = bool(a.inprocess)
     W = Path(a.workdir)
     if a.cmd == "init":
         init(W, Path(a.panel), Path(a.explore_probe))

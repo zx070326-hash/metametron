@@ -105,8 +105,7 @@ class LayeredStore:
         errs = self.ontology.validate(coords)
         if errs:
             raise ValueError(f"coords off-vocabulary: {errs}")
-        n = len(self.index()["items"]) + 1
-        iid = f"{layer[:2]}-{n:04d}-{_slug(title, 24)}"
+        iid = self._new_id(layer, title)
         if layer == "skills":
             rel = f"skills/{iid}/SKILL.md"
             for name, code in (scripts or {}).items():
@@ -130,11 +129,23 @@ class LayeredStore:
             raise FileNotFoundError(rel_path)
         if self.ontology.validate(coords):
             raise ValueError(self.ontology.validate(coords))
-        iid = f"{layer[:2]}-{len(self.index()['items']) + 1:04d}-{_slug(title, 24)}"
+        iid = self._new_id(layer, title)
         item = Item(iid, layer, kind, title, dict(coords), self.ontology.cell(coords), status, dict(applicability or {}),
                     {"ts": time.time(), **(provenance or {})}, path=rel_path)
         self.put(item)
         return item
+
+    def _new_id(self, layer: str, title: str) -> str:
+        """Next free id. v4.1 used len(index)+1 only, so a file written by hand into the pack (not via INDEX.json) could
+        collide with the next auto id (kn-0012 / kn-0013 twice in run 4). v4.2 skips numbers already used by an indexed
+        item or by a file on disk; when nothing was hand-written the ids are exactly the v4.1 ones."""
+        n = len(self.index()["items"]) + 1
+        while True:
+            prefix = f"{layer[:2]}-{n:04d}-"
+            taken = any(k.startswith(prefix) for k in self.index()["items"]) or                 any(p.name.startswith(prefix) for d in (self.root / layer, self.root / "stale" / layer) if d.is_dir() for p in d.iterdir())
+            if not taken:
+                return f"{prefix}{_slug(title, 24)}"
+            n += 1
 
     def set_status(self, item_id: str, status: str, reason: str) -> None:
         it = self.get(item_id)
@@ -170,18 +181,26 @@ class LayeredStore:
 
     # ---------- retrieval with built-in A/B for provisional items ----------
     def retrieve(self, coords: dict[str, Any], *, k: int = 3, layer: str = "skills", max_dist: float = 1.0,
-                 explore_p: float = 0.5, rng: np.random.Generator | None = None) -> list[dict[str, Any]]:
+                 explore_p: float = 0.5, rng: np.random.Generator | None = None,
+                 admit: Any = None, ablate_p: float = 0.0) -> list[dict[str, Any]]:
         """Return eligible items nearest to `coords`. Established items are always shown; each
         provisional item is shown with prob `explore_p` and otherwise hidden-but-logged, so later
-        outcomes give a matched with/without comparison (online paired evaluation)."""
+        outcomes give a matched with/without comparison (online paired evaluation).
+        v4.2: `admit(item) -> bool` is an executable precondition checked before ranking (an item it rejects is
+        neither shown nor logged for this task); `ablate_p` hides an established item with that probability
+        ("remove it"). Defaults reproduce A1-A4 exactly (no extra rng draws)."""
         rng = rng or np.random.default_rng()
         cell = self.ontology.cell(coords)
         cands = [(0.0 if self.ontology.covers(it.cell, cell) else self.ontology.cell_distance(cell, it.cell), it)
                  for it in self.items() if it.layer == layer]  # an item scoped to an ancestor cell covers the task
-        cands = sorted([c for c in cands if c[0] <= max_dist], key=lambda x: (x[0], x[1].status != "established", -x[1].uses))[:k]
+        cands = sorted([c for c in cands if c[0] <= max_dist and (admit is None or admit(c[1]))],
+                       key=lambda x: (x[0], x[1].status != "established", -x[1].uses))[:k]
         out = []
         for _, it in cands:
-            shown = it.status == "established" or bool(rng.random() < explore_p)
+            if it.status == "established":
+                shown = not (ablate_p > 0 and bool(rng.random() < ablate_p))
+            else:
+                shown = bool(rng.random() < explore_p)
             out.append({"id": it.id, "shown": shown, "title": it.title, "path": it.path, "status": it.status,
                         "applicability": it.applicability})
         return out

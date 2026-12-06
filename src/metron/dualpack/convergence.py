@@ -39,9 +39,27 @@ class Policy:
     pool_siblings: bool = False         # a same-title candidate from a sibling cell is pooled into the PROVISIONAL item,
                                         # whose scope widens to the joint parent cell (one claim, one evidence pool)
     pool_max_wildcards: int = 2         # how far a pooled item may widen (axes wildcarded beyond the episode cell)
+    # v4.2 (prereg A5) "search permissive, adopt strict"; the defaults reproduce A1-A4 behaviour exactly.
+    confirm_window: int = 0             # >0: an item that meets the online promotion rule is a candidate only; it is established
+                                        # iff a paired counterfactual test on this many FRESH in-domain tasks (same task, same rng,
+                                        # item forced shown vs hidden) passes a one-sided sign test at confirm_alpha
+    confirm_alpha: float = 0.05
+    confirm_min_pairs: int = 8          # fewer in-domain tasks available -> stay provisional (no decision)
+    confirm_max_tries: int = 2          # an inconclusive window (b > c, p > alpha) may be extended once, evidence cumulative
+    ablate_p: float = 0.0               # "remove it": an established item is hidden with this probability at retrieval
+    reconfirm_every: int = 0            # >0: after this many further showings an established item is re-tested on fresh tasks;
+                                        # demoted unless the shown arm still wins strictly more pairs (b > c)
 
 
 Distiller = Callable[[dict[str, Any]], "dict[str, Any] | None"]
+Confirmer = Callable[[Any, int], "dict[str, int]"]  # (item, n_tasks) -> {"n": pairs, "b": shown-only wins, "c": hidden-only wins}
+
+
+def sign_test_p(b: int, c: int) -> float:
+    """One-sided exact sign test on discordant pairs: P(X >= b | X ~ Bin(b + c, 1/2))."""
+    from math import comb
+    n = b + c
+    return 1.0 if n == 0 else sum(comb(n, k) for k in range(b, n + 1)) / 2 ** n
 
 
 def p_gain(stats: dict[str, int], n_mc: int = 4000, seed: int = 0) -> float:
@@ -61,7 +79,28 @@ def _jaccard(a: str, b: str) -> float:
     return len(ta & tb) / max(1, len(ta | tb))
 
 
-def review(store: LayeredStore, policy: Policy) -> list[dict[str, Any]]:
+def _confirm(store: LayeredStore, it, policy: Policy, confirmer: "Confirmer | None") -> str:
+    """v4.2 adoption test for a promotion candidate: 'established' | 'stale' | 'wait'."""
+    rec = it.provenance.setdefault("confirm", {"b": 0, "c": 0, "n": 0, "tries": 0, "last_shown": -1})
+    shown = it.stats["shown_s"] + it.stats["shown_f"]
+    if confirmer is None or rec["tries"] >= policy.confirm_max_tries or rec["last_shown"] == shown:
+        return "wait"
+    r = confirmer(it, policy.confirm_window)
+    rec.update(b=rec["b"] + r["b"], c=rec["c"] + r["c"], n=rec["n"] + r["n"], tries=rec["tries"] + 1, last_shown=shown)
+    store.put(it)
+    if rec["n"] < policy.confirm_min_pairs:
+        return "wait"
+    p = sign_test_p(rec["b"], rec["c"])
+    rec["p"] = round(p, 4)
+    store.put(it)
+    if rec["b"] > rec["c"] and p <= policy.confirm_alpha:
+        return "established"
+    if rec["b"] <= rec["c"] or rec["tries"] >= policy.confirm_max_tries:
+        return "stale"
+    return "wait"
+
+
+def review(store: LayeredStore, policy: Policy, confirmer: "Confirmer | None" = None) -> list[dict[str, Any]]:
     """Promote / demote / expire by matched with-without evidence; queue heavy-use skills for compilation."""
     changes: list[dict[str, Any]] = []
     for it in store.items():
@@ -70,6 +109,17 @@ def review(store: LayeredStore, policy: Policy) -> list[dict[str, Any]]:
         pg = p_gain(st)
         if it.status == "provisional":
             if shown >= policy.promote_min_shown and hidden >= 1 and pg >= policy.promote_p_gain:
+                if policy.confirm_window > 0:  # v4.2: the online rule only nominates; a fresh paired window decides
+                    verdict = _confirm(store, it, policy, confirmer)
+                    it = store.get(it.id)
+                    c = it.provenance.get("confirm", {})
+                    if verdict == "established":
+                        store.set_status(it.id, "established", f"confirmed b={c['b']} c={c['c']} p={c.get('p')} (online p_gain={pg:.2f})")
+                        changes.append({"id": it.id, "to": "established", "p_gain": pg, "confirm": dict(c)})
+                    elif verdict == "stale":
+                        store.set_status(it.id, "stale", f"failed confirmation b={c['b']} c={c['c']} p={c.get('p')}")
+                        changes.append({"id": it.id, "to": "stale", "p_gain": pg, "confirm": dict(c)})
+                    continue
                 store.set_status(it.id, "established", f"p_gain={pg:.2f} shown={shown} hidden={hidden}")
                 changes.append({"id": it.id, "to": "established", "p_gain": pg})
             elif (shown + hidden >= policy.demote_min_obs and pg <= policy.demote_p_gain) or shown >= policy.provisional_ttl_shown:
@@ -78,6 +128,16 @@ def review(store: LayeredStore, policy: Policy) -> list[dict[str, Any]]:
         elif it.status == "established" and shown + hidden >= 2 * policy.demote_min_obs and pg <= policy.demote_p_gain:
             store.set_status(it.id, "stale", f"regressed p_gain={pg:.2f}")
             changes.append({"id": it.id, "to": "stale", "p_gain": pg})
+        elif it.status == "established" and policy.reconfirm_every > 0 and confirmer is not None:
+            last = it.provenance.get("reconfirm_at", it.provenance.get("confirm", {}).get("last_shown", shown))
+            if shown - last >= policy.reconfirm_every:  # v4.2 periodic "remove it" test on fresh in-domain tasks
+                r = confirmer(it, policy.confirm_window or 8)
+                it.provenance["reconfirm_at"] = shown
+                it.provenance.setdefault("reconfirm", []).append(r)
+                store.put(it)
+                if r["b"] <= r["c"]:
+                    store.set_status(it.id, "stale", f"removal test: b={r['b']} c={r['c']} (no longer wins)")
+                    changes.append({"id": it.id, "to": "stale", "p_gain": pg, "reconfirm": r})
         it = store.get(it.id)
         if it.status == "established" and it.layer == "skills" and it.uses >= policy.compile_min_uses:
             q = store.index()["compile_queue"]
@@ -87,10 +147,13 @@ def review(store: LayeredStore, policy: Policy) -> list[dict[str, Any]]:
 
 
 def ingest_episode(store: LayeredStore, cap: CapabilityMap, episode: dict[str, Any],
-                   distiller: Distiller, policy: Policy = Policy()) -> dict[str, Any]:
+                   distiller: Distiller, policy: Policy = Policy(), confirmer: "Confirmer | None" = None) -> dict[str, Any]:
     """Write path for one finished episode. `episode` needs: task_id, coords, success (bool);
-    optional: used_items [{id, shown}], approach, failure_mode, score, transcript_ref."""
+    optional: used_items [{id, shown}], approach, failure_mode, score, transcript_ref,
+    item_coords (v4.2: the scope a NEW item is filed under; default = coords, as in A1-A4)."""
     cell = store.ontology.cell(episode["coords"])
+    icoords = episode.get("item_coords", episode["coords"])
+    icell = store.ontology.cell(icoords)
     success = bool(episode["success"])
     surprise = cap.surprise_bits(cell, success)
     p_before = cap.predict(cell)
@@ -108,18 +171,20 @@ def ingest_episode(store: LayeredStore, cap: CapabilityMap, episode: dict[str, A
         if cand:
             ont = store.ontology
             same_cell = [it for it in store.items(("provisional", "established")) if it.layer == cand["layer"]
-                         and (it.cell == cell or (policy.pool_siblings and ont.covers(it.cell, cell)))]
-            dup = next((it for it in same_cell if _jaccard(it.title, cand["title"]) >= policy.dedupe_jaccard), None)
+                         and (it.cell == icell or (policy.pool_siblings and ont.covers(it.cell, icell)))]
+            ident = (cand.get("applicability") or {}).get("family")  # v4.2: explicit identity beats fuzzy titles when present
+            same = (lambda it: it.applicability.get("family") == ident) if ident else (lambda it: _jaccard(it.title, cand["title"]) >= policy.dedupe_jaccard)
+            dup = next((it for it in same_cell if same(it)), None)
             sib = None
             if dup is None and policy.pool_siblings:  # evidence back-off: pool into a provisional sibling's parent cell
                 sib = next((it for it in store.items(("provisional",)) if it.layer == cand["layer"]
                             and _jaccard(it.title, cand["title"]) >= policy.dedupe_jaccard
-                            and ont.join(it.cell, cell, policy.pool_max_wildcards)), None)
+                            and ont.join(it.cell, icell, policy.pool_max_wildcards)), None)
             if dup is not None:
                 dup.stats["support"] += 1; store.put(dup)
                 admitted = {"merged_into": dup.id}
             elif sib is not None:
-                sib.cell = ont.join(sib.cell, cell, policy.pool_max_wildcards)  # type: ignore[assignment]
+                sib.cell = ont.join(sib.cell, icell, policy.pool_max_wildcards)  # type: ignore[assignment]
                 sib.stats["support"] += 1
                 sib.provenance.setdefault("pooled_from", []).append({"cell": cell, "episode": episode["task_id"]})
                 store.put(sib)
@@ -128,11 +193,11 @@ def ingest_episode(store: LayeredStore, cap: CapabilityMap, episode: dict[str, A
                 prov = sorted([it for it in same_cell if it.status == "provisional"], key=lambda it: (p_gain(it.stats), -it.provenance["ts"]))
                 if len(prov) >= policy.max_provisional_per_cell:
                     store.set_status(prov[0].id, "stale", "evicted by capacity cap")
-                it = store.add(cand["layer"], cand.get("kind", "procedure"), cand["title"], episode["coords"], cand["body"],
+                it = store.add(cand["layer"], cand.get("kind", "procedure"), cand["title"], icoords, cand["body"],
                                applicability=cand.get("applicability"),
                                provenance={"from_episode": episode["task_id"], "surprise_bits": round(surprise, 3), "distiller": cand.get("distiller", "?")})
                 admitted = {"new": it.id}
-    changes = review(store, policy)
+    changes = review(store, policy, confirmer)
     cap.mark_change(cell, changed=bool(admitted and "new" in admitted) or bool(changes))
     cap.save(store.root / "meta" / "capability.json")
     return {"cell": cell, "p_before": p_before, "surprise_bits": surprise, "admitted": admitted,

@@ -1,0 +1,361 @@
+{
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "probe_db": 6.0,
+ "necessity": true,
+ "strict": {
+  "confirm_window": 24,
+  "confirm_alpha": 0.05,
+  "confirm_min_pairs": 8,
+  "confirm_max_tries": 2,
+  "ablate_p": 0.2,
+  "reconfirm_every": 10
+ },
+ "late": {
+  "frozen": {
+   "per_seed": [
+    0.233,
+    0.167,
+    0.2,
+    0.133,
+    0.233
+   ],
+   "mean": 0.193
+  },
+  "A3": {
+   "per_seed": [
+    0.367,
+    0.167,
+    0.233,
+    0.2,
+    0.333
+   ],
+   "mean": 0.26
+  },
+  "S": {
+   "per_seed": [
+    0.367,
+    0.167,
+    0.233,
+    0.2,
+    0.333
+   ],
+   "mean": 0.26
+  },
+  "W": {
+   "per_seed": [
+    0.5,
+    0.2,
+    0.233,
+    0.4,
+    0.367
+   ],
+   "mean": 0.34
+  },
+  "L": {
+   "per_seed": [
+    0.5,
+    0.2,
+    0.233,
+    0.467,
+    0.367
+   ],
+   "mean": 0.353
+  },
+  "LS": {
+   "per_seed": [
+    0.5,
+    0.2,
+    0.233,
+    0.433,
+    0.367
+   ],
+   "mean": 0.347
+  }
+ },
+ "late_minus_frozen": {
+  "frozen": 0.0,
+  "A3": 0.067,
+  "S": 0.067,
+  "W": 0.147,
+  "L": 0.16,
+  "LS": 0.153
+ },
+ "B": {
+  "frozen": {
+   "per_seed": [
+    0.033,
+    0.033,
+    0.067,
+    0.033,
+    0.033
+   ],
+   "mean": 0.04
+  },
+  "A3": {
+   "per_seed": [
+    0.633,
+    0.7,
+    0.1,
+    0.033,
+    0.6
+   ],
+   "mean": 0.413
+  },
+  "W": {
+   "per_seed": [
+    0.833,
+    0.767,
+    0.133,
+    0.033,
+    0.667
+   ],
+   "mean": 0.487
+  },
+  "R": {
+   "per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": 1.0
+  },
+  "L": {
+   "per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": 1.0
+  }
+ },
+ "B_rounds23": {
+  "frozen": 0.04,
+  "A3": 0.57,
+  "W": 0.65,
+  "R": 1.0,
+  "L": 1.0
+ },
+ "A3": {
+  "skills": 33,
+  "established": 4,
+  "stale": 7,
+  "decided_fraction": 0.333,
+  "heldout": [
+   [
+    "jaumann2",
+    18,
+    0.222,
+    4,
+    0
+   ],
+   [
+    "jaumann2",
+    10,
+    0.3,
+    3,
+    0
+   ],
+   [
+    "salisbury",
+    15,
+    0.0,
+    0,
+    0
+   ],
+   [
+    "magnetic_sheet",
+    16,
+    0.25,
+    5,
+    1
+   ]
+  ],
+  "heldout_ge5_gains": [
+   0.222,
+   0.3,
+   0.0,
+   0.25
+  ],
+  "confirms": [],
+  "via": {
+   "habit": 32,
+   "skill": 30
+  }
+ },
+ "S": {
+  "skills": 32,
+  "established": 2,
+  "stale": 7,
+  "decided_fraction": 0.281,
+  "heldout": [
+   [
+    "jaumann2",
+    18,
+    0.222,
+    4,
+    0
+   ],
+   [
+    "magnetic_sheet",
+    16,
+    0.25,
+    5,
+    1
+   ]
+  ],
+  "heldout_ge5_gains": [
+   0.222,
+   0.25
+  ],
+  "confirms": [
+   [
+    "jaumann2",
+    24,
+    6,
+    0
+   ],
+   [
+    "magnetic_sheet",
+    24,
+    8,
+    3
+   ],
+   [
+    "salisbury",
+    24,
+    0,
+    0
+   ],
+   [
+    "magnetic_sheet",
+    24,
+    9,
+    1
+   ]
+  ],
+  "via": {
+   "habit": 33,
+   "skill": 29
+  }
+ },
+ "W": {
+  "skills": 32,
+  "established": 1,
+  "stale": 1,
+  "decided_fraction": 0.062,
+  "heldout": [
+   [
+    "magnetic_sheet",
+    9,
+    0.222,
+    2,
+    0
+   ]
+  ],
+  "heldout_ge5_gains": [
+   0.222
+  ],
+  "confirms": [],
+  "via": {
+   "habit": 27,
+   "skill": 6,
+   "span_rescaled": 19,
+   "span_exact": 22
+  }
+ },
+ "L": {
+  "skills": 12,
+  "established": 1,
+  "stale": 1,
+  "decided_fraction": 0.167,
+  "heldout": [
+   [
+    "magnetic_sheet",
+    9,
+    0.333,
+    3,
+    0
+   ]
+  ],
+  "heldout_ge5_gains": [
+   0.333
+  ],
+  "confirms": [],
+  "via": {
+   "habit": 27,
+   "skill": 7,
+   "span_rescaled": 20,
+   "span_exact": 20
+  },
+  "probe_split": {
+   "rejected": {
+    "n": 99,
+    "gain": 0.162,
+    "b": 16,
+    "c": 0
+   },
+   "admitted": {
+    "n": 45,
+    "gain": 0.289,
+    "b": 13,
+    "c": 0
+   }
+  }
+ },
+ "LS": {
+  "skills": 12,
+  "established": 1,
+  "stale": 1,
+  "decided_fraction": 0.167,
+  "heldout": [
+   [
+    "magnetic_sheet",
+    12,
+    0.5,
+    6,
+    0
+   ]
+  ],
+  "heldout_ge5_gains": [
+   0.5
+  ],
+  "confirms": [
+   [
+    "magnetic_sheet",
+    24,
+    13,
+    2
+   ]
+  ],
+  "via": {
+   "habit": 27,
+   "skill": 7,
+   "span_rescaled": 19,
+   "span_exact": 20
+  },
+  "probe_split": {
+   "rejected": {
+    "n": 96,
+    "gain": 0.167,
+    "b": 16,
+    "c": 0
+   },
+   "admitted": {
+    "n": 48,
+    "gain": 0.312,
+    "b": 15,
+    "c": 0
+   }
+  }
+ }
+}

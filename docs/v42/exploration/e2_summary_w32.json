@@ -1,0 +1,405 @@
+{
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "probe_db": 8.0,
+ "contrast_db": null,
+ "strict": {
+  "confirm_window": 32,
+  "confirm_alpha": 0.05,
+  "confirm_min_pairs": 8,
+  "confirm_max_tries": 2,
+  "ablate_p": 0.2,
+  "reconfirm_every": 10
+ },
+ "late": {
+  "frozen": {
+   "per_seed": [
+    0.233,
+    0.167,
+    0.2,
+    0.133,
+    0.233
+   ],
+   "mean": 0.193
+  },
+  "A3": {
+   "per_seed": [
+    0.367,
+    0.167,
+    0.233,
+    0.2,
+    0.333
+   ],
+   "mean": 0.26
+  },
+  "S": {
+   "per_seed": [
+    0.367,
+    0.167,
+    0.233,
+    0.2,
+    0.333
+   ],
+   "mean": 0.26
+  },
+  "W": {
+   "per_seed": [
+    0.5,
+    0.2,
+    0.233,
+    0.4,
+    0.367
+   ],
+   "mean": 0.34
+  },
+  "L": {
+   "per_seed": [
+    0.567,
+    0.2,
+    0.233,
+    0.5,
+    0.4
+   ],
+   "mean": 0.38
+  },
+  "LS": {
+   "per_seed": [
+    0.5,
+    0.2,
+    0.233,
+    0.467,
+    0.333
+   ],
+   "mean": 0.347
+  }
+ },
+ "late_minus_frozen": {
+  "frozen": 0.0,
+  "A3": 0.067,
+  "S": 0.067,
+  "W": 0.147,
+  "L": 0.187,
+  "LS": 0.153
+ },
+ "B": {
+  "frozen": {
+   "per_seed": [
+    0.033,
+    0.033,
+    0.067,
+    0.033,
+    0.033
+   ],
+   "mean": 0.04
+  },
+  "A3": {
+   "per_seed": [
+    0.633,
+    0.7,
+    0.1,
+    0.033,
+    0.6
+   ],
+   "mean": 0.413
+  },
+  "W": {
+   "per_seed": [
+    0.833,
+    0.767,
+    0.133,
+    0.033,
+    0.667
+   ],
+   "mean": 0.487
+  },
+  "R": {
+   "per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": 1.0
+  },
+  "L": {
+   "per_seed": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": 1.0
+  }
+ },
+ "B_rounds23": {
+  "frozen": 0.04,
+  "A3": 0.57,
+  "W": 0.65,
+  "R": 1.0,
+  "L": 1.0
+ },
+ "A3": {
+  "skills": 33,
+  "established": 4,
+  "stale": 7,
+  "decided_fraction": 0.333,
+  "heldout": [
+   [
+    "jaumann2",
+    18,
+    0.222,
+    4,
+    0
+   ],
+   [
+    "jaumann2",
+    10,
+    0.3,
+    3,
+    0
+   ],
+   [
+    "salisbury",
+    15,
+    0.0,
+    0,
+    0
+   ],
+   [
+    "magnetic_sheet",
+    16,
+    0.25,
+    5,
+    1
+   ]
+  ],
+  "heldout_ge5_gains": [
+   0.222,
+   0.3,
+   0.0,
+   0.25
+  ],
+  "confirms": [],
+  "via": {
+   "habit": 32,
+   "skill": 30
+  }
+ },
+ "S": {
+  "skills": 32,
+  "established": 2,
+  "stale": 7,
+  "decided_fraction": 0.281,
+  "heldout": [
+   [
+    "jaumann2",
+    18,
+    0.222,
+    4,
+    0
+   ],
+   [
+    "magnetic_sheet",
+    16,
+    0.25,
+    5,
+    1
+   ]
+  ],
+  "heldout_ge5_gains": [
+   0.222,
+   0.25
+  ],
+  "confirms": [
+   [
+    "jaumann2",
+    32,
+    10,
+    0
+   ],
+   [
+    "magnetic_sheet",
+    32,
+    9,
+    4
+   ],
+   [
+    "salisbury",
+    32,
+    0,
+    0
+   ],
+   [
+    "magnetic_sheet",
+    32,
+    11,
+    0
+   ]
+  ],
+  "via": {
+   "habit": 33,
+   "skill": 29
+  }
+ },
+ "W": {
+  "skills": 32,
+  "established": 1,
+  "stale": 1,
+  "decided_fraction": 0.062,
+  "heldout": [
+   [
+    "magnetic_sheet",
+    9,
+    0.222,
+    2,
+    0
+   ]
+  ],
+  "heldout_ge5_gains": [
+   0.222
+  ],
+  "confirms": [],
+  "via": {
+   "habit": 27,
+   "skill": 6,
+   "span_rescaled": 19,
+   "span_exact": 22
+  }
+ },
+ "L": {
+  "skills": 19,
+  "established": 3,
+  "stale": 4,
+  "decided_fraction": 0.368,
+  "heldout": [
+   [
+    "jaumann2",
+    33,
+    0.061,
+    2,
+    0
+   ],
+   [
+    "magnetic_sheet",
+    35,
+    0.086,
+    3,
+    0
+   ],
+   [
+    "magnetic_sheet",
+    35,
+    0.057,
+    2,
+    0
+   ]
+  ],
+  "heldout_ge5_gains": [
+   0.061,
+   0.086,
+   0.057
+  ],
+  "confirms": [],
+  "via": {
+   "habit": 27,
+   "skill": 11,
+   "span_rescaled": 21,
+   "span_exact": 19
+  },
+  "probe_split": {
+   "admitted": {
+    "n": 286,
+    "gain": 0.063,
+    "b": 18,
+    "c": 0
+   },
+   "rejected": {
+    "n": 110,
+    "gain": 0.027,
+    "b": 3,
+    "c": 0
+   }
+  }
+ },
+ "LS": {
+  "skills": 19,
+  "established": 3,
+  "stale": 4,
+  "decided_fraction": 0.368,
+  "heldout": [
+   [
+    "jaumann2",
+    33,
+    0.061,
+    2,
+    0
+   ],
+   [
+    "magnetic_sheet",
+    34,
+    0.118,
+    4,
+    0
+   ],
+   [
+    "magnetic_sheet",
+    29,
+    0.207,
+    6,
+    0
+   ]
+  ],
+  "heldout_ge5_gains": [
+   0.061,
+   0.118,
+   0.207
+  ],
+  "confirms": [
+   [
+    "jaumann2",
+    32,
+    5,
+    0
+   ],
+   [
+    "magnetic_sheet",
+    32,
+    13,
+    1
+   ],
+   [
+    "magnetic_sheet",
+    32,
+    9,
+    0
+   ]
+  ],
+  "via": {
+   "habit": 27,
+   "skill": 8,
+   "span_rescaled": 19,
+   "span_exact": 19
+  },
+  "probe_split": {
+   "admitted": {
+    "n": 279,
+    "gain": 0.082,
+    "b": 23,
+    "c": 0
+   },
+   "rejected": {
+    "n": 117,
+    "gain": 0.06,
+    "b": 7,
+    "c": 0
+   }
+  }
+ }
+}

@@ -257,7 +257,8 @@ def verify(task: dict, design: list[dict]) -> dict[str, Any]:
     try:
         stack = tmm.build_stack(design, CATALOG)
     except Exception as e:  # noqa: BLE001
-        return {"passed": False, "checks": {"parse": f"invalid design: {e}"}, "physics_flag": False}
+        chk = {"parse": f"invalid design: {e}"}
+        return {"passed": False, "checks": chk, "physics_flag": False, "diagnosis": diagnose(chk)}
     lams = band_lams(task["f_lo"], task["f_hi"], 201)
     out = tmm.reflect(stack, lams)
     checks["passive"] = inv.materials_passive(stack, lams)[0]
@@ -272,8 +273,27 @@ def verify(task: dict, design: list[dict]) -> dict[str, Any]:
     checks["rozanov_consistent"] = not physics_flag
     if task["task_type"] == "bound_breaking":
         checks["drops_nonmagnetic"] = inv.declares_assumption_violation(stack, "nonmagnetic")[0]
+    k = int(np.argmax(out["R"]))
+    f_worst = float(tmm.C_MM_GHZ / lams[k])
+    diag = diagnose(checks, {"goal_db": round(worst - task["r_db_max"], 3), "thickness_mm": round(thick - task["d_allowed"], 4)},
+                    {"f_ghz": round(f_worst, 4), "r_db": round(worst, 3),
+                     "band_pos": round((f_worst - task["f_lo"]) / max(task["f_hi"] - task["f_lo"], 1e-12), 3)})
     return {"passed": all(bool(v) for v in checks.values()), "checks": checks, "worst_r_db": worst,
-            "thickness": thick, "physics_flag": physics_flag}
+            "thickness": thick, "physics_flag": physics_flag, "diagnosis": diag}
+
+
+# v4.2: typed verdict. The checks form a veto graph evaluated in this order; the diagnosis names the first failing node,
+# carries continuous margins (dB above target, mm over budget; <= 0 = satisfied) and, for design tasks, the counterexample
+# frequency where |r|^2 is worst. Additive: `passed` and `checks` are unchanged, so every v4.1 consumer reads the same values.
+VETO_ORDER = ("parse", "element_in_range", "passive", "power_balance", "thickness", "drops_nonmagnetic", "goal",
+              "largest_counterfactual_drop", "mechanism_consistent", "rozanov_consistent")
+
+
+def diagnose(checks: dict, margins: dict | None = None, counterexample: dict | None = None) -> dict:
+    bad = lambda v: isinstance(v, str) or not bool(v)  # noqa: E731  (a string is an error message)
+    failing = [c for c in VETO_ORDER if c in checks and bad(checks[c])] + [c for c, v in checks.items() if c not in VETO_ORDER and bad(v)]
+    return {"failure": failing[0] if failing else None, "all_failing": failing, "margins": margins or {},
+            "counterexample": counterexample if failing else None}
 
 
 def _ablate(design: list[dict], i: int) -> list[dict]:
@@ -309,17 +329,24 @@ def realize_mechanism_id(rng: np.random.Generator) -> dict | None:
 
 
 def verify_mechanism(task: dict, answer: dict) -> dict[str, Any]:
-    """answer = {"element": index, "mechanism": tag}. Counterfactual ablation decides; no answer key needed."""
-    i, tag = int(answer.get("element", -1)), str(answer.get("mechanism", ""))
+    """answer = {"element": index, "mechanism": tag}. Counterfactual ablation decides; no answer key needed.
+    v4.2: any non-dict answer or non-integer element fails (v4.1 crashed on these; known gap, prereg A5)."""
+    try:
+        i, tag = int(answer.get("element", -1)), str(answer.get("mechanism", ""))  # type: ignore[union-attr]
+    except Exception as e:  # noqa: BLE001
+        chk = {"parse": f"invalid answer: {type(e).__name__}"}
+        return {"passed": False, "checks": chk, "physics_flag": False, "diagnosis": diagnose(chk)}
     d = task["design"]
     if not 0 <= i < len(d):
-        return {"passed": False, "checks": {"element_in_range": False}, "physics_flag": False}
+        chk = {"element_in_range": False}
+        return {"passed": False, "checks": chk, "physics_flag": False, "diagnosis": diagnose(chk)}
     a0 = _band_absorption(d, task["f_lo"], task["f_hi"])
     drops = [a0 - _band_absorption(_ablate(d, j), task["f_lo"], task["f_hi"]) for j in range(len(d))]
     kind = "sheet" if "sheet_g" in d[i] else d[i]["material"]
     checks = {"largest_counterfactual_drop": drops[i] == max(drops) and drops[i] >= 0.25,
               "mechanism_consistent": tag in MECH_OF.get(kind, set())}
-    return {"passed": all(checks.values()), "checks": checks, "drops": drops, "physics_flag": False}
+    return {"passed": all(checks.values()), "checks": checks, "drops": drops, "physics_flag": False,
+            "diagnosis": diagnose(checks, {"drop_gap": round(drops[i] - max(drops), 4)})}
 
 
 def public_spec(task: dict) -> dict[str, Any]:
