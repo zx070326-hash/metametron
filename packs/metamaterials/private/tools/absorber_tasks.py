@@ -132,6 +132,26 @@ def feasibility_frontier(f_lo: float, f_hi: float, r_db: float, ladder: tuple[fl
     return best
 
 
+def sweep_feasibility(ttype: str, calibration: dict, seeds: tuple[int, ...] = (11, 23)) -> dict:
+    """Map the whole combo grid of a task type into the calibration table (generator meta layer).
+    Exploration, not a test: each combo gets up to len(seeds) independent frontier searches."""
+    combos = ([(f, r, d) for f in (1.0, 2.0) for r in (2.5, 3.0, 4.0) for d in (-5.0, -6.0, -8.0)] if ttype == "bound_breaking"
+              else [(f, r, d) for f in (1.0, 2.0, 4.0) for r in (1.5, 2.0, 3.0, 4.0, 6.0, 9.0) for d in (-10.0, -15.0, -20.0)])
+    ladder, fams = (BB_LADDER, MAG) if ttype == "bound_breaking" else (NB_LADDER, NONMAG + MAG)
+    for c in combos:
+        key, rec = _key(c, ttype), _cal_get(calibration, _key(c, ttype))
+        if rec.get("eta_star"):
+            continue
+        for sd in seeds:
+            front = feasibility_frontier(c[0], c[0] * c[1], c[2], ladder, fams, seed=sd)
+            if front is not None:
+                calibration[key] = {"eta_star": front[0], "witness": front[1], "fails": rec.get("fails", 0)}
+                break
+            rec["fails"] = rec.get("fails", 0) + 1
+            calibration[key] = rec
+    return calibration
+
+
 def realize(intent: dict, rng: np.random.Generator, calibration: dict | None = None) -> dict | None:
     """Intent -> task with a private witness, published just inside the measured feasibility frontier.
 

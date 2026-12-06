@@ -1,0 +1,142 @@
+{
+ "1.0|2.5|-5.0|bound_breaking": {
+  "fails": 2
+ },
+ "1.0|2.5|-6.0|bound_breaking": {
+  "fails": 2
+ },
+ "1.0|2.5|-8.0|bound_breaking": {
+  "fails": 2
+ },
+ "1.0|3.0|-5.0|bound_breaking": {
+  "fails": 2
+ },
+ "1.0|3.0|-6.0|bound_breaking": {
+  "eta_star": 1.05,
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.6324447748041988
+    },
+    {
+     "d": 0.002597930983291589,
+     "material": "foam"
+    },
+    {
+     "d": 6.5385321814446495,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 1.05,
+   "max_r_db": -6.348909887367951,
+   "strategy": "magnetic_sheet"
+  }
+ },
+ "1.0|3.0|-8.0|bound_breaking": {
+  "fails": 2
+ },
+ "1.0|4.0|-5.0|bound_breaking": {
+  "eta_star": 1.05,
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "sheet_g": 0.46343227935010883
+    },
+    {
+     "d": 0.003328098796094084,
+     "material": "foam"
+    },
+    {
+     "d": 6.126555026451925,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 1.05,
+   "max_r_db": -5.620923798831398,
+   "strategy": "magnetic_sheet"
+  }
+ },
+ "1.0|4.0|-6.0|bound_breaking": {
+  "fails": 2
+ },
+ "1.0|4.0|-8.0|bound_breaking": {
+  "fails": 2
+ },
+ "2.0|2.5|-5.0|bound_breaking": {
+  "fails": 2
+ },
+ "2.0|2.5|-6.0|bound_breaking": {
+  "fails": 2
+ },
+ "2.0|2.5|-8.0|bound_breaking": {
+  "fails": 2
+ },
+ "2.0|3.0|-5.0|bound_breaking": {
+  "fails": 2
+ },
+ "2.0|3.0|-6.0|bound_breaking": {
+  "fails": 2
+ },
+ "2.0|3.0|-8.0|bound_breaking": {
+  "eta_star": 1.05,
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "d": 0.001520144250954098,
+     "material": "lossy_dielectric_A"
+    },
+    {
+     "d": 4.213227011656257,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 1.05,
+   "max_r_db": -8.632655185135913,
+   "strategy": "magnetic"
+  }
+ },
+ "2.0|4.0|-5.0|bound_breaking": {
+  "eta_star": 1.05,
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "d": 0.0012571826948532521,
+     "material": "lossy_dielectric_A"
+    },
+    {
+     "d": 3.0648887909116445,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 1.05,
+   "max_r_db": -5.307493940899883,
+   "strategy": "magnetic"
+  }
+ },
+ "2.0|4.0|-6.0|bound_breaking": {
+  "eta_star": 1.05,
+  "fails": 0,
+  "witness": {
+   "design": [
+    {
+     "d": 0.0048962643292559315,
+     "material": "lossy_dielectric_A"
+    },
+    {
+     "d": 3.6691344485356336,
+     "material": "ferrite_A"
+    }
+   ],
+   "eta": 1.05,
+   "max_r_db": -7.0352436015184345,
+   "strategy": "magnetic"
+  }
+ },
+ "2.0|4.0|-8.0|bound_breaking": {
+  "fails": 2
+ }
+}
