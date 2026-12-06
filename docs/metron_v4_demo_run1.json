@@ -1,0 +1,228 @@
+{
+ "prereg_sha256": "641e9c6f826ca387c6e2ef7bad9837f7e552ecf93a46920701d4f021aca2e033",
+ "args": {
+  "workdir": "/tmp/metron_v4_demo",
+  "rounds": 6,
+  "tasks": 10,
+  "seed": 20261206
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "n_tasks": 10,
+   "task_types": {
+    "near_bound_design": 9,
+    "mechanism_identification": 1
+   },
+   "intent_sources": {
+    "own": 10
+   },
+   "realized_sources": {
+    "own": 10
+   },
+   "link_share_planned": 0.0,
+   "bound_breaking_eta": [],
+   "assumption_intents": [],
+   "success_learning": 0.1,
+   "success_frozen": 0.1,
+   "solver_items": {
+    "knowledge:provisional": 2,
+    "skills:provisional": 1
+   },
+   "frontier_searches_per_task": 1.1,
+   "convergence_fraction": 0.0,
+   "compile_queue": [],
+   "seconds": 35.5
+  },
+  {
+   "round": 2,
+   "n_tasks": 10,
+   "task_types": {
+    "near_bound_design": 10
+   },
+   "intent_sources": {
+    "assumption": 3,
+    "own": 7
+   },
+   "realized_sources": {
+    "own": 10
+   },
+   "link_share_planned": 0.3,
+   "bound_breaking_eta": [],
+   "assumption_intents": [
+    "nonmagnetic",
+    "normal_incidence",
+    "pec_backed"
+   ],
+   "success_learning": 0.3,
+   "success_frozen": 0.3,
+   "solver_items": {
+    "knowledge:provisional": 3,
+    "skills:provisional": 2
+   },
+   "frontier_searches_per_task": 1.4,
+   "convergence_fraction": 0.0,
+   "compile_queue": [],
+   "seconds": 35.8
+  },
+  {
+   "round": 3,
+   "n_tasks": 10,
+   "task_types": {
+    "near_bound_design": 10
+   },
+   "intent_sources": {
+    "assumption": 3,
+    "own": 7
+   },
+   "realized_sources": {
+    "own": 10
+   },
+   "link_share_planned": 0.3,
+   "bound_breaking_eta": [],
+   "assumption_intents": [
+    "nonmagnetic",
+    "normal_incidence",
+    "pec_backed"
+   ],
+   "success_learning": 0.2,
+   "success_frozen": 0.2,
+   "solver_items": {
+    "knowledge:provisional": 5,
+    "skills:stale": 1,
+    "skills:provisional": 2
+   },
+   "frontier_searches_per_task": 1.7,
+   "convergence_fraction": 0.0,
+   "compile_queue": [],
+   "seconds": 37.5
+  },
+  {
+   "round": 4,
+   "n_tasks": 10,
+   "task_types": {
+    "near_bound_design": 10
+   },
+   "intent_sources": {
+    "assumption": 3,
+    "own": 7
+   },
+   "realized_sources": {
+    "own": 10
+   },
+   "link_share_planned": 0.3,
+   "bound_breaking_eta": [],
+   "assumption_intents": [
+    "nonmagnetic",
+    "normal_incidence",
+    "pec_backed"
+   ],
+   "success_learning": 0.0,
+   "success_frozen": 0.0,
+   "solver_items": {
+    "knowledge:provisional": 5,
+    "skills:stale": 1,
+    "skills:established": 1,
+    "skills:provisional": 1
+   },
+   "frontier_searches_per_task": 1.8,
+   "convergence_fraction": 0.0,
+   "compile_queue": [],
+   "seconds": 41.1
+  },
+  {
+   "round": 5,
+   "n_tasks": 10,
+   "task_types": {
+    "near_bound_design": 10
+   },
+   "intent_sources": {
+    "assumption": 3,
+    "own": 7
+   },
+   "realized_sources": {
+    "own": 10
+   },
+   "link_share_planned": 0.3,
+   "bound_breaking_eta": [],
+   "assumption_intents": [
+    "nonmagnetic",
+    "normal_incidence",
+    "pec_backed"
+   ],
+   "success_learning": 0.3,
+   "success_frozen": 0.2,
+   "solver_items": {
+    "knowledge:provisional": 5,
+    "skills:stale": 1,
+    "skills:established": 1,
+    "skills:provisional": 2
+   },
+   "frontier_searches_per_task": 1.2,
+   "convergence_fraction": 0.059,
+   "compile_queue": [],
+   "seconds": 34.1
+  },
+  {
+   "round": 6,
+   "n_tasks": 10,
+   "task_types": {
+    "near_bound_design": 10
+   },
+   "intent_sources": {
+    "assumption": 3,
+    "own": 7
+   },
+   "realized_sources": {
+    "own": 10
+   },
+   "link_share_planned": 0.3,
+   "bound_breaking_eta": [],
+   "assumption_intents": [
+    "nonmagnetic",
+    "normal_incidence",
+    "pec_backed"
+   ],
+   "success_learning": 0.8,
+   "success_frozen": 0.3,
+   "solver_items": {
+    "knowledge:provisional": 5,
+    "skills:stale": 1,
+    "skills:established": 2,
+    "skills:provisional": 5
+   },
+   "frontier_searches_per_task": 1.3,
+   "convergence_fraction": 0.0,
+   "compile_queue": [
+    "sk-0004-use_jaumann2_for_near_bo",
+    "sk-0007-use_magnetic_sheet_for_n"
+   ],
+   "seconds": 30.7
+  }
+ ],
+ "prereg_A": {
+  "D1_learning_minus_frozen_pp_rounds4to6": {
+   "value": 20.0,
+   "pass": true,
+   "falsified": false
+  },
+  "D2_transitions": {
+   "established": 2,
+   "stale": 1,
+   "pass": true
+  },
+  "D3_linkage": {
+   "bound_breaking_tasks": 0,
+   "pass": false
+  },
+  "D4_skills_per_episode": {
+   "value": 0.133,
+   "pass": true
+  },
+  "D5_frontier_searches_per_task": {
+   "round1": 1.1,
+   "last": 1.3,
+   "pass": false
+  }
+ }
+}

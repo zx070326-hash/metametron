@@ -32,11 +32,13 @@ def _coords_from_cell(cell: str) -> dict[str, str]:
 
 
 def plan_next(view: dict[str, Any], own_intents: list[dict[str, Any]], n_total: int,
-              bound_assumptions: dict[str, tuple[str, ...]], policy: LinkPolicy = LinkPolicy()) -> list[dict[str, Any]]:
-    """Return `n_total` intents; at most floor(max_link_share * n_total) come from the VIEW."""
+              breakable: dict[str, str], policy: LinkPolicy = LinkPolicy()) -> list[dict[str, Any]]:
+    """Return `n_total` intents; at most floor(max_link_share * n_total) come from the VIEW.
+
+    `breakable` maps assumption -> bound for the assumptions the domain pack can actually realize
+    as bound-breaking tasks; assumptions outside it are never targeted (no unrealizable intents)."""
     link: list[dict[str, Any]] = []
     cells = view.get("cells", {})
-    breakable = {a: b for b, assumptions in bound_assumptions.items() for a in assumptions}
     for cell, rec in sorted(cells.items(), key=lambda kv: -kv[1].get("n", 0)):
         for a in rec.get("assumptions", []):
             if a in breakable and rec.get("skills", {}).get("established", 0) + rec.get("skills", {}).get("provisional", 0) > 0:

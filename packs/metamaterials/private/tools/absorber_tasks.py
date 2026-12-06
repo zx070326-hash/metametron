@@ -98,6 +98,22 @@ NB_LADDER = (0.06, 0.09, 0.12, 0.16, 0.22, 0.3, 0.4, 0.55, 0.75, 0.95)
 BB_LADDER = (1.05, 1.2, 1.4, 1.7, 2.0)
 
 
+CAL_MAX_FAILS = 2      # a (band, target) combo is written off only after two independent failed searches
+CAL_EXPLOIT_P = 0.5    # share of realizations drawn from combos already known to be feasible
+BREAKABLE = {"nonmagnetic": "rozanov"}  # assumptions this family can realize as bound-breaking tasks
+
+
+def _key(c: tuple, ttype: str) -> str:
+    return f"{c[0]}|{c[1]}|{c[2]}|{ttype}"
+
+
+def _cal_get(cal: dict, key: str) -> dict:
+    v = cal.get(key)
+    if v is None:
+        return {}
+    return v if isinstance(v, dict) else {"eta_star": v}
+
+
 def feasibility_frontier(f_lo: float, f_hi: float, r_db: float, ladder: tuple[float, ...], families: tuple[str, ...],
                          seed: int) -> tuple[float, dict] | None:
     """Largest eta on the ladder for which some family reaches the target (with its witness)."""
@@ -119,31 +135,39 @@ def feasibility_frontier(f_lo: float, f_hi: float, r_db: float, ladder: tuple[fl
 def realize(intent: dict, rng: np.random.Generator, calibration: dict | None = None) -> dict | None:
     """Intent -> task with a private witness, published just inside the measured feasibility frontier.
 
-    `calibration` is the generator's meta-layer cache {(f_lo, ratio, r_db, type): eta_star}; it is
-    read and updated here, so repeated cells skip the frontier search (generator-side RSI)."""
+    `calibration` is the generator's meta-layer table {"f_lo|ratio|r_db|type": {eta_star, witness, fails}}:
+    known-feasible combos are reused (witness cached, no new search) with prob CAL_EXPLOIT_P, and a combo
+    is written off only after CAL_MAX_FAILS independent failed searches (generator-side RSI)."""
     base = intent.get("base", {})
     ttype = "bound_breaking" if (intent.get("task_type") == "bound_breaking" or intent.get("source") == "assumption") else intent.get("task_type", "near_bound_design")
     if ttype == "mechanism_identification":
         return realize_mechanism_id(rng)
     br_lo, br_hi = _bin_pick(base.get("band_ratio", "*"), (1.5, 9.0))
+    cal = calibration if calibration is not None else {}
     if ttype == "bound_breaking":
-        f_lo, ratio, r_db = float(rng.choice([1.0, 2.0])), float(rng.choice([2.5, 3.0, 4.0])), float(rng.choice([-5.0, -6.0, -8.0]))
+        combos = [(f, r, d) for f in (1.0, 2.0) for r in (2.5, 3.0, 4.0) for d in (-5.0, -6.0, -8.0)]
         ladder, fams = BB_LADDER, MAG
     else:
         ratios = [r for r in (1.5, 2.0, 3.0, 4.0, 6.0, 9.0) if br_lo <= r < max(br_hi, br_lo + 1e-9)] or [1.5, 2.0, 3.0, 4.0, 6.0]
-        f_lo, ratio, r_db = float(rng.choice([1.0, 2.0, 4.0])), float(rng.choice(ratios)), float(rng.choice([-10.0, -15.0, -20.0]))
+        combos = [(f, r, d) for f in (1.0, 2.0, 4.0) for r in ratios for d in (-10.0, -15.0, -20.0)]
         ladder, fams = NB_LADDER, NONMAG + MAG
+    known = [c for c in combos if _cal_get(cal, _key(c, ttype)).get("eta_star")]
+    alive = [c for c in combos if _cal_get(cal, _key(c, ttype)).get("fails", 0) < CAL_MAX_FAILS]
+    pool = known if (known and rng.random() < CAL_EXPLOIT_P) else (alive or combos)
+    f_lo, ratio, r_db = pool[int(rng.integers(len(pool)))]
     f_hi = f_lo * ratio
-    key = f"{f_lo}|{ratio}|{r_db}|{ttype}"
-    cal = calibration if calibration is not None else {}
-    if key in cal and cal[key] is None:
-        return None
-    front = feasibility_frontier(f_lo, f_hi, r_db, ladder, fams, seed=int(rng.integers(1 << 30)))
-    if front is None:
-        cal[key] = None
-        return None
-    eta_star, wit = front
-    cal[key] = eta_star
+    key = _key((f_lo, ratio, r_db), ttype)
+    rec = _cal_get(cal, key)
+    if rec.get("eta_star") and rec.get("witness"):
+        eta_star, wit = rec["eta_star"], rec["witness"]
+    else:
+        front = feasibility_frontier(f_lo, f_hi, r_db, ladder, fams, seed=int(rng.integers(1 << 30)))
+        if front is None:
+            rec["fails"] = rec.get("fails", 0) + 1  # one stochastic miss is not proof of infeasibility
+            cal[key] = rec
+            return None
+        eta_star, wit = front
+        cal[key] = {"eta_star": eta_star, "witness": wit, "fails": rec.get("fails", 0)}
     lo, hi = _bin_pick(base.get("bound_proximity", "*"), (0.0, 9.0))
     eta = eta_star * float(rng.uniform(0.85, 1.0)) if ttype != "bound_breaking" else max(1.01, eta_star * float(rng.uniform(0.9, 1.0)))
     if not (lo <= eta < hi) and intent.get("source") == "gap":
