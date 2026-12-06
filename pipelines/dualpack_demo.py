@@ -195,6 +195,7 @@ def main() -> None:
         link_share = sum(i["source"] != "own" for i in intents) / a.tasks
         tasks, sources = generate_round(A, intents, a.tasks, grng, cal, counter)
         res = {"learning": [], "frozen": []}
+        by_type: dict = {}
         for i, task in enumerate(tasks):
             spec = A.public_spec(task)
             for arm, solver in (("learning", learner), ("frozen", frozen)):
@@ -202,6 +203,7 @@ def main() -> None:
                 verdict = A.verify(task, sub) if sub is not None else {"passed": False, "checks": {}}
                 ok = bool(verdict["passed"])
                 res[arm].append(ok)
+                by_type.setdefault(task["task_type"], {"learning": [], "frozen": []})[arm].append(ok)
                 if arm == "learning":
                     fm = None if ok else next((k for k, v in verdict.get("checks", {}).items() if not v), "no_submission")
                     ep = {"task_id": task["task_id"], "coords": info["coords"], "success": ok, "approach": info["approach"],
@@ -218,6 +220,7 @@ def main() -> None:
             "assumption_intents": [i.get("break") for i in intents if i["source"] == "assumption"],
             "success_learning": round(float(np.mean(res["learning"])), 3) if tasks else None,
             "success_frozen": round(float(np.mean(res["frozen"])), 3) if tasks else None,
+            "success_by_type": {k: {arm: [int(x) for x in v[arm]] for arm in v} for k, v in by_type.items()},
             "solver_items": dict(Counter(f"{it.layer}:{it.status}" for it in items)),
             "frontier_searches_per_task": round((counter["frontier_searches"] - searches0) / max(1, len(tasks)), 3),
             "attempts_cumulative": {k: v for k, v in counter.items() if k.startswith("attempt_")},
