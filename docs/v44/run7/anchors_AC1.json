@@ -1,0 +1,64 @@
+{
+ "domain": "acoustics",
+ "laws": [
+  "L-0001",
+  "L-0002"
+ ],
+ "anchors": {
+  "a1-n01": {
+   "observable": "ln_r_rel",
+   "required": 414.63801062090283,
+   "holds": {
+    "causal": true,
+    "planar_layered": true,
+    "rigid_backed": true,
+    "time_invariant": true,
+    "normal_incidence": true,
+    "linear": true,
+    "passive": true,
+    "hf_layers_propagating": true
+   },
+   "per_law": {
+    "L-0001": {
+     "violates": [],
+     "eta": 0.303114098262728
+    },
+    "L-0002": {
+     "violates": [],
+     "eta": 0.303114098262728
+    }
+   },
+   "k": 0,
+   "eta": 0.303114098262728,
+   "anchor": "L-0001"
+  },
+  "a2-o01": {
+   "observable": "ln_r_rel",
+   "required": 414.63801062090283,
+   "holds": {
+    "causal": true,
+    "planar_layered": true,
+    "rigid_backed": true,
+    "time_invariant": true,
+    "normal_incidence": false,
+    "linear": true,
+    "passive": true,
+    "hf_layers_propagating": true
+   },
+   "per_law": {
+    "L-0001": {
+     "violates": [
+      "normal_incidence"
+     ]
+    },
+    "L-0002": {
+     "violates": [],
+     "eta": 0.21931337828532332
+    }
+   },
+   "k": 0,
+   "eta": 0.21931337828532332,
+   "anchor": "L-0002"
+  }
+ }
+}

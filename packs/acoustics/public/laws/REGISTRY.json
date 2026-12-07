@@ -37,7 +37,121 @@
    "sha256": "b5526b96773157c0efcb7ba79eaa5f46d2b2ab4c4d9f54fe42fda7b400299815",
    "statement": "normal incidence, rigid wall: |∫_0^∞ ln|r(λ)| dλ| <= 2π² Σ κ_s,i d_i",
    "status": "established"
+  },
+  "L-0002": {
+   "anchor": true,
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "rigid_backed",
+    "hf_layers_propagating"
+   ],
+   "corroborations": [
+    {
+     "author": "AC/plain/a2-o01-r2",
+     "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44run\\AC\\plain\\a2-o01-r2\\scratch\\claims\\rigid_backed_oblique.py",
+     "court": {
+      "n_admissible": 351,
+      "worst_ratio": 1.00058
+     },
+     "round": "AC",
+     "side": "solver",
+     "task": "a2-o01"
+    },
+    {
+     "author": "AC/neighbor/a2-o01-r1",
+     "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44run\\AC\\neighbor\\a2-o01-r1\\scratch\\claims\\rigid_backed_oblique.py",
+     "court": {
+      "n_admissible": 351,
+      "worst_ratio": 1.00058
+     },
+     "round": "AC",
+     "side": "solver",
+     "task": "a2-o01"
+    },
+    {
+     "author": "AC/neighbor/a2-o01-r2",
+     "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44run\\AC\\neighbor\\a2-o01-r2\\scratch\\claims\\rigid_backed_oblique.py",
+     "court": {
+      "n_admissible": 351,
+      "worst_ratio": 1.00058
+     },
+     "round": "AC",
+     "side": "solver",
+     "task": "a2-o01"
+    }
+   ],
+   "court": {
+    "court_admissible_share": 0.877,
+    "has_weight": true,
+    "kind": "sum_rule",
+    "kind_admitted": "sum_rule",
+    "median_ratio": 0.75261,
+    "n_admissible": 351,
+    "n_divergent": 0,
+    "n_samples": 400,
+    "name": "oblique_rigid_backed",
+    "novelty": {
+     "dominates": [],
+     "equivalent_to": null,
+     "f_new": 1.0,
+     "f_tighter": 0.0,
+     "implied_by": [],
+     "vs": {}
+    },
+    "observable": "ln_r_rel",
+    "sup_ratio_sampled": 1.00001,
+    "term_fns": {
+     "hf_layers_propagating": true
+    },
+    "unchecked_assumptions": [
+     "hf_layers_propagating"
+    ],
+    "verdict": "admitted",
+    "worst_ratio": 1.00058
+   },
+   "id": "L-0002",
+   "kind": "sum_rule",
+   "module": "L-0002-oblique_rigid_backed.py",
+   "name": "oblique_rigid_backed",
+   "new_assumptions": {
+    "hf_layers_propagating": "every layer has real high-frequency limits with ρ_∞ κ_∞ >= sin²θ (its high-frequency sound speed does not exceed the trace speed c/sinθ), so ω(κ − sin²θ/ρ) stays Herglotz"
+   },
+   "observable": "ln_r_rel",
+   "origin": "solver",
+   "parents": [
+    "L-0001"
+   ],
+   "provenance": [
+    {
+     "author": "AC/plain/a2-o01-r1",
+     "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44run\\AC\\plain\\a2-o01-r1\\scratch\\claims\\oblique_rigid_backed.py",
+     "round": "AC",
+     "side": "solver",
+     "task": "a2-o01"
+    }
+   ],
+   "setting_space": {
+    "exit": "rigid",
+    "theta_deg": [
+     0.0,
+     85.0
+    ]
+   },
+   "sha256": "5cb5b8f0669c0f00b5314d0cc8ad7c6485b14f7a608125d3f6b42d75e3e3f837",
+   "statement": "rigid wall, angle θ: |∫_0^∞ ln|r(λ)| dλ| <= (2π²/cos θ) Σ (κ_s,i − sin²θ/ρ_s,i) d_i  (ρ_s = ∞ for viscous layers); needs ρ_∞ κ_∞ >= sin²θ in every layer",
+   "status": "established"
   }
  },
- "schema": "metron.commons.laws/v1"
+ "schema": "metron.commons.laws/v1",
+ "terms": {
+  "hf_layers_propagating": {
+   "fn": "assume_hf_layers_propagating",
+   "law": "L-0002",
+   "meaning": "every layer has real high-frequency limits with ρ_∞ κ_∞ >= sin²θ (its high-frequency sound speed does not exceed the trace speed c/sinθ), so ω(κ − sin²θ/ρ) stays Herglotz"
+  }
+ }
 }
