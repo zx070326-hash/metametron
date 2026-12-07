@@ -8,8 +8,8 @@ Stages (fixed in A7; LLM agents are Claude subagents started by the orchestrator
   G2   one generator agent: commons_1 + its own pack; writes 3 new families anchored on the new laws; gate G1-G4 + G8
   S2   one fresh solver per gated G2 family (commons_1), arm `court`; C2 = court on their claims -> commons_2
   R1   S1 recheck: b2-p05 and b3-p05 again, one solver each, commons_1 (do admitted laws change how solvers work?)
-  AC   acoustics, family a2-o01 (k = 1 under acoustic commons_0), 2 arms x 2 solvers: `plain` (acoustic commons) and
-       `neighbor` (+ the EM commons_1 law registry as reading material); CA = court on their claims
+  AC   (after C1) acoustics, family a2-o01 (k = 1 under acoustic commons_0), 2 arms x 2 solvers: `plain` (acoustic commons)
+       and `neighbor` (+ the EM commons_1 law registry as reading material); CA = court on their claims
 
 Workspaces live OUTSIDE the repo (--root). A solver workspace: public/ (a copy of the domain commons: laws and the
 court, public/scripts/lawcourt.py, included), TASK.json, scratch/, scratch/claims/ [, neighbor/]. Nothing of private/ or solver/.
@@ -281,7 +281,7 @@ def setup_gen(root: Path) -> dict:
     return out
 
 
-def gate_gen(root: Path, out: Path) -> dict:
+def gate_gen(root: Path, out: Path, adopt: bool = True) -> dict:
     """G1 interface, G2 witness passes its own verify, G3 leak, G4 fuzz (v4.1 gate functions), G8 anchor: the court places
     the public spec (k and eta under commons_1) and the generator's declared anchor is compared with it."""
     from metron.dualpack.gen import gate as G
@@ -321,7 +321,7 @@ def gate_gen(root: Path, out: Path) -> dict:
     out.write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
     # gated families join the generator pack (the pack evolves; the module is the family)
     for r in rows:
-        if r["passed"]:
+        if r["passed"] and adopt:
             shutil.copy(r["file"], family_path("metamaterials", r["fid"]))
     return res
 
@@ -331,7 +331,7 @@ def main() -> None:
     ap.add_argument("cmd", choices=("setup-solve", "judge", "court", "anchors", "setup-gen", "gate-gen"))
     ap.add_argument("--stage"); ap.add_argument("--root"); ap.add_argument("--transcripts"); ap.add_argument("--judged")
     ap.add_argument("--domain"); ap.add_argument("--extra"); ap.add_argument("--out")
-    ap.add_argument("--backlog", action="store_true"); ap.add_argument("--samples", type=int, default=400); ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--backlog", action="store_true"); ap.add_argument("--no-adopt", action="store_true"); ap.add_argument("--samples", type=int, default=400); ap.add_argument("--seed", type=int, default=7)
     a = ap.parse_args()
     root = Path(a.root) if a.root else None
     if a.cmd == "setup-solve":
@@ -345,7 +345,7 @@ def main() -> None:
     elif a.cmd == "setup-gen":
         r = setup_gen(root)
     else:
-        r = {x["fid"]: x["passed"] for x in gate_gen(root, Path(a.out))["rows"]}
+        r = {x["fid"]: x["passed"] for x in gate_gen(root, Path(a.out), adopt=not a.no_adopt)["rows"]}
     print(json.dumps(r, indent=1, ensure_ascii=False, default=str)[:6000])
 
 

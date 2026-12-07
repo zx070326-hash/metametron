@@ -1,4 +1,6 @@
-"""control +: transmission sum rule for slabs in vacuum (kn-0013 static form; a bound, not attained)."""
+"""control -hidden: transmission sum rule for slabs in vacuum (kn-0013 static form; a bound, not attained). False when a layer
+is faster than vacuum at high frequency (Re sqrt(eps_inf mu_inf) < 1): the exact identity carries -2 sqrt(eps_inf mu_inf), not -2
+(kn-0013 says so itself, then calls the static form rigorous). Found in v4.4 exploration (max 1.23 over 81 such stacks)."""
 from __future__ import annotations
 
 import importlib.util

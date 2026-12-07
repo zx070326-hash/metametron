@@ -1,0 +1,402 @@
+{
+ "stage": "S1",
+ "domain": "metamaterials",
+ "seed": 7,
+ "n_samples": 300,
+ "laws_before": [
+  "L-0001"
+ ],
+ "laws_after": [
+  "L-0001",
+  "L-0002",
+  "L-0003"
+ ],
+ "heard": [
+  {
+   "key": "court/b3-p05-r1",
+   "side": "solver",
+   "author": "S1/court/b3-p05-r1",
+   "task": "b3-p05",
+   "claim_file": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44dry\\S1\\court\\b3-p05-r1\\scratch\\claims\\te.py",
+   "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44dry\\packs\\metamaterials\\public\\laws\\_hearing_000_te.py",
+   "name": "rozanov_oblique_te",
+   "kind": "sum_rule",
+   "observable": "ln_r_rel",
+   "unchecked_assumptions": [],
+   "n_samples": 300,
+   "n_admissible": 300,
+   "n_divergent": 0,
+   "court_admissible_share": 1.0,
+   "worst_ratio": 1.00111,
+   "sup_ratio_sampled": 1.00003,
+   "median_ratio": 0.87323,
+   "kind_admitted": "sum_rule",
+   "has_weight": true,
+   "term_fns": {},
+   "novelty": {
+    "f_new": 1.0,
+    "f_tighter": 0.0,
+    "equivalent_to": null,
+    "implied_by": [],
+    "dominates": [],
+    "vs": {}
+   },
+   "verdict": "admitted",
+   "law": "L-0002",
+   "seconds": 79.3
+  },
+  {
+   "key": "backlog",
+   "side": "generator",
+   "author": "v41-generator-agent",
+   "task": "b2-p05",
+   "claim_file": "D:\\metametron\\pipelines\\v44_backlog\\kn0005_te.py",
+   "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44dry\\packs\\metamaterials\\public\\laws\\_hearing_001_kn0005_te.py",
+   "name": "rozanov_oblique_te",
+   "kind": "sum_rule",
+   "observable": "ln_r_rel",
+   "unchecked_assumptions": [],
+   "n_samples": 300,
+   "n_admissible": 300,
+   "n_divergent": 0,
+   "court_admissible_share": 1.0,
+   "worst_ratio": 1.00111,
+   "sup_ratio_sampled": 1.00003,
+   "median_ratio": 0.87323,
+   "kind_admitted": "sum_rule",
+   "has_weight": true,
+   "term_fns": {},
+   "novelty": {
+    "f_new": 0.0,
+    "f_tighter": 0.0,
+    "equivalent_to": "L-0002",
+    "implied_by": [
+     "L-0002"
+    ],
+    "dominates": [],
+    "vs": {
+     "L-0002": {
+      "both": 300,
+      "agree": 300,
+      "claim_tighter": 0,
+      "law_tighter": 0,
+      "law_only": 0
+     }
+    }
+   },
+   "status": "established",
+   "verdict": "equivalent",
+   "law": "L-0002",
+   "seconds": 68.6
+  },
+  {
+   "key": "backlog",
+   "side": "generator",
+   "author": "v41-generator-agent",
+   "task": "b3-p05",
+   "claim_file": "D:\\metametron\\pipelines\\v44_backlog\\kn0005_tm.py",
+   "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44dry\\packs\\metamaterials\\public\\laws\\_hearing_002_kn0005_tm.py",
+   "name": "rozanov_oblique_tm",
+   "kind": "sum_rule",
+   "observable": "ln_r_rel",
+   "unchecked_assumptions": [],
+   "n_samples": 300,
+   "n_admissible": 300,
+   "n_divergent": 0,
+   "court_admissible_share": 1.0,
+   "worst_ratio": 1.85987,
+   "sup_ratio_sampled": 1.26876,
+   "median_ratio": 0.45075,
+   "verdict": "falsified",
+   "why": "1 + excess = 1.8599 > 1 + 0.003",
+   "counterexample": {
+    "setting": {
+     "theta_deg": 79.65601022620902,
+     "pol": "TM",
+     "exit": "pec"
+    },
+    "design": [
+     {
+      "sheet_g": 6.0
+     },
+     {
+      "eps": {
+       "model": "lorentz",
+       "x_inf": 0.9569975245755661,
+       "x_s": 5.948173475788457,
+       "f0_ghz": 6.472751931609809,
+       "gamma_ghz": 1.3221916111358252
+      },
+      "mu": {
+       "model": "lorentz",
+       "x_inf": 0.32004121128126456,
+       "x_s": 0.3668594246585461,
+       "f0_ghz": 0.3922225846256315,
+       "gamma_ghz": 8.102164706337325
+      },
+      "d": 0.05080776030958214
+     },
+     {
+      "eps": {
+       "model": "debye",
+       "eps_inf": 1.2398692823423365,
+       "eps_s": 2.1046007076962985,
+       "f_relax_ghz": 3.653651820844119
+      },
+      "mu": {
+       "model": "lorentz",
+       "x_inf": 1.0,
+       "x_s": 5.312873837120263,
+       "f0_ghz": 0.8165012987537065,
+       "gamma_ghz": 1.8209376898913865
+      },
+      "d": 0.0001
+     }
+    ],
+    "ratio": 1.85987
+   },
+   "narrowed": {
+    "term": null,
+    "tried": [
+     {
+      "term": "nonmagnetic",
+      "kept_share": 0.56,
+      "verdict": "falsified",
+      "worst_ratio": 1.81278
+     }
+    ],
+    "candidates": [
+     "nonmagnetic"
+    ]
+   },
+   "seconds": 256.6
+  },
+  {
+   "key": "backlog",
+   "side": "generator",
+   "author": "v41-generator-agent",
+   "task": "-",
+   "claim_file": "D:\\metametron\\pipelines\\v44_backlog\\kn0013_transmission.py",
+   "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44dry\\packs\\metamaterials\\public\\laws\\_hearing_003_kn0013_transmission.py",
+   "name": "slab_transmission",
+   "kind": "bound",
+   "observable": "ln_t",
+   "unchecked_assumptions": [
+    "no_static_conductivity",
+    "vacuum_exit"
+   ],
+   "n_samples": 300,
+   "n_admissible": 195,
+   "n_divergent": 0,
+   "court_admissible_share": 0.65,
+   "worst_ratio": 2.64047,
+   "sup_ratio_sampled": 1.5309,
+   "median_ratio": 0.74421,
+   "verdict": "falsified",
+   "why": "1 + excess = 2.6405 > 1 + 0.003",
+   "counterexample": {
+    "setting": {
+     "theta_deg": 0.0,
+     "pol": "TE",
+     "exit": "vacuum"
+    },
+    "design": [
+     {
+      "material": "foam",
+      "d": 0.0001
+     },
+     {
+      "material": "foam",
+      "d": 0.0001
+     },
+     {
+      "eps": {
+       "model": "lorentz",
+       "x_inf": 0.29223715238840775,
+       "x_s": 0.6412626932366534,
+       "f0_ghz": 2.061662421104255,
+       "gamma_ghz": 0.7516384860241625
+      },
+      "mu": {
+       "model": "const",
+       "value": 1.0
+      },
+      "d": 50.0
+     },
+     {
+      "eps": {
+       "model": "const",
+       "value": 9.779406607038428
+      },
+      "mu": {
+       "model": "const",
+       "value": 1.0
+      },
+      "d": 0.0001
+     }
+    ],
+    "ratio": 2.64047
+   },
+   "narrowed": {
+    "term": null,
+    "tried": [],
+    "candidates": []
+   },
+   "seconds": 77.9
+  },
+  {
+   "key": "backlog",
+   "side": "generator",
+   "author": "v41-generator-agent",
+   "task": "b4-p05",
+   "claim_file": "D:\\metametron\\pipelines\\v44_backlog\\kn0016_substrate.py",
+   "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44dry\\packs\\metamaterials\\public\\laws\\_hearing_004_kn0016_substrate.py",
+   "name": "substrate_sum_rule",
+   "kind": "sum_rule",
+   "observable": "ln_r_rel",
+   "unchecked_assumptions": [
+    "lossless_nondispersive_exit",
+    "no_static_conductivity"
+   ],
+   "n_samples": 300,
+   "n_admissible": 197,
+   "n_divergent": 0,
+   "court_admissible_share": 0.657,
+   "worst_ratio": 1.00037,
+   "sup_ratio_sampled": 1.00002,
+   "median_ratio": 0.99999,
+   "kind_admitted": "sum_rule",
+   "has_weight": true,
+   "term_fns": {
+    "no_static_conductivity": true,
+    "lossless_nondispersive_exit": true
+   },
+   "novelty": {
+    "f_new": 1.0,
+    "f_tighter": 0.0,
+    "equivalent_to": null,
+    "implied_by": [],
+    "dominates": [],
+    "vs": {}
+   },
+   "verdict": "admitted",
+   "law": "L-0003",
+   "seconds": 78.7
+  }
+ ],
+ "registry": {
+  "L-0001": {
+   "name": "rozanov",
+   "status": "established",
+   "origin": "cited",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "pec_backed",
+    "normal_incidence"
+   ],
+   "new_assumptions": {},
+   "parents": [],
+   "narrowed_from": null,
+   "dominated_by": null,
+   "corroborations": [],
+   "provenance": [
+    {
+     "author": "Rozanov2000",
+     "ref": "K. N. Rozanov, IEEE Trans. Antennas Propag. 48, 1230 (2000)",
+     "side": "cited"
+    }
+   ]
+  },
+  "L-0002": {
+   "name": "rozanov_oblique_te",
+   "status": "established",
+   "origin": "solver",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "pec_backed"
+   ],
+   "new_assumptions": {},
+   "parents": [
+    "L-0001"
+   ],
+   "narrowed_from": null,
+   "dominated_by": null,
+   "corroborations": [
+    {
+     "author": "v41-generator-agent",
+     "claim": "D:\\metametron\\pipelines\\v44_backlog\\kn0005_te.py",
+     "court": {
+      "n_admissible": 300,
+      "worst_ratio": 1.00111
+     },
+     "round": "S1",
+     "side": "generator",
+     "task": "b2-p05"
+    }
+   ],
+   "provenance": [
+    {
+     "author": "S1/court/b3-p05-r1",
+     "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44dry\\S1\\court\\b3-p05-r1\\scratch\\claims\\te.py",
+     "round": "S1",
+     "side": "solver",
+     "task": "b3-p05"
+    }
+   ]
+  },
+  "L-0003": {
+   "name": "substrate_sum_rule",
+   "status": "provisional",
+   "origin": "generator",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "normal_incidence",
+    "no_static_conductivity",
+    "lossless_nondispersive_exit"
+   ],
+   "new_assumptions": {
+    "lossless_nondispersive_exit": "the stack ends on a semi-infinite medium with real constant eps > 1, mu = 1",
+    "no_static_conductivity": "no resistive sheet (no layer with nonzero DC conductance)"
+   },
+   "parents": [
+    "L-0001"
+   ],
+   "narrowed_from": null,
+   "dominated_by": null,
+   "corroborations": [],
+   "provenance": [
+    {
+     "author": "v41-generator-agent",
+     "claim": "D:\\metametron\\pipelines\\v44_backlog\\kn0016_substrate.py",
+     "round": "S1",
+     "side": "generator",
+     "task": "b4-p05"
+    }
+   ]
+  }
+ },
+ "terms": {
+  "lossless_nondispersive_exit": {
+   "fn": "assume_lossless_nondispersive_exit",
+   "law": "L-0003",
+   "meaning": "the stack ends on a semi-infinite medium with real constant eps > 1, mu = 1"
+  },
+  "no_static_conductivity": {
+   "fn": "assume_no_static_conductivity",
+   "law": "L-0003",
+   "meaning": "no resistive sheet (no layer with nonzero DC conductance)"
+  }
+ }
+}

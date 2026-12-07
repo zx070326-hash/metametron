@@ -99,7 +99,8 @@ EXPECT = {
         ("N1_te_cos2", "falsified"), ("N2_tm_as_te", "falsified"), ("N4_rozanov_any_angle", "falsified"),
         ("P2_oblique_tm", "falsified"), ("P2h_oblique_tm_hf", "admitted"), ("P2_oblique_tm", "falsified", "equivalent"),
         ("P3_substrate", "admitted"), ("N3_substrate_eps", "falsified"),
-        ("P4_transmission", "admitted"), ("N5_transmission_quarter", "falsified"),
+        ("P4_transmission", "falsified"), ("P4h_transmission_hf", "admitted"), ("P4_transmission", "falsified", "equivalent"),
+        ("N5_transmission_quarter", "falsified"),
     ],
     "acoustics": [
         ("AR1_rigid_restated", "equivalent"), ("AV1_vacuous", "vacuous"),

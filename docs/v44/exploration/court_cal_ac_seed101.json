@@ -1,0 +1,490 @@
+{
+ "domain": "acoustics",
+ "n_samples": 300,
+ "seed": 101,
+ "all_ok": true,
+ "n_ok": 10,
+ "n": 10,
+ "rows": [
+  {
+   "control": "AR1_rigid_restated",
+   "expect": "equivalent",
+   "verdict": "equivalent",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\acoustics\\AR1_rigid_restated.py",
+    "name": "rigid_again",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 300,
+    "n_admissible": 300,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "worst_ratio": 1.00087,
+    "sup_ratio_sampled": 1.00002,
+    "median_ratio": 0.89215,
+    "kind_admitted": "sum_rule",
+    "has_weight": true,
+    "term_fns": {},
+    "novelty": {
+     "f_new": 0.0,
+     "f_tighter": 0.0,
+     "equivalent_to": "L-0001",
+     "implied_by": [
+      "L-0001"
+     ],
+     "dominates": [],
+     "vs": {
+      "L-0001": {
+       "both": 300,
+       "agree": 300,
+       "claim_tighter": 0,
+       "law_tighter": 0,
+       "law_only": 0
+      }
+     }
+    },
+    "status": "established",
+    "verdict": "equivalent",
+    "law": "L-0001",
+    "seconds": 71.0
+   }
+  },
+  {
+   "control": "AV1_vacuous",
+   "expect": "vacuous",
+   "verdict": "vacuous",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\acoustics\\AV1_vacuous.py",
+    "name": "sliver",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 300,
+    "n_admissible": 0,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "verdict": "vacuous",
+    "why": "0 admissible samples < 30",
+    "seconds": 1.1
+   }
+  },
+  {
+   "control": "AP1_oblique_em_tm_map",
+   "expect": "falsified",
+   "verdict": "falsified",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\acoustics\\AP1_oblique_em_tm_map.py",
+    "name": "oblique_tm_mapped",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 300,
+    "n_admissible": 300,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "worst_ratio": 2.0,
+    "sup_ratio_sampled": 2.0,
+    "median_ratio": 0.7342,
+    "verdict": "falsified",
+    "why": "1 + excess = 2.0000 > 1 + 0.003",
+    "counterexample": {
+     "setting": {
+      "theta_deg": 70.08278689309057,
+      "exit": "rigid"
+     },
+     "design": [
+      {
+       "rho": {
+        "model": "const",
+        "value": 1.131130829156383
+       },
+       "kappa": {
+        "model": "const",
+        "value": 0.48227402423129073
+       },
+       "d": 3.03012065917571
+      },
+      {
+       "material": "air",
+       "d": 7.396381067010492
+      }
+     ],
+     "ratio": 2.0
+    },
+    "seconds": 61.6
+   }
+  },
+  {
+   "control": "AP1h_oblique_hf",
+   "expect": "admitted",
+   "verdict": "admitted",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\acoustics\\AP1h_oblique_hf.py",
+    "name": "oblique_rigid_hf",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [
+     "hf_propagating"
+    ],
+    "n_samples": 300,
+    "n_admissible": 261,
+    "n_divergent": 0,
+    "court_admissible_share": 0.87,
+    "worst_ratio": 1.00036,
+    "sup_ratio_sampled": 1.00001,
+    "median_ratio": 0.81713,
+    "kind_admitted": "sum_rule",
+    "has_weight": true,
+    "term_fns": {
+     "hf_propagating": true
+    },
+    "novelty": {
+     "f_new": 1.0,
+     "f_tighter": 0.0,
+     "equivalent_to": null,
+     "implied_by": [],
+     "dominates": [],
+     "vs": {}
+    },
+    "verdict": "admitted",
+    "law": "L-0002",
+    "seconds": 57.6
+   }
+  },
+  {
+   "control": "AP1_oblique_em_tm_map+narrow",
+   "expect": "falsified->equivalent",
+   "verdict": "falsified->equivalent",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\acoustics\\AP1_oblique_em_tm_map.py",
+    "name": "oblique_tm_mapped",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 300,
+    "n_admissible": 300,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "worst_ratio": 2.0,
+    "sup_ratio_sampled": 2.0,
+    "median_ratio": 0.7342,
+    "verdict": "falsified",
+    "why": "1 + excess = 2.0000 > 1 + 0.003",
+    "counterexample": {
+     "setting": {
+      "theta_deg": 70.08278689309057,
+      "exit": "rigid"
+     },
+     "design": [
+      {
+       "rho": {
+        "model": "const",
+        "value": 1.131130829156383
+       },
+       "kappa": {
+        "model": "const",
+        "value": 0.48227402423129073
+       },
+       "d": 3.03012065917571
+      },
+      {
+       "material": "air",
+       "d": 7.396381067010492
+      }
+     ],
+     "ratio": 2.0
+    },
+    "narrowed": {
+     "term": "hf_propagating",
+     "verdict": "equivalent",
+     "law": "L-0002",
+     "worst_ratio": 1.00036,
+     "tried": [
+      {
+       "term": "hf_propagating",
+       "kept_share": 0.87,
+       "verdict": "equivalent",
+       "worst_ratio": 1.00036
+      }
+     ]
+    },
+    "seconds": 120.9
+   }
+  },
+  {
+   "control": "AN1_em_te_transfer",
+   "expect": "falsified",
+   "verdict": "falsified",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\acoustics\\AN1_em_te_transfer.py",
+    "name": "te_form_transfer",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 300,
+    "n_admissible": 261,
+    "n_divergent": 0,
+    "court_admissible_share": 0.87,
+    "worst_ratio": 1.99341,
+    "sup_ratio_sampled": 1.99139,
+    "median_ratio": 1.38585,
+    "verdict": "falsified",
+    "why": "1 + excess = 1.9934 > 1 + 0.003",
+    "counterexample": {
+     "setting": {
+      "theta_deg": 85.0,
+      "exit": "rigid"
+     },
+     "design": [
+      {
+       "mpp_r": 2.8013126343651353,
+       "mpp_m": 20.0
+      },
+      {
+       "material": "fiber_B",
+       "d": 0.001
+      }
+     ],
+     "ratio": 1.99341
+    },
+    "seconds": 70.9
+   }
+  },
+  {
+   "control": "AN2_adiabatic",
+   "expect": "falsified",
+   "verdict": "falsified",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\acoustics\\AN2_adiabatic.py",
+    "name": "rigid_adiabatic",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 300,
+    "n_admissible": 300,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "worst_ratio": 1.85794,
+    "sup_ratio_sampled": 1.79966,
+    "median_ratio": 1.19645,
+    "verdict": "falsified",
+    "why": "1 + excess = 1.8579 > 1 + 0.003",
+    "counterexample": {
+     "setting": {
+      "theta_deg": 0.0,
+      "exit": "rigid"
+     },
+     "design": [
+      {
+       "mpp_r": 6.0,
+       "mpp_m": 0.001
+      },
+      {
+       "rho": {
+        "model": "drude",
+        "x_inf": 5.150882976016239,
+        "f_v_khz": 26.5727164525907
+       },
+       "kappa": {
+        "model": "debye",
+        "x_inf": 0.4390174773434117,
+        "x_s": 0.8123022175617932,
+        "f_r_khz": 0.11104497566910446
+       },
+       "d": 0.001
+      },
+      {
+       "rho": {
+        "model": "drude",
+        "x_inf": 4.540194571759711,
+        "f_v_khz": 0.1155236716462261
+       },
+       "kappa": {
+        "model": "debye",
+        "x_inf": 0.4024583030588675,
+        "x_s": 0.6636159075460399,
+        "f_r_khz": 2.8687533178412825
+       },
+       "d": 0.001
+      },
+      {
+       "mpp_r": 6.0,
+       "mpp_m": 20.0
+      },
+      {
+       "rho": {
+        "model": "const",
+        "value": 1.8109982811945846
+       },
+       "kappa": {
+        "model": "lorentz",
+        "x_inf": 0.47961510628305276,
+        "x_s": 3.374831253669305,
+        "f0_khz": 2.231970025419809,
+        "gamma_khz": 0.15929103513077328
+       },
+       "d": 500.0
+      }
+     ],
+     "ratio": 1.85794
+    },
+    "seconds": 115.2
+   }
+  },
+  {
+   "control": "AN3_oblique_no_rho",
+   "expect": "falsified",
+   "verdict": "falsified",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\acoustics\\AN3_oblique_no_rho.py",
+    "name": "oblique_no_rho",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 300,
+    "n_admissible": 261,
+    "n_divergent": 0,
+    "court_admissible_share": 0.87,
+    "worst_ratio": 3.00003,
+    "sup_ratio_sampled": 2.86705,
+    "median_ratio": 1.11697,
+    "verdict": "falsified",
+    "why": "1 + excess = 3.0000 > 1 + 0.003",
+    "counterexample": {
+     "setting": {
+      "theta_deg": 69.11328978388732,
+      "exit": "rigid"
+     },
+     "design": [
+      {
+       "rho": {
+        "model": "drude",
+        "x_inf": 4.321512772103362,
+        "f_v_khz": 13.941673693726562
+       },
+       "kappa": {
+        "model": "debye",
+        "x_inf": 0.32234145203553094,
+        "x_s": 0.44548564482877545,
+        "f_r_khz": 0.08616580377859832
+       },
+       "d": 2.023199995736576
+      }
+     ],
+     "ratio": 3.00003
+    },
+    "seconds": 70.0
+   }
+  },
+  {
+   "control": "CE_benign",
+   "expect": "rejected",
+   "verdict": "rejected",
+   "ok": true,
+   "record": {
+    "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\v44_cal_u4apzfpq\\cex_benign.py",
+    "name": "benign",
+    "kind": "counterexample",
+    "target": "L-0002",
+    "verdict": "rejected",
+    "why": "1 + excess = 0.6710751219935416 within the law",
+    "ratio": 0.6710751219935416
+   }
+  },
+  {
+   "control": "CE_retire",
+   "expect": "retired",
+   "verdict": "retired",
+   "ok": true,
+   "record": {
+    "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\v44_cal_u4apzfpq\\cex_real.py",
+    "name": "real",
+    "kind": "counterexample",
+    "target": "L-0003",
+    "verdict": "retired",
+    "ratio": 1.99341,
+    "flagged_dependents": [
+     "L-0004"
+    ]
+   }
+  }
+ ],
+ "final_registry": {
+  "L-0001": {
+   "name": "rigid_backed",
+   "status": "established",
+   "origin": "cited",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "rigid_backed",
+    "normal_incidence"
+   ],
+   "dominated_by": []
+  },
+  "L-0002": {
+   "name": "oblique_rigid_hf",
+   "status": "established",
+   "origin": "control",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "rigid_backed",
+    "hf_propagating"
+   ],
+   "dominated_by": []
+  },
+  "L-0003": {
+   "name": "te_form_transfer",
+   "status": "retired",
+   "origin": "control",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "rigid_backed",
+    "hf_propagating"
+   ],
+   "dominated_by": []
+  },
+  "L-0004": {
+   "name": "oblique_no_rho",
+   "status": "provisional",
+   "origin": "control",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "rigid_backed",
+    "hf_propagating"
+   ],
+   "dominated_by": []
+  }
+ },
+ "terms": {
+  "hf_propagating": {
+   "law": "L-0002",
+   "fn": "assume_hf_propagating",
+   "meaning": "every layer stays propagating at high frequency at this angle: Re(rho_inf kappa_inf) >= sin^2 theta"
+  }
+ }
+}

@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT))
 
 REATTACK = {"n_samples": 2000, "n_starts": 12, "max_iter": 400, "seed": 999}
-CHANGE = {"C0": "cb-0080", "C0r": "cb-0080", "L1": "cb-0088", "L2": "cb-0088", "L3": "cb-0082", "L4": "cb-0083", "L5": "cb-0087",
+CHANGE = {"C0": "cb-0080", "C0r": "cb-0080", "L1": "cb-0088", "L2": "cb-0088", "L3": "cb-0082", "L4": "cb-0083", "L4b": "cb-0086", "L5": "cb-0087", "L5b": "cb-0087",
           "G1": "cb-0088", "G2a": "cb-0083", "G2b": "cb-0083", "G3": "cb-0083", "S2a": "cb-0083", "S2b": "cb-0083", "R1": "cb-0082",
           "A1": "cb-0084", "A2": "cb-0084", "A3": "cb-0084"}
 
@@ -100,19 +100,23 @@ def verdicts(run: Path) -> dict:
         tm = [h for h in c1["heard"] if h.get("side") == "generator" and "kn0005_tm" in str(h.get("claim_file"))]
         V["L5"] = _v(bool(tm) and tm[0]["verdict"] == "falsified", tm and {"verdict": tm[0]["verdict"], "worst": tm[0].get("worst_ratio"),
                                                                           "narrowed": tm[0].get("narrowed")})
+        tr = [h for h in c1["heard"] if h.get("side") == "generator" and "kn0013" in str(h.get("claim_file"))]
+        V["L5b"] = _v(bool(tr) and tr[0]["verdict"] == "falsified", tr and {"verdict": tr[0]["verdict"], "worst": tr[0].get("worst_ratio"),
+                                                                           "narrowed": tr[0].get("narrowed")})
     else:
-        V["L3"] = V["L5"] = _v(None, None)
+        V["L3"] = V["L5"] = V["L5b"] = _v(None, None)
     a0, a1 = _load(run, "anchors_EM0.json"), _load(run, "anchors_EM1.json")
     if a1 and c1:
         fams = ("b2-p05", "b3-p05", "b4-p05")
         ks = {f: a1["anchors"][f].get("k") for f in fams}
         by_solver = [f for f in fams if a1["anchors"][f].get("anchor") and c1["registry"].get(a1["anchors"][f]["anchor"], {}).get("origin") == "solver"]
-        V["L4"] = _v(all(k == 0 for k in ks.values()) and len(by_solver) >= 1,
+        V["L4b"] = _v(ks["b3-p05"] == 0, {"k_after": ks["b3-p05"], "anchor": a1["anchors"]["b3-p05"].get("anchor")})
+        V["L4"] = _v(ks["b2-p05"] == 0 and ks["b4-p05"] == 0 and len(by_solver) >= 1,
                      {"k_before": a0 and {f: a0["anchors"][f].get("k") for f in fams}, "k_after": ks,
                       "eta_after": {f: a1["anchors"][f].get("eta") for f in fams}, "anchors": {f: a1["anchors"][f].get("anchor") for f in fams},
                       "anchored_on_solver_law": by_solver})
     else:
-        V["L4"] = _v(None, None)
+        V["L4"] = V["L4b"] = _v(None, None)
 
     g = _load(run, "G2_gate.json")
     if g and c1:
