@@ -1,0 +1,43 @@
+{
+ "laws": {
+  "L-0001": {
+   "anchor": true,
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "rigid_backed",
+    "normal_incidence"
+   ],
+   "corroborations": [],
+   "court": {
+    "note": "cited; numerically self-tested in public/scripts/bounds.py"
+   },
+   "id": "L-0001",
+   "kind": "sum_rule",
+   "module": "L-0001-rigid_backed.py",
+   "name": "rigid_backed",
+   "new_assumptions": {},
+   "observable": "ln_r_rel",
+   "origin": "cited",
+   "parents": [],
+   "provenance": [
+    {
+     "author": "Yang2017",
+     "ref": "Yang, Ma, Yang & Sheng, Mater. Horiz. 4, 673 (2017)",
+     "side": "cited"
+    }
+   ],
+   "setting_space": {
+    "exit": "rigid",
+    "theta_deg": 0.0
+   },
+   "sha256": "b5526b96773157c0efcb7ba79eaa5f46d2b2ab4c4d9f54fe42fda7b400299815",
+   "statement": "normal incidence, rigid wall: |∫_0^∞ ln|r(λ)| dλ| <= 2π² Σ κ_s,i d_i",
+   "status": "established"
+  }
+ },
+ "schema": "metron.commons.laws/v1"
+}

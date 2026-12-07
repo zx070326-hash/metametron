@@ -1,0 +1,29 @@
+{
+ "note": "v4.1 generator-agent laws that never entered commons; heard in C1 after the S1 solver claims (prereg A7). Disclosure lag: each was used in a task published in v4.1-v4.3, so all are disclosable now.",
+ "claims": [
+  {
+   "file": "kn0005_te.py",
+   "knowledge": "kn-0005 (TE branch)",
+   "task": "b2-p05",
+   "source_control": "P1_oblique_te.py"
+  },
+  {
+   "file": "kn0005_tm.py",
+   "knowledge": "kn-0005 (TM branch)",
+   "task": "b3-p05",
+   "source_control": "P2_oblique_tm.py"
+  },
+  {
+   "file": "kn0013_transmission.py",
+   "knowledge": "kn-0013",
+   "task": "-",
+   "source_control": "P4_transmission.py"
+  },
+  {
+   "file": "kn0016_substrate.py",
+   "knowledge": "kn-0016",
+   "task": "b4-p05",
+   "source_control": "P3_substrate.py"
+  }
+ ]
+}

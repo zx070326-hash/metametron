@@ -104,7 +104,7 @@ def test_progressive_disclosure_tiers_and_public_pack_asymmetry(tmp_path: Path) 
     """Verify Tier 1 discovery, Tier 2/3 public view (zero private refs), and safe mounting."""
     discovered = discover_packs()
     ids = [m.domain_id for m in discovered]
-    assert ids == ["metamaterials", "pde_topology"]
+    assert ids == ["acoustics", "metamaterials", "pde_topology"]  # v4.4 adds the second planar-wave domain
     for meta in discovered:
         assert meta.name and meta.summary
         assert len(meta.summary) < 350  # Tier 1 compact frontmatter budget

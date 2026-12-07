@@ -20,8 +20,10 @@ defence in depth on top of the G1 static check, not an OS sandbox.
 """
 from __future__ import annotations
 
+import collections
 import json
 import os
+import queue
 import shutil
 import subprocess
 import sys
@@ -93,6 +95,12 @@ class SandboxedModule:
         self.proc = subprocess.Popen([sys.executable, "-I", "-B", str(worker), str(self.world_module), str(world)],
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=str(world / "scratch"),
                                      env=env, text=True, encoding="utf-8", bufsize=1)
+        # one reader thread per worker (a queue of stdout lines) and one stderr drain: a worker that writes much to stderr
+        # (numpy warnings) must never block on a full pipe, and a long session must not accumulate threads (v4.4 fix)
+        self._lines: queue.Queue = queue.Queue()
+        self._err: collections.deque = collections.deque(maxlen=200)
+        threading.Thread(target=self._pump, args=(self.proc.stdout, self._lines.put), daemon=True).start()
+        threading.Thread(target=self._pump, args=(self.proc.stderr, self._err.append), daemon=True).start()
         hello = self._recv()
         if not hello.get("ok"):
             self.close()
@@ -102,21 +110,23 @@ class SandboxedModule:
         self.blocked: list[str] = []
 
     # --- plumbing ---
-    def _recv(self) -> dict:
-        out: dict[str, Any] = {}
+    @staticmethod
+    def _pump(stream: Any, sink: Any) -> None:
+        try:
+            for line in iter(stream.readline, ""):
+                sink(line)
+        except (OSError, ValueError):
+            pass
+        sink("") if sink.__name__ == "put" else None
 
-        def read() -> None:
-            line = self.proc.stdout.readline()  # type: ignore[union-attr]
-            out["line"] = line
-        t = threading.Thread(target=read, daemon=True)
-        t.start(); t.join(self.timeout_s)
-        if t.is_alive():
+    def _recv(self) -> dict:
+        try:
+            line = self._lines.get(timeout=self.timeout_s)
+        except queue.Empty:
             self.proc.kill()
-            raise TimeoutError(f"sandboxed call exceeded {self.timeout_s:.0f} s")
-        line = out.get("line", "")
+            raise TimeoutError(f"sandboxed call exceeded {self.timeout_s:.0f} s") from None
         if not line:
-            err = self.proc.stderr.read() if self.proc.stderr else ""  # type: ignore[union-attr]
-            raise SandboxError(f"sandbox worker exited: {err[-2000:]}")
+            raise SandboxError(f"sandbox worker exited: {''.join(self._err)[-2000:]}")
         return json.loads(line)
 
     def _call(self, name: str, *args: Any, **kwargs: Any) -> Any:

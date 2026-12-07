@@ -1,0 +1,47 @@
+{
+ "laws": {
+  "L-0001": {
+   "anchor": true,
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "pec_backed",
+    "normal_incidence"
+   ],
+   "corroborations": [],
+   "court": {
+    "note": "cited; numerically self-tested in public/scripts/bounds.py"
+   },
+   "id": "L-0001",
+   "kind": "sum_rule",
+   "module": "L-0001-rozanov.py",
+   "name": "rozanov",
+   "new_assumptions": {},
+   "observable": "ln_r_rel",
+   "origin": "cited",
+   "parents": [],
+   "provenance": [
+    {
+     "author": "Rozanov2000",
+     "ref": "K. N. Rozanov, IEEE Trans. Antennas Propag. 48, 1230 (2000)",
+     "side": "cited"
+    }
+   ],
+   "setting_space": {
+    "exit": "pec",
+    "pol": [
+     "TE",
+     "TM"
+    ],
+    "theta_deg": 0.0
+   },
+   "sha256": "ff0949115299e5d2e25f1c3afe8b1a3554a2a62fdc1e5aaf97adec543abc9cc0",
+   "statement": "normal incidence, PEC-backed: |∫_0^∞ ln|r(λ)| dλ| <= 2π² Σ μ_s,i d_i",
+   "status": "established"
+  }
+ },
+ "schema": "metron.commons.laws/v1"
+}

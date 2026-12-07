@@ -40,6 +40,11 @@ PROBLEMS = {
     "coverage_unmeasured": "what the solver's verified designs already decide is not measured, so skill effects and task placement cannot be referred to it",
     "single_family_law": "a regularity is established on one task family only",
     "stale_state": "state left by an earlier run leaks into a new run with the same identity",
+    "ruler_lags_solver": "the solver extends the set of laws difficulty is anchored on, but the ruler does not move",
+    "law_hidden_assumption": "a law that independent authors agree on fails in a corner none of their worlds contained",
+    "adversary_exploits_numerics": "an attacker that can move the structure exploits the evaluator's numerical error instead of physics",
+    "single_domain_architecture": "a mechanism is called architecture after holding in one physical domain only",
+    "ipc_deadlock": "a sandboxed worker blocks on an undrained pipe and its calls silently time out",
 }
 EVIDENCE = ("A", "B", "C")
 VERDICTS = ("pass", "falsified", "indeterminate", "not_met", "infra_ok", "infra_failed", "withdrawn")

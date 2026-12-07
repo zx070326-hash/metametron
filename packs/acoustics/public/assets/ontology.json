@@ -1,0 +1,109 @@
+{
+ "version": 1,
+ "note": "Shared coordinate vocabulary (acoustics commons, v4.4). The skeleton is the EM commons' one; values are this domain's.",
+ "cell_axes": [
+  "physics_family",
+  "task_type",
+  "bound_proximity",
+  "band_ratio",
+  "thickness_over_lambda",
+  "law_distance"
+ ],
+ "axes": {
+  "physics_family": {
+   "kind": "categorical",
+   "values": [
+    "wave_acoustic_planar"
+   ]
+  },
+  "task_type": {
+   "kind": "categorical",
+   "values": [
+    "near_bound_design",
+    "bound_breaking",
+    "mechanism_identification"
+   ]
+  },
+  "bound_proximity": {
+   "kind": "numeric",
+   "bins": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    0.8,
+    1.0,
+    1.5,
+    3.0
+   ],
+   "meaning": "eta = required / available under the TIGHTEST admitted commons law that applies (court.anchor)"
+  },
+  "law_distance": {
+   "kind": "numeric",
+   "bins": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "meaning": "k = fewest assumptions the task violates over all admitted commons laws on its observable (0: a law decides it)"
+  },
+  "laws_needed": {
+   "kind": "numeric",
+   "bins": [
+    0,
+    1,
+    2
+   ],
+   "meaning": "n = laws admitted after the task was solved that bring its k to 0 (post hoc)"
+  },
+  "band_ratio": {
+   "kind": "numeric",
+   "bins": [
+    1.0,
+    1.5,
+    2.0,
+    4.0,
+    9.0,
+    16.0
+   ]
+  },
+  "thickness_over_lambda": {
+   "kind": "numeric",
+   "bins": [
+    0.0,
+    0.02,
+    0.05,
+    0.1,
+    0.25,
+    0.5
+   ]
+  },
+  "mechanism": {
+   "kind": "set",
+   "values": [
+    "viscous_loss",
+    "thermal_loss",
+    "resonator_loss",
+    "panel_resistance",
+    "impedance_matching"
+   ]
+  },
+  "assumption": {
+   "kind": "set",
+   "values": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "reciprocal",
+    "isotropic",
+    "planar_layered",
+    "rigid_backed",
+    "normal_incidence"
+   ],
+   "meaning": "built-in court checkers; admitted laws add terms (laws/REGISTRY.json 'terms')"
+  }
+ }
+}

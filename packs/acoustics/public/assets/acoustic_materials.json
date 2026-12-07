@@ -1,0 +1,18 @@
+{
+ "units": {"length": "mm", "frequency": "kHz", "note": "relative density rho/rho_air and relative compressibility kappa = C/C_air (C_air adiabatic); air: rho = kappa = 1; c_air = 343 m/s"},
+ "note": "Causal, passive acoustic constituents for rigid-backed planar absorbers (commons). Porous layers: rigid-frame equivalent fluids, rho = drude(tortuosity/porosity, f_v) (viscous), kappa = debye(porosity, 1.4 * porosity, f_th) (thermal: adiabatic at high frequency, isothermal at low). Resonator layers: Helmholtz-resonator arrays as effective fluids with a Lorentz compressibility. Static values: kappa_s is the f -> 0 value; a drude density has an infinite static value.",
+ "materials": {
+  "air":        {"rho": {"model": "const", "value": 1.0}, "kappa": {"model": "const", "value": 1.0}},
+  "foam_A":     {"rho": {"model": "drude", "x_inf": 1.0101, "f_v_khz": 1.30}, "kappa": {"model": "debye", "x_inf": 0.99, "x_s": 1.386, "f_r_khz": 0.2},
+                 "about": "melamine-like open-cell foam: porosity 0.99, tortuosity 1.0, flow resistivity 10 kPa s/m^2"},
+  "fiber_B":    {"rho": {"model": "drude", "x_inf": 1.158, "f_v_khz": 3.41}, "kappa": {"model": "debye", "x_inf": 0.95, "x_s": 1.33, "f_r_khz": 0.5},
+                 "about": "glass-wool-like fibrous layer: porosity 0.95, tortuosity 1.1, flow resistivity 30 kPa s/m^2"},
+  "felt_C":     {"rho": {"model": "drude", "x_inf": 1.444, "f_v_khz": 9.1}, "kappa": {"model": "debye", "x_inf": 0.90, "x_s": 1.26, "f_r_khz": 1.2},
+                 "about": "dense felt: porosity 0.9, tortuosity 1.3, flow resistivity 100 kPa s/m^2"},
+  "hr_layer_A": {"rho": {"model": "const", "value": 2.0}, "kappa": {"model": "lorentz", "x_inf": 0.5, "x_s": 1.3, "f0_khz": 0.3, "gamma_khz": 0.15},
+                 "about": "Helmholtz-resonator array layer, resonance 0.3 kHz"},
+  "hr_layer_B": {"rho": {"model": "const", "value": 1.6}, "kappa": {"model": "lorentz", "x_inf": 0.6, "x_s": 1.2, "f0_khz": 0.8, "gamma_khz": 0.4},
+                 "about": "Helmholtz-resonator array layer, resonance 0.8 kHz"}
+ },
+ "sheet": {"r_min": 0.1, "r_max": 6.0, "m_min": 0.0, "m_max": 20.0, "note": "micro-perforated panel: series impedance z = r - i (2 pi / lambda) m, normalized by rho_air c_air; m is a mass length in mm"}
+}
