@@ -1,1 +1,0 @@
-{"setting": {"theta_deg": 7.250219603525926, "pol": "TE", "exit": "pec"}, "design": [{"sheet_g": 0.9920044659775358}, {"eps": {"model": "const", "value": 6.848177626838559}, "mu": {"model": "const", "value": 1.0}, "d": 0.0012536935353803015}], "ratio": 1.00894}

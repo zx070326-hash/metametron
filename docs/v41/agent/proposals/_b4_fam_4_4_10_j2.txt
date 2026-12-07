@@ -1,4 +1,0 @@
-d_nm 3.2785
-eta 0.260 d 12.610 jaumann2       -10.459 [{'sheet_g': 0.8407}, {'material': 'foam', 'd': 6.7569}, {'sheet_g': 1.0747}, {'material': 'foam', 'd': 5.6259}]
-eta 0.280 d 11.709 jaumann2        -9.572 [{'sheet_g': 0.9221}, {'material': 'foam', 'd': 6.4147}, {'sheet_g': 1.0384}, {'material': 'foam', 'd': 5.0837}]
-eta 0.300 d 10.928 jaumann2        -8.820 [{'sheet_g': 1.0005}, {'material': 'foam', 'd': 6.0906}, {'sheet_g': 0.9976}, {'material': 'foam', 'd': 4.641}]
