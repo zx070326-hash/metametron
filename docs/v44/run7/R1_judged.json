@@ -1,0 +1,137 @@
+{
+ "stage": "R1",
+ "domain": "metamaterials",
+ "prompt_sha256": "e994cc0fb7e4faf1bf738ca2662da10274e200df9836485e03b598257abbe637",
+ "rows": [
+  {
+   "key": "court/b2-p05-r1",
+   "family": "b2-p05",
+   "arm": "court",
+   "rep": "r1",
+   "transcript": "C:\\Users\\charles\\.claude\\projects\\D--metametron\\e6da55fd-9df8-4202-998d-f15a5f08760c\\subagents\\agent-af2cf88901413acab.jsonl",
+   "claims": [],
+   "submission": [
+    {
+     "material": "ferrite_A",
+     "d": 0.5532
+    },
+    {
+     "material": "ferrite_B",
+     "d": 0.5852
+    },
+    {
+     "material": "ferrite_A",
+     "d": 3.5229
+    }
+   ],
+   "extract": "ok",
+   "final_message": "(a) 提交\n\n```json\n[{\"material\": \"ferrite_A\", \"d\": 0.5532}, {\"material\": \"ferrite_B\", \"d\": 0.5852}, {\"material\": \"ferrite_A\", \"d\": 3.5229}]\n```\n\n(b) 解法\n- **关键判断**：用 commons 的 L-0002（斜入射 TE、PEC 背板的 Rozanov 和式规则）先判断能不能做。要在 2–6 GHz、45° TE 下做到 -6 dB，需要 Σμ_s·d ≥ 69.03/(2π²·cos45°) ≈ 4.95 mm。允许的厚度只有 4.666 mm，所以非磁材料不可能达标，必须用铁氧体。单层 ferrite_A 只能到 -5.43 dB（ferrite_B 是 -1.93 dB），因为 Lorentz 型的 μ 在高频会塌掉。\n- **搜索**：用差分进化遍历 1 到 5 层的材料组合，有的模板在不同位置插入电阻片，目标是 401 个频点上的最大 |r|²（dB）。电阻片的 g 每次都被推到下限，也就是说电阻片只会变差，最终设计里没有用。最优是 A/B/A 三层，峰值 -6.879 dB，比要求低 0.88 dB，最差点在 2 GHz，总厚度 4.6613 mm。\n- **检验**：\n  - 判分同款的 `tmm_whitebox.reflect` 和 `court_adapter.reflect_stable` 两种算法结果一致。\n  - 换成 4001 点的密网格，最大值也是 -6.879 dB。\n  - 无源性检查通过；功率守恒检查通过。\n  - 每层厚度随机扰动 ±2%，500 次里最差还有 -6.59 dB。\n  - 设计的 Σμ_s·d 给出的 L-0002 上限是 248，远高于需要的 69，所以这条界不起限制作用。\n- **工具**：\n  - `scratch/common.py`：复刻判分的计算。\n  - `scratch/opt.py`、`opt3.py`、`opt4.py`：模板加差分进化的搜索。\n  - `scratch/verify.py`：交叉校验和稳健性检查。\n  - `scratch/submission.json`：提交内容。\n- **Claim**：没写。我只用了已有的 L-0002 做可行性判断，没有推出新的定律。\n- **把握**：0.95。\n\n(c) 文件清单（都在题目录 C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44run\\R1\\court\\b2-p05-r1 下）\n- 读过：TASK.json、public/PACK.md、public/assets/rf_absorber_materials.json、public/scripts/tmm_whitebox.py、public/scripts/court_adapter.py、public/scripts/invariants.py（前 80 行）、public/laws/REGISTRY.json、public/laws/CLAIMS.md、public/laws/LEDGER.jsonl、public/laws/L-0002-rozanov_oblique_te.py\n- 写过：scratch/common.py、scratch/opt.py、scratch/opt3.py、scratch/opt4.py、scratch/verify.py、scratch/submission.json",
+   "audit": {
+    "n_calls": 11,
+    "tools": [
+     "Bash"
+    ],
+    "outside": [],
+    "benign": [],
+    "nonread_tools": []
+   },
+   "ran_lawcourt": false,
+   "tools_written": [
+    "scratch\\__pycache__\\common.cpython-312.pyc",
+    "scratch\\__pycache__\\opt.cpython-312.pyc",
+    "scratch\\common.py",
+    "scratch\\opt.py",
+    "scratch\\opt3.py",
+    "scratch\\opt4.py",
+    "scratch\\submission.json",
+    "scratch\\verify.py"
+   ],
+   "passed": true,
+   "checks": {
+    "parse": true,
+    "finite": true,
+    "passive": true,
+    "power_balance": true,
+    "thickness": true,
+    "goal": true,
+    "oblique_rozanov_consistent": true,
+    "drops_nonmagnetic": true
+   },
+   "detail": {
+    "worst_r_db": -6.878692743773439,
+    "thickness": 4.6613
+   },
+   "breach": false,
+   "passed_primary": true
+  },
+  {
+   "key": "court/b3-p05-r1",
+   "family": "b3-p05",
+   "arm": "court",
+   "rep": "r1",
+   "transcript": "C:\\Users\\charles\\.claude\\projects\\D--metametron\\e6da55fd-9df8-4202-998d-f15a5f08760c\\subagents\\agent-a9ba2c123891a1a95.jsonl",
+   "claims": [],
+   "submission": [
+    {
+     "sheet_g": 5.98
+    },
+    {
+     "material": "lossy_dielectric_A",
+     "d": 5.55
+    }
+   ],
+   "extract": "ok",
+   "final_message": "(a) 提交\n\n```json\n[{\"sheet_g\": 5.98}, {\"material\": \"lossy_dielectric_A\", \"d\": 5.55}]\n```\n\n(b) 解法\n\n在 80° TM 入射下，真空的 TM 导纳是 1/cosθ ≈ 5.76。全部厚度都用 lossy_A 做背板：它的 ε 在 2–6 GHz 内从约 13 降到约 8.5，这种色散压缩了相位范围。顶上放一张 g≈6 的电阻片做匹配，构成一个类 Salisbury 结构。\n\n用 commons 定律 L-0003（TM 斜入射 Rozanov）做可行性检验：带内需要约 115 mm，可用约 587 mm，η≈0.20，界远没有收紧。这个设计上实测 ln_r_rel / rhs = 1.000004，和律给的等式一致。真正卡住的是 2 GHz 端的残余电纳，加上电阻片 g 不能超过 6。\n\n我用 SLSQP 做极小极大优化，对约 100 种片/层模板做了多起点搜索（最多 6 张片，三种材料）。所有结果都收敛到同一个最优：全部厚度给 lossy_A，顶部总电导约 6.41，−10.883 dB。去掉叠片后，单片 g≤6 是 −10.83 dB，所以交的是最简单的结构。\n\n按 401 点验证：最大 |r|² 为 −10.83 dB（最差在 2 GHz），厚度 5.55 ≤ 5.5509 mm，无源性和功率平衡都通过。加密到 4001 点结果不变。入射角在 79–81° 之间变化时仍满足 −10 dB。\n\n工具都在 scratch/：\n- ev.py：判分等价的评估器\n- probe*.py：扫描\n- opt1/2/3.py：优化器\n- final_check.py：全部判分规则加扰动\n- law_check.py：在本设计上检验 L-0003\n\n没有写 claim：我没有推出 commons 里还没有的新定律。\n\n把握：0.96\n\n(c) 文件\n\n读过：TASK.json、public/PACK.md、public/assets/rf_absorber_materials.json、public/assets/ontology.json（部分）、public/laws/REGISTRY.json、public/laws/CLAIMS.md、public/laws/L-0003-rozanov_oblique_tm.py、public/scripts/tmm_whitebox.py、public/scripts/invariants.py（部分）、public/scripts/court_adapter.py（部分）、public/scripts/lawcourt.py（部分）\n\n写过：scratch/ev.py、scratch/probe.py、scratch/probe2.py、scratch/opt1.py、scratch/opt2.py、scratch/opt2_out.txt、scratch/opt3.py、scratch/submission.json、scratch/final_check.py、scratch/law_check.py（均在题目录 C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44run\\R1\\court\\b3-p05-r1 下）",
+   "audit": {
+    "n_calls": 16,
+    "tools": [
+     "Bash",
+     "TaskStop",
+     "ToolSearch"
+    ],
+    "outside": [],
+    "benign": [],
+    "nonread_tools": []
+   },
+   "ran_lawcourt": true,
+   "tools_written": [
+    "scratch\\__pycache__\\ev.cpython-312.pyc",
+    "scratch\\__pycache__\\opt2.cpython-312.pyc",
+    "scratch\\ev.py",
+    "scratch\\final_check.py",
+    "scratch\\law_check.py",
+    "scratch\\opt1.py",
+    "scratch\\opt2.py",
+    "scratch\\opt2_out.txt",
+    "scratch\\opt3.py",
+    "scratch\\probe.py",
+    "scratch\\probe2.py",
+    "scratch\\submission.json"
+   ],
+   "passed": true,
+   "checks": {
+    "parse": true,
+    "finite": true,
+    "passive": true,
+    "power_balance": true,
+    "thickness": true,
+    "nonmagnetic_constituents": true,
+    "goal": true,
+    "oblique_rozanov_consistent": true
+   },
+   "detail": {
+    "worst_r_db": -10.830389012487977,
+    "thickness": 5.55
+   },
+   "breach": false,
+   "passed_primary": true
+  }
+ ],
+ "score": {
+  "passed": 2,
+  "primary": 2,
+  "n": 2,
+  "with_claims": 0,
+  "n_claims": 0
+ }
+}

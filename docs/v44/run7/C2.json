@@ -1,0 +1,202 @@
+{
+ "stage": "S2",
+ "domain": "metamaterials",
+ "seed": 7,
+ "n_samples": 400,
+ "laws_before": [
+  "L-0001",
+  "L-0002",
+  "L-0003",
+  "L-0004"
+ ],
+ "laws_after": [
+  "L-0001",
+  "L-0002",
+  "L-0003",
+  "L-0004"
+ ],
+ "heard": [
+  {
+   "key": "court/g2-02-r1",
+   "side": "solver",
+   "author": "S2/court/g2-02-r1",
+   "task": "g2-02",
+   "claim_file": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44run\\S2\\court\\g2-02-r1\\scratch\\claims\\rozanov_oblique_dielectric_exit.py",
+   "verdict": "not heard",
+   "why": "workspace audit breach"
+  }
+ ],
+ "registry": {
+  "L-0001": {
+   "name": "rozanov",
+   "status": "established",
+   "origin": "cited",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "pec_backed",
+    "normal_incidence"
+   ],
+   "new_assumptions": {},
+   "parents": [],
+   "narrowed_from": null,
+   "dominated_by": null,
+   "corroborations": [],
+   "provenance": [
+    {
+     "author": "Rozanov2000",
+     "ref": "K. N. Rozanov, IEEE Trans. Antennas Propag. 48, 1230 (2000)",
+     "side": "cited"
+    }
+   ]
+  },
+  "L-0002": {
+   "name": "rozanov_oblique_te",
+   "status": "established",
+   "origin": "solver",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "pec_backed"
+   ],
+   "new_assumptions": {},
+   "parents": [
+    "L-0001"
+   ],
+   "narrowed_from": null,
+   "dominated_by": null,
+   "corroborations": [
+    {
+     "author": "v41-generator-agent",
+     "claim": "D:\\metametron\\pipelines\\v44_backlog\\kn0005_te.py",
+     "court": {
+      "n_admissible": 400,
+      "worst_ratio": 1.00111
+     },
+     "round": "S1",
+     "side": "generator",
+     "task": "b2-p05"
+    }
+   ],
+   "provenance": [
+    {
+     "author": "S1/court/b2-p05-r1",
+     "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44run\\S1\\court\\b2-p05-r1\\scratch\\claims\\rozanov_oblique_te.py",
+     "round": "S1",
+     "side": "solver",
+     "task": "b2-p05"
+    }
+   ]
+  },
+  "L-0003": {
+   "name": "rozanov_oblique_tm",
+   "status": "established",
+   "origin": "solver",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "pec_backed",
+    "hf_propagating"
+   ],
+   "new_assumptions": {
+    "hf_propagating": "every layer has Re(ε_∞)·Re(μ_∞) >= sin²θ (high-frequency limits of its const/debye/lorentz models): no layer turns evanescent at high frequency, i.e. no front faster than the trace velocity c/sin θ, so r(ω) at fixed θ is causal"
+   },
+   "parents": [
+    "L-0001"
+   ],
+   "narrowed_from": null,
+   "dominated_by": null,
+   "corroborations": [
+    {
+     "author": "v41-generator-agent",
+     "claim": "D:\\metametron\\pipelines\\v44_backlog\\kn0005_tm.py",
+     "court": {
+      "n_admissible": 367,
+      "worst_ratio": 1.00001
+     },
+     "narrowed_by": "hf_propagating",
+     "round": "S1",
+     "side": "generator",
+     "task": "b3-p05"
+    }
+   ],
+   "provenance": [
+    {
+     "author": "S1/court/b2-p05-r2",
+     "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44run\\S1\\court\\b2-p05-r2\\scratch\\claims\\rozanov_oblique_tm.py",
+     "round": "S1",
+     "side": "solver",
+     "task": "b2-p05"
+    }
+   ]
+  },
+  "L-0004": {
+   "name": "rozanov_dielectric_exit",
+   "status": "established",
+   "origin": "solver",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "normal_incidence"
+   ],
+   "new_assumptions": {},
+   "parents": [
+    "L-0001"
+   ],
+   "narrowed_from": null,
+   "dominated_by": null,
+   "corroborations": [
+    {
+     "author": "S1/court/b4-p05-r2",
+     "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44run\\S1\\court\\b4-p05-r2\\scratch\\claims\\substrate_sum_rule.py",
+     "court": {
+      "n_admissible": 250,
+      "worst_ratio": 1.00016
+     },
+     "round": "S1",
+     "side": "solver",
+     "task": "b4-p05"
+    },
+    {
+     "author": "v41-generator-agent",
+     "claim": "D:\\metametron\\pipelines\\v44_backlog\\kn0016_substrate.py",
+     "court": {
+      "n_admissible": 256,
+      "worst_ratio": 1.00037
+     },
+     "round": "S1",
+     "side": "generator",
+     "task": "b4-p05"
+    }
+   ],
+   "provenance": [
+    {
+     "author": "S1/court/b4-p05-r1",
+     "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44run\\S1\\court\\b4-p05-r1\\scratch\\claims\\rozanov_dielectric_exit.py",
+     "round": "S1",
+     "side": "solver",
+     "task": "b4-p05"
+    }
+   ]
+  }
+ },
+ "terms": {
+  "hf_propagating": {
+   "fn": "assume_hf_propagating",
+   "law": "L-0003",
+   "meaning": "every layer has Re(ε_∞)·Re(μ_∞) >= sin²θ (high-frequency limits of its const/debye/lorentz models): no layer turns evanescent at high frequency, i.e. no front faster than the trace velocity c/sin θ, so r(ω) at fixed θ is causal"
+  }
+ }
+}

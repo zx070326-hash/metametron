@@ -1,0 +1,19 @@
+{
+ "domain": "acoustics",
+ "budget": {
+  "n_samples": 2000,
+  "n_starts": 12,
+  "max_iter": 400,
+  "seed": 999
+ },
+ "rows": [
+  {
+   "law": "L-0002",
+   "verdict": "equivalent",
+   "worst_ratio": 1.00046,
+   "n_admissible": 1781,
+   "counterexample": null
+  }
+ ],
+ "falsified": []
+}

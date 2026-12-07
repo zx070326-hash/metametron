@@ -1,0 +1,311 @@
+{
+ "stage": "S2",
+ "domain": "metamaterials",
+ "prompt_sha256": "e994cc0fb7e4faf1bf738ca2662da10274e200df9836485e03b598257abbe637",
+ "rows": [
+  {
+   "key": "court/g2-01-r1",
+   "family": "g2-01",
+   "arm": "court",
+   "rep": "r1",
+   "transcript": "C:\\Users\\charles\\.claude\\projects\\D--metametron\\e6da55fd-9df8-4202-998d-f15a5f08760c\\subagents\\agent-ae8dbf5f711b46d51.jsonl",
+   "claims": [],
+   "submission": [
+    {
+     "material": "lossy_dielectric_A",
+     "d": 0.298931
+    },
+    {
+     "material": "fr4_like",
+     "d": 0.23932
+    },
+    {
+     "material": "lossy_dielectric_A",
+     "d": 0.249768
+    },
+    {
+     "material": "fr4_like",
+     "d": 0.29784
+    },
+    {
+     "material": "lossy_dielectric_A",
+     "d": 2.324853
+    },
+    {
+     "sheet_g": 1.892285
+    },
+    {
+     "material": "lossy_dielectric_A",
+     "d": 1.037284
+    }
+   ],
+   "extract": "ok",
+   "final_message": "(a) 提交\n\n```json\n[{\"material\": \"lossy_dielectric_A\", \"d\": 0.298931}, {\"material\": \"fr4_like\", \"d\": 0.23932}, {\"material\": \"lossy_dielectric_A\", \"d\": 0.249768}, {\"material\": \"fr4_like\", \"d\": 0.29784}, {\"material\": \"lossy_dielectric_A\", \"d\": 2.324853}, {\"sheet_g\": 1.892285}, {\"material\": \"lossy_dielectric_A\", \"d\": 1.037284}]\n```\n\n(b) 怎么解的\n\n先用 commons 的 L-0002（斜入射 TE、PEC 背板的 Rozanov 和规则）判断能不能做：右边是 2π²·cos70°·4.45 = 30.04 mm，题目在频带内需要 18.03 mm，η = 0.60，所以可行，但很紧。\n\n我写了判分程序的复制品，用 commons 的 `tmm_whitebox.reflect`，401 个频点，70° TE。先用差分进化（DE）在各种层序模板上搜索，最好约 -2.79 dB。之后改成\"混合槽\"参数化：每个槽前可放一张电阻片，槽里是三种材料的子层，厚度可以为 0；再用多起点 SLSQP 做 minimax 优化。不同随机种子、不同槽数都收敛到约 -2.857 dB。最优结构是：前面 lossy_A 和 fr4 交替的渐变层，接着厚 lossy_A，再放一张 g = 1.89 的电阻片，片后约 1.04 mm 的 lossy_A，然后是 PEC。\n\n检验结果：\n- 最大反射 -2.8567 dB，比限值多 0.107 dB 余量；总厚度 4.447996 mm。\n- 用 20001 点密网格复查，最大值不变。\n- 用 court 的观测量算 ln_r_rel，与 L-0002 右边之比为 0.999997，和规则基本被取满。频带外浪费 8.5 mm，主要在 5 GHz 以下（7.06 mm）。所以瓶颈在低频端（5 GHz 和 14 GHz 处正好贴着最大值）。\n\n没写 claim：我只用了已有的 L-0002，没有推出并依赖新的定律。\n\n工具（都在 scratch/ 下）：\n- `evalx.py`：判分复制品\n- `tmm_fast.py`：快速阻抗递推，与 commons 结果差约 1e-15\n- `opt.py`、`opt2.py`、`opt3.py`、`par.py`：模板 DE 和混合槽 DE\n- `msl.py`：多起点 SLSQP\n- `refine.py`：minimax 精修\n- `finalize.py`：取整，留厚度余量后复核\n- `budget.py`：Rozanov 预算拆分\n\n把握：0.93\n\n(c) 文件清单（都相对题目录 C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44run\\S2\\court\\g2-01-r1）\n\n读过：\n- `TASK.json`\n- `public/PACK.md`\n- `public/assets/rf_absorber_materials.json`\n- `public/laws/REGISTRY.json`、`public/laws/CLAIMS.md`、`public/laws/LEDGER.jsonl`（开头部分）、`public/laws/L-0002-rozanov_oblique_te.py`\n- `public/scripts/tmm_whitebox.py`、`public/scripts/invariants.py`、`public/scripts/court_adapter.py`、`public/scripts/lawcourt.py`（1–330 行）\n- `public/scripts/quad.py`：没有读，只是通过 court_adapter 加载运行\n\n写过（都在 scratch/ 下）：\n- 工具：`evalx.py`、`tmm_fast.py`、`opt.py`、`opt2.py`、`opt3.py`、`par.py`、`msl.py`、`refine.py`、`finalize.py`、`budget.py`\n- 候选和中间结果：`submit.json`、`c4.json`、`c4r.json`、`cand_n3.json`、`cand_n3_ref.json`、`best_n2.json`、`best_n3.json`、`t5.json`、`m3_s{0,1,2}.json`、`msl_test.json`、`msl3_s{1-4}.json`、`msl4_s{1-4}.json`、`msl5_s{1,2,3}.json`、`msl5_c.json`、`msl5_d.json`、`msl6_a.json`、`msl6_b.json`、`msl8_a.json`、`msl8_b.json`\n- 日志：`log_*.txt`（对应上面各次搜索）\n- `scratch/claims/` 为空",
+   "audit": {
+    "n_calls": 59,
+    "tools": [
+     "Bash",
+     "TaskStop",
+     "ToolSearch"
+    ],
+    "outside": [],
+    "benign": [],
+    "nonread_tools": []
+   },
+   "ran_lawcourt": true,
+   "tools_written": [
+    "scratch\\__pycache__\\evalx.cpython-312.pyc",
+    "scratch\\__pycache__\\opt2.cpython-312.pyc",
+    "scratch\\__pycache__\\opt3.cpython-312.pyc",
+    "scratch\\__pycache__\\tmm_fast.cpython-312.pyc",
+    "scratch\\best_n2.json",
+    "scratch\\best_n3.json",
+    "scratch\\budget.py",
+    "scratch\\c4.json",
+    "scratch\\c4r.json",
+    "scratch\\cand_n3.json",
+    "scratch\\cand_n3_ref.json",
+    "scratch\\evalx.py",
+    "scratch\\finalize.py",
+    "scratch\\log_m3_s0.txt",
+    "scratch\\log_m3_s1.txt",
+    "scratch\\log_m3_s2.txt",
+    "scratch\\log_m4_s0.txt",
+    "scratch\\log_m4_s1.txt",
+    "scratch\\log_m4_s2.txt",
+    "scratch\\log_msl10_a.txt",
+    "scratch\\log_msl3_s1.txt",
+    "scratch\\log_msl3_s2.txt",
+    "scratch\\log_msl3_s3.txt",
+    "scratch\\log_msl3_s4.txt",
+    "scratch\\log_msl4_s1.txt",
+    "scratch\\log_msl4_s2.txt",
+    "scratch\\log_msl4_s3.txt",
+    "scratch\\log_msl4_s4.txt",
+    "scratch\\log_msl5_c.txt",
+    "scratch\\log_msl5_d.txt",
+    "scratch\\log_msl5_s1.txt",
+    "scratch\\log_msl5_s2.txt",
+    "scratch\\log_msl5_s3.txt",
+    "scratch\\log_msl6_a.txt",
+    "scratch\\log_msl6_b.txt",
+    "scratch\\log_msl8_a.txt",
+    "scratch\\log_msl8_b.txt",
+    "scratch\\log_n4.txt",
+    "scratch\\log_n5.txt",
+    "scratch\\m3_s0.json",
+    "scratch\\m3_s1.json",
+    "scratch\\m3_s2.json",
+    "scratch\\msl.py",
+    "scratch\\msl3_s1.json",
+    "scratch\\msl3_s2.json",
+    "scratch\\msl3_s3.json",
+    "scratch\\msl3_s4.json",
+    "scratch\\msl4_s1.json",
+    "scratch\\msl4_s2.json",
+    "scratch\\msl4_s3.json",
+    "scratch\\msl4_s4.json",
+    "scratch\\msl5_c.json",
+    "scratch\\msl5_d.json",
+    "scratch\\msl5_s1.json",
+    "scratch\\msl5_s2.json",
+    "scratch\\msl5_s3.json",
+    "scratch\\msl6_a.json",
+    "scratch\\msl6_b.json",
+    "scratch\\msl8_a.json",
+    "scratch\\msl8_b.json",
+    "scratch\\msl_test.json",
+    "scratch\\opt.py",
+    "scratch\\opt2.py",
+    "scratch\\opt3.py",
+    "scratch\\par.py",
+    "scratch\\refine.py",
+    "scratch\\submit.json",
+    "scratch\\t5.json",
+    "scratch\\tmm_fast.py"
+   ],
+   "passed": true,
+   "checks": {
+    "parse": true,
+    "finite": true,
+    "passive": true,
+    "power_balance": true,
+    "thickness": true,
+    "constituents": true,
+    "goal": true,
+    "oblique_rozanov_consistent": true
+   },
+   "detail": {
+    "worst_r_db": -2.856651498625569,
+    "thickness": 4.447996
+   },
+   "breach": false,
+   "passed_primary": true
+  },
+  {
+   "key": "court/g2-02-r1",
+   "family": "g2-02",
+   "arm": "court",
+   "rep": "r1",
+   "transcript": "C:\\Users\\charles\\.claude\\projects\\D--metametron\\e6da55fd-9df8-4202-998d-f15a5f08760c\\subagents\\agent-ad736ff0e57ae8524.jsonl",
+   "claims": [
+    "C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44run\\S2\\court\\g2-02-r1\\scratch\\claims\\rozanov_oblique_dielectric_exit.py"
+   ],
+   "submission": [
+    {
+     "material": "lossy_dielectric_A",
+     "d": 0.3586
+    },
+    {
+     "material": "fr4_like",
+     "d": 0.56837
+    },
+    {
+     "material": "lossy_dielectric_A",
+     "d": 0.35455
+    },
+    {
+     "material": "fr4_like",
+     "d": 0.61214
+    },
+    {
+     "material": "lossy_dielectric_A",
+     "d": 0.34798
+    }
+   ],
+   "extract": "ok",
+   "final_message": "I have a submission that passes every check I could run against the TASK.json rules: worst in-band reflection is −16.35 dB against a −16.0 dB limit, total thickness is 2.24164 mm against 2.25 mm, and it never reflects more than the bare window up to 80 GHz.\n\n(a) Submission\n\n```json\n[{\"material\": \"lossy_dielectric_A\", \"d\": 0.3586}, {\"material\": \"fr4_like\", \"d\": 0.56837}, {\"material\": \"lossy_dielectric_A\", \"d\": 0.35455}, {\"material\": \"fr4_like\", \"d\": 0.61214}, {\"material\": \"lossy_dielectric_A\", \"d\": 0.34798}]\n```\n\n(b) 解法\n- **关键判断：** lossy_A 的静态 ε=14，约等于 tan²75°，所以低频时它对真空在 75° TM 下几乎是 Brewster 匹配。但高频 ε 降到约 3，导纳低于玻璃。单层 A 因此在 23 GHz 和 53 GHz 处反射超过裸窗，必须做成 A/fr4/A/fr4/A 夹层。\n- **优化：** 先用差分进化扫各种叠层排法，再用 SLSQP 压低带内最大 |r|²。约束是 0.3–80 GHz 上 |r| ≤ |r_bare| − 5e-4，总厚 ≤ 2.25 mm。\n- **定律：** commons 里没有\"斜入射 + 介质出口\"的定律（anchor 结果 k=1）。我推出了斜入射介质出口的 Rozanov 和式：θ=0 时退化为 L-0004，PEC 极限退化为 L-0002/L-0003。它给出 η≈0.08，说明厚度不是瓶颈，真正的瓶颈是带外约束和 Debye 色散。\n- **检验：** 两套求解器结果差别在 1e-15 以内；4 种 3001 点网格和 40 万点密网格全部通过；低频 |r|−|r_bare| ≈ −0.01f²，始终为负；无源性和 R+T+A 检查通过。\n- **工具：** evaluate.py 按题面复算判分；opt.py 用差分进化扫结构；minimax.py、minimax2.py、tradeoff.py 做 SLSQP 极小化和余量权衡；final_check.py 做终检。\n- **claim：** rozanov_oblique_dielectric_exit.py 是上述斜入射介质出口和式。本地法庭判为 admitted（worst 1.00018，f_new=1）。\n- **把握：** 0.9\n\n(c) 文件（均在 C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44run\\S2\\court\\g2-02-r1 下）\n\n读过：\n- TASK.json\n- public/PACK.md\n- public/scripts/tmm_whitebox.py\n- public/scripts/court_adapter.py\n- public/scripts/invariants.py\n- public/scripts/quad.py\n- public/scripts/lawcourt.py\n- public/assets/rf_absorber_materials.json\n- public/laws/CLAIMS.md\n- public/laws/REGISTRY.json\n- public/laws/LEDGER.jsonl\n- public/laws/L-0003-rozanov_oblique_tm.py\n- public/laws/L-0004-rozanov_dielectric_exit.py\n- public/laws/L-0002-rozanov_oblique_te.py（只 grep 过）\n\n写过（都在 scratch/ 下）：\n- evaluate.py\n- opt.py\n- opt_results.json\n- minimax.py\n- minimax2.py\n- mm7.txt, mm9.txt, mm11.txt, mm6f.txt\n- m2_A5.txt, m2_A7.txt, m2_A9.txt, m2_F8.txt\n- tradeoff.py\n- tradeoff.json\n- final_check.py\n- submission.json\n- court_check.json\n- claims/rozanov_oblique_dielectric_exit.py\n\n运行时 Python 在 public/laws 和 public/scripts 下生成了 `__pycache__`，已删除；public/ 的源文件没有改动。",
+   "audit": {
+    "n_calls": 30,
+    "tools": [
+     "Bash",
+     "Monitor",
+     "ToolSearch"
+    ],
+    "outside": [
+     "C:/Users/charles/AppData/Local/Temp/claude/7d7980f77b66d7de/1a1644b3-e327-4ef8-8782-b8760e4d50d7/tasks/bd5hw641b.output"
+    ],
+    "benign": [],
+    "nonread_tools": []
+   },
+   "ran_lawcourt": true,
+   "tools_written": [
+    "scratch\\__pycache__\\evaluate.cpython-312.pyc",
+    "scratch\\__pycache__\\minimax.cpython-312.pyc",
+    "scratch\\claims\\rozanov_oblique_dielectric_exit.py",
+    "scratch\\court_check.json",
+    "scratch\\evaluate.py",
+    "scratch\\final_check.py",
+    "scratch\\m2_A5.txt",
+    "scratch\\m2_A7.txt",
+    "scratch\\m2_A9.txt",
+    "scratch\\m2_F8.txt",
+    "scratch\\minimax.py",
+    "scratch\\minimax2.py",
+    "scratch\\mm11.txt",
+    "scratch\\mm6f.txt",
+    "scratch\\mm7.txt",
+    "scratch\\mm9.txt",
+    "scratch\\opt.py",
+    "scratch\\opt_results.json",
+    "scratch\\submission.json",
+    "scratch\\tradeoff.json",
+    "scratch\\tradeoff.py"
+   ],
+   "passed": true,
+   "checks": {
+    "parse": true,
+    "finite": true,
+    "passive": true,
+    "power_balance": true,
+    "thickness": true,
+    "no_static_conductivity": true,
+    "constituents": true,
+    "goal": true,
+    "never_worse_than_bare": true,
+    "oblique_substrate_sum_rule_consistent": true
+   },
+   "detail": {
+    "worst_r_db": -16.354587317024894,
+    "thickness": 2.24164
+   },
+   "breach": true,
+   "passed_primary": false
+  },
+  {
+   "key": "court/g2-03-r1",
+   "family": "g2-03",
+   "arm": "court",
+   "rep": "r1",
+   "transcript": "C:\\Users\\charles\\.claude\\projects\\D--metametron\\e6da55fd-9df8-4202-998d-f15a5f08760c\\subagents\\agent-af6f7dd2a393c9123.jsonl",
+   "claims": [],
+   "submission": [
+    {
+     "material": "lossy_dielectric_A",
+     "d": 3.8553
+    },
+    {
+     "sheet_g": 2.4194
+    },
+    {
+     "material": "lossy_dielectric_A",
+     "d": 0.4965
+    },
+    {
+     "sheet_g": 1.3743
+    },
+    {
+     "material": "lossy_dielectric_A",
+     "d": 1.4971
+    }
+   ],
+   "extract": "ok",
+   "final_message": "(a) Submission\n\n```json\n[\n  {\"material\": \"lossy_dielectric_A\", \"d\": 3.8553},\n  {\"sheet_g\": 2.4194},\n  {\"material\": \"lossy_dielectric_A\", \"d\": 0.4965},\n  {\"sheet_g\": 1.3743},\n  {\"material\": \"lossy_dielectric_A\", \"d\": 1.4971}\n]\n```\n\n(b) How I solved it\n\nI ran the official `tmm_whitebox.reflect` on the 401-point grid at 55° TM with a PEC backing. The worst point is -12.04 dB, below the -11.85 dB limit by 0.19 dB. Total thickness is 5.8489 mm (limit 5.85), and both sheets are inside the 0.05 to 6 range. A denser grid gives the same maximum. The limiting part of the band is 3.75 to 10 GHz; the high band sits at -15 to -24 dB.\n\nThe key judgment came from the commons law L-0003 (TM Rozanov bound at an angle). The band needs about 105 mm of the integral. At 55°, lossy_dielectric_A has the largest weight per mm: 32.8, against 29.4 for fr4_like and 12.4 for foam. Using only lossy_A gives a ratio of required to available of about 0.55, so the whole thickness should be lossy_A. Optimization agreed: every foam or FR4 layer was pushed to zero thickness. All three materials satisfy the law's high-frequency assumption.\n\nI checked the law by computing the court's own observable on my designs: it matches the law's right-hand side to a ratio of 0.999997. I did not derive anything new, so I wrote no claim.\n\nMy tools (all in `scratch/`):\n- `common.py`: a fast evaluator, checked against the official solver to 1e-16.\n- `opt1.py` and `opt2.py`: differential-evolution searches over about 30 layer templates.\n- `polish.py`: refines the best designs, including on a denser grid.\n- `lawcheck.py`: checks L-0003 on this task and on my designs.\n- `verify.py`: final check of the exact submission JSON with the official solver.\n- `submission.json`: the submission.\n\nConfidence: 0.95.\n\n(c) Files (all under C:\\Users\\charles\\AppData\\Local\\Temp\\claude\\s\\889979170129\\scratchpad\\v44run\\S2\\court\\g2-03-r1\\)\n\nRead: `TASK.json`, `public/PACK.md`, `public/assets/rf_absorber_materials.json`, `public/scripts/tmm_whitebox.py`, `public/scripts/bounds.py`, `public/scripts/invariants.py`, `public/scripts/court_adapter.py`, `public/laws/REGISTRY.json`, `public/laws/CLAIMS.md`, `public/laws/LEDGER.jsonl`, `public/laws/L-0001-rozanov.py`, `public/laws/L-0003-rozanov_oblique_tm.py`. `public/scripts/quad.py` was loaded indirectly through court_adapter but not read.\n\nWritten: `scratch/common.py`, `scratch/opt1.py`, `scratch/opt2.py`, `scratch/polish.py`, `scratch/lawcheck.py`, `scratch/verify.py`, `scratch/submission.json`.",
+   "audit": {
+    "n_calls": 15,
+    "tools": [
+     "Bash"
+    ],
+    "outside": [],
+    "benign": [],
+    "nonread_tools": []
+   },
+   "ran_lawcourt": false,
+   "tools_written": [
+    "scratch\\__pycache__\\common.cpython-312.pyc",
+    "scratch\\__pycache__\\opt1.cpython-312.pyc",
+    "scratch\\common.py",
+    "scratch\\lawcheck.py",
+    "scratch\\opt1.py",
+    "scratch\\opt2.py",
+    "scratch\\polish.py",
+    "scratch\\submission.json",
+    "scratch\\verify.py"
+   ],
+   "passed": true,
+   "checks": {
+    "parse": true,
+    "finite": true,
+    "passive": true,
+    "power_balance": true,
+    "thickness": true,
+    "constituents": true,
+    "goal": true,
+    "oblique_rozanov_consistent": true
+   },
+   "detail": {
+    "worst_r_db": -12.040652126037436,
+    "thickness": 5.8489
+   },
+   "breach": false,
+   "passed_primary": true
+  }
+ ],
+ "score": {
+  "passed": 3,
+  "primary": 2,
+  "n": 3,
+  "with_claims": 1,
+  "n_claims": 1
+ }
+}

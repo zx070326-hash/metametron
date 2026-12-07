@@ -1,0 +1,268 @@
+{
+ "C0": {
+  "verdict": "pass",
+  "value": {
+   "metamaterials": "20/20",
+   "acoustics": "10/10",
+   "mismatches": []
+  },
+  "note": null
+ },
+ "C0r": {
+  "verdict": "indeterminate",
+  "value": {
+   "n_laws": 1,
+   "falsified": []
+  },
+  "note": null
+ },
+ "L1": {
+  "verdict": "pass",
+  "value": {
+   "passed": 6,
+   "primary": 6,
+   "n": 6,
+   "with_claims": 6,
+   "n_claims": 7
+  },
+  "note": null
+ },
+ "L2": {
+  "verdict": "pass",
+  "value": 6,
+  "note": null
+ },
+ "L3": {
+  "verdict": "pass",
+  "value": {
+   "solver_laws": [
+    "L-0002",
+    "L-0003",
+    "L-0004"
+   ],
+   "established": [
+    "L-0002",
+    "L-0003",
+    "L-0004"
+   ]
+  },
+  "note": null
+ },
+ "L5": {
+  "verdict": "pass",
+  "value": {
+   "verdict": "falsified",
+   "worst": 1.81278,
+   "narrowed": {
+    "term": "hf_propagating",
+    "verdict": "equivalent",
+    "law": "L-0003",
+    "worst_ratio": 1.00001,
+    "tried": [
+     {
+      "term": "hf_propagating",
+      "kept_share": 0.917,
+      "verdict": "equivalent",
+      "worst_ratio": 1.00001
+     }
+    ]
+   }
+  },
+  "note": null
+ },
+ "L5b": {
+  "verdict": "pass",
+  "value": {
+   "verdict": "falsified",
+   "worst": 2.64047,
+   "narrowed": {
+    "term": null,
+    "tried": [],
+    "candidates": []
+   }
+  },
+  "note": null
+ },
+ "L4b": {
+  "verdict": "pass",
+  "value": {
+   "k_after": 0,
+   "anchor": "L-0003"
+  },
+  "note": null
+ },
+ "L4": {
+  "verdict": "pass",
+  "value": {
+   "k_before": {
+    "b2-p05": 1,
+    "b3-p05": 1,
+    "b4-p05": 1
+   },
+   "k_after": {
+    "b2-p05": 0,
+    "b3-p05": 0,
+    "b4-p05": 0
+   },
+   "eta_after": {
+    "b2-p05": 0.2649823349290015,
+    "b3-p05": 0.19590283644784232,
+    "b4-p05": 0.03430872943203581
+   },
+   "anchors": {
+    "b2-p05": "L-0002",
+    "b3-p05": "L-0003",
+    "b4-p05": "L-0004"
+   },
+   "anchored_on_solver_law": [
+    "b2-p05",
+    "b3-p05",
+    "b4-p05"
+   ]
+  },
+  "note": null
+ },
+ "G1": {
+  "verdict": "pass",
+  "value": {
+   "gated": [
+    "g2-01",
+    "g2-02",
+    "g2-03"
+   ],
+   "n": 3
+  },
+  "note": null
+ },
+ "G2a": {
+  "verdict": "falsified",
+  "value": [],
+  "note": null
+ },
+ "G2b": {
+  "verdict": "pass",
+  "value": [
+   "g2-02"
+  ],
+  "note": null
+ },
+ "G3": {
+  "verdict": "pass",
+  "value": {
+   "mismatch": [],
+   "declared_vs_measured": {
+    "g2-01": [
+     0,
+     0,
+     0.6,
+     0.6002763789359034
+    ],
+    "g2-02": [
+     1,
+     1,
+     null,
+     null
+    ],
+    "g2-03": [
+     0,
+     0,
+     0.548,
+     0.5476848237369533
+    ]
+   }
+  },
+  "note": null
+ },
+ "S2a": {
+  "verdict": "falsified",
+  "value": {
+   "k_ge_1_tasks": [
+    "g2-02"
+   ],
+   "s2_solver_laws": [],
+   "closed_by_s2_law": [],
+   "k_after": {
+    "g2-02": 1
+   }
+  },
+  "note": null
+ },
+ "S2b": {
+  "verdict": "pass",
+  "value": {
+   "S2": {
+    "passed": 3,
+    "primary": 2,
+    "n": 3,
+    "with_claims": 1,
+    "n_claims": 1
+   },
+   "S1": {
+    "passed": 6,
+    "primary": 6,
+    "n": 6,
+    "with_claims": 6,
+    "n_claims": 7
+   }
+  },
+  "note": null
+ },
+ "R1": {
+  "verdict": "pass",
+  "value": [
+   {
+    "key": "court/b2-p05-r1",
+    "laws_named": [
+     "L-0002",
+     "L-0003",
+     "L-0004"
+    ]
+   },
+   {
+    "key": "court/b3-p05-r1",
+    "laws_named": [
+     "L-0002",
+     "L-0003",
+     "L-0004"
+    ]
+   }
+  ],
+  "note": null
+ },
+ "A1": {
+  "verdict": "pass",
+  "value": {
+   "passed": 4,
+   "primary": 4,
+   "n": 4,
+   "with_claims": 4,
+   "n_claims": 4
+  },
+  "note": null
+ },
+ "A2": {
+  "verdict": "pass",
+  "value": {
+   "k": 0,
+   "eta": 0.21931337828532332,
+   "anchor": "L-0002"
+  },
+  "note": null
+ },
+ "A3": {
+  "verdict": "falsified",
+  "value": {
+   "falsified/heard": {
+    "plain": [
+     0,
+     2
+    ],
+    "neighbor": [
+     0,
+     2
+    ]
+   }
+  },
+  "note": null
+ }
+}

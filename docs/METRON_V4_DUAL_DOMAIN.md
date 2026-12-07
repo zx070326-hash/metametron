@@ -24,6 +24,10 @@
 | 15 | （v4.3）skill 激活改为**追加**：默认尝试用相同随机数先跑完，再追加一次 M；展示永不比隐藏差（Run 6：0 对反向，先插版本 5 对） | `pipelines/dualpack_solvers_v43.py` |
 | 16 | （v4.3）agent 写的 6 个新题族以试用身份并入造题包（沙箱重跑 G1–G7），按严格采纳：有独立解题者（N 的 LLM agent）通过且新审计无违例即转正。Run 6 后 6/6 转正 | `private/tools/families/`，`pipelines/dualpack_trial_families.py`，`docs/v43/trial_adoption.json` |
 | 17 | （v4.3）LLM 第一次坐解题席：工作区 = commons 副本 + 题面 + scratch，交一次，判分用题族自己的 verify 在沙箱里跑，转录逐条审计越界 | `pipelines/dualpack_n.py`，`pipelines/dualpack_n_prompt.md` |
+| 18 | （v4.4）**定律进 commons，只经法庭**：任一侧交可执行 claim（`CLAIM` + `applies` + `rhs` [+ `weight`] + `assume_<名词>`）；法庭自算观测量、采样 + 优化器攻击，判空洞 / 证伪 / 等价（印证；两个独立作者 → established）/ 冗余 / 采纳 / 支配；证伪后用 commons 已有名词收窄；反例退役定律并标记其子定律；被采纳定律的 `assume_` 成为 commons 词汇 | `packs/*/public/scripts/lawcourt.py`（两域逐字节相同），`packs/*/public/laws/` |
+| 19 | （v4.4）**坐标相对当前 commons**：k = 题最少违反几条定律假设，η = 最紧适用定律下的所需/允许；定律被采纳，坐标随之移动（Run 7：b2/b3/b4-p05、a2-o01 都从 k = 1 落到 0）；造题门加 G8（法庭给新题定坐标，与声明比对） | `Court.anchor`，`pipelines/v44_loop.py gate-gen` |
+| 20 | （v4.4）**第二个域：平面声学吸波体**。法庭、积分器、登记簿原样迁移，域相关的只有 `court_adapter.py`（观测量、假设判定器、采样器、task_view）；采样器的世界包含对方域的典型材料（声学的 κ_∞ < 1 共振层 ↔ 电磁的劈裂环 μ_∞ < 1） | `packs/acoustics/` |
+| 21 | （v4.4）两个 LLM 席位都接法庭：解题工作区带 commons 定律与本地 `lawcourt.py check`，推出的定律放 `scratch/claims/`，交卷后由法庭审；造题者积压的定律经同一法庭（滞后一轮公开）；交还（hand-back）即最终报告（cb-0089） | `pipelines/v44_loop.py`，`pipelines/v44_{solver,generator}_prompt.md` |
 
 ## 2. 目录
 
@@ -332,7 +336,32 @@ oblique frozen 0.247 / W 0.463 / Lp 0.473。oblique Lp 的 310 次成功里 278 
 
 在那之前，它更适合作为 Metron 方法论文里的一节，或者一篇 workshop 短文：标题写"覆盖门控与覆盖导向出题"，不写"覆盖律"。
 
+## 5f. v4.4 确认性运行（Run 7；预注册 `METRON_V4_PREREG_A7.md`，sha256 91a8fb2e…，提交 e328d4d；判定由 `pipelines/v44_verdicts.py` 机械给出）
+
+设计与完整结果见 `METRON_V44_LAW_LOOP.md`（§1 一张图，§8 运行）；汇总 `docs/metron_v44_run7.json`。19 条预测：15 通过，3 证伪（G2a、S2a、A3），1 未定（C0r）。
+
+- 6 个 S1 解题者全部通过，6/6 交了 claim；法庭采纳 3 条解题者定律（斜入射 TE、斜入射 TM + 高频传播条件、介质出口），C1 结束时全部 established。
+  b2/b3/b4-p05 从 k = 1 落到 k = 0。
+- 造题者积压的 4 条定律：2 条印证解题者定律；kn-0005 TM 原文被证伪，再用解题者定律带来的名词收窄修好；kn-0013 被证伪，修不好。
+- 声学一次转通：4/4 通过，同一条斜入射刚性背衬定律被 4 人独立交出，established；a2-o01 k 1 → 0。
+- 造题者锚在解题者定律上出了 3 题（门 3/3），但 η ≥ 0.8 做不到：它测出目录材料最多用掉求和规则预算的约 0.63，且斜入射 TM 定律在 Brewster 零点处
+  不可达——η 在定律之间不可比（G2a 证伪；这是本运行最意外的发现）。
+- k = 1 题 g2-02 的解题者推出了造题者点名的定律，但读了自己后台命令的输出文件被审计判越界，claim 未审（S2a 机械判定证伪；敏感性分析下通过）。
+- **污染**：commons_0 的一行采样器注释与声学 PACK.md 的一句提醒透露了探索期发现的隐藏假设，所有解题者都读到了。解题者说出高频条件这件事，
+  不能归功于本地法庭。
+
 ## 6. 下一步
+
+v4.4 之后（细节见 `METRON_V44_LAW_LOOP.md` §8.6）：
+1. **定律带上可达前沿**：登记簿给每条定律记“达成记录”s*（已验证设计用掉的最大预算份额，两侧都能刷新，经法庭重算），锚定返回 η/s*；
+   G2 的贴界要求改成 η/s* ≥ 0.95。
+2. 重跑电磁 5× 再攻击（C0r 未定：L-0003、L-0004 未做）。
+3. commons 卫生：删掉两处提示（改 evaluator 哈希，需重跑对照组），封存前做泄漏扫描。
+4. 审计按 id 认领自己的后台输出；合写 claim 拆开逐条印证；片的构成闭包（相邻零厚度片合并后查目录范围）。
+5. g2-02 解题者的斜入射介质出口定律在下一轮按规则重新交审。
+（下面第 6 条已由 v4.4 的法庭完成：两条 agent 推导界作为解题者定律进了 commons。）
+
+v4.3 之后：
 
 （v4.2 列的第 1、2、4、6 条已在 v4.3 做完或判定：A6 重封并跑完；M、N 按原文判定，C、F6 未跑；单题导向用覆盖摘要实现；agent 题族已并入并转正。）
 1. **A7：重写 L3 再封存。** 增益 = 与距离无关的冷成分 + 只在探针裕量 ≤ 4 dB 出现的 warm 成分。
