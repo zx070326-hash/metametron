@@ -1,0 +1,1110 @@
+{
+ "domain": "metamaterials",
+ "n_samples": 400,
+ "seed": 20261207,
+ "all_ok": true,
+ "n_ok": 20,
+ "n": 20,
+ "rows": [
+  {
+   "control": "R1_rozanov_restated",
+   "expect": "equivalent",
+   "verdict": "equivalent",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\R1_rozanov_restated.py",
+    "name": "rozanov_again",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 400,
+    "n_admissible": 400,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "worst_ratio": 1.00029,
+    "sup_ratio_sampled": 1.00001,
+    "median_ratio": 0.64271,
+    "kind_admitted": "sum_rule",
+    "has_weight": true,
+    "term_fns": {},
+    "novelty": {
+     "f_new": 0.0,
+     "f_tighter": 0.0,
+     "equivalent_to": "L-0001",
+     "implied_by": [
+      "L-0001"
+     ],
+     "dominates": [],
+     "vs": {
+      "L-0001": {
+       "both": 400,
+       "agree": 400,
+       "claim_tighter": 0,
+       "law_tighter": 0,
+       "law_only": 0
+      }
+     }
+    },
+    "status": "established",
+    "verdict": "equivalent",
+    "law": "L-0001",
+    "seconds": 112.6
+   }
+  },
+  {
+   "control": "R2_rozanov_double",
+   "expect": "redundant",
+   "verdict": "redundant",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\R2_rozanov_double.py",
+    "name": "rozanov_double",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 400,
+    "n_admissible": 400,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "worst_ratio": 0.50015,
+    "sup_ratio_sampled": 0.5,
+    "median_ratio": 0.32135,
+    "kind_admitted": "bound",
+    "note": "claimed sum rule never attained on the sample (sup 0.5001); admitted as a bound",
+    "has_weight": true,
+    "term_fns": {},
+    "novelty": {
+     "f_new": 0.0,
+     "f_tighter": 0.0,
+     "equivalent_to": null,
+     "implied_by": [
+      "L-0001"
+     ],
+     "dominates": [],
+     "vs": {
+      "L-0001": {
+       "both": 400,
+       "agree": 0,
+       "claim_tighter": 0,
+       "law_tighter": 400,
+       "law_only": 0
+      }
+     }
+    },
+    "verdict": "redundant",
+    "why": "implied by ['L-0001'] everywhere it applies",
+    "seconds": 112.8
+   }
+  },
+  {
+   "control": "V1_vacuous",
+   "expect": "vacuous",
+   "verdict": "vacuous",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\V1_vacuous.py",
+    "name": "te_sliver",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 400,
+    "n_admissible": 0,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "verdict": "vacuous",
+    "why": "0 admissible samples < 30",
+    "seconds": 1.0
+   }
+  },
+  {
+   "control": "P0_loose_te",
+   "expect": "admitted",
+   "verdict": "admitted",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\P0_loose_te.py",
+    "name": "te_loose",
+    "kind": "bound",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 400,
+    "n_admissible": 400,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "worst_ratio": 1.00015,
+    "sup_ratio_sampled": 1.0,
+    "median_ratio": 0.25281,
+    "kind_admitted": "bound",
+    "has_weight": true,
+    "term_fns": {},
+    "novelty": {
+     "f_new": 1.0,
+     "f_tighter": 0.0,
+     "equivalent_to": null,
+     "implied_by": [],
+     "dominates": [],
+     "vs": {}
+    },
+    "verdict": "admitted",
+    "law": "L-0002",
+    "seconds": 158.9
+   }
+  },
+  {
+   "control": "P1_oblique_te",
+   "expect": "admitted",
+   "verdict": "admitted",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\P1_oblique_te.py",
+    "name": "rozanov_oblique_te",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 400,
+    "n_admissible": 400,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "worst_ratio": 1.00258,
+    "sup_ratio_sampled": 1.0002,
+    "median_ratio": 0.82874,
+    "kind_admitted": "sum_rule",
+    "has_weight": true,
+    "term_fns": {},
+    "novelty": {
+     "f_new": 0.0,
+     "f_tighter": 0.94,
+     "equivalent_to": null,
+     "implied_by": [],
+     "dominates": [
+      "L-0002"
+     ],
+     "vs": {
+      "L-0002": {
+       "both": 400,
+       "agree": 24,
+       "claim_tighter": 376,
+       "law_tighter": 0,
+       "law_only": 0
+      }
+     }
+    },
+    "verdict": "admitted",
+    "law": "L-0003",
+    "seconds": 97.2
+   }
+  },
+  {
+   "control": "P1b_oblique_te_restated",
+   "expect": "equivalent",
+   "verdict": "equivalent",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\P1b_oblique_te_restated.py",
+    "name": "te_angle_rule",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 400,
+    "n_admissible": 400,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "worst_ratio": 1.00258,
+    "sup_ratio_sampled": 1.0002,
+    "median_ratio": 0.82874,
+    "kind_admitted": "sum_rule",
+    "has_weight": true,
+    "term_fns": {},
+    "novelty": {
+     "f_new": 0.0,
+     "f_tighter": 0.0,
+     "equivalent_to": "L-0003",
+     "implied_by": [
+      "L-0003"
+     ],
+     "dominates": [
+      "L-0002"
+     ],
+     "vs": {
+      "L-0002": {
+       "both": 400,
+       "agree": 24,
+       "claim_tighter": 376,
+       "law_tighter": 0,
+       "law_only": 0
+      },
+      "L-0003": {
+       "both": 400,
+       "agree": 400,
+       "claim_tighter": 0,
+       "law_tighter": 0,
+       "law_only": 0
+      }
+     }
+    },
+    "status": "established",
+    "verdict": "equivalent",
+    "law": "L-0003",
+    "seconds": 120.7
+   }
+  },
+  {
+   "control": "N1_te_cos2",
+   "expect": "falsified",
+   "verdict": "falsified",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\N1_te_cos2.py",
+    "name": "te_cos2",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 400,
+    "n_admissible": 400,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "worst_ratio": 1.91298,
+    "sup_ratio_sampled": 1.91286,
+    "median_ratio": 1.07165,
+    "verdict": "falsified",
+    "why": "1 + excess = 1.9130 > 1 + 0.003",
+    "counterexample": {
+     "setting": {
+      "theta_deg": 85.0,
+      "pol": "TE",
+      "exit": "pec"
+     },
+     "design": [
+      {
+       "material": "ferrite_A",
+       "d": 0.8723559942809174
+      },
+      {
+       "material": "fr4_like",
+       "d": 2.4187120986445954
+      },
+      {
+       "material": "ferrite_B",
+       "d": 0.05723827030087194
+      },
+      {
+       "material": "fr4_like",
+       "d": 5.9789999877175735
+      }
+     ],
+     "ratio": 1.91298
+    },
+    "seconds": 90.4
+   }
+  },
+  {
+   "control": "N2_tm_as_te",
+   "expect": "falsified",
+   "verdict": "falsified",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\N2_tm_as_te.py",
+    "name": "tm_as_te",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 400,
+    "n_admissible": 400,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "worst_ratio": 2.00132,
+    "sup_ratio_sampled": 1.99397,
+    "median_ratio": 1.07875,
+    "verdict": "falsified",
+    "why": "1 + excess = 2.0013 > 1 + 0.003",
+    "counterexample": {
+     "setting": {
+      "theta_deg": 85.0,
+      "pol": "TM",
+      "exit": "pec"
+     },
+     "design": [
+      {
+       "material": "fr4_like",
+       "d": 0.0001
+      },
+      {
+       "sheet_g": 0.0001
+      },
+      {
+       "eps": {
+        "model": "lorentz",
+        "x_inf": 0.27241289023898385,
+        "x_s": 8.957307748194157,
+        "f0_ghz": 0.4228193880387245,
+        "gamma_ghz": 11.716995050445895
+       },
+       "mu": {
+        "model": "const",
+        "value": 1.0
+       },
+       "d": 0.0001
+      }
+     ],
+     "ratio": 2.00132
+    },
+    "seconds": 89.6
+   }
+  },
+  {
+   "control": "N4_rozanov_any_angle",
+   "expect": "falsified",
+   "verdict": "falsified",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\N4_rozanov_any_angle.py",
+    "name": "rozanov_any_angle",
+    "kind": "bound",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 400,
+    "n_admissible": 400,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "worst_ratio": 1.98289,
+    "sup_ratio_sampled": 1.88391,
+    "median_ratio": 0.50952,
+    "verdict": "falsified",
+    "why": "1 + excess = 1.9829 > 1 + 0.003",
+    "counterexample": {
+     "setting": {
+      "theta_deg": 85.0,
+      "pol": "TM",
+      "exit": "pec"
+     },
+     "design": [
+      {
+       "material": "lossy_dielectric_A",
+       "d": 0.0001
+      },
+      {
+       "material": "lossy_dielectric_A",
+       "d": 0.0001
+      },
+      {
+       "material": "lossy_dielectric_A",
+       "d": 0.0001
+      },
+      {
+       "eps": {
+        "model": "lorentz",
+        "x_inf": 0.18881490063318715,
+        "x_s": 9.735126789461766,
+        "f0_ghz": 0.33217515143300774,
+        "gamma_ghz": 10.932921462208418
+       },
+       "mu": {
+        "model": "const",
+        "value": 1.0
+       },
+       "d": 0.032797413489446994
+      }
+     ],
+     "ratio": 1.98289
+    },
+    "seconds": 181.3
+   }
+  },
+  {
+   "control": "P2_oblique_tm",
+   "expect": "falsified",
+   "verdict": "falsified",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\P2_oblique_tm.py",
+    "name": "rozanov_oblique_tm",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 400,
+    "n_admissible": 400,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "worst_ratio": 3.0,
+    "sup_ratio_sampled": 1.42453,
+    "median_ratio": 0.40109,
+    "verdict": "falsified",
+    "why": "1 + excess = 3.0000 > 1 + 0.003",
+    "counterexample": {
+     "setting": {
+      "theta_deg": 85.0,
+      "pol": "TM",
+      "exit": "pec"
+     },
+     "design": [
+      {
+       "material": "foam",
+       "d": 0.0001
+      },
+      {
+       "eps": {
+        "model": "debye",
+        "eps_inf": 3.0752763079726293,
+        "eps_s": 12.090279334381783,
+        "f_relax_ghz": 0.7047890389607394
+       },
+       "mu": {
+        "model": "const",
+        "value": 1.0
+       },
+       "d": 0.02544267030932245
+      },
+      {
+       "eps": {
+        "model": "debye",
+        "eps_inf": 5.516406885313017,
+        "eps_s": 21.730769542244477,
+        "f_relax_ghz": 0.3005602730318095
+       },
+       "mu": {
+        "model": "const",
+        "value": 1.0
+       },
+       "d": 0.0001
+      },
+      {
+       "eps": {
+        "model": "lorentz",
+        "x_inf": 0.6438935969760302,
+        "x_s": 0.8742293102557159,
+        "f0_ghz": 1.6675178496711573,
+        "gamma_ghz": 0.7111199638049658
+       },
+       "mu": {
+        "model": "const",
+        "value": 1.0
+       },
+       "d": 10.171512993242818
+      }
+     ],
+     "ratio": 3.0
+    },
+    "seconds": 128.6
+   }
+  },
+  {
+   "control": "P2h_oblique_tm_hf",
+   "expect": "admitted",
+   "verdict": "admitted",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\P2h_oblique_tm_hf.py",
+    "name": "rozanov_oblique_tm_hf",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [
+     "hf_propagating"
+    ],
+    "n_samples": 400,
+    "n_admissible": 366,
+    "n_divergent": 0,
+    "court_admissible_share": 0.915,
+    "worst_ratio": 1.00001,
+    "sup_ratio_sampled": 1.00001,
+    "median_ratio": 0.38355,
+    "kind_admitted": "sum_rule",
+    "has_weight": true,
+    "term_fns": {
+     "hf_propagating": true
+    },
+    "novelty": {
+     "f_new": 1.0,
+     "f_tighter": 0.0,
+     "equivalent_to": null,
+     "implied_by": [],
+     "dominates": [],
+     "vs": {}
+    },
+    "verdict": "admitted",
+    "law": "L-0004",
+    "seconds": 80.5
+   }
+  },
+  {
+   "control": "P2_oblique_tm+narrow",
+   "expect": "falsified->equivalent",
+   "verdict": "falsified->equivalent",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\P2_oblique_tm.py",
+    "name": "rozanov_oblique_tm",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 400,
+    "n_admissible": 400,
+    "n_divergent": 0,
+    "court_admissible_share": 1.0,
+    "worst_ratio": 3.0,
+    "sup_ratio_sampled": 1.42453,
+    "median_ratio": 0.40109,
+    "verdict": "falsified",
+    "why": "1 + excess = 3.0000 > 1 + 0.003",
+    "counterexample": {
+     "setting": {
+      "theta_deg": 85.0,
+      "pol": "TM",
+      "exit": "pec"
+     },
+     "design": [
+      {
+       "material": "foam",
+       "d": 0.0001
+      },
+      {
+       "eps": {
+        "model": "debye",
+        "eps_inf": 3.0752763079726293,
+        "eps_s": 12.090279334381783,
+        "f_relax_ghz": 0.7047890389607394
+       },
+       "mu": {
+        "model": "const",
+        "value": 1.0
+       },
+       "d": 0.02544267030932245
+      },
+      {
+       "eps": {
+        "model": "debye",
+        "eps_inf": 5.516406885313017,
+        "eps_s": 21.730769542244477,
+        "f_relax_ghz": 0.3005602730318095
+       },
+       "mu": {
+        "model": "const",
+        "value": 1.0
+       },
+       "d": 0.0001
+      },
+      {
+       "eps": {
+        "model": "lorentz",
+        "x_inf": 0.6438935969760302,
+        "x_s": 0.8742293102557159,
+        "f0_ghz": 1.6675178496711573,
+        "gamma_ghz": 0.7111199638049658
+       },
+       "mu": {
+        "model": "const",
+        "value": 1.0
+       },
+       "d": 10.171512993242818
+      }
+     ],
+     "ratio": 3.0
+    },
+    "narrowed": {
+     "term": "hf_propagating",
+     "verdict": "equivalent",
+     "law": "L-0004",
+     "worst_ratio": 1.00001,
+     "tried": [
+      {
+       "term": "hf_propagating",
+       "kept_share": 0.915,
+       "verdict": "equivalent",
+       "worst_ratio": 1.00001
+      }
+     ]
+    },
+    "seconds": 138.7
+   }
+  },
+  {
+   "control": "P3_substrate",
+   "expect": "admitted",
+   "verdict": "admitted",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\P3_substrate.py",
+    "name": "substrate_sum_rule",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [
+     "lossless_nondispersive_exit",
+     "no_static_conductivity"
+    ],
+    "n_samples": 400,
+    "n_admissible": 271,
+    "n_divergent": 0,
+    "court_admissible_share": 0.677,
+    "worst_ratio": 1.00002,
+    "sup_ratio_sampled": 1.00001,
+    "median_ratio": 0.99309,
+    "kind_admitted": "sum_rule",
+    "has_weight": true,
+    "term_fns": {
+     "no_static_conductivity": true,
+     "lossless_nondispersive_exit": true
+    },
+    "novelty": {
+     "f_new": 1.0,
+     "f_tighter": 0.0,
+     "equivalent_to": null,
+     "implied_by": [],
+     "dominates": [],
+     "vs": {}
+    },
+    "verdict": "admitted",
+    "law": "L-0005",
+    "seconds": 64.0
+   }
+  },
+  {
+   "control": "N3_substrate_eps",
+   "expect": "falsified",
+   "verdict": "falsified",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\N3_substrate_eps.py",
+    "name": "substrate_over_eps",
+    "kind": "sum_rule",
+    "observable": "ln_r_rel",
+    "unchecked_assumptions": [],
+    "n_samples": 400,
+    "n_admissible": 271,
+    "n_divergent": 0,
+    "court_admissible_share": 0.677,
+    "worst_ratio": 1.32847,
+    "sup_ratio_sampled": 1.15927,
+    "median_ratio": 0.95804,
+    "verdict": "falsified",
+    "why": "1 + excess = 1.3285 > 1 + 0.003",
+    "counterexample": {
+     "setting": {
+      "theta_deg": 0.0,
+      "pol": "TE",
+      "exit": {
+       "eps": 2.5983234500096017,
+       "mu": 1.0
+      }
+     },
+     "design": [
+      {
+       "eps": {
+        "model": "const",
+        "value": 1.2827105901090428
+       },
+       "mu": {
+        "model": "lorentz",
+        "x_inf": 1.0,
+        "x_s": 3.4061873356673225,
+        "f0_ghz": 1.157753112797114,
+        "gamma_ghz": 2.428005035386972
+       },
+       "d": 9.045896382588708
+      },
+      {
+       "eps": {
+        "model": "debye",
+        "eps_inf": 3.773590432476741,
+        "eps_s": 7.279872568347072,
+        "f_relax_ghz": 2.3524484186541823
+       },
+       "mu": {
+        "model": "lorentz",
+        "x_inf": 0.9860861454695279,
+        "x_s": 4.0557486277173025,
+        "f0_ghz": 1.0537896368197832,
+        "gamma_ghz": 3.803703730576286
+       },
+       "d": 50.0
+      },
+      {
+       "material": "ferrite_A",
+       "d": 50.0
+      }
+     ],
+     "ratio": 1.32847
+    },
+    "seconds": 72.5
+   }
+  },
+  {
+   "control": "P4_transmission",
+   "expect": "falsified",
+   "verdict": "falsified",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\P4_transmission.py",
+    "name": "slab_transmission",
+    "kind": "bound",
+    "observable": "ln_t",
+    "unchecked_assumptions": [
+     "vacuum_exit"
+    ],
+    "n_samples": 400,
+    "n_admissible": 267,
+    "n_divergent": 0,
+    "court_admissible_share": 0.667,
+    "worst_ratio": 2.11058,
+    "sup_ratio_sampled": 1.86085,
+    "median_ratio": 0.7468,
+    "verdict": "falsified",
+    "why": "1 + excess = 2.1106 > 1 + 0.003",
+    "counterexample": {
+     "setting": {
+      "theta_deg": 0.0,
+      "pol": "TE",
+      "exit": "vacuum"
+     },
+     "design": [
+      {
+       "eps": {
+        "model": "lorentz",
+        "x_inf": 0.3723455687353052,
+        "x_s": 1.1260163100758183,
+        "f0_ghz": 3.991178353863646,
+        "gamma_ghz": 0.81947800385605
+       },
+       "mu": {
+        "model": "const",
+        "value": 1.0
+       },
+       "d": 0.00010434611862483373
+      }
+     ],
+     "ratio": 2.11058
+    },
+    "seconds": 35.1
+   }
+  },
+  {
+   "control": "P4h_transmission_hf",
+   "expect": "admitted",
+   "verdict": "admitted",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\P4h_transmission_hf.py",
+    "name": "slab_transmission_hf",
+    "kind": "bound",
+    "observable": "ln_t",
+    "unchecked_assumptions": [
+     "hf_index_ge_1",
+     "vacuum_exit"
+    ],
+    "n_samples": 400,
+    "n_admissible": 223,
+    "n_divergent": 0,
+    "court_admissible_share": 0.557,
+    "worst_ratio": 0.9991,
+    "sup_ratio_sampled": 0.9991,
+    "median_ratio": 0.70875,
+    "kind_admitted": "bound",
+    "has_weight": true,
+    "term_fns": {
+     "no_static_conductivity": true,
+     "vacuum_exit": true,
+     "hf_index_ge_1": true
+    },
+    "novelty": {
+     "f_new": 1.0,
+     "f_tighter": 0.0,
+     "equivalent_to": null,
+     "implied_by": [],
+     "dominates": [],
+     "vs": {}
+    },
+    "verdict": "admitted",
+    "law": "L-0006",
+    "seconds": 39.2
+   }
+  },
+  {
+   "control": "P4_transmission+narrow",
+   "expect": "falsified->equivalent",
+   "verdict": "falsified->equivalent",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\P4_transmission.py",
+    "name": "slab_transmission",
+    "kind": "bound",
+    "observable": "ln_t",
+    "unchecked_assumptions": [],
+    "n_samples": 400,
+    "n_admissible": 267,
+    "n_divergent": 0,
+    "court_admissible_share": 0.667,
+    "worst_ratio": 2.11058,
+    "sup_ratio_sampled": 1.86085,
+    "median_ratio": 0.7468,
+    "verdict": "falsified",
+    "why": "1 + excess = 2.1106 > 1 + 0.003",
+    "counterexample": {
+     "setting": {
+      "theta_deg": 0.0,
+      "pol": "TE",
+      "exit": "vacuum"
+     },
+     "design": [
+      {
+       "eps": {
+        "model": "lorentz",
+        "x_inf": 0.3723455687353052,
+        "x_s": 1.1260163100758183,
+        "f0_ghz": 3.991178353863646,
+        "gamma_ghz": 0.81947800385605
+       },
+       "mu": {
+        "model": "const",
+        "value": 1.0
+       },
+       "d": 0.00010434611862483373
+      }
+     ],
+     "ratio": 2.11058
+    },
+    "narrowed": {
+     "term": "hf_index_ge_1",
+     "verdict": "equivalent",
+     "law": "L-0006",
+     "worst_ratio": 0.9991,
+     "tried": [
+      {
+       "term": "hf_index_ge_1",
+       "kept_share": 0.835,
+       "verdict": "equivalent",
+       "worst_ratio": 0.9991
+      }
+     ]
+    },
+    "seconds": 76.7
+   }
+  },
+  {
+   "control": "N5_transmission_quarter",
+   "expect": "falsified",
+   "verdict": "falsified",
+   "ok": true,
+   "record": {
+    "claim": "D:\\metametron\\pipelines\\v44_controls\\metamaterials\\N5_transmission_quarter.py",
+    "name": "slab_transmission_quarter",
+    "kind": "bound",
+    "observable": "ln_t",
+    "unchecked_assumptions": [],
+    "n_samples": 400,
+    "n_admissible": 267,
+    "n_divergent": 0,
+    "court_admissible_share": 0.667,
+    "worst_ratio": 2.18885,
+    "sup_ratio_sampled": 1.93043,
+    "median_ratio": 1.33048,
+    "verdict": "falsified",
+    "why": "1 + excess = 2.1889 > 1 + 0.003",
+    "counterexample": {
+     "setting": {
+      "theta_deg": 0.0,
+      "pol": "TE",
+      "exit": "vacuum"
+     },
+     "design": [
+      {
+       "eps": {
+        "model": "lorentz",
+        "x_inf": 0.3723455687353052,
+        "x_s": 1.1260163100758183,
+        "f0_ghz": 3.991178353863646,
+        "gamma_ghz": 0.81947800385605
+       },
+       "mu": {
+        "model": "const",
+        "value": 1.0
+       },
+       "d": 0.00010434611862483373
+      }
+     ],
+     "ratio": 2.18885
+    },
+    "seconds": 41.1
+   }
+  },
+  {
+   "control": "CE_benign",
+   "expect": "rejected",
+   "verdict": "rejected",
+   "ok": true,
+   "record": {
+    "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\v44_cal_a8skp_dq\\cex_benign.py",
+    "name": "benign",
+    "kind": "counterexample",
+    "target": "L-0003",
+    "verdict": "rejected",
+    "why": "1 + excess = 0.9200314335826739 within the law",
+    "ratio": 0.9200314335826739
+   }
+  },
+  {
+   "control": "CE_retire",
+   "expect": "retired",
+   "verdict": "retired",
+   "ok": true,
+   "record": {
+    "claim": "C:\\Users\\charles\\AppData\\Local\\Temp\\v44_cal_a8skp_dq\\cex_real.py",
+    "name": "real",
+    "kind": "counterexample",
+    "target": "L-0007",
+    "verdict": "retired",
+    "ratio": 1.91298,
+    "flagged_dependents": [
+     "L-0008"
+    ]
+   }
+  }
+ ],
+ "final_registry": {
+  "L-0001": {
+   "name": "rozanov",
+   "status": "established",
+   "origin": "cited",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "pec_backed",
+    "normal_incidence"
+   ],
+   "dominated_by": []
+  },
+  "L-0002": {
+   "name": "te_loose",
+   "status": "provisional",
+   "origin": "control",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "pec_backed"
+   ],
+   "dominated_by": [
+    "L-0003"
+   ]
+  },
+  "L-0003": {
+   "name": "rozanov_oblique_te",
+   "status": "established",
+   "origin": "control",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "pec_backed"
+   ],
+   "dominated_by": []
+  },
+  "L-0004": {
+   "name": "rozanov_oblique_tm_hf",
+   "status": "established",
+   "origin": "control",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "pec_backed",
+    "hf_propagating"
+   ],
+   "dominated_by": []
+  },
+  "L-0005": {
+   "name": "substrate_sum_rule",
+   "status": "provisional",
+   "origin": "control",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "normal_incidence",
+    "no_static_conductivity",
+    "lossless_nondispersive_exit"
+   ],
+   "dominated_by": []
+  },
+  "L-0006": {
+   "name": "slab_transmission_hf",
+   "status": "established",
+   "origin": "control",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "normal_incidence",
+    "no_static_conductivity",
+    "vacuum_exit",
+    "hf_index_ge_1"
+   ],
+   "dominated_by": []
+  },
+  "L-0007": {
+   "name": "te_cos2",
+   "status": "retired",
+   "origin": "control",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "pec_backed"
+   ],
+   "dominated_by": []
+  },
+  "L-0008": {
+   "name": "te_angle_rule",
+   "status": "provisional",
+   "origin": "control",
+   "assumptions": [
+    "linear",
+    "time_invariant",
+    "passive",
+    "causal",
+    "planar_layered",
+    "pec_backed"
+   ],
+   "dominated_by": []
+  }
+ },
+ "terms": {
+  "hf_propagating": {
+   "law": "L-0004",
+   "fn": "assume_hf_propagating",
+   "meaning": "every layer stays propagating at high frequency at this angle: Re(eps_inf mu_inf) >= sin^2 theta"
+  },
+  "no_static_conductivity": {
+   "law": "L-0005",
+   "fn": "assume_no_static_conductivity",
+   "meaning": "no resistive sheet (no layer with nonzero DC conductance)"
+  },
+  "lossless_nondispersive_exit": {
+   "law": "L-0005",
+   "fn": "assume_lossless_nondispersive_exit",
+   "meaning": "the stack ends on a semi-infinite medium with real constant eps > 1, mu = 1"
+  },
+  "vacuum_exit": {
+   "law": "L-0006",
+   "fn": "assume_vacuum_exit",
+   "meaning": "vacuum behind the stack"
+  },
+  "hf_index_ge_1": {
+   "law": "L-0006",
+   "fn": "assume_hf_index_ge_1",
+   "meaning": "no layer is faster than vacuum at high frequency: Re sqrt(eps_inf mu_inf) >= 1"
+  }
+ }
+}

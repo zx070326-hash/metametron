@@ -182,3 +182,20 @@ def test_sandbox_survives_a_stderr_flood(tmp_path):
     with SandboxedModule(mod, EM, timeout_s=20) as m:
         assert all(m.f(200) == 200 for _ in range(50))
         assert threading.active_count() - n0 <= 2
+
+
+def test_hand_back_is_the_report_even_if_a_late_text_follows(tmp_path):
+    """v4.4 S1: an agent handed back its report (with the json submission), then a late background-task notice woke it and
+    it wrote one line; the reader took that line as the final message ('no json block'). The hand-back wins now."""
+    from pipelines.dualpack_n import HANDBACK, extract_submission, read_transcript
+
+    def a(content):
+        return json.dumps({"type": "assistant", "message": {"content": content}})
+    tr = tmp_path / "t.jsonl"
+    report = "(a)" + chr(10) + "```json" + chr(10) + "[1]" + chr(10) + "```"
+    tr.write_text(chr(10).join([
+        a([{"type": "text", "text": "working"}, {"type": "tool_use", "name": "Bash", "input": {"command": "ls"}}]),
+        a([{"type": "tool_use", "name": HANDBACK, "input": {"message": report}}]),
+        a([{"type": "text", "text": "the background runs were already in my report"}])]), encoding="utf-8")
+    calls, final = read_transcript(tr)
+    assert extract_submission(final) == ([1], "ok") and [c["tool"] for c in calls] == ["Bash"]

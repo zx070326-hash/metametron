@@ -99,7 +99,7 @@ def transcripts(tdir: Path) -> dict[str, Path]:
 
 
 def read_transcript(p: Path) -> tuple[list[dict], str]:
-    calls, final = [], ""
+    calls, final, handed_back = [], "", False
     for line in p.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
@@ -107,13 +107,15 @@ def read_transcript(p: Path) -> tuple[list[dict], str]:
         msg = rec.get("message", {})
         if rec.get("type") == "assistant" and isinstance(msg.get("content"), list):
             texts = [c.get("text", "") for c in msg["content"] if c.get("type") == "text"]
-            if texts and any(t.strip() for t in texts):
+            # once the agent has handed back, a later text (its reaction to a late background-task notice) is not its
+            # report (v4.4 S1: such a one-liner overwrote a hand-back that carried the submission; cb-0089)
+            if texts and any(t.strip() for t in texts) and not handed_back:
                 final = "\n".join(texts)
             for c in msg["content"]:
                 if c.get("type") != "tool_use":
                     continue
                 if c.get("name") == HANDBACK:  # the agent's final message travels as the hand-back tool's argument
-                    final = str(c.get("input", {}).get("message", ""))
+                    final, handed_back = str(c.get("input", {}).get("message", "")), True
                     continue
                 calls.append({"tool": c.get("name"), "input": c.get("input", {})})
     return calls, final
