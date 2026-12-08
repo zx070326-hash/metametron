@@ -199,6 +199,8 @@ class BudgetedHarborOracle:
                 rjson = log_dir / "reward.json"
                 if proc.returncode == 0 and rjson.is_file():
                     rep = json.loads(rjson.read_text(encoding="utf-8"))
+                    if "reasons" not in rep and "violations" in rep:
+                        rep["reasons"] = list(rep["violations"] or ())
                 else:
                     err = (proc.stderr or proc.stdout or f"rc={proc.returncode}").strip()[:240]
                     rep = {
@@ -249,7 +251,8 @@ def harbor_report_to_candidate_record(
         mm = min(vals) if vals else None
     faults: list[dict[str, Any]] = []
     if not passed:
-        for reason in rep_dict.get("reasons") or ():
+        raw_reasons = rep_dict.get("reasons") or rep_dict.get("violations") or ([rep_dict["error"]] if rep_dict.get("error") else ())
+        for reason in raw_reasons:
             faults.append({"code": "HARBOR_ORACLE_FAIL", "message": str(reason)})
         if not faults:
             faults.append({"code": "HARBOR_ORACLE_FAIL", "message": f"min_margin={mm if mm is not None else 'None'}"})

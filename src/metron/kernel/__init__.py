@@ -6,11 +6,13 @@ and immutable adoption ratchets (`check_inner_ratchet`, `check_outer_meta_ratche
 """
 
 from metron.kernel.archive import (
+    VALID_BRANCH_STATUSES,
     LineageKind,
     LineageRecord,
     MetronArchive,
     RatchetDecision,
     TraceView,
+    check_incubation_stepping_stone,
     check_inner_ratchet,
     check_outer_meta_ratchet,
 )
@@ -21,6 +23,8 @@ __all__ = [
     "MetronArchive",
     "RatchetDecision",
     "TraceView",
+    "VALID_BRANCH_STATUSES",
+    "check_incubation_stepping_stone",
     "check_inner_ratchet",
     "check_outer_meta_ratchet",
 ]

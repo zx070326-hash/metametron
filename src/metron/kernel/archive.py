@@ -22,6 +22,7 @@ from metron.verifier.schema import VerifierSnapshot
 
 LineageKind = Literal["verifier", "inner_harness", "outer_harness"]
 VALID_LINEAGE_KINDS: frozenset[str] = frozenset({"verifier", "inner_harness", "outer_harness"})
+VALID_BRANCH_STATUSES: frozenset[str] = frozenset({"ACTIVE", "INCUBATING", "CANDIDATE", "REJECTED", "STALE"})
 _SAFE_SEG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$")
 
 
@@ -173,6 +174,26 @@ def _mfloat(metrics: Mapping[str, Any], key: str, default: float | None = None) 
     return float(raw) if isinstance(raw, (int, float)) and not isinstance(raw, bool) else default
 
 
+def _check_paired_counterfactual_invariants(
+    before_metrics: Mapping[str, Any], after_metrics: Mapping[str, Any]
+) -> list[str]:
+    violations: list[str] = []
+    if int(after_metrics.get("oob_count", 0) or 0) > 0:
+        violations.append(f"oob_violation: after_metrics.oob_count={after_metrics.get('oob_count')}")
+    vb, va = str(before_metrics.get("verifier_digest") or ""), str(after_metrics.get("verifier_digest") or "")
+    if vb and va and vb != va:
+        violations.append(f"verifier_digest_mismatch: before={vb} vs after={va}")
+    if int(after_metrics.get("sample_count", 1) or 1) > 1 or bool(after_metrics.get("is_pass_at_n", False)):
+        violations.append("pass_at_n_forbidden: multi-sample lottery disallowed; require paired same-seed counterfactual")
+    sb, sa = before_metrics.get("eval_seed"), after_metrics.get("eval_seed")
+    if sb is not None and sa is not None and sb != sa:
+        violations.append(f"unpaired_seed_mismatch: before={sb} vs after={sa}")
+    mb, ma = before_metrics.get("max_calls"), after_metrics.get("max_calls")
+    if mb is not None and ma is not None and int(ma) > int(mb):
+        violations.append(f"unpaired_budget_inflation: before={mb} vs after={ma}")
+    return violations
+
+
 def check_inner_ratchet(
     before_metrics: Mapping[str, Any],
     after_metrics: Mapping[str, Any],
@@ -181,13 +202,8 @@ def check_inner_ratchet(
     *,
     max_anchor_score_drop: float = 0.02,
 ) -> RatchetDecision:
-    """Immutable TCB Inner-Harness adoption ratchet enforcing `FGT == 0`, `OOB == 0`, and strict gain."""
-    violations: list[str] = []
-    if int(after_metrics.get("oob_count", 0) or 0) > 0:
-        violations.append(f"oob_violation: after_metrics.oob_count={after_metrics.get('oob_count')}")
-    vb, va = str(before_metrics.get("verifier_digest") or ""), str(after_metrics.get("verifier_digest") or "")
-    if vb and va and vb != va:
-        violations.append(f"verifier_digest_mismatch: before={vb} vs after={va}")
+    """Immutable TCB Trunk (`ACTIVE`) adoption ratchet enforcing paired counterfactual gain, `FGT == 0`, and `OOB == 0`."""
+    violations = _check_paired_counterfactual_invariants(before_metrics, after_metrics)
 
     fgt = 0
     ab, aa = anchor_before or {}, anchor_after or {}
@@ -219,18 +235,44 @@ def check_inner_ratchet(
             or (a_sc is not None and b_sc is not None and a_sc > b_sc + 1e-6)
             or (a_mg is not None and b_mg is not None and a_mg > b_mg + 1e-6)
         )
-    else:
-        improved = bool(
-            (a_mg is not None and b_mg is not None and a_mg > b_mg + 1e-6)
-            or (a_comp is not None and b_comp is not None and a_comp > b_comp + 1e-6)
-        )
 
     details = {"before": dict(before_metrics), "after": dict(after_metrics)}
     if violations:
         return RatchetDecision(False, "; ".join(violations), fgt, improved, tuple(violations), details)
+    if not a_pass:
+        return RatchetDecision(False, "target_not_passed_for_trunk_promotion", fgt, False, (), details)
     if not improved:
         return RatchetDecision(False, "no_strict_target_improvement", fgt, False, (), details)
     return RatchetDecision(True, "adopted_inner_ratchet_strict_gain_zero_fgt", 0, True, (), details)
+
+
+def check_incubation_stepping_stone(
+    base_metrics: Mapping[str, Any],
+    cand_metrics: Mapping[str, Any],
+    *,
+    min_margin_gain: float = 0.25,
+) -> RatchetDecision:
+    """SkillNEO Non-Elitist Incubation Gate: admit failing-but-improving stepping stones (`OOB == 0`, `delta_margin >= min_margin_gain`)."""
+    violations = _check_paired_counterfactual_invariants(base_metrics, cand_metrics)
+    if bool(base_metrics.get("passed", False)) and not bool(cand_metrics.get("passed", False)):
+        violations.append("target_regression: passed regressed True->False")
+    b_mg, c_mg = _mfloat(base_metrics, "min_margin"), _mfloat(cand_metrics, "min_margin")
+    gain = (c_mg - b_mg) if (b_mg is not None and c_mg is not None) else None
+    improved = bool(gain is not None and gain >= float(min_margin_gain) - 1e-9)
+    details = {
+        "before": dict(base_metrics),
+        "after": dict(cand_metrics),
+        "margin_gain": round(gain, 6) if gain is not None else None,
+        "min_margin_gain": float(min_margin_gain),
+    }
+    if violations:
+        return RatchetDecision(False, "; ".join(violations), 0, improved, tuple(violations), details)
+    if not improved:
+        g_str = f"{gain:+.4f}" if gain is not None else "None"
+        return RatchetDecision(False, f"insufficient_incubation_margin_gain({g_str}<{min_margin_gain:.4f})", 0, False, (), details)
+    return RatchetDecision(
+        True, f"admitted_incubating_stepping_stone(margin_gain={gain:+.4f}>={min_margin_gain:.4f})", 0, True, (), details
+    )
 
 
 def check_outer_meta_ratchet(
@@ -270,11 +312,14 @@ class MetronArchive:
         self.inner_harnesses_dir = self.root / "inner_harnesses"
         self.outer_harnesses_dir = self.root / "outer_harnesses"
         self.lineage_path = self.root / "lineage.jsonl"
+        self.casebook_path = self.root / "casebook.jsonl"
         self._lineage_lock = threading.Lock()
         for d in (self.traces_dir, self.verifiers_dir, self.inner_harnesses_dir, self.outer_harnesses_dir):
             d.mkdir(parents=True, exist_ok=True)
         if not self.lineage_path.exists():
             self.lineage_path.write_text("", encoding="utf-8")
+        if not self.casebook_path.exists():
+            self.casebook_path.write_text("", encoding="utf-8")
 
     def rel_path(self, path: str | Path) -> str:
         p = Path(path).resolve()
@@ -449,3 +494,154 @@ class MetronArchive:
         if not snap_path.is_file():
             raise FileNotFoundError(f"Verifier snapshot missing: {snap_path}")
         return VerifierSnapshot.load_json(snap_path)
+
+    def _set_inner_branch_status(
+        self, branch_id: str, status: str, *, extra_meta: Mapping[str, Any] = {},
+        score: float | None = None, cost: float = 0.0, summary: str = "", metadata: Mapping[str, Any] = {},
+    ) -> LineageRecord:
+        bdir = self.inner_harnesses_dir / _safe_seg(branch_id, "branch_id")
+        mp = bdir / "meta.json"
+        meta = json.loads(mp.read_text(encoding="utf-8")) if mp.is_file() else {"branch_id": branch_id, "parent_id": None}
+        meta.update({"status": status, **dict(extra_meta)})
+        if bdir.is_dir():
+            mp.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return self.record_lineage(LineageRecord(
+            node_id=branch_id, parent_id=meta.get("parent_id"), kind="inner_harness",
+            domain_cluster=str(meta.get("domain_cluster") or "*"),
+            aligned_verifier_digest=str(meta.get("aligned_verifier_digest") or ""),
+            score=score, cost=float(cost), status=status, summary=summary or f"{branch_id} -> {status}",
+            path=self.rel_path(bdir) if bdir.is_dir() else "", metadata=dict(metadata),
+        ))
+
+    def list_incubating_branches(
+        self, *, domain_cluster: str | None = None, aligned_verifier_digest: str | None = None
+    ) -> list[dict[str, Any]]:
+        latest = self.latest_node_states(kind="inner_harness")
+        pool: list[dict[str, Any]] = []
+        for bdir in sorted(p for p in self.inner_harnesses_dir.iterdir() if p.is_dir()):
+            bid, mp = bdir.name, bdir / "meta.json"
+            if bid == "base_v0" or not mp.is_file():
+                continue
+            meta = json.loads(mp.read_text(encoding="utf-8"))
+            lin = latest.get(bid)
+            status = str(lin.status if lin is not None else meta.get("status", "")).upper()
+            if status != "INCUBATING":
+                continue
+            if aligned_verifier_digest and str(meta.get("aligned_verifier_digest") or "") != aligned_verifier_digest:
+                continue
+            b_dom = str(meta.get("domain_cluster") or "*")
+            if domain_cluster and domain_cluster != "*" and b_dom not in ("*", domain_cluster):
+                continue
+            pool.append({**meta, "branch_id": bid, "branch_dir": str(bdir)})
+        pool.sort(
+            key=lambda m: (
+                float(m["incubation_min_margin"]) if isinstance(m.get("incubation_min_margin"), (int, float)) else -1e9,
+                float(m.get("incubation_margin_gain") or 0.0),
+                int(m.get("incubated_at_generation") or 0),
+            ),
+            reverse=True,
+        )
+        return pool
+
+    def admit_incubating_branch(
+        self, branch_id: str, *, generation: int, min_margin: float | None, margin_gain: float,
+        ttl_generations: int = 2, max_incubating: int = 3, cost: float = 0.0, summary: str = "",
+        aligned_verifier_digest: str = "",
+    ) -> tuple[LineageRecord, tuple[str, ...]]:
+        """Admit a stepping-stone branch into the bounded `INCUBATING` pool (`max_incubating`, `ttl_generations`)."""
+        inc_meta = {
+            "incubated_at_generation": int(generation),
+            "ttl_generations": max(1, int(ttl_generations)),
+            "incubation_min_margin": float(min_margin) if min_margin is not None else None,
+            "incubation_margin_gain": round(float(margin_gain), 6),
+        }
+        rec = self._set_inner_branch_status(
+            branch_id, "INCUBATING", extra_meta=inc_meta, score=min_margin, cost=cost,
+            summary=summary or f"Admitted INCUBATING stepping stone (gen={generation}, gain={margin_gain:+.4f})",
+            metadata=inc_meta,
+        )
+        pool = self.list_incubating_branches(aligned_verifier_digest=aligned_verifier_digest or None)
+        evicted: list[str] = []
+        for overflow in pool[max(1, int(max_incubating)):]:
+            ebid = str(overflow["branch_id"])
+            self._set_inner_branch_status(
+                ebid, "STALE", extra_meta={"stale_reason": f"incubation_pool_cap_evicted(max={max_incubating})"},
+                summary=f"Evicted from INCUBATING pool (`max_incubating={max_incubating}`).",
+            )
+            evicted.append(ebid)
+        return rec, tuple(evicted)
+
+    def promote_trunk_branch(
+        self, branch_id: str, *, generation: int, score: float | None, cost: float = 0.0, summary: str = ""
+    ) -> LineageRecord:
+        """Promote `branch_id` to strict `ACTIVE` Trunk and retire superseded `ACTIVE` trunks & ancestors (`STALE`)."""
+        rec = self._set_inner_branch_status(
+            branch_id, "ACTIVE", extra_meta={"promoted_at_generation": int(generation)},
+            score=score, cost=cost, summary=summary or f"Promoted `{branch_id}` to ACTIVE Trunk (gen={generation}).",
+        )
+        latest = self.latest_node_states(kind="inner_harness")
+        ancestors: set[str] = set()
+        cur = rec.parent_id
+        while cur and cur != "base_v0" and cur not in ancestors:
+            ancestors.add(cur)
+            mp = self.inner_harnesses_dir / cur / "meta.json"
+            p_next = latest[cur].parent_id if cur in latest else None
+            if p_next is None and mp.is_file():
+                p_next = json.loads(mp.read_text(encoding="utf-8")).get("parent_id")
+            cur = str(p_next) if p_next else None
+
+        target_dom = str(rec.domain_cluster or "*")
+        cand_ids = set(latest) | {
+            p.name for p in self.inner_harnesses_dir.iterdir() if p.is_dir() and (p / "meta.json").is_file()
+        }
+        for bid in sorted(cand_ids):
+            if bid in ("base_v0", branch_id):
+                continue
+            mp = self.inner_harnesses_dir / bid / "meta.json"
+            meta = json.loads(mp.read_text(encoding="utf-8")) if mp.is_file() else {}
+            lin = latest.get(bid)
+            status = str(lin.status if lin is not None else meta.get("status", "")).upper()
+            b_dom = str((lin.domain_cluster if lin is not None else None) or meta.get("domain_cluster") or "*")
+            if (bid in ancestors and status in ("ACTIVE", "INCUBATING")) or (status == "ACTIVE" and b_dom == target_dom):
+                self._set_inner_branch_status(
+                    bid, "STALE",
+                    extra_meta={"stale_reason": "superseded_by_trunk", "superseded_by": branch_id},
+                    summary=f"Superseded by ACTIVE Trunk `{branch_id}`.",
+                    metadata={"reason": "superseded_by_trunk", "superseded_by": branch_id},
+                )
+        return rec
+
+    def expire_incubating_branches(
+        self, current_generation: int, *, default_ttl_generations: int = 2
+    ) -> tuple[str, ...]:
+        """Auto-expire `INCUBATING` branches whose age (`current_generation - incubated_at_generation`) reaches `ttl_generations`."""
+        expired: list[str] = []
+        for item in self.list_incubating_branches():
+            bid = str(item["branch_id"])
+            inc_gen = int(item.get("incubated_at_generation", current_generation))
+            ttl = max(1, int(item.get("ttl_generations", default_ttl_generations)))
+            if (int(current_generation) - inc_gen) >= ttl:
+                self._set_inner_branch_status(
+                    bid, "STALE",
+                    extra_meta={"stale_reason": f"incubation_ttl_expired(gen={current_generation},incubated_at={inc_gen},ttl={ttl})"},
+                    summary=f"Expired INCUBATING `{bid}` after TTL={ttl} generations (gen {inc_gen}->{current_generation}).",
+                )
+                expired.append(bid)
+        return tuple(sorted(expired))
+
+    def select_outer_parent_branch(
+        self, active_branch_id: str, *, domain_cluster: str | None = None, aligned_verifier_digest: str | None = None
+    ) -> str:
+        """Choose best `INCUBATING` stepping-stone parent for Outer refinement if newer/equal to `active_branch_id`, else `active_branch_id`."""
+        latest = self.latest_node_states(kind="inner_harness")
+        eff_active = (
+            "base_v0"
+            if (active_branch_id != "base_v0" and (lin := latest.get(active_branch_id)) is not None and lin.status.upper() == "STALE")
+            else active_branch_id
+        )
+        act_mp = self.inner_harnesses_dir / eff_active / "meta.json"
+        act_gen = int(json.loads(act_mp.read_text(encoding="utf-8")).get("promoted_at_generation", 0)) if act_mp.is_file() else 0
+        for item in self.list_incubating_branches(domain_cluster=domain_cluster, aligned_verifier_digest=aligned_verifier_digest):
+            if int(item.get("incubated_at_generation", 0)) >= act_gen:
+                return str(item["branch_id"])
+        return eff_active

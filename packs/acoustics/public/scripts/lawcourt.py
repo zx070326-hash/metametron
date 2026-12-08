@@ -147,6 +147,18 @@ class Registry:
             self.save()
             self.event({"event": "dominated", "law": lid, "by": by})
 
+    def update_frontier(self, lid: str, s_star: float, provenance: dict) -> dict:
+        law = self.get(lid)
+        s_val = round(float(s_star), 6)
+        cur = float((law.get("frontier") or {}).get("s_star") or 0.0)
+        if not math.isfinite(s_val) or s_val <= cur:
+            return {"law": lid, "updated": False, "prev_s_star": cur or None, "s_star": cur or None, "frontier": law.get("frontier")}
+        prov = dict(provenance or {})
+        law["frontier"] = {"s_star": s_val, "provenance": prov}
+        self.save()
+        self.event({"event": "frontier", "law": lid, "prev_s_star": cur or None, "s_star": s_val, "provenance": prov})
+        return {"law": lid, "updated": True, "prev_s_star": cur or None, "s_star": s_val, "frontier": law["frontier"]}
+
 
 # ------------------------------------------------------------------ the court ------------------------------------------------------------------
 class Court:
@@ -471,6 +483,36 @@ class Court:
         return out
 
     # ---------- anchors and coordinates ----------
+    def record_attainment(self, setting: dict, design: Any, provenance: dict) -> list[dict]:
+        """Independently compute observable and rhs across active applicable (k == 0) laws and advance s* when beaten."""
+        d = design.get("layers", design.get("design")) if isinstance(design, dict) else design
+        if not isinstance(d, list) or not d:
+            return []
+        prov = dict(provenance or {})
+        obs_cache: dict[str, float | None] = {}
+        updates: list[dict] = []
+        for law in self.registry.laws():
+            if law.get("kind") not in ("bound", "sum_rule"):
+                continue
+            lid = law["id"]
+            lm = self.law_module(lid)
+            if not callable(getattr(lm, "rhs", None)) or not self._admissible(lm, law, setting, d):
+                continue
+            oname = law["observable"]
+            if oname not in obs_cache:
+                v = self._safe(self.A.observable, oname, setting, d)
+                obs_cache[oname] = float(v) if (v is not None and not isinstance(v, bool) and math.isfinite(float(v))) else None
+            obs = obs_cache[oname]
+            rhs = self._safe(lm.rhs, setting, d)
+            if obs is None or rhs is None or isinstance(rhs, bool) or not isinstance(rhs, (int, float)) or not math.isfinite(float(rhs)) or float(rhs) <= 0:
+                continue
+            ratio = obs / float(rhs)
+            if 0.0 < ratio <= 1.0 + TOL:
+                res = self.registry.update_frontier(lid, ratio, prov)
+                if res["updated"]:
+                    updates.append({**res, "observable": round(obs, 6), "rhs": round(float(rhs), 6), "ratio": round(ratio, 6)})
+        return updates
+
     def anchor(self, spec: dict) -> dict:
         """Coordinates of a public task relative to the current commons laws.
         k    = fewest assumptions the task violates over laws on its observable (0: some commons law decides it)
@@ -478,7 +520,8 @@ class Court:
         try:
             tv = self.A.task_view(spec)
         except Exception as e:  # noqa: BLE001  (not a task the commons laws speak about, e.g. attribution)
-            return {"observable": None, "k": None, "eta": None, "anchor": None, "why": f"task_view: {type(e).__name__}: {e}"}
+            return {"observable": None, "k": None, "eta": None, "anchor": None, "s_star": None, "eta_frontier": None,
+                    "why": f"task_view: {type(e).__name__}: {e}"}
         chk = self.checkers()
         names = {a for law in self.registry.laws(observable=tv["observable"]) for a in law["assumptions"]}
         holds = {a: (a in chk and all(self._safe(chk[a], tv["setting"], p, default=False) for p in tv["probes"])) for a in names}
@@ -500,7 +543,9 @@ class Court:
                 if eta_best is None or eta > eta_best:
                     eta_best, anchor = eta, lid
             out["per_law"][lid] = row
-        out.update(k=k_best if k_best != math.inf else None, eta=eta_best, anchor=anchor)
+        s_star = float(fr["s_star"]) if (anchor is not None and isinstance((fr := self.registry.get(anchor).get("frontier")), dict) and fr.get("s_star")) else None
+        eta_fr = (eta_best / s_star) if (eta_best is not None and math.isfinite(eta_best) and s_star and s_star > 0) else None
+        out.update(k=k_best if k_best != math.inf else None, eta=eta_best, anchor=anchor, s_star=s_star, eta_frontier=eta_fr)
         return out
 
 

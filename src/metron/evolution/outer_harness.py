@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -25,10 +26,12 @@ from metron.core.codex_utils import (
     eval_rank_key,
 )
 from metron.core.harbor import HarborTaskSpec
+from metron.dualpack.casebook import PROBLEMS, Casebook
 from metron.evolution.outer_templates import (
     PreVerifyResult,
     init_outer_harness_v0,
     load_router_policy_module,
+    prescribe_skill_plumber_action,
     run_verse_pre_verify,
 )
 from metron.kernel.archive import LineageRecord, MetronArchive, TraceView
@@ -176,6 +179,104 @@ class CodexVerifierCompiler:
         return res, vdir, rec
 
 
+def _norm_summary(text: str) -> str:
+    return " ".join(str(text or "").strip().lower().split())
+
+
+def classify_recurring_problem(
+    certificate: Mapping[str, Any],
+    *,
+    skill_attribution: Mapping[str, Any] | None = None,
+    compilable_clusters: Sequence[Mapping[str, Any]] = (),
+) -> str:
+    """Classify an Inner-Harness failure/attribution into a valid SIM `Casebook` `recurring_problem`."""
+    if compilable_clusters:
+        return "repeated_scratch_uncompiled"
+    attr = dict(skill_attribution or {})
+    state = str(attr.get("state") or "")
+    had_skills = bool(attr.get("skill_id") or attr.get("had_skills") or int(attr.get("available_skills", 0) or 0) > 0)
+    if state == "not_triggered" and had_skills:
+        return "skill_not_triggered"
+    if state == "ignored" or bool(attr.get("late_falsified", False)):
+        return "skill_ignored_or_late_falsified"
+    verdict = str(certificate.get("verdict") or "")
+    if verdict == "REJECTED_T2_TASTE":
+        return "taste_constraint_violation"
+    if verdict == "REJECTED_T3_PREF":
+        return "multiobjective_preference_gap"
+    if verdict in ("REJECTED_T1_PHYSICS", "ESCALATE_TO_ORACLE") or not bool(certificate.get("passed", False)):
+        return "physics_residual_gap"
+    return "multiobjective_preference_gap"
+
+
+def summarize_prior_falsified_attempts(
+    casebook_path: Path,
+    recurring_problem: str,
+    *,
+    domain_id: str = "*",
+    max_items: int = 5,
+) -> tuple[str, list[dict[str, Any]]]:
+    """Query `Casebook` by `recurring_problem` and render compact anti-repeat context (never raw JSONL)."""
+    cb = Casebook(casebook_path)
+    if not cb.path.is_file():
+        return "", []
+    failed_entries: list[dict[str, Any]] = []
+    for entry in cb.by_problem(recurring_problem):
+        ctx = dict(entry.get("context") or {})
+        e_dom = str(ctx.get("domain_id") or "*")
+        if domain_id not in ("", "*") and e_dom not in ("", "*") and e_dom != domain_id:
+            continue
+        failed_outs = [o for o in (entry.get("outcomes") or ()) if o.get("verdict") in ("falsified", "not_met", "infra_failed")]
+        if not failed_outs:
+            continue
+        last_out = failed_outs[-1]
+        failed_entries.append({
+            "id": str(entry.get("id") or ""),
+            "change": str(entry.get("change") or ""),
+            "diff_fingerprint": str(ctx.get("diff_fingerprint") or ""),
+            "verdict": str(last_out.get("verdict") or "falsified"),
+            "note": str(last_out.get("note") or "")[:160],
+        })
+    if not failed_entries:
+        return "", []
+    recent = failed_entries[-max(1, int(max_items)):]
+    desc = PROBLEMS.get(recurring_problem, recurring_problem)
+    lines = [
+        "## Prior Falsified Attempts (Do Not Repeat)",
+        f"Recurring problem: `{recurring_problem}` — {desc}",
+        *(
+            f"- [{it['id']}] FAILED (`{it['verdict']}`): `{it['change']}`"
+            + (f" — {it['note']}" if it["note"] else "")
+            for it in recent
+        ),
+    ]
+    return "\n".join(lines)[:900], failed_entries
+
+
+def _snapshot_tree_bytes(root: Path) -> dict[str, bytes]:
+    snap: dict[str, bytes] = {}
+    if not root.is_dir():
+        return snap
+    for fp in sorted(root.rglob("*")):
+        if not fp.is_file() or any(p in ("__pycache__", ".pytest_cache") for p in fp.relative_to(root).parts) or fp.suffix == ".pyc":
+            continue
+        snap[fp.relative_to(root).as_posix()] = fp.read_bytes()
+    return snap
+
+
+def _compute_edit_delta_fingerprint(baseline: Mapping[str, bytes], current: Mapping[str, bytes]) -> tuple[str, list[str]]:
+    changed: list[str] = []
+    h = hashlib.sha256()
+    for rel in sorted(set(baseline) | set(current)):
+        b_old, b_new = baseline.get(rel), current.get(rel)
+        if b_old == b_new:
+            continue
+        changed.append(rel)
+        h.update(rel.encode("utf-8"))
+        h.update(b"\x00" + (b_new if b_new is not None else b"<DELETED>") + b"\x00")
+    return ("noop" if not changed else h.hexdigest()[:24]), changed
+
+
 @dataclass(frozen=True)
 class OuterProposalResult:
     """Outcome of one Signal 2 Outer-Harness proposal + VERSE pre-verification cycle."""
@@ -192,6 +293,13 @@ class OuterProposalResult:
     outer_last_message: str = ""
     error: str | None = None
     caught_errors: tuple[str, ...] = ()
+    recurring_problem: str = "physics_residual_gap"
+    change_summary: str = ""
+    diff_fingerprint: str = ""
+    domain_id: str = "*"
+    prior_falsified_count: int = 0
+    blocked_by_casebook: bool = False
+    skill_prescription: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -203,6 +311,13 @@ class OuterProposalResult:
             "outer_wall_sec": round(self.outer_wall_sec, 2),
             "outer_last_message": self.outer_last_message[:1500], "error": self.error,
             "caught_errors": list(self.caught_errors),
+            "recurring_problem": self.recurring_problem,
+            "change_summary": self.change_summary,
+            "diff_fingerprint": self.diff_fingerprint,
+            "domain_id": self.domain_id,
+            "prior_falsified_count": self.prior_falsified_count,
+            "blocked_by_casebook": self.blocked_by_casebook,
+            "skill_prescription": dict(self.skill_prescription),
         }
 
 
@@ -300,7 +415,11 @@ class OuterHarnessOptimizer:
     def _build_outer_prompt(
         self, *, route_action: Mapping[str, Any], certificate: Mapping[str, Any],
         verifier_snapshot: VerifierSnapshot | None, task_spec: HarborTaskSpec,
-        repair_errors: Sequence[str] = (),
+        repair_errors: Sequence[str] = (), recurring_problem: str = "physics_residual_gap",
+        prior_falsified_md: str = "", skill_attribution: Mapping[str, Any] | None = None,
+        skill_prescription: Mapping[str, Any] | None = None,
+        compilable_clusters: Sequence[Mapping[str, Any]] = (),
+        single_task_episode: bool = True,
     ) -> str:
         parts = [
             (self.outer_dir / "diagnose_prompt.md").read_text(encoding="utf-8").strip(),
@@ -308,18 +427,39 @@ class OuterHarnessOptimizer:
             (
                 "## Workspace Directory Map\n"
                 f"- **Python Interpreter (with numpy/scipy/metron)**: `{sys.executable}`\n"
-                "- `candidate/` (WRITABLE): derived OO subclass (`harness.py`, `tools/*.py`, `policies/*.py`, `thin_mem.md`, `meta.json`).\n"
+                "- `candidate/` (WRITABLE): derived OO subclass (`harness.py`, `skills/`, `tools/*.py`, `policies/*.py`, `thin_mem.md`, `meta.json`).\n"
                 "- `readonly_trace/` (READ-ONLY): raw trace (`certificate.json`, `mcp_ledger.jsonl`, `trajectory.jsonl`, `workspace_snapshot/`).\n"
                 "- `parent_branch/` (READ-ONLY): parent Inner-Harness.\n"
                 "- `task_public/` (READ-ONLY): public `instruction.md` and `candidate_schema.json`."
             ),
             (
                 f"## Active Signal 2 Route & Certificate\n"
-                f"- Domain: `{task_spec.domain_id}` (track: `{task_spec.track}`)\n"
+                f"- Domain: `{task_spec.domain_id}` (track: `{task_spec.track}`, recurring_problem: `{recurring_problem}`)\n"
                 f"- Router action: `{json.dumps(dict(route_action), ensure_ascii=False)}`\n"
                 f"- Certificate: `{json.dumps(dict(certificate), ensure_ascii=False)}`"
+                + ("\n- Guardrail: Single-task episode — NEVER create or rewrite global `candidate/prompt.md`!" if single_task_episode else "")
             ),
         ]
+        if skill_attribution or compilable_clusters or skill_prescription:
+            sp_lines = [f"- Prescription: `{json.dumps(dict(skill_prescription or {}), ensure_ascii=False)}`"]
+            if skill_attribution:
+                sp_lines.append(f"- SkillPlumber 4-state attribution: `{json.dumps(dict(skill_attribution), ensure_ascii=False)}`")
+            if compilable_clusters:
+                sanitized_clusters = [
+                    {
+                        "fingerprint": c.get("fingerprint"),
+                        "suggested_tool_name": c.get("suggested_tool_name"),
+                        "function_names": list(c.get("function_names") or ())[:4],
+                        "occurrence_count": c.get("occurrence_count"),
+                        "arity": c.get("arity"),
+                        "representative_source": str(c.get("representative_source") or "")[:600],
+                    }
+                    for c in list(compilable_clusters)[:4]
+                ]
+                sp_lines.append(f"- Compilable AST scratch clusters: `{json.dumps(sanitized_clusters, ensure_ascii=False)}`")
+            parts.append("## SkillPlumber Attribution & Tool Compilation Directive\n" + "\n".join(sp_lines))
+        if prior_falsified_md:
+            parts.append(prior_falsified_md)
         if verifier_snapshot is not None:
             t2_lines = [
                 *(f"- [T2 pred `{p.predicate_id}`]: {p.description} ({p.field} {p.op} {p.value})" for p in verifier_snapshot.t2_predicates),
@@ -335,8 +475,11 @@ class OuterHarnessOptimizer:
         self, *, parent_branch_id: str, sub_branch_id: str, trace_view: TraceView,
         certificate: VerifierCertificate | Mapping[str, Any], task_spec: HarborTaskSpec,
         aligned_verifier_digest: str, verifier_snapshot: VerifierSnapshot | None = None,
+        skill_attribution: Mapping[str, Any] | None = None,
+        compilable_clusters: Sequence[Mapping[str, Any]] = (),
+        single_task_episode: bool = True,
     ) -> OuterProposalResult:
-        """Diagnose raw trace, edit derived OO subclass, and gate with VERSE at 0 Oracle cost."""
+        """Diagnose raw trace, consult SIM `Casebook`, edit derived OO subclass, and gate with VERSE at 0 Oracle cost."""
         router_mod = load_router_policy_module(self.outer_dir)
         cert_dict = certificate.to_dict() if hasattr(certificate, "to_dict") else dict(certificate)
         archived_cert = trace_view.read_certificate()
@@ -344,6 +487,14 @@ class OuterHarnessOptimizer:
             if pacing_k not in cert_dict and pacing_k in archived_cert:
                 cert_dict[pacing_k] = archived_cert[pacing_k]
         route_action = router_mod.route_certificate_action(cert_dict)
+        plumber_fn = getattr(router_mod, "prescribe_skill_plumber_action", prescribe_skill_plumber_action)
+        skill_prescription = dict(plumber_fn(skill_attribution, compilable_clusters))
+        recurring_problem = classify_recurring_problem(
+            cert_dict, skill_attribution=skill_attribution, compilable_clusters=compilable_clusters
+        )
+        prior_md, failed_entries = summarize_prior_falsified_attempts(
+            self.archive.casebook_path, recurring_problem, domain_id=task_spec.domain_id
+        )
         max_thin = int(getattr(router_mod, "MAX_THIN_MEM_CHARS", 1200))
         parent_dir = (self.archive.inner_harnesses_dir / parent_branch_id).resolve()
         schema_keys = sorted((task_spec.candidate_schema.get("properties") or {}).keys()) if isinstance(task_spec.candidate_schema, Mapping) else []
@@ -352,6 +503,7 @@ class OuterHarnessOptimizer:
         stage_root = Path(tempfile.mkdtemp(prefix=f"metron_outer_stage_{sub_branch_id}_"))
         total_wall, last_msg, outer_err, repairs = 0.0, "", None, 0
         pre_res = PreVerifyResult(False, ("not_executed",))
+        diff_fp, change_summary, blocked_by_cb = "noop", "", False
         try:
             cand_dir = stage_root / "candidate"
             derive_subclass_branch(
@@ -359,6 +511,8 @@ class OuterHarnessOptimizer:
                 aligned_verifier_digest=aligned_verifier_digest, target_dir=cand_dir,
                 coverage_tags=cov_tags, schema_keys=schema_keys, track=task_spec.track, record_in_lineage=False,
             )
+            (cand_dir / "skills").mkdir(parents=True, exist_ok=True)
+            baseline_snap = _snapshot_tree_bytes(cand_dir)
             ro_trace = trace_view.stage_readonly_copy(stage_root / "readonly_trace", chmod_readonly=True)
             _copy_branch_clean(parent_dir, stage_root / "parent_branch")
             pub_dir = stage_root / "task_public"
@@ -376,6 +530,9 @@ class OuterHarnessOptimizer:
                 prompt = self._build_outer_prompt(
                     route_action=route_action, certificate=cert_dict,
                     verifier_snapshot=verifier_snapshot, task_spec=task_spec, repair_errors=repair_errs,
+                    recurring_problem=recurring_problem, prior_falsified_md=prior_md,
+                    skill_attribution=skill_attribution, skill_prescription=skill_prescription,
+                    compilable_clusters=compilable_clusters, single_task_episode=single_task_episode,
                 )
                 if self.proposer_fn is not None:
                     t0 = time.monotonic()
@@ -383,15 +540,47 @@ class OuterHarnessOptimizer:
                         "attempt": attempt, "repair_errors": list(repair_errs), "route_action": route_action,
                         "certificate": cert_dict, "task_spec": task_spec, "prompt": prompt,
                         "parent_dir": stage_root / "parent_branch", "verifier_snapshot": verifier_snapshot,
+                        "recurring_problem": recurring_problem, "prior_falsified_attempts": list(failed_entries),
+                        "prior_falsified_md": prior_md, "skill_attribution": dict(skill_attribution or {}),
+                        "skill_prescription": skill_prescription, "compilable_clusters": [dict(c) for c in compilable_clusters],
+                        "single_task_episode": single_task_episode,
                     }) or "")
                     total_wall += time.monotonic() - t0
                 else:
                     msg, dt, err = self._run_codex_outer_edit(stage_root, prompt)
                     last_msg, total_wall, outer_err = msg, total_wall + dt, err
-                pre_res = run_verse_pre_verify(
+
+                diff_fp, changed_files = _compute_edit_delta_fingerprint(baseline_snap, _snapshot_tree_bytes(cand_dir))
+                first_line = last_msg.strip().splitlines()[0][:240] if last_msg.strip() else ""
+                change_summary = first_line or (f"edit:{','.join(changed_files[:6])}" if changed_files else "noop_edit")
+
+                gate_errs: list[str] = []
+                blocked_by_cb = False
+                if single_task_episode and "prompt.md" in changed_files:
+                    gate_errs.append(
+                        "single_task_global_prompt_rewrite_forbidden: never rewrite global prompt.md on single-task noise; edit skills/, tools/, or policies/"
+                    )
+                norm_cur = _norm_summary(first_line)
+                for fe in failed_entries:
+                    same_fp = diff_fp != "noop" and bool(fe["diff_fingerprint"]) and diff_fp == fe["diff_fingerprint"]
+                    same_msg = bool(norm_cur) and bool(_norm_summary(fe["change"])) and norm_cur == _norm_summary(fe["change"])
+                    if same_fp or same_msg:
+                        blocked_by_cb = True
+                        gate_errs.append(
+                            f"casebook_duplicate_failed_attempt: matches prior failed [{fe['id']}] under `{recurring_problem}` ({fe['change']})"
+                        )
+                        break
+
+                verse_res = run_verse_pre_verify(
                     self.outer_dir, candidate_dir=cand_dir, parent_dir=parent_dir, trace_dir=ro_trace,
                     inner_root=self.archive.inner_harnesses_dir, max_thin_mem_chars=max_thin,
                 )
+                if gate_errs:
+                    pre_res = PreVerifyResult(
+                        False, (*gate_errs, *verse_res.errors), verse_res.checks, verse_res.replay_summary, verse_res.wall_sec
+                    )
+                else:
+                    pre_res = verse_res
                 if pre_res.passed:
                     break
                 caught_errs.extend(pre_res.errors)
@@ -418,6 +607,10 @@ class OuterHarnessOptimizer:
                 return OuterProposalResult(
                     sub_branch_id, parent_branch_id, str(dest_dir), True, repairs, pre_res,
                     dict(route_action), diff_rep, total_wall, last_msg, outer_err, tuple(caught_errs),
+                    recurring_problem=recurring_problem, change_summary=change_summary,
+                    diff_fingerprint=diff_fp, domain_id=task_spec.domain_id,
+                    prior_falsified_count=len(failed_entries), blocked_by_casebook=False,
+                    skill_prescription=skill_prescription,
                 )
 
             self.archive.record_lineage(LineageRecord(
@@ -429,10 +622,69 @@ class OuterHarnessOptimizer:
             return OuterProposalResult(
                 sub_branch_id, parent_branch_id, None, False, repairs, pre_res,
                 dict(route_action), None, total_wall, last_msg, outer_err or "; ".join(pre_res.errors),
-                tuple(caught_errs),
+                tuple(caught_errs), recurring_problem=recurring_problem, change_summary=change_summary,
+                diff_fingerprint=diff_fp, domain_id=task_spec.domain_id,
+                prior_falsified_count=len(failed_entries), blocked_by_casebook=blocked_by_cb,
+                skill_prescription=skill_prescription,
             )
         finally:
             _rmtree_force(stage_root)
+
+    def record_casebook_evaluation(
+        self,
+        proposal: OuterProposalResult,
+        *,
+        adopted_trunk: bool,
+        admitted_incubating: bool = False,
+        ratchet_reason: str = "",
+        delta_margin: float | None = None,
+        delta_score: float | None = None,
+        run_id: str = "",
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
+        """Append validated `change` + `outcome` records to `Casebook(archive.casebook_path)`."""
+        cb = Casebook(self.archive.casebook_path)
+        prob = proposal.recurring_problem if proposal.recurring_problem in PROBLEMS else "physics_residual_gap"
+        files = list(proposal.diff_report.file_diffs.keys()) if proposal.diff_report else []
+        ch = cb.append({
+            "kind": "change",
+            "recurring_problem": prob,
+            "symptom": f"domain={proposal.domain_id}, prescription={proposal.skill_prescription.get('action', 'diagnose')}",
+            "change": proposal.change_summary or f"branch:{proposal.sub_branch_id}",
+            "motivation": str(proposal.skill_prescription.get("reason") or proposal.route_action.get("reason") or "Outer causal repair"),
+            "sources": [{"ref": f"trace:{run_id or proposal.sub_branch_id}", "evidence": "A"}],
+            "expected": {"predictions": ["paired_counterfactual_ratchet"], "gain": "strict_trunk_or_stepping_stone"},
+            "context": {
+                "sub_branch_id": proposal.sub_branch_id,
+                "parent_branch_id": proposal.parent_branch_id,
+                "domain_id": proposal.domain_id,
+                "diff_fingerprint": proposal.diff_fingerprint,
+                "files": files,
+            },
+            "infra": False,
+        })
+        if proposal.blocked_by_casebook:
+            verdict = "withdrawn"
+        elif adopted_trunk:
+            verdict = "pass"
+        elif admitted_incubating:
+            verdict = "indeterminate"
+        else:
+            verdict = "falsified"
+        out = cb.append({
+            "kind": "outcome",
+            "change_id": ch["id"],
+            "prediction": "paired_counterfactual_ratchet",
+            "verdict": verdict,
+            "value": {
+                "adopted_trunk": bool(adopted_trunk),
+                "admitted_incubating": bool(admitted_incubating),
+                "delta_margin": delta_margin,
+                "delta_score": delta_score,
+            },
+            "run": run_id or proposal.sub_branch_id,
+            "note": (ratchet_reason or proposal.error or "")[:240],
+        })
+        return ch, out
 
 
 @dataclass(frozen=True)

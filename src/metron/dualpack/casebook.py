@@ -45,6 +45,12 @@ PROBLEMS = {
     "adversary_exploits_numerics": "an attacker that can move the structure exploits the evaluator's numerical error instead of physics",
     "single_domain_architecture": "a mechanism is called architecture after holding in one physical domain only",
     "ipc_deadlock": "a sandboxed worker blocks on an undrained pipe and its calls silently time out",
+    "skill_not_triggered": "an applicable skill contract failed to activate because its when predicate missed the task regime",
+    "skill_ignored_or_late_falsified": "an activated skill lacked a crisp hypothesis or fast falsify_if exit probe, wasting oracle budget",
+    "repeated_scratch_uncompiled": "the solver repeatedly rewrote isomorphic scratch helper code instead of calling a compiled deterministic tool",
+    "physics_residual_gap": "local surrogate or search parameterization missed the T1 physics target margin",
+    "taste_constraint_violation": "submitted candidates violated T2 scientist taste or manufacturability constraints",
+    "multiobjective_preference_gap": "admitted candidates underperformed on T3 multi-objective preference ranking or budget efficiency",
 }
 EVIDENCE = ("A", "B", "C")
 VERDICTS = ("pass", "falsified", "indeterminate", "not_met", "infra_ok", "infra_failed", "withdrawn")

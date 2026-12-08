@@ -975,15 +975,18 @@ def validate_harbor_task_dir(
                         f"Track B instruction.md leaks Track A white-box contract token `{bad_tok}`"
                     )
 
-    ver_def_re = re.compile(r"\bdef\s+(?:verify|self_test)\s*\(")
+    verify_def_re = re.compile(r"\bdef\s+verify\s*\(")
+    selftest_def_re = re.compile(r"\bdef\s+self_test\s*\(")
     for sp in scan_paths:
         txt = sp.read_text(encoding="utf-8", errors="ignore")
         low = txt.lower()
         rel = str(sp.relative_to(root))
+        rel_posix = sp.relative_to(root).as_posix()
+        in_pack_scripts = rel_posix.startswith("environment/domain_pack/scripts/")
         if "witness_solution" in low:
             leakage_free = False
             errors.append(f"Leakage detected: `witness_solution` token found in {rel}")
-        if ver_def_re.search(txt):
+        if verify_def_re.search(txt) or (not in_pack_scripts and selftest_def_re.search(txt)):
             leakage_free = False
             errors.append(f"Leakage detected: verifier entrypoint (`def verify`/`def self_test`) found in {rel}")
         if isinstance(witness_solution, dict) and witness_solution:

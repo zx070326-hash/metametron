@@ -1,10 +1,11 @@
-"""Metron v3 Command-Line Interface (`metron.cli`, <= 280 lines).
+"""Metron v5 Command-Line Interface (`metron.cli`, <= 280 lines).
 
-Six crisp subcommands:
+Seven crisp subcommands:
   - `packs`         : Discover Tier 1 Domain Packs (`packs/*/public/PACK.md`)
   - `check-solvers` : Inspect installed physics solvers (`torcwa`, `skfem`) & built-in engines
   - `generate`      : Run unified Dual-Track Harbor `TaskOracle` generator (`pipelines/generate.py`)
   - `export-harbor` : Export one built-in engine family to a validated Harbor v1.0 task dir
+  - `generation`    : Run unified v5 Cross-Generation Evolution Loop (`pipelines/run_generation.py`)
   - `evolve`        : Run unified 4-layer Metron closed-loop evolution (`pipelines/evolve.py`)
   - `benchmark`     : Run parallel resumable multi-arm benchmark (`pipelines/benchmark.py`)
 """
@@ -34,7 +35,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("check-solvers", help="Probe installed community physics solvers and built-in engines.")
 
     p_gen = sub.add_parser("generate", help="Synthesize & audit Dual-Track Harbor TaskOracle benchmarks.")
-    p_gen.add_argument("--pack", choices=("metamaterials", "pde_topology", "open"), default="metamaterials")
+    p_gen.add_argument("--pack", choices=("metamaterials", "acoustics", "pde_topology", "open"), default="metamaterials")
     p_gen.add_argument("--domain", type=str, default=None)
     p_gen.add_argument("--domain-description", type=str, default="")
     p_gen.add_argument("--mode", choices=("engines", "whitebox-2d", "seed-grounded", "paper-free"), default="engines")
@@ -82,6 +83,20 @@ def build_parser() -> argparse.ArgumentParser:
     p_bm.add_argument("--resume", action="store_true")
     p_bm.add_argument("--dry-run", action="store_true")
     p_bm.add_argument("--include-outer-ab", action="store_true")
+
+    p_ug = sub.add_parser("generation", help="Run unified v5 Cross-Generation Evolution Loop (Engine x Substrate).")
+    p_ug.add_argument("--domain", choices=("metamaterials", "acoustics", "pde_topology"), default="metamaterials")
+    p_ug.add_argument("--generations", type=int, default=2)
+    p_ug.add_argument("--tasks-per-gen", type=int, default=2)
+    p_ug.add_argument("--seed", type=int, default=0)
+    p_ug.add_argument("--max-calls", type=int, default=8)
+    p_ug.add_argument("--timeout-sec", type=float, default=600.0)
+    p_ug.add_argument("--model", default="gpt-6.2-sol")
+    p_ug.add_argument("--reasoning-effort", default="high")
+    p_ug.add_argument("--codex-bin", default=None)
+    p_ug.add_argument("--evolve-outer", action="store_true")
+    p_ug.add_argument("--out-dir", default=None)
+    p_ug.add_argument("--dry-run", action="store_true")
     return parser
 
 
@@ -221,6 +236,17 @@ def main(argv: list[str] | None = None) -> int:
         )
         print(json.dumps({"ok": rep["ok"], "out_dir": rep["out_dir"], "arms": list(rep["arms"].keys()), "side_bonus": rep["side_bonus"]}, indent=2))
         return 0
+    if args.cmd == "generation":
+        from pipelines.run_generation import run_generation_pipeline
+
+        rep = run_generation_pipeline(
+            domain=args.domain, generations=int(args.generations), tasks_per_gen=int(args.tasks_per_gen),
+            seed=int(args.seed), max_calls=int(args.max_calls), timeout_sec=float(args.timeout_sec),
+            model=args.model, reasoning_effort=args.reasoning_effort, codex_bin=args.codex_bin,
+            evolve_outer=bool(args.evolve_outer), out_dir=args.out_dir, dry_run=bool(args.dry_run),
+        )
+        print(json.dumps({k: rep[k] for k in ("ok", "domain", "dry_run", "num_generations", "commons_phase_locked", "final_trunk_branch", "final_outer_id", "sleep_triggered_generations", "coverage_boundary") if k in rep}, indent=2))
+        return 0 if rep["ok"] else 1
     return 1
 
 

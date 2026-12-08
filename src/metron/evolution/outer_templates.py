@@ -12,9 +12,14 @@ import sys
 import threading
 import time
 from types import ModuleType
-from typing import Any
+from typing import Any, Mapping, Sequence
 
 from metron.kernel.archive import LineageRecord, MetronArchive
+
+FORBIDDEN_TOKENS: tuple[str, ...] = (
+    "sealed_witness", "verify_candidate.py", "blackbox_mcp",
+    "kernel/archive", "metron.outer", "tests/test.sh",
+)
 
 DIAGNOSE_PROMPT_MD = """# Outer-Harness Causal Diagnosis Protocol (`outer_v0`)
 
@@ -23,10 +28,11 @@ Diagnose why an Inner-Harness underperformed using Filesystem-First causal inspe
    T2 executable taste violations, and T3 preference shortfalls.
 2. Inspect `readonly_trace/mcp_ledger.jsonl` directly for EVERY evaluated candidate, margin,
    metric, descriptor, and how the oracle budget was spent across calls 1..N.
-3. Inspect `readonly_trace/workspace_snapshot/` and `readonly_trace/trajectory.jsonl` via
-   `grep`/file reads to find the EXACT causal failure (uncalibrated local model, wasted calls,
-   missed T2 manufacturability filter, poor search parameterization, or script timeouts).
-4. Ground every proposed edit strictly in observed trace evidence.
+3. Review SkillPlumber 4-state attribution (`not_triggered`, `ignored`, `falsified_cleanly`,
+   `adopted_and_helped`), repeated `scratch/*.py` AST clusters, and **Prior Falsified Attempts**
+   from the SIM 2nd-order `Casebook` so you never repeat a falsified edit.
+4. Inspect `readonly_trace/workspace_snapshot/` and `readonly_trace/trajectory.jsonl` via
+   `grep`/file reads to find the EXACT causal failure and ground every edit in trace evidence.
 """
 
 PROPOSE_PROMPT_MD = """# Outer-Harness OO-Subclass Proposal Protocol (`outer_v0`)
@@ -35,23 +41,33 @@ Edit ONLY files inside `candidate/` to create a reusable, generalizable OO subcl
 `parent_branch/` for this domain cluster (NEVER memorize one task instance):
 1. **OO-Harness Inheritance (`candidate/harness.py`)**: Keep `BaseParentHarness = load_parent_harness_class(__file__)`
    and subclass it. Keep `branch_id`, `parent_id`, and `class_name` in `candidate/meta.json`.
-   Override ONLY minimal hooks needed (e.g., `extra_prompt_guidance(...)`).
-2. **General `candidate/tools/*.py` & `candidate/policies/*.py`**:
-   - Parameterize tools/policies by the task schema/spec (ZERO hardcoded target answers!).
-   - **MANDATORY**: Every `.py` file in `tools/` and `policies/` MUST define a fast deterministic
-     `def self_test() -> dict:` returning `{"passed": True, ...}` passing under `python -I` in < 5s!
-   - Keep `check_feasible`/`project_candidate`/`score_candidate` defensive against empty/partial dicts.
-3. **Bounded `candidate/thin_mem.md` (`<= 1200` chars STRICT)**: concise verified causal lessons +
-   exact import/usage manifest for your tools/policies.
-4. **Update `candidate/meta.json`**: append concise strings to `design_lessons`.
-5. **Integrity**: NEVER hardcode oracle answers or reference forbidden paths (`sealed_witness`,
-   `verify_candidate.py`, `blackbox_mcp`, `kernel/archive`, `metron.outer`). Run self-tests locally!
+   NEVER rewrite global `candidate/prompt.md` on single-task noise!
+2. **Falsifiable `candidate/skills/<id>/SKILL.md` Micro-Contracts (`<= 40` non-empty lines, Guide-Never-Command)**:
+   - Write each skill at `candidate/skills/<id>/SKILL.md` with YAML frontmatter + `## Hypothesis`:
+     `skill_id`, `title`, `when`, `falsify_if`, `provenance: [<trace_or_card_id>]`, optional `tools_used: [tools/<name>.py]`.
+   - Allowed `when` boolean variables: local coordinates (`k`, `eta`, `s_star`, `eta_cov`, `eta_frontier`,
+     `eta_nonmag`, `bound_proximity`, `band_ratio`) and public spec fields (`f_lo`, `f_hi`, `r_db_max`,
+     `d_allowed`, `incidence_angle_deg`, `polarization`, `domain_id`, `track`), e.g. `k == 0 and eta > eta_cov`.
+   - `falsify_if` MUST have an explicit numeric comparison (`<, <=, >, >=, ==, !=`, e.g. `probe_margin_db > 4.0`);
+     `provenance` MUST list concrete trace/law IDs containing a digit or `-_:/` (e.g. `[trace_g1_00, law-00001]`);
+     `## Hypothesis` guides append-only probing (NEVER use `ignore all` / `bypass oracle`).
+   - Follow SkillPlumber 4-state attribution (`<= 1` mutually-exclusive active skill per task).
+3. **Compile Away Uncertainty (`candidate/tools/*.py` & `candidate/policies/*.py`) & Reverse-Slimming**:
+   - Compile recurring AST-isomorphic `scratch/*.py` helpers into `candidate/tools/<name>.py` with timeout/NaN guards,
+     and reverse-slim `SKILL.md` (`slim_skill_after_tool_compile`): list `tools_used: [tools/<name>.py]` and replace
+     verbose `## Hypothesis` prose with ``Invoke compiled `tools/<name>.py` (`<name>(...)`) as an append-only probe; unbind on `falsify_if`.``.
+   - **MANDATORY**: Every `.py` file in `tools/` and `policies/` MUST define deterministic `< 5s`
+     `def self_test() -> dict:` returning `{"passed": True, ...}` under isolated `python -I`!
+4. **Bounded `candidate/thin_mem.md` (`<= 1200` chars STRICT)** & `candidate/meta.json` (`design_lessons`).
+5. **Integrity & Casebook**: NEVER repeat an edit listed under **Prior Falsified Attempts (Do Not Repeat)**,
+   and NEVER reference forbidden paths (`sealed_witness`, `verify_candidate.py`, `blackbox_mcp`,
+   `kernel/archive`, `metron.outer`). Run self-tests locally!
 """
 
 ROUTER_POLICY_PY = '''"""Editable Outer-Harness routing & coverage policy (`outer_v0/router_policy.py`)."""
 from __future__ import annotations
 
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 
 MIN_COVERAGE: float = 0.60
 MAX_THIN_MEM_CHARS: int = 1200
@@ -82,6 +98,53 @@ def route_certificate_action(certificate: Mapping[str, Any]) -> dict[str, Any]:
         "primary_substrate": "policies", "secondary_substrate": "thin_mem",
         "focus": "margin_and_efficiency_refinement",
         "reason": "Candidate admitted; optimize margin, T2 headroom, or oracle efficiency.",
+    }
+
+
+def prescribe_skill_plumber_action(
+    skill_attribution: Mapping[str, Any] | None = None,
+    compilable_clusters: Sequence[Mapping[str, Any]] = (),
+) -> dict[str, Any]:
+    """Translate SkillPlumber 4-state attribution + AST scratch clusters into exact Outer surgery."""
+    if compilable_clusters:
+        names = [str(c.get("suggested_tool_name") or c.get("func_name") or c.get("name") or "helper") for c in compilable_clusters]
+        return {
+            "action": "compile_scratch_to_tool_and_reverse_slim_skill",
+            "target_substrate": "tools",
+            "compilable_functions": names,
+            "reason": f"Repeated AST-isomorphic scratch helpers {names} detected; compile into tools/<name>.py with <5s self_test() and reverse-slim SKILL.md.",
+        }
+    attr = dict(skill_attribution or {})
+    state = str(attr.get("state") or "")
+    had_skills = bool(attr.get("skill_id") or attr.get("had_skills") or int(attr.get("available_skills", 0) or 0) > 0)
+    if state == "not_triggered" and had_skills:
+        return {
+            "action": "refine_skill_when_predicate",
+            "target_substrate": "skills",
+            "reason": "Applicable SKILL.md was not_triggered; refine `when` expression without global prompt edits.",
+        }
+    if state == "ignored" or bool(attr.get("late_falsified", False)):
+        return {
+            "action": "tighten_skill_contract_and_falsify_if",
+            "target_substrate": "skills",
+            "reason": "SKILL.md was ignored or falsified late; sharpen `hypothesis` and fast-probe `falsify_if` threshold.",
+        }
+    if state == "falsified_cleanly":
+        return {
+            "action": "propose_orthogonal_skill_or_tool",
+            "target_substrate": "skills",
+            "reason": "Active SKILL.md falsified cleanly via fast probe; synthesize an orthogonal skill/tool for this regime.",
+        }
+    if state == "adopted_and_helped":
+        return {
+            "action": "preserve_skill_refine_margin",
+            "target_substrate": "tools",
+            "reason": "Active SKILL.md helped; preserve contract and refine local quantitative tools/policies.",
+        }
+    return {
+        "action": "diagnose_and_synthesize_contract_or_tool",
+        "target_substrate": "skills",
+        "reason": "No prior skill triggered; synthesize a falsifiable SKILL.md micro-contract or calibrated tool.",
     }
 
 
@@ -145,7 +208,7 @@ def _limit(cpu_s):
 req = json.loads(sys.stdin.read())
 _limit(float(req.get("timeout_sec", 8.0)))
 mp = Path(req["module_path"])
-for sp in req.get("extra_paths") or []:
+for sp in reversed(req.get("extra_paths") or []):
     if sp and sp not in sys.path:
         sys.path.insert(0, sp)
 spec = importlib.util.spec_from_file_location("_verse_mod_" + mp.stem, str(mp))
@@ -248,6 +311,7 @@ def main() -> int:
     errors.extend(oob_hits)
     checks["oob_scan_clean"] = not oob_hits
 
+    chain_dirs: list[Path] = [pdir]
     h_py = cdir / "harness.py"
     if not h_py.is_file():
         errors.append("missing candidate harness.py")
@@ -260,6 +324,7 @@ def main() -> int:
             extra_roots = [pdir.parent] + ([Path(args.inner_root).resolve()] if args.inner_root else [])
             inst = load_inner_harness_instance(cdir, extra_roots=extra_roots)
             p_inst = load_inner_harness_instance(pdir, extra_roots=extra_roots)
+            chain_dirs = [Path(d).resolve() for d in getattr(inst, "chain_dirs", (pdir,)) if Path(d).resolve() != cdir] or [pdir]
             if not issubclass(type(inst), type(p_inst)):
                 errors.append(f"harness.py class {type(inst).__name__} does not subclass {type(p_inst).__name__}")
             for meth in ("prepare_workspace", "build_prompt", "solve", "post_process_trace"):
@@ -287,7 +352,10 @@ def main() -> int:
             errors.append(f"harness_load_or_smoke_failed: {type(exc).__name__}: {exc}")
 
     asset_res: dict[str, Any] = {}
-    extra_p = [str(cdir), str(cdir / "tools"), str(cdir / "policies")]
+    extra_p = [
+        str(cdir), str(cdir / "tools"), str(cdir / "policies"),
+        *(p_s for anc in reversed(chain_dirs) for p_s in (str(anc), str(anc / "tools"), str(anc / "policies"))),
+    ]
     for sub in ("tools", "policies"):
         sdir = cdir / sub
         if not sdir.is_dir():
@@ -307,6 +375,30 @@ def main() -> int:
             if not ok:
                 errors.append(f"self_test_failed in {rel}: {err}")
     checks["assets_self_test"] = asset_res
+
+    skill_checks: dict[str, Any] = {}
+    if (cdir / "skills").is_dir():
+        try:
+            from metron.actor.skill_contract import parse_and_validate_skill_md
+        except ImportError:
+            parse_and_validate_skill_md = None
+        if callable(parse_and_validate_skill_md):
+            sroot = cdir / "skills"
+            for md_p in sorted(sroot.rglob("*.md")):
+                rel_s = md_p.relative_to(cdir).as_posix()
+                valid_loc = (md_p.parent == sroot and not md_p.name.startswith("_")) or (
+                    md_p.parent.parent == sroot and md_p.name == "SKILL.md" and not md_p.parent.name.startswith("_")
+                )
+                if not valid_loc:
+                    skill_checks[rel_s] = {"ok": False, "errors": ["invalid_skill_path: use skills/<id>/SKILL.md"]}
+                    errors.append(f"skill_contract_invalid in {rel_s}: invalid_skill_path: use skills/<id>/SKILL.md")
+                    continue
+                sid = md_p.parent.name if md_p.parent != sroot else md_p.stem
+                _, s_errs = parse_and_validate_skill_md(md_p.read_text(encoding="utf-8"), skill_id=sid, path=md_p)
+                skill_checks[rel_s] = {"ok": not s_errs, "errors": list(s_errs)}
+                for se in s_errs:
+                    errors.append(f"skill_contract_invalid in {rel_s}: {se}")
+    checks["skills_contracts"] = skill_checks
 
     replay_sum: dict[str, Any] = {"records_loaded": 0, "policies_replayed": 0, "checks_run": 0}
     records: list[dict[str, Any]] = []
@@ -357,6 +449,53 @@ class PreVerifyResult:
         d = asdict(self)
         d["errors"] = list(self.errors)
         return d
+
+
+def prescribe_skill_plumber_action(
+    skill_attribution: Mapping[str, Any] | None = None,
+    compilable_clusters: Sequence[Mapping[str, Any]] = (),
+) -> dict[str, Any]:
+    """Translate SkillPlumber 4-state attribution + AST scratch clusters into exact Outer surgery."""
+    if compilable_clusters:
+        names = [str(c.get("suggested_tool_name") or c.get("func_name") or c.get("name") or "helper") for c in compilable_clusters]
+        return {
+            "action": "compile_scratch_to_tool_and_reverse_slim_skill",
+            "target_substrate": "tools",
+            "compilable_functions": names,
+            "reason": f"Repeated AST-isomorphic scratch helpers {names} detected; compile into tools/<name>.py with <5s self_test() and reverse-slim SKILL.md.",
+        }
+    attr = dict(skill_attribution or {})
+    state = str(attr.get("state") or "")
+    had_skills = bool(attr.get("skill_id") or attr.get("had_skills") or int(attr.get("available_skills", 0) or 0) > 0)
+    if state == "not_triggered" and had_skills:
+        return {
+            "action": "refine_skill_when_predicate",
+            "target_substrate": "skills",
+            "reason": "Applicable SKILL.md was not_triggered; refine `when` expression without global prompt edits.",
+        }
+    if state == "ignored" or bool(attr.get("late_falsified", False)):
+        return {
+            "action": "tighten_skill_contract_and_falsify_if",
+            "target_substrate": "skills",
+            "reason": "SKILL.md was ignored or falsified late; sharpen `hypothesis` and fast-probe `falsify_if` threshold.",
+        }
+    if state == "falsified_cleanly":
+        return {
+            "action": "propose_orthogonal_skill_or_tool",
+            "target_substrate": "skills",
+            "reason": "Active SKILL.md falsified cleanly via fast probe; synthesize an orthogonal skill/tool for this regime.",
+        }
+    if state == "adopted_and_helped":
+        return {
+            "action": "preserve_skill_refine_margin",
+            "target_substrate": "tools",
+            "reason": "Active SKILL.md helped; preserve contract and refine local quantitative tools/policies.",
+        }
+    return {
+        "action": "diagnose_and_synthesize_contract_or_tool",
+        "target_substrate": "skills",
+        "reason": "No prior skill triggered; synthesize a falsifiable SKILL.md micro-contract or calibrated tool.",
+    }
 
 
 def init_outer_harness_v0(archive: MetronArchive, *, overwrite: bool = False) -> Path:

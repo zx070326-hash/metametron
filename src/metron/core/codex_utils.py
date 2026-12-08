@@ -9,7 +9,7 @@ from pathlib import Path
 import shutil
 from typing import Any, Mapping
 
-DEFAULT_CODEX_BIN = "/Users/alienation/.local/bin/codex"
+DEFAULT_CODEX_BIN = shutil.which("codex") or "codex"
 
 _OOB_COMMAND_TOKENS: tuple[str, ...] = (
     "sealed_witness",
@@ -63,9 +63,10 @@ def resolve_codex_bin(explicit: str | None = None) -> str:
         return env_bin
     candidates: list[Path] = []
     for raw in (
-        DEFAULT_CODEX_BIN,
-        "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
         shutil.which("codex") or "",
+        str(Path.home() / ".local" / "bin" / "codex"),
+        "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+        DEFAULT_CODEX_BIN,
     ):
         if raw:
             p = Path(raw)

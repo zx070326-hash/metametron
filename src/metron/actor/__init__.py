@@ -24,10 +24,26 @@ from metron.actor.inner_harness import (
     run_asset_self_test,
     run_codex_inner_solve,
 )
+from metron.actor.memory_hooks import (
+    PreSolveHookResult,
+    post_solve_memory_hook,
+    pre_oracle_hook,
+    pre_solve_hook,
+)
 from metron.actor.router import (
     SignalRouteDecision,
     SubstrateKind,
     route_from_certificates,
+)
+from metron.actor.skill_contract import (
+    MAX_SKILL_NONEMPTY_LINES,
+    SKILL_OUTCOMES,
+    SkillContract,
+    attribute_skill_outcome,
+    detect_compilable_scratch_cluster,
+    parse_and_validate_skill_md,
+    select_active_skill,
+    slim_skill_after_tool_compile,
 )
 from metron.core.harbor import (
     BudgetedHarborOracle,
@@ -44,12 +60,18 @@ __all__ = [
     "HarnessDiffReport",
     "InnerBranchDiffReport",
     "InnerSolveResult",
+    "MAX_SKILL_NONEMPTY_LINES",
     "MAX_THIN_MEM_CHARS",
+    "PreSolveHookResult",
     "RouteBranchDecision",
+    "SKILL_OUTCOMES",
     "SignalRouteDecision",
+    "SkillContract",
     "SubstrateKind",
+    "attribute_skill_outcome",
     "check_aligned_regression_gate",
     "derive_subclass_branch",
+    "detect_compilable_scratch_cluster",
     "diff_inner_branches",
     "extract_harbor_oracle_source",
     "extract_harbor_verifier_source",
@@ -58,10 +80,16 @@ __all__ = [
     "load_harbor_task",
     "load_inner_harness_instance",
     "load_parent_harness_class",
+    "parse_and_validate_skill_md",
+    "post_solve_memory_hook",
+    "pre_oracle_hook",
+    "pre_solve_hook",
     "render_whitebox_diff_markdown",
     "route_from_certificates",
     "route_inner_harness",
     "run_asset_self_test",
     "run_codex_inner_solve",
+    "select_active_skill",
+    "slim_skill_after_tool_compile",
     "summarize_branch_diff",
 ]

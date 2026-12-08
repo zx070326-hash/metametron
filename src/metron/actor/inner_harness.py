@@ -184,9 +184,11 @@ def init_base_inner_harness(
     """Write the general, domain-agnostic `inner_harnesses/base_v0/` package in `archive`."""
     base_dir = archive.inner_harnesses_dir / "base_v0"
     if (base_dir / "harness.py").is_file() and not overwrite:
+        (base_dir / "skills").mkdir(parents=True, exist_ok=True)
         return base_dir
     (base_dir / "tools").mkdir(parents=True, exist_ok=True)
     (base_dir / "policies").mkdir(parents=True, exist_ok=True)
+    (base_dir / "skills").mkdir(parents=True, exist_ok=True)
     meta = {
         "branch_id": "base_v0", "parent_id": None, "class_name": "BaseInnerHarness",
         "domain_cluster": "*", "aligned_verifier_digest": str(aligned_verifier_digest),
@@ -290,15 +292,19 @@ def derive_subclass_branch(
     sub_dir = Path(target_dir).resolve() if target_dir is not None else (archive.inner_harnesses_dir / sid)
     (sub_dir / "tools").mkdir(parents=True, exist_ok=True)
     (sub_dir / "policies").mkdir(parents=True, exist_ok=True)
+    (sub_dir / "skills").mkdir(parents=True, exist_ok=True)
     cls_name = class_name or _camel_class_name(sid)
     eff_digest = str(aligned_verifier_digest or parent_meta.get("aligned_verifier_digest") or "V0")
+    eff_tags = coverage_tags if coverage_tags else [t for t in (parent_meta.get("coverage_tags") or ()) if str(t).strip() != "*"]
+    eff_keys = schema_keys if schema_keys else (parent_meta.get("schema_keys") or ())
+    eff_track = track if track != "*" else str(parent_meta.get("track") or "*")
     meta = {
         "branch_id": sid, "parent_id": pid, "class_name": cls_name,
         "domain_cluster": str(domain_cluster), "aligned_verifier_digest": eff_digest,
         "status": "CANDIDATE", "design_lessons": list(parent_meta.get("design_lessons") or []),
-        "coverage_tags": list(dict.fromkeys(str(t) for t in coverage_tags if str(t).strip())),
-        "schema_keys": sorted({str(k) for k in schema_keys if str(k).strip()}),
-        "track": str(track),
+        "coverage_tags": list(dict.fromkeys(str(t) for t in eff_tags if str(t).strip())),
+        "schema_keys": sorted({str(k) for k in eff_keys if str(k).strip()}),
+        "track": str(eff_track),
     }
     (sub_dir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (sub_dir / "harness.py").write_text(
@@ -383,6 +389,9 @@ class InnerBranchDiffReport:
     thin_mem_after_chars: int
     thin_mem_diff: tuple[str, ...]
     added_design_lessons: tuple[str, ...]
+    added_skills: tuple[str, ...] = ()
+    modified_skills: tuple[str, ...] = ()
+    removed_skills: tuple[str, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -396,6 +405,7 @@ class InnerBranchDiffReport:
             f"- `prompt.md` modified: **{self.prompt_md_changed}**",
             f"- `tools/` added / modified / removed: `{list(self.added_tools)}` / `{list(self.modified_tools)}` / `{list(self.removed_tools)}`",
             f"- `policies/` added / modified / removed: `{list(self.added_policies)}` / `{list(self.modified_policies)}` / `{list(self.removed_policies)}`",
+            f"- `skills/` added / modified / removed: `{list(self.added_skills)}` / `{list(self.modified_skills)}` / `{list(self.removed_skills)}`",
             f"- `thin_mem.md` chars: {self.thin_mem_before_chars} -> {self.thin_mem_after_chars} ({self.thin_mem_after_chars - self.thin_mem_before_chars:+d})",
             f"- Added `design_lessons`: {list(self.added_design_lessons)}",
         ]) + "\n"
@@ -410,8 +420,22 @@ def _unified(before_text: str, after_text: str, label: str, max_lines: int = 120
     ))[:max_lines])
 
 
+def _scan_skill_files(branch_dir: Path) -> dict[str, str]:
+    sdir = branch_dir / "skills"
+    if not sdir.is_dir():
+        return {}
+    out: dict[str, str] = {}
+    for p in sorted(sdir.glob("*.md")):
+        if not p.name.startswith("_"):
+            out[p.name] = p.read_text(encoding="utf-8")
+    for p in sorted(sdir.glob("*/SKILL.md")):
+        if not p.parent.name.startswith("_"):
+            out[f"{p.parent.name}/SKILL.md"] = p.read_text(encoding="utf-8")
+    return out
+
+
 def diff_inner_branches(before_dir: str | Path, after_dir: str | Path) -> InnerBranchDiffReport:
-    """Compute exact white-box diffs across `harness.py`, `prompt.md`, `tools/`, `policies/`, and `thin_mem.md`."""
+    """Compute exact white-box diffs across `harness.py`, `prompt.md`, `tools/`, `policies/`, `skills/`, and `thin_mem.md`."""
     bdir, adir = Path(before_dir).resolve(), Path(after_dir).resolve()
     _r = lambda p: p.read_text(encoding="utf-8") if p.is_file() else ""
     b_meta = json.loads(_r(bdir / "meta.json")) if (bdir / "meta.json").is_file() else {}
@@ -436,6 +460,37 @@ def diff_inner_branches(before_dir: str | Path, after_dir: str | Path) -> InnerB
             if d:
                 file_diffs[f"{sub}/{fname}"] = d
 
+    bsk, ask = _scan_skill_files(bdir), _scan_skill_files(adir)
+    skill_changes = (
+        tuple(sorted(k for k in ask if k not in bsk)),
+        tuple(sorted(k for k in ask if k in bsk and ask[k] != bsk[k])),
+        tuple(sorted(k for k in bsk if k not in ask)),
+    )
+    for sname in sorted(set(bsk) | set(ask)):
+        d = _unified(bsk.get(sname, ""), ask.get(sname, ""), f"skills/{sname}")
+        if d:
+            file_diffs[f"skills/{sname}"] = d
+
+    b_dis = {str(x).strip().lstrip("./") for x in (b_meta.get("disabled_assets") or ()) if str(x).strip()}
+    a_dis = {str(x).strip().lstrip("./") for x in (a_meta.get("disabled_assets") or ()) if str(x).strip()}
+    new_dis = a_dis - b_dis
+    dis_tools = {
+        (Path(d).name if Path(d).name.endswith(".py") else f"{Path(d).name}.py")
+        for d in new_dis if d.startswith("tools/") or ("/" not in d and d.endswith(".py"))
+    }
+    dis_pols = {
+        (Path(d).name if Path(d).name.endswith(".py") else f"{Path(d).name}.py")
+        for d in new_dis if d.startswith("policies/")
+    }
+    dis_skills = {
+        (d[len("skills/"):] if d.startswith("skills/") else d)
+        for d in new_dis if not d.startswith(("tools/", "policies/")) and not d.endswith(".py")
+    }
+    if b_dis != a_dis:
+        file_diffs["meta.json:disabled_assets"] = _unified(
+            "\n".join(sorted(b_dis)), "\n".join(sorted(a_dis)), "meta.json:disabled_assets"
+        )
+
     b_less = {str(x) for x in (b_meta.get("design_lessons") or ())}
     a_less = tuple(str(x) for x in (a_meta.get("design_lessons") or ()) if str(x) not in b_less)
     return InnerBranchDiffReport(
@@ -443,10 +498,14 @@ def diff_inner_branches(before_dir: str | Path, after_dir: str | Path) -> InnerB
         after_branch_id=str(a_meta.get("branch_id") or adir.name),
         harness_py_changed=bool(h_diff), harness_py_diff=h_diff,
         prompt_md_changed=bool(p_diff), prompt_md_diff=p_diff,
-        added_tools=sub_changes["tools"][0], modified_tools=sub_changes["tools"][1], removed_tools=sub_changes["tools"][2],
-        added_policies=sub_changes["policies"][0], modified_policies=sub_changes["policies"][1], removed_policies=sub_changes["policies"][2],
+        added_tools=sub_changes["tools"][0], modified_tools=sub_changes["tools"][1],
+        removed_tools=tuple(sorted(set(sub_changes["tools"][2]) | dis_tools)),
+        added_policies=sub_changes["policies"][0], modified_policies=sub_changes["policies"][1],
+        removed_policies=tuple(sorted(set(sub_changes["policies"][2]) | dis_pols)),
         file_diffs=file_diffs, thin_mem_before_chars=len(b_thin), thin_mem_after_chars=len(a_thin),
         thin_mem_diff=t_diff, added_design_lessons=a_less,
+        added_skills=skill_changes[0], modified_skills=skill_changes[1],
+        removed_skills=tuple(sorted(set(skill_changes[2]) | dis_skills)),
     )
 
 

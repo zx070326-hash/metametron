@@ -24,6 +24,4 @@ diverge at low frequency (drude model, static value infinite). Pressure reflecti
 - `laws/` — the commons laws: `REGISTRY.json`, one module per law, `LEDGER.jsonl`, and `CLAIMS.md` (how to submit a claim).
 - `assets/ontology.json` — coordinate vocabulary.
 
-Duality with the EM commons (planar layers): (v, p) <-> (E, H) for TM, ρ <-> ε, κ <-> μ, rigid wall <-> PEC, micro-perforated panel (series) <-> resistive sheet (shunt). One caution:
-a law does not transfer by renaming alone. Its hidden assumptions transfer too, and the materials that are typical here
-(viscous porous layers, ρ_s = ∞; resonators with κ_∞ < 1) sit in corners that are rare in the EM catalog.
+Structural correspondence with planar EM layers: (v, p) <-> (E, H) for TM, ρ <-> ε, κ <-> μ, rigid wall <-> PEC, micro-perforated panel (series) <-> resistive sheet (shunt).

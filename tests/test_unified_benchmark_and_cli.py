@@ -23,14 +23,14 @@ def test_cli_help_packs_check_solvers_and_export_harbor(tmp_path: Path) -> None:
     """Verify `python -m metron.cli` core commands run cleanly with valid JSON outputs."""
     p_help = _run_py(["-m", "metron.cli", "--help"])
     assert p_help.returncode == 0
-    for cmd in ("packs", "check-solvers", "generate", "export-harbor", "evolve", "benchmark"):
+    for cmd in ("packs", "check-solvers", "generate", "export-harbor", "evolve", "generation", "benchmark"):
         assert cmd in p_help.stdout
 
     p_packs = _run_py(["-m", "metron.cli", "packs"])
     assert p_packs.returncode == 0, p_packs.stderr
     packs_data = json.loads(p_packs.stdout)
-    assert packs_data["ok"] is True and packs_data["count"] == 2
-    assert {p["domain_id"] for p in packs_data["packs"]} == {"metamaterials", "pde_topology"}
+    assert packs_data["ok"] is True and packs_data["count"] == 3
+    assert {p["domain_id"] for p in packs_data["packs"]} == {"acoustics", "metamaterials", "pde_topology"}
 
     p_solvers = _run_py(["-m", "metron.cli", "check-solvers"])
     assert p_solvers.returncode == 0, p_solvers.stderr
@@ -98,3 +98,24 @@ def test_pipeline_benchmark_dry_run_all_arms_resume_mimic_human_and_side_bonus(t
     ])
     assert p2.returncode == 0, p2.stderr
     assert json.loads(p2.stdout)["ok"] is True
+
+
+def test_cli_generation_subcommand_three_domains_dry_run(tmp_path: Path) -> None:
+    """Verify `python -m metron.cli generation --dry-run` across metamaterials, acoustics, and pde_topology without creating `runs/`."""
+    _ = tmp_path
+    had_runs_before = (ROOT / "runs").exists()
+    for dom in ("metamaterials", "acoustics", "pde_topology"):
+        p_gen = _run_py([
+            "-m", "metron.cli", "generation",
+            "--domain", dom,
+            "--generations", "2",
+            "--tasks-per-gen", "2",
+            "--evolve-outer",
+            "--dry-run",
+        ])
+        assert p_gen.returncode == 0, f"{dom} failed: {p_gen.stderr}"
+        out = json.loads(p_gen.stdout)
+        assert out["ok"] is True and out["domain"] == dom and out["num_generations"] == 2
+        assert out["commons_phase_locked"] is True
+    if not had_runs_before:
+        assert not (ROOT / "runs").exists()

@@ -21,7 +21,8 @@ for _p in (str(_REPO_ROOT), str(_REPO_ROOT / "src")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from metron.core.harbor import HarborTaskSpec, load_harbor_task  # noqa: E402
+from metron.actor.inner_harness import load_inner_harness_instance  # noqa: E402
+from metron.core.harbor import HarborTaskSpec, harbor_report_to_candidate_record, load_harbor_task  # noqa: E402
 from metron.evolution.outer_evolver import MetaEpisodeRecord, OuterHarnessEvolver, save_meta_episode  # noqa: E402
 from metron.evolution.outer_harness import CodexVerifierCompiler, OuterHarnessOptimizer  # noqa: E402
 from metron.generator import (  # noqa: E402
@@ -35,8 +36,9 @@ from metron.generator import (  # noqa: E402
     synthesize_builtin_family,
     validate_harbor_task_dir,
 )
-from metron.kernel.archive import MetronArchive  # noqa: E402
-from metron.loop.rsi_loop import DualEvolutionLoop  # noqa: E402
+from metron.kernel.archive import MetronArchive, check_inner_ratchet  # noqa: E402
+from metron.loop.rsi_loop import DualEvolutionLoop, _cert_metrics  # noqa: E402
+from metron.verifier.hybrid import EvolvingVerifier  # noqa: E402
 from metron.verifier.schema import CandidateRecord, HumanFeedback, VerifierSnapshot  # noqa: E402
 
 
@@ -197,12 +199,13 @@ def run_evolve_pipeline(
         archive, model=model, reasoning_effort=reasoning_effort, timeout_sec=min(420.0, timeout_sec),
         proposer_fn=_dry_run_inner_proposer if dry_run else None,
     )
+    evolver = OuterHarnessEvolver()
     loop = DualEvolutionLoop(
-        archive, verifier_compiler=compiler, outer_optimizer=opt, outer_evolver=OuterHarnessEvolver(),
-        evolve_outer=evolve_outer, max_calls=max_calls, timeout_sec=timeout_sec,
+        archive, verifier_compiler=compiler, outer_optimizer=opt, outer_evolver=evolver,
+        evolve_outer=(evolve_outer and dry_run), max_calls=max_calls, timeout_sec=timeout_sec,
     )
     meta_train = meta_val_b = meta_val_a = ()
-    if evolve_outer:
+    if evolve_outer and dry_run:
         ep0 = MetaEpisodeRecord("outer_v0", "ep_mt_1", train_t.task_id, train_t.domain_id, "sub_r1", True, 0, (), False, 0.60, 0.58, -0.02, -0.15, -0.18, -0.03, False, False, 3, max_calls, False, 1.0, True, split="meta_train")
         save_meta_episode(archive, ep0)
         meta_train = (ep0,)
@@ -219,10 +222,60 @@ def run_evolve_pipeline(
             "meta_proposer_fn": _dry_run_meta_proposer if dry_run else None,
         }],
     )
+    summary_dict = summary.to_dict()
+    if evolve_outer and not dry_run:
+        r0 = summary.rounds[0]
+        ev = EvolvingVerifier(summary.final_verifier)
+
+        def _live_meta_ep(oid: str, ep_id: str, task: HarborTaskSpec, split: str) -> MetaEpisodeRecord:
+            inst0 = load_inner_harness_instance(archive, "base_v0")
+            w0 = archive.root / "work" / f"{ep_id}_base" / task.task_id
+            rb = inst0.solve(task, work_dir=w0, max_calls=max_calls, timeout_sec=timeout_sec, codex_model=model, reasoning_effort=reasoning_effort)
+            cb = ev.evaluate(harbor_report_to_candidate_record(task, rb.best_candidate or {}, rb.best_report or {"passed": rb.passed}))
+            tvb = archive.save_trace(f"{ep_id}_base", task.task_id, trajectory_jsonl=rb.trajectory_jsonl, mcp_ledger_jsonl=rb.mcp_ledger_jsonl, certificate={**cb.to_dict(), "domain_id": task.domain_id, "oracle_report": rb.best_report}, workspace_dir=w0, calls_used=rb.calls_used, max_calls=max_calls, wall_sec=rb.wall_sec, timed_out=rb.timed_out)
+            o_opt = OuterHarnessOptimizer(archive, outer_id=oid, model=model, reasoning_effort=reasoning_effort, timeout_sec=min(420.0, timeout_sec))
+            sub_id = f"sub_{ep_id}_{oid}"
+            mp = o_opt.propose_and_preverify(parent_branch_id="base_v0", sub_branch_id=sub_id, trace_view=tvb, certificate=cb, task_spec=task, aligned_verifier_digest=summary.final_verifier.digest, verifier_snapshot=summary.final_verifier)
+            if not (mp.pre_verified and mp.branch_dir):
+                ep = MetaEpisodeRecord(oid, ep_id, task.task_id, task.domain_id, sub_id, False, mp.repair_attempts, mp.caught_errors, False, cb.composite_score, cb.composite_score, 0.0, rb.best_min_margin, rb.best_min_margin, 0.0, not bool(cb.t2_failed_predicates), False, 0, max_calls, False, round(mp.outer_wall_sec, 2), False, split=split)
+                save_meta_episode(archive, ep); return ep  # noqa: E702
+            ra = load_inner_harness_instance(archive, sub_id).solve(task, work_dir=archive.root / "work" / f"{ep_id}_cand" / task.task_id, max_calls=max_calls, timeout_sec=timeout_sec, codex_model=model, reasoning_effort=reasoning_effort)
+            ca = ev.evaluate(harbor_report_to_candidate_record(task, ra.best_candidate or {}, ra.best_report or {"passed": ra.passed}))
+            ad = check_inner_ratchet(_cert_metrics(rb, cb), _cert_metrics(ra, ca)).adopted
+            archive._set_inner_branch_status(sub_id, "STALE", extra_meta={"stale_reason": "evolve_meta_probe"})
+            dsc = round(ca.composite_score - cb.composite_score, 6)
+            dmg = round(ra.best_min_margin - rb.best_min_margin, 6) if (ra.best_min_margin is not None and rb.best_min_margin is not None) else 0.0
+            ep = MetaEpisodeRecord(oid, ep_id, task.task_id, task.domain_id, sub_id, True, mp.repair_attempts, mp.caught_errors, ad, cb.composite_score, ca.composite_score, dsc, rb.best_min_margin, ra.best_min_margin, dmg, not bool(cb.t2_failed_predicates), not bool(ca.t2_failed_predicates), ra.calls_used, max_calls, ra.timed_out, round(mp.outer_wall_sec + ra.wall_sec, 2), MetaEpisodeRecord.compute_phantom_edit(pre_verify_passed=True, calls_used=ra.calls_used, delta_score=dsc, inner_adopted=ad), oob_count=ra.oob_count, split=split)
+            save_meta_episode(archive, ep); return ep  # noqa: E702
+
+        tv_b1 = archive.get_readonly_trace_view("r1_base", train_t.task_id)
+        bc1 = tv_b1.read_certificate()
+        b_sc1 = float(bc1.get("composite_score") or 0.0)
+        b_mg1 = (bc1.get("oracle_report") or {}).get("min_margin")
+        if r0.inner_proposal and r0.inner_proposal.pre_verified and (archive.traces_dir / "r1_cand" / train_t.task_id).is_dir():
+            cc1 = archive.get_readonly_trace_view("r1_cand", train_t.task_id).read_certificate()
+            a_sc1, a_mg1 = float(cc1.get("composite_score") or 0.0), (cc1.get("oracle_report") or {}).get("min_margin")
+            cu1, ws1, to1 = int(cc1.get("calls_used") or 0), float(cc1.get("wall_sec") or 0.0), bool(cc1.get("timed_out"))
+            ad1 = bool(r0.inner_ratchet and r0.inner_ratchet.adopted)
+            dsc1, dmg1 = round(a_sc1 - b_sc1, 6), (round(float(a_mg1) - float(b_mg1), 6) if (a_mg1 is not None and b_mg1 is not None) else 0.0)
+            mt_ep = MetaEpisodeRecord("outer_v0", "ep_mt_r1", train_t.task_id, train_t.domain_id, r0.inner_proposal.sub_branch_id, True, r0.inner_proposal.repair_attempts, r0.inner_proposal.caught_errors, ad1, b_sc1, a_sc1, dsc1, b_mg1, a_mg1, dmg1, not bool(bc1.get("t2_failed_predicates")), not bool(cc1.get("t2_failed_predicates")), cu1, max_calls, to1, round(r0.inner_proposal.outer_wall_sec + ws1, 2), MetaEpisodeRecord.compute_phantom_edit(pre_verify_passed=True, calls_used=cu1, delta_score=dsc1, inner_adopted=ad1), split="meta_train")
+        else:
+            mt_ep = MetaEpisodeRecord("outer_v0", "ep_mt_r1", train_t.task_id, train_t.domain_id, r0.inner_proposal.sub_branch_id if r0.inner_proposal else "sub_r1", False, r0.inner_proposal.repair_attempts if r0.inner_proposal else 0, r0.inner_proposal.caught_errors if r0.inner_proposal else (), False, b_sc1, b_sc1, 0.0, b_mg1, b_mg1, 0.0, not bool(bc1.get("t2_failed_predicates")), False, 0, max_calls, False, 0.0, False, split="meta_train")
+        save_meta_episode(archive, mt_ep)
+        oprop = evolver.evolve_outer(archive, "outer_v0", "outer_v1", [mt_ep], codex_model=model, reasoning_effort=reasoning_effort, timeout_sec=timeout_sec, trace_views=[tv_b1])
+        summary_dict["rounds"][0]["outer_proposal"] = oprop.to_dict()
+        if oprop.integrity_passed:
+            mv_b_ep = _live_meta_ep("outer_v0", "ep_mv_o0", heldout_t, "meta_val")
+            mv_a_ep = _live_meta_ep("outer_v1", "ep_mv_o1", heldout_t, "meta_val")
+            oratch, _, _ = evolver.evaluate_and_adopt_outer(archive, "outer_v0", "outer_v1", [mv_b_ep], [mv_a_ep])
+            summary_dict["rounds"][0]["outer_ratchet"] = oratch.to_dict()
+            if oratch.adopted:
+                summary_dict["final_outer_id"] = summary_dict["rounds"][0]["active_outer_id"] = "outer_v1"
+
     report = {
         "ok": True, "dry_run": dry_run, "out_dir": str(out_root), "archive_dir": str(archive.root),
         "train_task": train_t.task_id, "heldout_task": heldout_t.task_id,
-        "evolve_outer": evolve_outer, "summary": summary.to_dict(),
+        "evolve_outer": evolve_outer, "summary": summary_dict,
     }
     (out_root / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return report

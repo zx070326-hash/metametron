@@ -20,12 +20,15 @@ from metron.evolution.outer_harness import (
     CodexVerifierCompiler,
     OuterHarnessOptimizer,
     OuterProposalResult,
+    classify_recurring_problem,
     reproject_and_recertify,
+    summarize_prior_falsified_attempts,
 )
 from metron.evolution.outer_templates import (
     PreVerifyResult,
     init_outer_harness_v0,
     load_router_policy_module,
+    prescribe_skill_plumber_action,
     run_verse_pre_verify,
 )
 
@@ -44,12 +47,15 @@ __all__ = [
     "OuterProposalResult",
     "PreVerifyResult",
     "aggregate_outer_meta_metrics",
+    "classify_recurring_problem",
     "diff_outer_harnesses",
     "init_outer_harness_v0",
     "load_meta_episodes",
     "load_router_policy_module",
+    "prescribe_skill_plumber_action",
     "reproject_and_recertify",
     "run_verse_pre_verify",
     "save_meta_episode",
+    "summarize_prior_falsified_attempts",
     "verify_outer_candidate_integrity",
 ]

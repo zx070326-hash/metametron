@@ -304,8 +304,7 @@ def _rand_layer(rng, magnetic: bool, catalog_only: bool) -> dict:
         ei = float(rng.uniform(1.0, 6.0))
         eps = {"model": "debye", "eps_inf": ei, "eps_s": float(ei + rng.uniform(0.0, 20.0)), "f_relax_ghz": float(np.exp(rng.uniform(math.log(0.3), math.log(60.0))))}
     if magnetic and rng.random() < 0.6:
-        # ferrite-like (mu_inf = 1) or split-ring-like (Pendry: mu(0) >= mu(inf) = 1 - F < 1); the latter is the corner where a
-        # layer can turn evanescent at high frequency under oblique incidence (v4.4: hidden assumption of the oblique TM law)
+        # ferrite-like (mu_inf = 1) or resonant Lorentz permeability (Pendry: mu_s >= mu_inf < 1)
         x_inf = 1.0 if rng.random() < 0.6 else float(rng.uniform(0.15, 1.0))
         mu = {"model": "lorentz", "x_inf": x_inf, "x_s": float(x_inf + rng.uniform(0.0, 5.0)), "f0_ghz": float(np.exp(rng.uniform(math.log(0.3), math.log(20.0)))),
               "gamma_ghz": float(np.exp(rng.uniform(math.log(0.3), math.log(20.0))))}

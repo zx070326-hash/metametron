@@ -26,6 +26,9 @@ class HarnessDiffReport:
     removed_policies: tuple[str, ...]
     thin_mem_char_delta: int
     added_design_lessons: tuple[str, ...] = ()
+    added_skills: tuple[str, ...] = ()
+    modified_skills: tuple[str, ...] = ()
+    removed_skills: tuple[str, ...] = ()
 
     @classmethod
     def from_branch_diff(cls, diff: InnerBranchDiffReport) -> HarnessDiffReport:
@@ -42,6 +45,9 @@ class HarnessDiffReport:
             removed_policies=diff.removed_policies,
             thin_mem_char_delta=diff.thin_mem_after_chars - diff.thin_mem_before_chars,
             added_design_lessons=diff.added_design_lessons,
+            added_skills=diff.added_skills,
+            modified_skills=diff.modified_skills,
+            removed_skills=diff.removed_skills,
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -143,6 +149,7 @@ def render_whitebox_diff_markdown(
         f"- **`harness.py` / `prompt.md` changed**: {harness_diff.harness_py_changed} / {harness_diff.prompt_md_changed}",
         f"- **`tools/` added / modified / removed**: {list(harness_diff.added_tools)} / {list(harness_diff.modified_tools)} / {list(harness_diff.removed_tools)}",
         f"- **`policies/` added / modified / removed**: {list(harness_diff.added_policies)} / {list(harness_diff.modified_policies)} / {list(harness_diff.removed_policies)}",
+        f"- **`skills/` added / modified / removed**: {list(harness_diff.added_skills)} / {list(harness_diff.modified_skills)} / {list(harness_diff.removed_skills)}",
         f"- **`thin_mem.md` char delta**: {harness_diff.thin_mem_char_delta:+d}",
         f"- **Added `design_lessons`**: {list(harness_diff.added_design_lessons)}",
     ]

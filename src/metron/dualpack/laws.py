@@ -27,12 +27,44 @@ from typing import Any, Callable, Iterable
 KINDS = ("witness", "red_line", "failure_region", "counterexample")
 
 
-def commons_hash(commons_dir: str | Path, files: Iterable[str] = ("scripts/tmm_whitebox.py", "scripts/bounds.py",
-                                                                   "scripts/invariants.py", "assets/rf_absorber_materials.json")) -> str:
+def _registry_bytes_without_frontier(raw: bytes) -> bytes:
+    try:
+        data = json.loads(raw.decode("utf-8"))
+        if isinstance(data, dict) and isinstance(data.get("laws"), dict):
+            laws = {
+                k: ({lk: lv for lk, lv in v.items() if lk != "frontier"} if isinstance(v, dict) else v)
+                for k, v in data["laws"].items()
+            }
+            return json.dumps({**data, "laws": laws}, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    except Exception:
+        pass
+    return raw.replace(b"\r\n", b"\n")
+
+
+def commons_hash(commons_dir: str | Path, files: Iterable[str] | None = None) -> str:
+    root = Path(commons_dir)
+    if files is None:
+        discovered: list[Path] = []
+        for sub, pat in (("scripts", "*.py"), ("laws", "*.py"), ("assets", "*.json")):
+            d = root / sub
+            if d.is_dir():
+                discovered.extend(sorted(p for p in d.glob(pat) if p.is_file()))
+        reg = root / "laws" / "REGISTRY.json"
+        if reg.is_file():
+            discovered.append(reg)
+        rels = sorted({p.relative_to(root).as_posix() for p in discovered})
+    else:
+        rels = [str(f) for f in files]
     h = hashlib.sha256()
-    for f in files:
-        p = Path(commons_dir) / f
-        h.update(f.encode()); h.update(p.read_bytes() if p.is_file() else b"<missing>")
+    for f in rels:
+        p = root / f
+        h.update(f.encode("utf-8"))
+        if not p.is_file():
+            h.update(b"<missing>")
+        elif f.replace("\\", "/") == "laws/REGISTRY.json":
+            h.update(_registry_bytes_without_frontier(p.read_bytes()))
+        else:
+            h.update(p.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:16]
 
 
