@@ -62,8 +62,15 @@ def _infer_candidate_assumptions(
     s2 = math.sin(math.radians(theta)) ** 2
     dom_low = domain_id.lower()
     is_acoustics = "acoust" in dom_low
+    is_pde = ("pde" in dom_low or "thermal" in dom_low or "cloak" in dom_low)
 
     layers = _unwrap_layers(candidate)
+    if is_pde and not layers:
+        assumptions.update({"linear", "passive", "variational_elliptic"})
+        if candidate.get("composite_backed") is not False:
+            assumptions.add("bounded_constituents")
+        if float(env.get("temp_k", candidate.get("temp_k", 300.0)) or 300.0) <= 300.0 + 1e-6:
+            assumptions.add("isothermal_viscosity")
     if layers:
         assumptions.update({"linear", "time_invariant", "passive", "causal", "planar_layered"})
         has_mag = False
@@ -118,6 +125,9 @@ class BlackboxOracleState:
         max_calls: int = 10,
         verify_timeout_sec: float = 25.0,
         red_lines_path: Path | str | None = None,
+        fidelity_router: Any | None = None,
+        low_fidelity_py: Path | str | None = None,
+        conformal_state_path: Path | str | None = None,
     ) -> None:
         self.task = dict(task)
         self.task_id = str(task["task_id"])
@@ -127,9 +137,33 @@ class BlackboxOracleState:
         self.max_calls = int(max_calls)
         self.verify_timeout_sec = float(verify_timeout_sec)
         self.red_lines_path = Path(red_lines_path) if red_lines_path is not None else None
+        self.conformal_state_path = Path(conformal_state_path) if conformal_state_path is not None else None
+        self._calibrator: Any | None = None
+        if self.conformal_state_path is not None:
+            from metron.actor.live_probes import PersistentConformalCalibrator
+
+            self._calibrator = PersistentConformalCalibrator(self.conformal_state_path)
+
+        if fidelity_router is not None:
+            self.fidelity_router = fidelity_router
+        elif low_fidelity_py is not None and Path(low_fidelity_py).is_file():
+            from metron.verifier.fidelity_router import HarborFidelityRouter, load_low_fidelity_script_fn
+
+            lf_fn = load_low_fidelity_script_fn(Path(low_fidelity_py), timeout_sec=min(15.0, float(verify_timeout_sec)))
+            self.fidelity_router = (
+                HarborFidelityRouter(low_fid_fn=lf_fn, allow_safe_admit=False, min_calibration_samples=3)
+                if lf_fn is not None
+                else None
+            )
+        else:
+            self.fidelity_router = None
+
+        if self.fidelity_router is not None and self._calibrator is not None:
+            self._calibrator.hydrate_router(self.fidelity_router)
 
         self.calls_used: int = 0
         self.red_line_blocks: int = 0
+        self.lf_calls_saved: int = 0
         self.best_passed: bool = False
         self.best_primary_score: float | None = None
         self.best_min_margin: float | None = None
@@ -261,6 +295,7 @@ class BlackboxOracleState:
             "calls_used": self.calls_used,
             "calls_remaining": max(0, self.max_calls - self.calls_used),
             "red_line_blocks": self.red_line_blocks,
+            "lf_calls_saved": self.lf_calls_saved,
             "best_passed": self.best_passed,
             "best_primary_score": self.best_primary_score,
             "best_min_margin": self.best_min_margin,
@@ -284,6 +319,21 @@ class BlackboxOracleState:
 
         if blocked := self._check_red_lines(candidate):
             return blocked
+
+        pending_lf_rep: dict[str, Any] | None = None
+        if self.fidelity_router is not None:
+            lf_dec = self.fidelity_router.route(candidate, invoke_oracle_on_escalate=False)
+            if lf_dec.oracle_replaced and lf_dec.action == "SAFE_REJECT_LF":
+                self.lf_calls_saved += 1
+                rem = max(0, self.max_calls - self.calls_used)
+                self._append_ledger({"event": "lf_conformal_blocked", "ts": time.time(), "calls_used": self.calls_used, "reason": lf_dec.reason, "candidate": dict(candidate)})
+                return {
+                    "ok": False, "passed": False, "blocked_by_low_fidelity": True,
+                    "calls_used": self.calls_used, "calls_remaining": rem, "remaining_calls": rem,
+                    "min_margin": lf_dec.lf_min_margin, "primary_score": lf_dec.lf_primary_score,
+                    "violations": [lf_dec.reason], "reasons": [lf_dec.reason],
+                }
+            pending_lf_rep = lf_dec.lf_report
 
         if self.calls_used >= self.max_calls:
             msg = f"Hard oracle call budget ({self.max_calls}) exhausted. Stop and summarize your best evaluated candidate."
@@ -331,6 +381,15 @@ class BlackboxOracleState:
             return out
 
         rep = res.get("report") or {}
+        if self.fidelity_router is not None and pending_lf_rep is not None and getattr(self.fidelity_router, "auto_calibrate_online", True):
+            self.fidelity_router.observe_pair(candidate, pending_lf_rep, rep)
+            if self._calibrator is not None:
+                self._calibrator.record_pair(
+                    pending_lf_rep,
+                    rep,
+                    domain_id=str(self.task.get("subdomain") or self.task.get("domain_id") or ""),
+                    task_id=self.task_id,
+                )
         passed = bool(rep.get("passed", False))
         primary = rep.get("primary_score")
         min_margin = rep.get("min_margin")
@@ -381,6 +440,8 @@ def build_blackbox_mcp(
     max_calls: int,
     verify_timeout_sec: float = 25.0,
     red_lines_path: Path | str | None = None,
+    low_fidelity_py: Path | str | None = None,
+    conformal_state_path: Path | str | None = None,
 ) -> Any:
     """Create a configured `MCPServer` serving a single sealed open-world task."""
     from mcp.server.mcpserver import MCPServer
@@ -392,6 +453,8 @@ def build_blackbox_mcp(
         max_calls=max_calls,
         verify_timeout_sec=verify_timeout_sec,
         red_lines_path=red_lines_path,
+        low_fidelity_py=low_fidelity_py,
+        conformal_state_path=conformal_state_path,
     )
     mcp.oracle_state = oracle_state  # type: ignore[attr-defined]
 
@@ -407,7 +470,7 @@ def build_blackbox_mcp(
 
     @mcp.tool()
     def oracle_evaluate(candidate: dict[str, Any]) -> dict[str, Any]:
-        """Evaluate ONE candidate JSON on the exact black-box physics oracle (after 0-cost red-line gate)."""
+        """Evaluate ONE candidate JSON on the exact black-box physics oracle (after 0-cost red-line & LF gates)."""
         return oracle_state.oracle_evaluate(candidate)
 
     return mcp
@@ -424,6 +487,16 @@ def main() -> None:
         default=None,
         help="Optional path to .metron_red_lines.json (defaults to ./ .metron_red_lines.json if present)",
     )
+    parser.add_argument(
+        "--low-fidelity-py",
+        default=None,
+        help="Optional path to task environment/low_fidelity_baseline.py for Stage-2 conformal LF gate",
+    )
+    parser.add_argument(
+        "--conformal-state-json",
+        default=None,
+        help="Optional path to persistent conformal (LF, HF) calibration JSON state",
+    )
     args = parser.parse_args()
 
     default_rl = Path.cwd() / ".metron_red_lines.json"
@@ -436,6 +509,8 @@ def main() -> None:
         max_calls=args.max_calls,
         verify_timeout_sec=float(args.verify_timeout_sec),
         red_lines_path=rl_path,
+        low_fidelity_py=args.low_fidelity_py,
+        conformal_state_path=args.conformal_state_json,
     )
     mcp.run(transport="stdio")
 

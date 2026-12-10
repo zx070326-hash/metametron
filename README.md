@@ -1,11 +1,11 @@
 # Metron — Unified Scientific RSI (`v3 Evolution Engine × v4.4 Epistemic Substrate`)
 
 Metron unifies the **4-Layer Guarded Scientific RSI Evolution Engine (`v3`)** and the **Epistemic Environment & Verification Substrate (`v4.4`)** around a single Harbor v1.0 + Filesystem-First Archive closed loop:
-- **`v3` Evolution Engine** (`src/metron/{kernel,verifier,actor,evolution,loop}/`): Immutable `MetronArchive` TCB, two-timescale `EvolvingVerifier` ($V_t$), OO `Inner-Harness` ($A_t$) with hooked memory, falsifiable `skills/` micro-contracts, and AST-compiled `tools/`, `SIM Casebook`-guided `Outer-Harness` ($O_t$) under Dual-Pool (`INCUBATING` stepping-stone vs paired counterfactual `ACTIVE` Trunk) ratchets, plus **Delta-Event Hysteresis Sleep Consolidation & Two-Tier `Domain -> base_v0` Meta-Compounding** (`sleep_consolidation.py`).
-- **`v4.4` Epistemic Environment & Verification Substrate** (`packs/<domain>/{public,solver,private}` + `src/metron/dualpack/`): Shared whitebox physics `commons`, cross-domain byte-identical `LawCourt` tracking universal bounds (`L-xxxx`) and reachable attainment frontiers (`s*`), write-verified `LawBook` (`witness` dominance coverage `U(W)`, deductive `red_line`, `failure_region`), read-only numeric capability boundary `solver/VIEW.json` (`coverage_boundary` & `slice_boundary`), and **`2/3` Frontier + `<= 1/3` Anchor-Twist-Tighten Escalated Consolidation** Harbor task synthesis (`harbor_bridge.py`).
+- **`v3` Evolution Engine** (`src/metron/{kernel,verifier,actor,evolution,loop}/`): Immutable `MetronArchive` TCB, two-timescale `EvolvingVerifier` ($V_t$) with 3-stage speculative `Red-Line -> Conformal LF -> HF Oracle` cascade (`loop/oracle_cascade.py`), OO `Inner-Harness` ($A_t$) with hooked memory, falsifiable `skills/` micro-contracts under continuous `HyperBox` DNF algebra (`verifier/box_algebra.py`), and noise-invariant AST anti-unified `tools/` with typed `TOOL_ABI` (`actor/tool_synthesis.py`), `SIM Casebook` + `UCB1` bandit-routed `Outer-Harness` ($O_t$, `evolution/casebook_router.py`) under Micro MAP-Elites QD (`kernel/qd_pool.py`) & sequential paired counterfactual `ACTIVE` Trunk ratchets, plus **Delta-Event Hysteresis Sleep Consolidation, Counterfactual LOO Free-Rider Pruning & Two-Tier `Domain -> base_v0` Meta-Compounding** (`sleep_consolidation.py`).
+- **`v4.4` Epistemic Environment & Verification Substrate** (`packs/<domain>/{public,solver,private}` + `src/metron/dualpack/`): Shared whitebox physics `commons`, declarative typed `PosetSpec` dominance & symmetry protocol (`dualpack/poset.py`), 3-domain byte-identical `LawCourt` (`metamaterials`, `acoustics`, `pde_topology`) with hybrid Halton QMC + `L-BFGS-B` + `Nelder-Mead` adversarial attacks and bidirectional solver `claims/*.py -> Phase 6 Sandboxed LawCourt -> Auto Red-Line` admission (`dualpack/gen/claim_court.py`), write-verified `LawBook` (`witness` dominance coverage `U(W)`, deductive `red_line`, `failure_region`), read-only numeric capability boundary `solver/VIEW.json` (`coverage_boundary` & `slice_boundary`), and **`2/3` Frontier + `<= 1/3` Anchor-Twist-Tighten Escalated Consolidation** Harbor task synthesis (`harbor_bridge.py`).
 
 > **Authoritative Architecture Specification**: [`docs/METRON_V5_UNIFIED_ARCHITECTURE.md`](docs/METRON_V5_UNIFIED_ARCHITECTURE.md)  
-> *(Lineage design records: [`docs/METRON_V3_DESIGN.md`](docs/METRON_V3_DESIGN.md) · [`docs/METRON_V4_DUAL_DOMAIN.md`](docs/METRON_V4_DUAL_DOMAIN.md) · [`docs/METRON_V44_LAW_LOOP.md`](docs/METRON_V44_LAW_LOOP.md))*
+> **Pre-Registered Top-Venue Evaluation Protocol**: [`docs/PREREG_EVALUATION_PROTOCOL.md`](docs/PREREG_EVALUATION_PROTOCOL.md)
 
 ---
 
@@ -14,30 +14,30 @@ Metron unifies the **4-Layer Guarded Scientific RSI Evolution Engine (`v3`)** an
 ```text
 metron/
 ├── docs/
-│   ├── METRON_V5_UNIFIED_ARCHITECTURE.md  # Authoritative v5 unified spec (v3 Engine × v4.4 Substrate)
-│   └── METRON_V3_DESIGN.md / METRON_V4_DUAL_DOMAIN.md / METRON_V44_LAW_LOOP.md
+│   ├── METRON_V5_UNIFIED_ARCHITECTURE.md  # Authoritative v5.2 unified spec (v3 Engine × v4.4 Substrate)
+│   └── PREREG_EVALUATION_PROTOCOL.md      # Pre-registered 4-domain & OOD BYO-Task evaluation/ablation protocol
 ├── packs/                                 # Asymmetric Progressive-Disclosure Domain Packs
 │   ├── metamaterials/{public,solver,private}  # Planar/2D EM absorbers: whitebox TMM, LawCourt, 12 Golden Seeds
 │   ├── acoustics/{public,private}             # Planar acoustic absorbers: byte-identical LawCourt & quad
-│   └── pde_topology/{public,private}          # Continuum PDE / skfem multiphysics topology seeds & engines
+│   └── pde_topology/{public,private}          # Continuum PDE / skfem multiphysics: byte-identical LawCourt, Wiener/Hele-Shaw bounds
 ├── pipelines/                             # Official Top-Level Entrypoints
-│   ├── run_generation.py                  # Unified Gen g -> Gen g+1 closed loop (<= 95 L: harbor_bridge <-> loop.{generation,sleep_consolidation})
+│   ├── run_generation.py                  # Unified Gen g -> Gen g+1 closed loop (+ --task-stream BYO, --sandbox-mode, --export-dashboard, --ablation)
 │   ├── generate.py                        # Dual-Track Harbor v1.0 TaskOracle synthesis & G1-G5 audit
 │   ├── evolve.py                          # 4-Layer RSI runner (Signal 1 Verifier + Signal 2 Inner + Signal 3 Outer)
 │   └── benchmark.py                       # Parallel resumable 10-arm benchmark + Mimic-Human + Side Bonus
 ├── src/metron/
-│   ├── cli.py                             # Unified CLI (<= 280 L): packs, check-solvers, generate, export-harbor, evolve, benchmark
-│   ├── core/                              # Domain-agnostic Harbor v1.0 specs, digests, types, agent adapters
+│   ├── cli.py                             # Unified CLI (<= 280 L): packs, check-solvers, generate, export-harbor, evolve, benchmark, generation
+│   ├── core/                              # Harbor v1.0 specs, digests, types, hard sandbox (Docker/Seatbelt/bwrap), AgentBackend & compute routing
 │   ├── packs/loader.py                    # Minimal 3-tier pack loader (<= 180 L; zero solver access to private/)
-│   ├── dualpack/                          # v4.4 LawBook, dominance U(W), VIEW.json, Casebook, harbor_bridge.py (2/3 Frontier + 1/3 Anchor-Twist-Tighten)
-│   ├── kernel/archive.py                  # Layer 0 Immutable TCB Archive, ACTIVE Trunk & 3-slot INCUBATING ratchets
-│   ├── verifier/                          # Layer 4c EvolvingVerifier (T1 conformal router, T2 taste checkers, T3 BT)
-│   ├── actor/                             # OO BaseInnerHarness, memory_hooks.py, 4-section skill_contract.py
-│   ├── evolution/                         # OuterHarnessOptimizer (SIM Casebook + VERSE) & OuterHarnessEvolver (5-canary)
-│   ├── loop/                              # generation.py (<= 260 L), sleep_consolidation.py (<= 250 L) & rsi_loop.py (<= 250 L)
+│   ├── dualpack/                          # LawBook, declarative PosetSpec U(W), non-parametric EpistemicAdapter, VIEW, Casebook, claim_court & harbor_bridge
+│   ├── kernel/                            # Layer 0 Immutable TCB Archive, ACTIVE Trunk, Micro MAP-Elites QD Pool & LOO free-rider audit
+│   ├── verifier/                          # Layer 4c EvolvingVerifier (T1 conformal router, T2 taste, T3 BT) & continuous HyperBox DNF algebra
+│   ├── actor/                             # OO BaseInnerHarness, memory_hooks, skill_contract, tool_synthesis, live_probes & evolvable solve_graph
+│   ├── evolution/                         # OuterHarnessOptimizer (SIM Casebook + Semantic AST/DNF + UCB1 Bandit + Batch Synthesis + QD Crossover + VERSE)
+│   ├── loop/                              # generation.py (<= 275 L), oracle_cascade.py, sleep_consolidation.py (<= 275 L), telemetry.py & rsi_loop.py
 │   ├── baselines/                         # 10 unified academic comparison & ablation arms on Harbor + Archive
-│   └── generator/                         # Generator-only TaskOracle synthesis, Harbor export & tamper-proof MCP server
-└── tests/                                 # Full regression, AST asymmetric isolation, dual-domain LawCourt & generation suite
+│   └── generator/                         # Generator-only TaskOracle synthesis, Harbor export & 3-stage red-line/LF/HF persistent MCP server
+└── tests/                                 # Full regression, AST asymmetric isolation, 3-domain LawCourt, v5.1 & v5.2 elevations suite
 ```
 
 ### Six-Layer Single Source of Truth (`docs/METRON_V5_UNIFIED_ARCHITECTURE.md` §2–§3)
@@ -62,9 +62,10 @@ metron/
 
 ### CLI & Quickstart
 ```bash
-# Run unified multi-generation closed loop (2/3 Frontier + 1/3 Anchor-Twist-Tighten + Hysteresis Sleep)
+# Run unified 3-domain multi-generation closed loop (2/3 Frontier + 1/3 Anchor-Twist-Tighten + Hysteresis Sleep)
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python pipelines/run_generation.py --domain metamaterials --generations 4 --tasks-per-gen 3 --dry-run
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python pipelines/run_generation.py --domain acoustics --generations 3 --tasks-per-gen 3 --dry-run
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python pipelines/run_generation.py --domain pde_topology --generations 3 --tasks-per-gen 3 --dry-run
 
 # Discover Tier 1 Domain Packs & probe installed physics solvers
 .venv/bin/python -m metron.cli packs

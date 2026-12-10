@@ -546,27 +546,32 @@ class MetronArchive:
     def admit_incubating_branch(
         self, branch_id: str, *, generation: int, min_margin: float | None, margin_gain: float,
         ttl_generations: int = 2, max_incubating: int = 3, cost: float = 0.0, summary: str = "",
-        aligned_verifier_digest: str = "",
+        aligned_verifier_digest: str = "", niche_key: str = "",
     ) -> tuple[LineageRecord, tuple[str, ...]]:
-        """Admit a stepping-stone branch into the bounded `INCUBATING` pool (`max_incubating`, `ttl_generations`)."""
-        inc_meta = {
+        """Admit a stepping-stone branch into the MAP-Elites QD `INCUBATING` pool (`max_incubating`, `ttl_generations`)."""
+        from metron.kernel.qd_pool import select_qd_incubating_occupants
+
+        inc_meta: dict[str, Any] = {
             "incubated_at_generation": int(generation),
             "ttl_generations": max(1, int(ttl_generations)),
             "incubation_min_margin": float(min_margin) if min_margin is not None else None,
             "incubation_margin_gain": round(float(margin_gain), 6),
         }
+        if niche_key:
+            inc_meta["niche_key"] = str(niche_key)
         rec = self._set_inner_branch_status(
             branch_id, "INCUBATING", extra_meta=inc_meta, score=min_margin, cost=cost,
             summary=summary or f"Admitted INCUBATING stepping stone (gen={generation}, gain={margin_gain:+.4f})",
             metadata=inc_meta,
         )
         pool = self.list_incubating_branches(aligned_verifier_digest=aligned_verifier_digest or None)
+        _, overflow_items = select_qd_incubating_occupants(pool, max_incubating=max_incubating)
         evicted: list[str] = []
-        for overflow in pool[max(1, int(max_incubating)):]:
+        for overflow in overflow_items:
             ebid = str(overflow["branch_id"])
             self._set_inner_branch_status(
-                ebid, "STALE", extra_meta={"stale_reason": f"incubation_pool_cap_evicted(max={max_incubating})"},
-                summary=f"Evicted from INCUBATING pool (`max_incubating={max_incubating}`).",
+                ebid, "STALE", extra_meta={"stale_reason": f"incubation_qd_evicted(max={max_incubating})"},
+                summary=f"Evicted from MAP-Elites INCUBATING pool (`max_incubating={max_incubating}`).",
             )
             evicted.append(ebid)
         return rec, tuple(evicted)
@@ -630,9 +635,10 @@ class MetronArchive:
         return tuple(sorted(expired))
 
     def select_outer_parent_branch(
-        self, active_branch_id: str, *, domain_cluster: str | None = None, aligned_verifier_digest: str | None = None
+        self, active_branch_id: str, *, domain_cluster: str | None = None,
+        aligned_verifier_digest: str | None = None, niche_key: str = "",
     ) -> str:
-        """Choose best `INCUBATING` stepping-stone parent for Outer refinement if newer/equal to `active_branch_id`, else `active_branch_id`."""
+        """Choose best `INCUBATING` stepping-stone parent (preferring matching `niche_key`) if newer/equal to `active_branch_id`."""
         latest = self.latest_node_states(kind="inner_harness")
         eff_active = (
             "base_v0"
@@ -641,7 +647,12 @@ class MetronArchive:
         )
         act_mp = self.inner_harnesses_dir / eff_active / "meta.json"
         act_gen = int(json.loads(act_mp.read_text(encoding="utf-8")).get("promoted_at_generation", 0)) if act_mp.is_file() else 0
-        for item in self.list_incubating_branches(domain_cluster=domain_cluster, aligned_verifier_digest=aligned_verifier_digest):
-            if int(item.get("incubated_at_generation", 0)) >= act_gen:
-                return str(item["branch_id"])
-        return eff_active
+        elig = [
+            it for it in self.list_incubating_branches(domain_cluster=domain_cluster, aligned_verifier_digest=aligned_verifier_digest)
+            if int(it.get("incubated_at_generation", 0)) >= act_gen
+        ]
+        if niche_key:
+            for it in elig:
+                if str(it.get("niche_key") or "") == niche_key:
+                    return str(it["branch_id"])
+        return str(elig[0]["branch_id"]) if elig else eff_active

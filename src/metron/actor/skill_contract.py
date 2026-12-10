@@ -176,37 +176,17 @@ def attribute_skill_outcome(skill: SkillContract | None, *, triggered: bool, tra
     return "adopted_and_helped" if (engaged and passed) else "ignored"
 
 def _alpha_fingerprint(fn: ast.FunctionDef | ast.AsyncFunctionDef) -> tuple[str, int] | None:
-    node = copy.deepcopy(fn)
-    if len(node.body) > 1 and isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Constant) and isinstance(node.body[0].value.value, str):
-        node.body = node.body[1:]
-    if sum(1 for _ in ast.walk(node)) < 8: return None  # noqa: E701
-    pos_args = [*node.args.posonlyargs, *node.args.args, *node.args.kwonlyargs]
-    all_args = [*pos_args, *(a for a in (node.args.vararg, node.args.kwarg) if a is not None)]
-    lmap = {name: f"v{i}" for i, name in enumerate(dict.fromkeys(a.arg for a in all_args))}
-    for sub in ast.walk(node):
-        if isinstance(sub, ast.Name) and isinstance(sub.ctx, ast.Store): lmap.setdefault(sub.id, f"v{len(lmap)}")  # noqa: E701
-    for a in all_args: a.arg, a.annotation = lmap[a.arg], None  # noqa: E701
-    node.name, node.returns, node.decorator_list = "_fn", None, []
-    for sub in ast.walk(node):
-        if isinstance(sub, ast.Name) and sub.id in lmap: sub.id = lmap[sub.id]  # noqa: E701
-        elif isinstance(sub, ast.Constant) and isinstance(sub.value, (int, float)) and not isinstance(sub.value, bool): sub.value = 0  # noqa: E701
-    return hashlib.sha256(ast.dump(node, include_attributes=False).encode("utf-8")).hexdigest()[:16], len(pos_args)
+    from metron.actor.tool_synthesis import structural_skeleton_fingerprint
+
+    info = structural_skeleton_fingerprint(fn)
+    return (info[0], info[1]) if info is not None else None
+
 
 def detect_compilable_scratch_cluster(scratch_files: Sequence[Path], *, min_occurrences: int = 3) -> list[dict[str, Any]]:
-    """Detect AST-isomorphic helper functions rewritten across `>= min_occurrences` scratch Python scripts."""
-    clusters: dict[str, dict[str, Any]] = {}
-    for p in (Path(x) for x in scratch_files if Path(x).is_file()):
-        try: tree = ast.parse(src := p.read_text(encoding="utf-8"), filename=str(p))  # noqa: E701
-        except (OSError, SyntaxError): continue  # noqa: E701
-        for node in ast.walk(tree):
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name not in ("self_test", "main") and (fp_info := _alpha_fingerprint(node)):
-                rec = clusters.setdefault(fp_info[0], {"files": [], "names": [], "arity": fp_info[1], "source": ast.get_source_segment(src, node) or ""})
-                rec["files"] = list(dict.fromkeys([*rec["files"], str(p)]))
-                rec["names"] = list(dict.fromkeys([*rec["names"], node.name]))
-    ready = [{"fingerprint": fp, "suggested_tool_name": r["names"][0], "function_names": r["names"], "occurrence_count": len(r["files"]),
-              "files": r["files"], "arity": r["arity"], "representative_source": r["source"]}
-             for fp, r in clusters.items() if len(r["files"]) >= max(1, int(min_occurrences))]
-    return sorted(ready, key=lambda r: (-int(r["occurrence_count"]), str(r["suggested_tool_name"]), str(r["fingerprint"])))
+    """Detect noise-invariant AST-isomorphic helper functions across `>= min_occurrences` scripts (with anti-unification)."""
+    from metron.actor.tool_synthesis import detect_anti_unified_clusters
+
+    return detect_anti_unified_clusters(scratch_files, min_occurrences=min_occurrences)
 
 def slim_skill_after_tool_compile(skill_md: str, tool_rel_path: str, call_hint: str) -> str:
     """Reverse-Slimming Rule: replace verbose procedural `hypothesis` prose with crisp compiled `tools/` pointer."""

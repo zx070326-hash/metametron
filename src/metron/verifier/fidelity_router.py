@@ -360,13 +360,13 @@ if __name__ == "__main__":
 '''
 
 
-def load_harbor_low_fidelity_fn(
-    task_dir: str | Path,
+def load_low_fidelity_script_fn(
+    script_path: str | Path,
     *,
     timeout_sec: float = 15.0,
 ) -> EvaluatorFn | None:
-    """Wrap a Harbor task's `environment/low_fidelity_baseline.py` in an OS-isolated callable."""
-    script = Path(task_dir) / "environment" / "low_fidelity_baseline.py"
+    """Wrap any standalone low-fidelity `.py` script in an OS-isolated callable."""
+    script = Path(script_path)
     if not script.is_file():
         return None
     script_resolved = script.resolve()
@@ -423,6 +423,18 @@ def load_harbor_low_fidelity_fn(
         return {"passed": False, "min_margin": None, "reasons": ["low_fidelity_ipc_missing_marker"]}
 
     return _run_lf
+
+
+def load_harbor_low_fidelity_fn(
+    task_dir: str | Path,
+    *,
+    timeout_sec: float = 15.0,
+) -> EvaluatorFn | None:
+    """Wrap a Harbor task's `environment/low_fidelity_baseline.py` in an OS-isolated callable."""
+    return load_low_fidelity_script_fn(
+        Path(task_dir) / "environment" / "low_fidelity_baseline.py",
+        timeout_sec=timeout_sec,
+    )
 
 
 class HarborFidelityRouter:

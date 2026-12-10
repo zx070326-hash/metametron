@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "note": "Shared coordinate vocabulary (pde_topology commons, v5.1). Isomorphic skeleton with EM and Acoustics commons.",
+ "cell_axes": [
+  "physics_family",
+  "task_type",
+  "bound_proximity",
+  "law_distance"
+ ],
+ "axes": {
+  "physics_family": {
+   "kind": "categorical",
+   "values": [
+    "pde_topology",
+    "pde_thermal_cloak",
+    "pde_conjugate_heatsink"
+   ]
+  },
+  "task_type": {
+   "kind": "categorical",
+   "values": [
+    "topology_design",
+    "near_bound_design",
+    "bound_breaking"
+   ]
+  },
+  "bound_proximity": {
+   "kind": "numeric",
+   "bins": [
+    0.0,
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    3.0
+   ],
+   "meaning": "eta = required / available under the TIGHTEST admitted variational PDE law (court.anchor)"
+  },
+  "law_distance": {
+   "kind": "numeric",
+   "bins": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "meaning": "k = fewest assumptions violated over admitted PDE variational bounds (0: governed by commons law)"
+  }
+ }
+}

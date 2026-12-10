@@ -234,6 +234,8 @@ def summarize_prior_falsified_attempts(
             "id": str(entry.get("id") or ""),
             "change": str(entry.get("change") or ""),
             "diff_fingerprint": str(ctx.get("diff_fingerprint") or ""),
+            "semantic_digest": str(ctx.get("semantic_digest") or ""),
+            "surgery_action": str(ctx.get("surgery_action") or ""),
             "verdict": str(last_out.get("verdict") or "falsified"),
             "note": str(last_out.get("note") or "")[:160],
         })
@@ -300,6 +302,7 @@ class OuterProposalResult:
     prior_falsified_count: int = 0
     blocked_by_casebook: bool = False
     skill_prescription: dict[str, Any] = field(default_factory=dict)
+    semantic_digest: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -314,6 +317,7 @@ class OuterProposalResult:
             "recurring_problem": self.recurring_problem,
             "change_summary": self.change_summary,
             "diff_fingerprint": self.diff_fingerprint,
+            "semantic_digest": self.semantic_digest,
             "domain_id": self.domain_id,
             "prior_falsified_count": self.prior_falsified_count,
             "blocked_by_casebook": self.blocked_by_casebook,
@@ -420,6 +424,10 @@ class OuterHarnessOptimizer:
         skill_prescription: Mapping[str, Any] | None = None,
         compilable_clusters: Sequence[Mapping[str, Any]] = (),
         single_task_episode: bool = True,
+        batch_cluster_brief: str = "",
+        phase_attribution: Mapping[str, Any] | None = None,
+        crossover_md: str = "",
+        heterogeneity_directive: str = "",
     ) -> str:
         parts = [
             (self.outer_dir / "diagnose_prompt.md").read_text(encoding="utf-8").strip(),
@@ -440,6 +448,18 @@ class OuterHarnessOptimizer:
                 + ("\n- Guardrail: Single-task episode — NEVER create or rewrite global `candidate/prompt.md`!" if single_task_episode else "")
             ),
         ]
+        if batch_cluster_brief.strip():
+            parts.append(batch_cluster_brief.strip())
+        if crossover_md.strip():
+            parts.append(crossover_md.strip())
+        if heterogeneity_directive.strip():
+            parts.append(heterogeneity_directive.strip())
+        if phase_attribution:
+            parts.append(
+                "## Solve-Graph Phase Bottleneck Attribution\n"
+                f"- Phase diagnostics: `{json.dumps(dict(phase_attribution), ensure_ascii=False)}`\n"
+                "- You may refine `candidate/policies/solve_graph.json` or `candidate/policies/solve_graph.py` within TCB DAG & share limits."
+            )
         if skill_attribution or compilable_clusters or skill_prescription:
             sp_lines = [f"- Prescription: `{json.dumps(dict(skill_prescription or {}), ensure_ascii=False)}`"]
             if skill_attribution:
@@ -478,6 +498,10 @@ class OuterHarnessOptimizer:
         skill_attribution: Mapping[str, Any] | None = None,
         compilable_clusters: Sequence[Mapping[str, Any]] = (),
         single_task_episode: bool = True,
+        batch_cluster_brief: str = "",
+        phase_attribution: Mapping[str, Any] | None = None,
+        crossover_plan: Any | None = None,
+        heterogeneity_directive: str = "",
     ) -> OuterProposalResult:
         """Diagnose raw trace, consult SIM `Casebook`, edit derived OO subclass, and gate with VERSE at 0 Oracle cost."""
         router_mod = load_router_policy_module(self.outer_dir)
@@ -486,11 +510,16 @@ class OuterHarnessOptimizer:
         for pacing_k in ("calls_used", "max_calls", "wall_sec", "timed_out"):
             if pacing_k not in cert_dict and pacing_k in archived_cert:
                 cert_dict[pacing_k] = archived_cert[pacing_k]
+        from metron.evolution.casebook_router import CasebookBanditRouter, compute_semantic_patch_signature
+
         route_action = router_mod.route_certificate_action(cert_dict)
         plumber_fn = getattr(router_mod, "prescribe_skill_plumber_action", prescribe_skill_plumber_action)
-        skill_prescription = dict(plumber_fn(skill_attribution, compilable_clusters))
+        raw_prescription = dict(plumber_fn(skill_attribution, compilable_clusters))
         recurring_problem = classify_recurring_problem(
             cert_dict, skill_attribution=skill_attribution, compilable_clusters=compilable_clusters
+        )
+        skill_prescription = CasebookBanditRouter(self.archive.casebook_path).recommend_surgery(
+            recurring_problem, raw_prescription, domain_id=task_spec.domain_id, certificate=cert_dict
         )
         prior_md, failed_entries = summarize_prior_falsified_attempts(
             self.archive.casebook_path, recurring_problem, domain_id=task_spec.domain_id
@@ -503,7 +532,7 @@ class OuterHarnessOptimizer:
         stage_root = Path(tempfile.mkdtemp(prefix=f"metron_outer_stage_{sub_branch_id}_"))
         total_wall, last_msg, outer_err, repairs = 0.0, "", None, 0
         pre_res = PreVerifyResult(False, ("not_executed",))
-        diff_fp, change_summary, blocked_by_cb = "noop", "", False
+        diff_fp, sem_digest, change_summary, blocked_by_cb = "noop", "noop", "", False
         try:
             cand_dir = stage_root / "candidate"
             derive_subclass_branch(
@@ -515,6 +544,14 @@ class OuterHarnessOptimizer:
             baseline_snap = _snapshot_tree_bytes(cand_dir)
             ro_trace = trace_view.stage_readonly_copy(stage_root / "readonly_trace", chmod_readonly=True)
             _copy_branch_clean(parent_dir, stage_root / "parent_branch")
+            crossover_md = ""
+            crossover_ctx: dict[str, Any] = {}
+            if crossover_plan is not None:
+                from metron.evolution.crossover import build_crossover_prompt_context, stage_crossover_parents
+
+                stage_crossover_parents(self.archive, crossover_plan, stage_root)
+                crossover_ctx = build_crossover_prompt_context(self.archive, crossover_plan)
+                crossover_md = str(crossover_ctx.get("prompt_markdown") or "")
             pub_dir = stage_root / "task_public"
             pub_dir.mkdir(parents=True, exist_ok=True)
             (pub_dir / "instruction.md").write_text(task_spec.instruction_md, encoding="utf-8")
@@ -533,6 +570,8 @@ class OuterHarnessOptimizer:
                     recurring_problem=recurring_problem, prior_falsified_md=prior_md,
                     skill_attribution=skill_attribution, skill_prescription=skill_prescription,
                     compilable_clusters=compilable_clusters, single_task_episode=single_task_episode,
+                    batch_cluster_brief=batch_cluster_brief, phase_attribution=phase_attribution,
+                    crossover_md=crossover_md, heterogeneity_directive=heterogeneity_directive,
                 )
                 if self.proposer_fn is not None:
                     t0 = time.monotonic()
@@ -544,13 +583,20 @@ class OuterHarnessOptimizer:
                         "prior_falsified_md": prior_md, "skill_attribution": dict(skill_attribution or {}),
                         "skill_prescription": skill_prescription, "compilable_clusters": [dict(c) for c in compilable_clusters],
                         "single_task_episode": single_task_episode,
+                        "batch_cluster_brief": batch_cluster_brief,
+                        "phase_attribution": dict(phase_attribution or {}),
+                        "crossover_context": crossover_ctx,
+                        "heterogeneity_directive": heterogeneity_directive,
                     }) or "")
                     total_wall += time.monotonic() - t0
                 else:
                     msg, dt, err = self._run_codex_outer_edit(stage_root, prompt)
                     last_msg, total_wall, outer_err = msg, total_wall + dt, err
 
-                diff_fp, changed_files = _compute_edit_delta_fingerprint(baseline_snap, _snapshot_tree_bytes(cand_dir))
+                cur_snap = _snapshot_tree_bytes(cand_dir)
+                diff_fp, changed_files = _compute_edit_delta_fingerprint(baseline_snap, cur_snap)
+                sem_sig = compute_semantic_patch_signature(baseline_snap, cur_snap)
+                sem_digest = sem_sig.semantic_digest
                 first_line = last_msg.strip().splitlines()[0][:240] if last_msg.strip() else ""
                 change_summary = first_line or (f"edit:{','.join(changed_files[:6])}" if changed_files else "noop_edit")
 
@@ -563,8 +609,9 @@ class OuterHarnessOptimizer:
                 norm_cur = _norm_summary(first_line)
                 for fe in failed_entries:
                     same_fp = diff_fp != "noop" and bool(fe["diff_fingerprint"]) and diff_fp == fe["diff_fingerprint"]
+                    same_sem = sem_digest != "noop" and bool(fe.get("semantic_digest")) and sem_digest == fe["semantic_digest"]
                     same_msg = bool(norm_cur) and bool(_norm_summary(fe["change"])) and norm_cur == _norm_summary(fe["change"])
-                    if same_fp or same_msg:
+                    if same_fp or same_sem or same_msg:
                         blocked_by_cb = True
                         gate_errs.append(
                             f"casebook_duplicate_failed_attempt: matches prior failed [{fe['id']}] under `{recurring_problem}` ({fe['change']})"
@@ -610,7 +657,7 @@ class OuterHarnessOptimizer:
                     recurring_problem=recurring_problem, change_summary=change_summary,
                     diff_fingerprint=diff_fp, domain_id=task_spec.domain_id,
                     prior_falsified_count=len(failed_entries), blocked_by_casebook=False,
-                    skill_prescription=skill_prescription,
+                    skill_prescription=skill_prescription, semantic_digest=sem_digest,
                 )
 
             self.archive.record_lineage(LineageRecord(
@@ -625,7 +672,7 @@ class OuterHarnessOptimizer:
                 tuple(caught_errs), recurring_problem=recurring_problem, change_summary=change_summary,
                 diff_fingerprint=diff_fp, domain_id=task_spec.domain_id,
                 prior_falsified_count=len(failed_entries), blocked_by_casebook=blocked_by_cb,
-                skill_prescription=skill_prescription,
+                skill_prescription=skill_prescription, semantic_digest=sem_digest,
             )
         finally:
             _rmtree_force(stage_root)
@@ -658,6 +705,8 @@ class OuterHarnessOptimizer:
                 "parent_branch_id": proposal.parent_branch_id,
                 "domain_id": proposal.domain_id,
                 "diff_fingerprint": proposal.diff_fingerprint,
+                "semantic_digest": proposal.semantic_digest,
+                "surgery_action": str(proposal.skill_prescription.get("action") or ""),
                 "files": files,
             },
             "infra": False,

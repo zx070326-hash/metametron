@@ -172,7 +172,9 @@ class BudgetedHarborOracle:
                 shutil.copy2(self.task.public_materials_path, app_dir / self.task.public_materials_path.name)
             if self.task.domain_pack_dir and self.task.domain_pack_dir.is_dir():
                 shutil.copytree(self.task.domain_pack_dir, app_dir / "domain_pack")
-            (app_dir / "candidate.json").write_text(json.dumps(cand_dict, ensure_ascii=False), encoding="utf-8")
+            from metron.core.external_tasks import stage_candidate_artifacts
+
+            stage_candidate_artifacts(app_dir, cand_dict)
             env = {
                 "PYTHONDONTWRITEBYTECODE": "1",
                 "PYTHONNOUSERSITE": "1",

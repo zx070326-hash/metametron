@@ -1,6 +1,6 @@
 # Metron v5 — Unified Architecture Specification (`v3 Evolution Engine × v4.4 Epistemic Substrate`)
 
-> **版本与定位**：`v5.0`（唯一权威统一架构规范，收束 `v3.0` 四层 RSI 演化引擎、`v4.1–v4.4` 双域定律环确认性实证 `Run 4–7` 与 65 篇 Agent 自演化文献综述）  
+> **版本与定位**：`v5.2`（唯一权威统一架构规范，收束 `v3.0` 四层 RSI 演化引擎、`v4.1–v4.4` 三域定律环确认性实证、65 篇 Agent 自演化文献综述、`v5.1` 七项结构化机械升级与 `v5.2` 六项生产/范式拔高）  
 > **核心论点**：开放科学逆向发现的可持续递归自改进（CRSI），必须将 **“如何搜索与演化解题支架”的控制引擎（`v3 Evolution Engine`）** 与 **“物理真值、可达前沿与支配覆盖如何度量”的认识论环境底座（`v4.4 Epistemic Environment & Verification Substrate`）** 正交解耦、跨代锁相耦合——由不可变公理核（`TCB`）守卫，通过钩子化记忆、可证伪技能微契约、AST 驱动的脚本到工具编译反瘦身、双池非精英孵化棘轮与双时间尺度裁判锁相，构筑零提示税、零串味泄露、零负迁移的单代演化闭环。
 
 ---
@@ -73,12 +73,12 @@ metron/
 │   ├── evolve.py                           # 四层 RSI 演化管线 (Signal 1 Verifier + Signal 2 Inner + Signal 3 Outer)
 │   └── benchmark.py                        # 10 臂并行可断点续跑对照基准与副产物导出
 └── src/metron/
-    ├── kernel/archive.py                   # Layer 0 TCB Archive · ACTIVE 主干棘轮 · INCUBATING 踩脚石池 · casebook.jsonl
-    ├── verifier/                           # Layer 4c EvolvingVerifier (T1 共形路由 · T2 可执行品味 · T3 BT 偏好)
-    ├── actor/{inner_harness,skill_contract,memory_hooks}.py  # Layer 1-3 OO Inner · 钩子记忆 · 4 段微契约 · AST 编译反瘦身
-    ├── evolution/{outer_harness,outer_evolver}.py            # Layer 5 Casebook 驱动 Outer 优化器 + 5-金丝雀 VERSE 门禁
-    ├── loop/{generation,sleep_consolidation,rsi_loop}.py     # 跨代锁相闭环 (<=260L) · 迟滞休眠与双层 Meta 整合 (<=250L) · 四层核 (<=250L)
-    └── dualpack/{laws,coverage,view,casebook,harbor_bridge}.py # v4.4 定律书 · 支配偏序 U(W) · 视图导出 · Harbor 桥接 (<=255L)
+    ├── kernel/{archive,qd_pool}.py             # Layer 0 TCB Archive · ACTIVE 主干顺序棘轮 · MAP-Elites QD 孵化池 · LOO 搭便车审计
+    ├── verifier/{*,box_algebra}.py             # Layer 4c EvolvingVerifier (T1 共形路由 · T2 可执行品味 · T3 BT) · 连续 HyperBox DNF 代数
+    ├── actor/{inner_harness,skill_contract,memory_hooks,tool_synthesis}.py  # OO Inner · 钩子记忆 · 4 段微契约 · 去噪 AST 反统一与 TOOL_ABI
+    ├── evolution/{outer_harness,outer_evolver,casebook_router}.py           # Casebook 语义 AST/DNF 指纹 + UCB1 强盗路由 + 5-金丝雀 VERSE
+    ├── loop/{generation,oracle_cascade,sleep_consolidation,rsi_loop}.py     # 跨代锁相闭环 (<=275L) · 三级验证瀑布 · 迟滞休眠 (<=275L)
+    └── dualpack/{laws,poset,coverage,view,casebook,harbor_bridge,gen/claim_court}.py # 定律书 · 声明式 PosetSpec · 三域双向法庭 · Harbor 桥接 (<=265L)
 ```
 
 ---
@@ -227,10 +227,39 @@ stateDiagram-v2
 ### 5.4 官方入口与端到端回归验证
 ```bash
 # 运行三域多代统一闭环干跑 (2/3 Frontier + 1/3 Anchor-Twist-Tighten + Guarded Hysteresis Sleep Consolidation)
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m metron.cli generation --domain metamaterials --generations 4 --tasks-per-gen 3 --dry-run
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m metron.cli generation --domain metamaterials --generations 3 --tasks-per-gen 3 --dry-run
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m metron.cli generation --domain acoustics --generations 3 --tasks-per-gen 3 --dry-run
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m metron.cli generation --domain pde_topology --generations 2 --tasks-per-gen 2 --dry-run
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m metron.cli generation --domain pde_topology --generations 3 --tasks-per-gen 3 --dry-run
 
-# 运行全量回归与硬隔离审计套件（含双域 LawCourt 逐字节一致性、AST 单向隔离、休眠整合与跨代闭环验证）
+# 运行全量回归与硬隔离审计套件（含三域 LawCourt 逐字节一致性、AST 单向隔离、休眠整合与 v5.1 结构升级验证）
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/pytest -q -p no:cacheprovider tests/
 ```
+
+---
+
+## 6. `v5.1` Seven Structural Upgrades Summary
+
+| 升级项 | 核心模块 | 结构化机械机制 |
+| :--- | :--- | :--- |
+| **1. 声明式类型化偏序与对称协议 + 三域逐字节一致 `LawCourt`** | `src/metron/dualpack/poset.py` · `packs/pde_topology/public/` | `PosetSpec`（`AxisRule`: `exact` / `interval_contain` / `leq` / `geq`）泛化支配覆盖 `U(W)`、反链基、归一化距离与对称缩放；`pde_topology` 配备逐字节一致 `lawcourt.py`/`quad.py`、变分算子适配器与已印证 Wiener/Hele-Shaw 连续统物理界（`L-0001`, `L-0002`）。 |
+| **2. 去噪 AST 结构反统一 + 现场 I/O 追踪与类型化 `TOOL_ABI`** | `src/metron/actor/tool_synthesis.py` | 剥离 `print`/`logging`/`assert`/docstring 噪声计算结构骨架指纹；跨轨迹变化的数值常量自动提参为带默认值的关键字超参；从 `.metron_tool_io.jsonl` 与 AST 调用点抽取真实回放探针并生成 `TOOL_ABI` 头与超时/`NaN` 守卫。 |
+| **3. 连续超盒（`HyperBox`）DNF 布尔代数与失败区域局部挖除** | `src/metron/verifier/box_algebra.py` | 以连续区间与离散集合的 `HyperBox` DNF 代数替代有限离散采样，精确判定 `are_predicates_disjoint`、吸收化简并集包络，并在 `merge_with_failure_carving` 中对单侧未证伪失败点做局部空洞挖除而非整包拒收。 |
+| **4. 三级推测验证瀑布 + T1/T2/T3 因子化信号路由** | `src/metron/loop/oracle_cascade.py` · `generator/blackbox_mcp.py` | 串联 `Red-Line (0-Oracle)` $\to$ `HarborFidelityRouter (Conformal LF SAFE_REJECT_LF + 在线校准)` $\to$ `TaskOracle (HF)`，同步记录 `lf_calls_saved` 并接入 `actor/router.py:route_from_certificates`。 |
+| **5. Micro MAP-Elites QD 孵化池 + 顺序配对确认 + 反事实 LOO 审计** | `src/metron/kernel/qd_pool.py` · `kernel/archive.py` | 按行为生态位 `niche_key` 做槽内精英选优与跨槽多样性保留；支持多生态位提案、顺序配对确认棘轮（`check_sequential_paired_ratchet`）及休眠 Step 1 反事实留一法（`audit_counterfactual_loo_free_riders`）清退搭便车技能。 |
+| **6. 双向 `Solver Claim -> Phase 6 沙箱法庭 -> 自动 Red-Line` 闭环 + 混合对抗攻击** | `src/metron/dualpack/gen/claim_court.py` · `packs/*/public/scripts/lawcourt.py` | `lawcourt.py:_attack` 升级为 Halton 准蒙特卡洛覆盖 + `L-BFGS-B` 平滑梯度攻击 + `Nelder-Mead` 折点精修（三域逐字节一致）；解题器 `claims/*.py` 在 Phase 4 延迟登记、Phase 6 `SandboxedModule` 审理落盘并自动回灌 `LawBook` `red_line`。 |
+| **7. 语义 AST/DNF 补丁指纹 + 上下文强盗（`UCB1`）病历手术路由** | `src/metron/evolution/casebook_router.py` · `evolution/outer_harness.py` | `compute_semantic_patch_signature` 对 Python 工具（去噪 AST 骨架）与 `SKILL.md`（规范化 DNF `when` + `falsify_if` 关系签名）生成重命名不变摘要，零 Oracle 拦截等价改写死胡同；`CasebookBanditRouter` 基于历史成败用 `UCB1` 自适应切换外层手术算子。 |
+
+---
+
+## 7. `v5.2` Six Production & Paradigm Elevations Summary
+
+| 拔高方向 | 核心模块 | 落地机制 |
+| :--- | :--- | :--- |
+| **1. 内核/容器硬沙盒 + 多后端运行时 + 测试时算力路由** | `src/metron/core/agent_runtime.py` · `actor/inner_templates.py` | `SandboxPolicy` 自动调度 Docker / macOS Seatbelt (`sandbox-exec` SBPL 封锁密封路径与外网) / Linux Bubblewrap / `host_strict`；`audit_command_for_escape` 与 `audit_workspace_symlinks` 封堵路径穿越、混淆逃逸与越界软链接；`AgentBackend` 协议解耦 Codex CLI 与任意模型后端；`route_test_time_compute` 按难度与工具覆盖按需路由 `fast / balanced / frontier` 推理算力。 |
+| **2. Live 无侵入现场 I/O 探针 + 持久共形 `(LF, HF)` 校准** | `src/metron/actor/live_probes.py` · `generator/blackbox_mcp.py` | `install_scratch_io_probe` 注入零依赖 `sitecustomize.py`，自动记录 `scratch/*.py` 真实入参/输出至 `.metron_tool_io.jsonl` 供 AST 反统一回放；`PersistentConformalCalibrator` 跨代/跨进程持久化 `(LF, HF)` 残差并与 `blackbox_mcp.py`（`--low-fidelity-py` / `--conformal-state-json`）实时同步，让真实 LLM 直接触发 `SAFE_REJECT_LF` 零 HF 拦截。 |
+| **3. 跨题失败聚类综合 + QD 语义杂交与双亲联合零遗忘棘轮** | `src/metron/evolution/crossover.py` · `loop/oracle_cascade.py` | `synthesize_batch_failure_clusters` 对比同批失败/通过任务生成结构化差分根因简报，抑制单题过拟合；`select_crossover_parents` + `stage_crossover_parents` 面向多生态位冲突修改提供双亲只读上下文与 diff，`check_crossover_joint_ratchet` 强制对双亲获胜题与锚点同步 `FGT == 0`。 |
+| **4. 可演化求解控制流图（`SolverGraph`）与阶段级瓶颈归因** | `src/metron/actor/solve_graph.py` · `evolution/outer_templates.py` | 以声明式 `SolveGraphSpec` 刻画多阶段科学搜索拓扑（`coarse_explore -> sensitivity_screen -> local_refine -> boundary_check`），TCB 校验器在 `VERSE` 0-Oracle 门禁强制 DAG 无环、预算份额 `<= 1.0`、扇出 `<= 4`；`execute_solve_graph` 与 `attribute_phase_bottleneck` 将 *SkillPlumber* 延伸至阶段级控制流诊断并映射 `Casebook.PROBLEMS`。 |
+| **5. 非参数/离散开放科学 `EpistemicAdapter` 与机器校验引理** | `src/metron/dualpack/epistemic_adapter.py` | 泛化 `PosetSpec` 与 `LawBook` 至非参数开放科学域，提供 `VerifiedLemma` 门控与两个内置参考适配器：`AlgorithmicKernelAdapter`（复杂度/内存偏序 + $n\log_2 n$ 信息论红线与基数排序规约）与 `MolecularGraphAdapter`（纯 Python SMILES 图解析、桥边可旋转键与价态守恒/Lipinski 红线）。 |
+| **6. 统一经济账本 + 可复现消融矩阵 + 零外链 SVG/HTML 仪表盘** | `src/metron/loop/telemetry.py` · `pipelines/run_generation.py` | `EvolutionTelemetryLedger`（`archive/telemetry.jsonl`）按代统计 HF 调用、LF/红线/`U(W)` 节省率、估算 USD 成本与单位成本前沿推进效率；支持 `run_generation.py --ablation --export-dashboard` 一键运行多臂消融并导出零 CDN、XML 校验内联 SVG 的自包含 HTML 演化仪表盘。 |
+| **7. 原则性异质性注入与按需 Challenger Agent（`Normal Science -> Paradigm Shift`）** | `src/metron/evolution/heterogeneity.py` · `loop/oracle_cascade.py` | 仅在可审计的停滞或同质化信号触发时（`STAGNATION_PARADIGM_SHIFT` / `SURGERY_DEADLOCK` / `NICHE_MONOCULTURE`）按需注入认知异质性：重定向至 `claims/*.py` 新界发现或拉起空白 `base_v0` / 异构后端 **Challenger Agent** 与停滞主干执行同种子配对对决，经同一 `FGT == 0` 棘轮破局而不引入任何退化。 |
+| **8. 外部 `BYO-Task` 代码产物任务流 + 通用元坐标 Zero-Shot 迁移** | `src/metron/core/external_tasks.py` · `actor/meta_coords.py` | 支持 `--task-stream` 零 `LawCourt` 直接消费任意外部 Harbor 任务池及可执行 `solution.py` 代码产物；9 维通用元坐标打通休眠 Step 4 跨多域 `base_v0` 元技能晋升，实现全新 OOD 域第 1 代 Zero-Shot 生效。 |

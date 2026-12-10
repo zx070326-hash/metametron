@@ -400,6 +400,18 @@ def main() -> int:
                     errors.append(f"skill_contract_invalid in {rel_s}: {se}")
     checks["skills_contracts"] = skill_checks
 
+    if (cdir / "policies").is_dir() and any((cdir / "policies" / fn).is_file() for fn in ("solve_graph.py", "solve_graph.json")):
+        try:
+            from metron.actor.solve_graph import load_solve_graph
+
+            sg_spec, sg_errs = load_solve_graph(cdir)
+            checks["solve_graph"] = {"ok": not sg_errs, "graph_id": sg_spec.graph_id, "errors": list(sg_errs)}
+            for sge in sg_errs:
+                errors.append(f"solve_graph_invalid: {sge}")
+        except Exception as exc:
+            checks["solve_graph"] = {"ok": False, "errors": [str(exc)]}
+            errors.append(f"solve_graph_invalid: {exc}")
+
     replay_sum: dict[str, Any] = {"records_loaded": 0, "policies_replayed": 0, "checks_run": 0}
     records: list[dict[str, Any]] = []
     if tdir and (tdir / "mcp_ledger.jsonl").is_file():

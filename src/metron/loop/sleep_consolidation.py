@@ -5,23 +5,28 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 from metron.actor.inner_harness import derive_subclass_branch, init_base_inner_harness, load_inner_harness_instance, run_asset_self_test
+from metron.actor.meta_coords import is_universal_meta_when_predicate
 from metron.actor.skill_contract import SkillContract, attribute_skill_outcome, parse_and_validate_skill_md, slim_skill_after_tool_compile
+from metron.actor.tool_synthesis import compile_distilled_tool
 from metron.core.harbor import HarborTaskSpec
 from metron.dualpack.casebook import Casebook
 from metron.dualpack.coverage import antichain, dominates
+from metron.dualpack.poset import extract_canonical_spec, poset_antichain, poset_dominates
 from metron.evolution.outer_evolver import MetaEpisodeRecord, OuterHarnessEvolver, load_meta_episodes, save_meta_episode
 from metron.evolution.outer_templates import FORBIDDEN_TOKENS, init_outer_harness_v0, run_verse_pre_verify
 from metron.kernel.archive import LineageRecord, MetronArchive, check_inner_ratchet
-from metron.verifier.safe_expr import eval_safe_expression, extract_expression_variables, validate_safe_expression
+from metron.kernel.qd_pool import audit_counterfactual_loo_free_riders
+from metron.verifier.box_algebra import are_predicates_disjoint, merge_with_failure_carving
+from metron.verifier.safe_expr import validate_safe_expression
 
 _NL = chr(10)
 _DOMAIN_TOKENS = frozenset({"tmm", "tmm_whitebox", "tmm_acoustic", "rozanov", "ferrite", "foam", "mpp", "sheet_g", "mpp_r", "mpp_m", "pec", "pec_backed", "rigid_backed", "court_adapter", "rf_absorber", "acoustic_materials", "skfem", "salisbury", "jaumann", "layers", "helmholtz", "eps", "mu", "kappa", "rho", "r_db", "f_lo", "f_hi", "ghz", "khz"})
 _UNSAFE_IMPORTS, _IDENT_RE = frozenset({"subprocess", "socket", "ctypes", "pty", "multiprocessing"}), re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
-_ALIAS_MAP = {**dict.fromkeys(("lo", "f_lo", "freq_lo", "f0"), "f_lo"), **dict.fromkeys(("hi", "f_hi", "freq_hi", "f1"), "f_hi"), **dict.fromkeys(("budget", "d_budget", "d_allowed", "thick", "thickness", "d_mm", "h"), "d_allowed"), **dict.fromkeys(("r_db", "r_db_max", "target_db"), "r_db_max")}
 
 @dataclass(frozen=True)
 class SleepTriggerConfig:
     min_gap: int = 2; max_gap: int = 5; pyrrhic_call_ratio: float = 0.7; zombie_window_gens: int = 2; max_anchors: int = 4; meta_min_families: int = 2  # noqa: E702
+    enable_failure_carving: bool = True; enable_loo_free_rider_audit: bool = True  # noqa: E702
 
 @dataclass
 class SleepWatermarkState:
@@ -63,7 +68,7 @@ def is_domain_agnostic_meta_asset(code_or_md: str) -> tuple[bool, list[str]]:
         try: tree = ast.parse(s)  # noqa: E701
         except SyntaxError as exc: return False, [f"syntax_error:{exc.msg}"]  # noqa: E701
         ast_errs = [f"unsafe_ast:{n.id if isinstance(n, ast.Name) else getattr(n, 'module', '')}" for n in ast.walk(tree) if (isinstance(n, ast.Import) and any(a.name.split(".")[0] in _UNSAFE_IMPORTS for a in n.names)) or (isinstance(n, ast.ImportFrom) and (n.module or "").split(".")[0] in _UNSAFE_IMPORTS) or (isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in {"eval", "exec", "__import__"})]
-        chunks = [s, *(a.name.replace(".", " ") for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names), *(n.module.replace(".", " ") for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module), *(n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str))]
+        chunks = [s, *(a.name.replace(".", " ") for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names), *(n.module.replace(".", " ") for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module), *(n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str) and not (len(n.value) <= 12 and n.value in {"name", "arity", "params", "has_defaults", "trace_replayed", "passed", "abi"}))]
     hits = sorted({*oob, *ast_errs, *(f"domain_token:{tok}" for idn in _IDENT_RE.findall(" ".join(chunks)) for low in (idn.lower(),) for tok in _DOMAIN_TOKENS if low == tok or low.startswith(f"{tok}_") or low.endswith(f"_{tok}") or f"_{tok}_" in low)})
     return len(hits) == 0, hits
 
@@ -76,9 +81,6 @@ _trace_used_tool = lambda tn, tv: bool((st := Path(tn).stem) and ((tv.trajectory
 _tool_ref = lambda tn, sks, pols, trs: any(tn in s.raw_markdown or Path(tn).stem in s.raw_markdown or any(Path(u).name == tn for u in s.tools_used) for s in sks) or any(Path(tn).stem in p for p in pols.values()) or any(_trace_used_tool(tn, tv) for tv in trs)  # noqa: E731
 _promoted_gens = lambda a: {pg for bd in (a.inner_harnesses_dir.iterdir() if a.inner_harnesses_dir.is_dir() else ()) if bd.is_dir() and (mp := bd / "meta.json").is_file() and isinstance(pg := json.loads(mp.read_text("utf-8")).get("promoted_at_generation"), int)}  # noqa: E731
 _is_accepted_trace = lambda tv, pg: (not _is_aux_run(tv.run_id)) and ((not tv.run_id.endswith("_cand")) or (_tgen(tv.run_id, tv.read_certificate()) in pg))  # noqa: E731
-def _ev_ok(ex: str, env: Mapping[str, Any]) -> bool:
-    try: return bool(eval_safe_expression(ex, env))  # noqa: E701
-    except Exception: return False  # noqa: E701
 def _merge_pairs(skills: Sequence[SkillContract], checked: Sequence[str] = ()) -> list[tuple[SkillContract, SkillContract]]:
     nar, pairs, used = [s for s in skills if s.when_expr.strip() != "True"], [], set()
     for i, s1 in enumerate(nar):
@@ -94,13 +96,28 @@ def _cf_tools(archive: MetronArchive, b_tools: set[str]) -> dict[str, tuple[str,
             for tn, (_, fams) in cands.items():
                 if _trace_used_tool(tn, tv): fams.add(fam)  # noqa: E701
     return cands
+def _cf_meta_skills(archive: MetronArchive, b_skills: set[str]) -> dict[str, tuple[SkillContract, set[str]]]:
+    cands, pg = {}, _promoted_gens(archive)
+    for bd in sorted(p for p in archive.inner_harnesses_dir.iterdir() if p.is_dir() and p.name != "base_v0"):
+        for sk in load_inner_harness_instance(archive, bd.name).collect_active_skills():
+            if sk.skill_id not in b_skills and sk.skill_id not in cands: cands[sk.skill_id] = (sk, set())  # noqa: E701
+    for tv in archive.list_traces():
+        c = tv.read_certificate(); fam = str(c.get("domain_id") if c.get("domain_id") not in (None, "", "*") else (c.get("category") or "")).strip()
+        if _is_accepted_trace(tv, pg) and fam and bool(c.get("passed") or (c.get("oracle_report") or {}).get("passed")) and (tv.workspace_snapshot_dir / "skills").is_dir():
+            for sid in {p.parent.name for p in (tv.workspace_snapshot_dir / "skills").glob("*/SKILL.md")}:
+                if sid in cands: cands[sid][1].add(fam)  # noqa: E701
+    return cands
 def compact_anchor_tasks(anchor_tasks: Sequence[HarborTaskSpec], lawbook: Any | None = None, *, max_anchors: int = 4) -> tuple[list[str], list[HarborTaskSpec]]:
-    wits, by_id, anc_c, pass_ids = [w for w in (lawbook.active("witness") if (lawbook is not None and hasattr(lawbook, "active")) else ()) if isinstance(w.get("spec"), Mapping) and "f_lo" in w["spec"]], {t.task_id: t for t in anchor_tasks}, [], []
+    wits, by_id, wave_c, pde_c, pass_ids = [w for w in (lawbook.active("witness") if (lawbook is not None and hasattr(lawbook, "active")) else ()) if isinstance(w.get("spec"), Mapping)], {t.task_id: t for t in anchor_tasks}, [], [], []
     for at in anchor_tasks:
-        sp = dict(at.metadata.get("spec") or at.metadata); (anc_c.append({"id": at.task_id, "spec": sp, "worst_db": float(sp["r_db_max"]), "thickness": float(sp["d_allowed"])}) if all(k in sp for k in ("f_lo", "f_hi", "r_db_max", "d_allowed")) else pass_ids.append(at.task_id))  # noqa: E702
-    b_src = anc_c or [{"id": str(w.get("task_id") or w["id"]), "spec": dict(w["spec"]), "worst_db": float(w["worst_db"]), "thickness": float(w["thickness"])} for w in wits]
-    kept = sorted(antichain(b_src), key=lambda c: (float(c["thickness"]), float(c["worst_db"]), -float(c["spec"]["f_hi"]) / max(1e-6, float(c["spec"]["f_lo"])), str(c["id"]))) if b_src else []
-    ids = list(dict.fromkeys([*(str(c["id"]) for c in kept), *pass_ids]))[: max(1, int(max_anchors))]; return ids, [by_id[i] for i in ids if i in by_id]  # noqa: E702
+        sp = extract_canonical_spec(at) or dict(at.metadata.get("spec") or at.metadata)
+        if all(k in sp for k in ("f_lo", "f_hi", "r_db_max", "d_allowed")): wave_c.append({"id": at.task_id, "spec": sp, "worst_db": float(sp["r_db_max"]), "thickness": float(sp["d_allowed"])})  # noqa: E701
+        elif "cloak_tol" in sp: pde_c.append({"id": at.task_id, "spec": sp, "worst_distortion": float(sp["cloak_tol"])})  # noqa: E701
+        else: pass_ids.append(at.task_id)  # noqa: E701
+    b_src = wave_c or [{"id": str(w.get("task_id") or w["id"]), "spec": dict(w["spec"]), "worst_db": float(w["worst_db"]), "thickness": float(w["thickness"])} for w in wits if "f_lo" in w["spec"] and "worst_db" in w and "thickness" in w]
+    kept_w = sorted(antichain(b_src), key=lambda c: (float(c["thickness"]), float(c["worst_db"]), -float(c["spec"]["f_hi"]) / max(1e-6, float(c["spec"]["f_lo"])), str(c["id"]))) if b_src else []
+    kept_p = sorted(poset_antichain(pde_c), key=lambda c: (float(c.get("worst_distortion", 1.0)), str(c["id"]))) if pde_c else []
+    ids = list(dict.fromkeys([*(str(c["id"]) for c in kept_w), *(str(c["id"]) for c in kept_p), *pass_ids]))[: max(1, int(max_anchors))]; return ids, [by_id[i] for i in ids if i in by_id]  # noqa: E702
 
 def record_generation_sleep_signals(generation_index: int, archive: MetronArchive, *, active_branch_id: str, next_trunk_id: str, uncovered_task_ids: Sequence[str], base_results: Mapping[str, Any], selected_skills: Mapping[str, str | None], skill_attributions: Mapping[str, str], max_calls: int, aligned_verifier_digest: str = "", active_outer_id: str = "outer_v0", evolve_outer: bool = False, cfg: SleepTriggerConfig = SleepTriggerConfig()) -> SleepWatermarkState:
     _ = base_results, max_calls; init_base_inner_harness(archive, aligned_verifier_digest=aligned_verifier_digest or "V0")  # noqa: E702
@@ -125,43 +142,6 @@ def record_generation_sleep_signals(generation_index: int, archive: MetronArchiv
     st.meta_candidates_delta = sum(1 for src, fams in _cf_tools(archive, bt).values() if len(fams) >= cfg.meta_min_families and is_domain_agnostic_meta_asset(src)[0]) + outer_rdy
     st.save(archive); return st  # noqa: E702
 
-def _trace_replay_probes(fn: ast.FunctionDef, tv: Any) -> tuple[tuple[Any, ...], ...]:
-    kv: dict[str, Any] = {"f_lo": 1.0, "f_hi": 2.5, "r_db_max": -10.0, "d_allowed": 5.0, "incidence_angle_deg": 0.0}; cand: dict[str, Any] = {}; ws = tv.workspace_snapshot_dir  # noqa: E702
-    for fn_j in ("TASK.json", "task.json", "spec.json", "warm_start.json", "candidate.json"):
-        if ws.is_dir() and (jp := ws / fn_j).is_file():
-            try:
-                if isinstance(obj := json.loads(jp.read_text("utf-8")), Mapping):
-                    if fn_j == "candidate.json": cand.update(obj)  # noqa: E701
-                    for sub in (obj, obj.get("spec"), obj.get("witness_spec"), obj.get("metadata")):
-                        if isinstance(sub, Mapping): kv.update({k: v for k, v in sub.items() if isinstance(v, (int, float, str, list, dict))})  # noqa: E701
-            except Exception: pass  # noqa: E701
-    for row in (r for r in reversed(tv.read_mcp_ledger()) if r.get("event") == "eval"):
-        cand = cand or (dict(row["candidate"]) if isinstance(row.get("candidate"), Mapping) else {})
-        for sk in ("metrics", "margins", "descriptors"):
-            if isinstance(rr := (row.get("result") or {}).get(sk), Mapping): kv.update(rr)  # noqa: E701
-        break
-    nums, params = (list(dict.fromkeys(float(v) for v in (*kv.values(), *cand.values()) if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(float(v)))) or [1.0, 2.5, 5.0]), [*fn.args.posonlyargs, *fn.args.args]
-    nr, mapped = (max(0, len(params) - len(fn.args.defaults)) or (1 if params else 0)), []
-    for i, p in enumerate(params[:nr]):
-        nm, ann = p.arg.lower(), (ast.unparse(p.annotation).lower() if p.annotation else "")
-        mapped.append(kv[p.arg] if (p.arg in kv and not isinstance(kv[p.arg], bool)) else (float(kv.get(_ALIAS_MAP[nm], kv.get("thickness_mm", nums[0]))) if nm in _ALIAS_MAP else ({k: kv[k] for k in ("f_lo", "f_hi", "r_db_max", "d_allowed", "incidence_angle_deg") if k in kv} if (nm in ("spec", "task_spec", "cfg", "setting") or "dict" in ann or "mapping" in ann) else ((cand or {"layers": [{"d": 1.0}]}) if nm in ("cand", "candidate", "warm_start") else ((cand.get("layers") if isinstance(cand.get("layers"), list) else [{"d": 1.0}]) if nm in ("layers", "design") else ((nums[:3] if len(nums) >= 2 else [1.0, 2.0, 3.0]) if ("list" in ann or "seq" in ann or nm.endswith("s")) else nums[i % len(nums)]))))))
-    return (tuple(mapped), tuple(nums[i % len(nums)] for i in range(nr)), tuple([1.0, 2.0, 3.0] for _ in range(nr)), tuple(dict(kv) for _ in range(nr)))
-def _compile_fn(src: str, fn: ast.FunctionDef, tv: Any) -> str:
-    tree = ast.parse(src)
-    hdr = ["from __future__ import annotations", *(ast.get_source_segment(src, n) or "" for n in tree.body if (isinstance(n, (ast.Import, ast.ImportFrom)) and not (getattr(n, "module", "") or "").startswith("scratch")) or (isinstance(n, ast.Assign) and isinstance(n.value, (ast.Constant, ast.Tuple, ast.List, ast.Dict, ast.UnaryOp))) or (isinstance(n, ast.FunctionDef) and n.name not in ("main", fn.name))), ast.get_source_segment(src, fn) or ""]
-    if not any(isinstance(n, ast.FunctionDef) and n.name == "self_test" for n in tree.body):
-        probes = _trace_replay_probes(fn, tv); nr = len(probes[0])  # noqa: E702
-        hdr.append(_NL.join(["def _fin(x) -> bool:", "    import math", "    return True if isinstance(x, bool) else (math.isfinite(float(x)) if isinstance(x, (int, float)) else ((bool(x) and all(_fin(v) for v in x.values())) if isinstance(x, dict) else (all(_fin(v) for v in x) if isinstance(x, (list, tuple)) else x is not None)))", "def self_test() -> dict:", "    ok = False", f"    for a in {probes!r}:", "        try:", f"            if (r := {fn.name}(*a)) is not None and _fin(r): ok = True; break", "        except Exception: pass", "    if not ok: return {'passed': False}", f"    for bad in (tuple([float('nan')] * {nr}), tuple([{{}}] * {nr})):", f"        try: {fn.name}(*bad)", "        except (ValueError, TypeError, KeyError, IndexError, ZeroDivisionError, AttributeError): pass", "        except Exception: return {'passed': False}", "    return {'passed': True, 'trace_replayed': True}"]))
-    return (_NL + _NL).join(x for x in hdr if x.strip()) + _NL
-def _probe_envs(exprs: Sequence[str], lawbook: Any | None) -> list[dict[str, Any]]:
-    nums, strs, vs = [0.2, 0.6, 1.5, 2.0, 2.4, 3.0, -10.0, 15.0, 30.0, 45.0], ["TE", "TM"], set()
-    for ex in exprs:
-        vs.update(extract_expression_variables(ex))
-        for n in ast.walk(ast.parse(ex, mode="eval")):
-            if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and not isinstance(n.value, bool): nums.extend([float(n.value) - 0.5, float(n.value), float(n.value) + 0.5])  # noqa: E701
-            elif isinstance(n, ast.Constant) and isinstance(n.value, str): strs.append(n.value)  # noqa: E701
-    b = {"f_lo": 2.0, "f_hi": 4.5, "r_db_max": -10.0, "d_allowed": 8.0, "incidence_angle_deg": 0.0, "polarization": "TE", "eta": 0.4, "eta_cov": 0.2, "eta_frontier": 0.7, "eta_nonmag": 0.4, "bound_proximity": 0.4, "s_star": 0.85, "band_ratio": 2.25, "k": 0}
-    return [{**b, "polarization": p, "incidence_angle_deg": th, "f_lo": fl} for p in dict.fromkeys(strs) for th in (0.0, 15.0, 30.0, 45.0) for fl in (0.6, 1.8, 2.0, 2.4)] + [{**b, v: x} for v in sorted(vs) for x in [*dict.fromkeys(nums[:12]), *dict.fromkeys(strs[:4])]] + ([{**b, **dict(c["spec"])} for c in lawbook.active() if isinstance(c.get("spec"), Mapping)] if (lawbook is not None and hasattr(lawbook, "active")) else [])
 def run_sleep_consolidation(generation_index: int, archive: MetronArchive, lawbook: Any | None = None, *, active_branch_id: str | None = None, active_outer_id: str = "outer_v0", anchor_tasks: Sequence[HarborTaskSpec] = (), anchor_eval_fn: Callable[[str, Sequence[HarborTaskSpec]], Mapping[str, Mapping[str, Any]]] | None = None, evolve_outer: bool = False, meta_proposer_fn: Callable[..., str | None] | None = None, meta_val_eval_fn: Callable[[str, Sequence[MetaEpisodeRecord]], Sequence[MetaEpisodeRecord]] | None = None, codex_model: str = "gpt-6.2-sol", reasoning_effort: str = "high", codex_bin: str | None = None, cfg: SleepTriggerConfig = SleepTriggerConfig(), force: bool = False) -> dict[str, Any]:
     base_dir, st, latest = init_base_inner_harness(archive), SleepWatermarkState.load(archive), archive.latest_node_states(kind="inner_harness")
     outer_dir = init_outer_harness_v0(archive) if active_outer_id == "outer_v0" else (archive.outer_harnesses_dir / active_outer_id)
@@ -181,16 +161,17 @@ def run_sleep_consolidation(generation_index: int, archive: MetronArchive, lawbo
         sk_d[sid] = d
     tl_born = {tn: int(json.loads((p.parent.parent / "meta.json").read_text("utf-8")).get("promoted_at_generation", 0) or 0) if (p.parent.parent / "meta.json").is_file() else 0 for tn, p in ct_paths.items()}
     is_dead_tl = lambda tn: bool(((td := st.tool_stats.get(tn)) and (eff_gen - td.get("born_gen", 0)) >= 1 and td["uncovered_gens"] >= cfg.zombie_window_gens and td["refs"] == 0 and not _tool_ref(tn, list(cs.values()), cp, win_tr)) or (td is None and (eff_gen - tl_born.get(tn, 0)) >= 1 and sum(1 for g in win_gens if g >= max(1, tl_born.get(tn, 0))) >= cfg.zombie_window_gens and not _tool_ref(tn, list(cs.values()), cp, win_tr)))  # noqa: E731
+    free_riders = set(audit_counterfactual_loo_free_riders(list(cs.keys()), archive.list_traces(), min_paired_observations=cfg.zombie_window_gens)) if cfg.enable_loo_free_rider_audit else set()
     if not had_signal:
         st.pyrrhic_scratch_delta = max(st.pyrrhic_scratch_delta, sum(1 for tv in win_tr if _is_pyr(tv.read_certificate(), cfg) and (tv.workspace_snapshot_dir / "scratch").is_dir() and any("def " in p.read_text("utf-8") for p in (tv.workspace_snapshot_dir / "scratch").rglob("*.py"))))
         st.graftable_branches_delta, st.mergeable_skills_delta = max(st.graftable_branches_delta, len(archive.list_incubating_branches(aligned_verifier_digest=v_dig or None))), max(st.mergeable_skills_delta, 2 * len(_merge_pairs(list(cs.values()), st.checked_merge_pairs)))
         outer_rdy = int(bool(evolve_outer and len(eps := load_meta_episodes(archive, active_outer_id)) >= 2 and any(_tgen(e.episode_id.replace("meta_", ""), {}) > st.last_sleep_gen for e in eps)))
-        st.meta_candidates_delta, st.zombie_skills_delta, st.dead_tools_delta = max(st.meta_candidates_delta, sum(1 for src, fams in _cf_tools(archive, bt).values() if len(fams) >= cfg.meta_min_families and is_domain_agnostic_meta_asset(src)[0]) + outer_rdy), max(st.zombie_skills_delta, sum(1 for sid in cs if _is_zomb(sk_d[sid], cfg))), max(st.dead_tools_delta, sum(1 for tn in ct if is_dead_tl(tn)))
+        st.meta_candidates_delta, st.zombie_skills_delta, st.dead_tools_delta = max(st.meta_candidates_delta, sum(1 for src, fams in _cf_tools(archive, bt).values() if len(fams) >= cfg.meta_min_families and is_domain_agnostic_meta_asset(src)[0]) + outer_rdy), max(st.zombie_skills_delta, sum(1 for sid in cs if _is_zomb(sk_d[sid], cfg) or sid in free_riders)), max(st.dead_tools_delta, sum(1 for tn in ct if is_dead_tl(tn)))
     ok_trig, reason = (True, "forced") if force else should_trigger_sleep(eff_gen, st, cfg)
     if not ok_trig: st.save(archive); return {"triggered": False, "reason": reason, "generation_index": int(generation_index), "consolidated_branch_id": src_id, "active_outer_id": active_outer_id}  # noqa: E701,E702
     stale_sk, stale_tl, pr_sk, pr_tl, new_tl, new_sk, dirty = {}, {}, [], [], {}, {}, False
     for sid, sk in list(cs.items()):
-        if _is_zomb(sk_d[sid], cfg): stale_sk[sid] = sk.raw_markdown; del cs[sid]; pr_sk.append(sid); dirty = True  # noqa: E701
+        if _is_zomb(sk_d[sid], cfg) or sid in free_riders: stale_sk[sid] = sk.raw_markdown; del cs[sid]; pr_sk.append(sid); dirty = True  # noqa: E701
     for tn, tsrc in list(ct.items()):
         if is_dead_tl(tn): stale_tl[tn] = tsrc; del ct[tn]; pr_tl.append(tn); dirty = True  # noqa: E701
     comp_ids, kept_anchors = compact_anchor_tasks(anchor_tasks, lawbook, max_anchors=cfg.max_anchors)
@@ -204,7 +185,7 @@ def run_sleep_consolidation(generation_index: int, archive: MetronArchive, lawbo
             except (OSError, SyntaxError): continue  # noqa: E701
             for fn in (n for n in pt.body if isinstance(n, ast.FunctionDef) and not n.name.startswith("_") and n.name not in ("main", "self_test") and sum(1 for _ in ast.walk(n)) >= 6):
                 if (tn := f"{fn.name}.py") in ct or tn in bt: continue  # noqa: E701
-                msrc = _compile_fn(psrc, fn, tv)
+                msrc = compile_distilled_tool(psrc, fn, tv)
                 with tempfile.NamedTemporaryFile("w", suffix=".py", encoding="utf-8", delete=False) as tf: tf.write(msrc); tp = Path(tf.name)  # noqa: E701
                 ok_st = run_asset_self_test(tp, timeout_sec=4.5).passed; tp.unlink(missing_ok=True)
                 if ok_st:
@@ -220,31 +201,38 @@ def run_sleep_consolidation(generation_index: int, archive: MetronArchive, lawbo
             if run_asset_self_test(tp, timeout_sec=4.5).passed: ct[tn] = new_tl[tn] = tp.read_text("utf-8"); gr_tl.append(f"tools/{tn}"); dirty = did_g = True  # noqa: E701
             else: skipped = True  # noqa: E701
         for isk in (s for s in inc_inst.collect_active_skills() if s.skill_id not in cs and s.skill_id not in bs):
-            if isk.when_expr.strip() != "True" and all(Path(u).name in (ct.keys() | bt) for u in isk.tools_used) and all(not (_ev_ok(isk.when_expr, e) and _ev_ok(ts.when_expr, e)) for ts in cs.values() for e in _probe_envs([isk.when_expr, *(s.when_expr for s in cs.values())], lawbook)): cs[isk.skill_id] = new_sk[isk.skill_id] = isk; gr_sk.append(isk.skill_id); dirty = did_g = True  # noqa: E701
+            if isk.when_expr.strip() != "True" and all(Path(u).name in (ct.keys() | bt) for u in isk.tools_used) and all(are_predicates_disjoint(isk.when_expr, ts.when_expr, lawbook) for ts in cs.values()): cs[isk.skill_id] = new_sk[isk.skill_id] = isk; gr_sk.append(isk.skill_id); dirty = did_g = True  # noqa: E701
             else: skipped = True  # noqa: E701
         if did_g and not skipped: archive._set_inner_branch_status(str(im["branch_id"]), "STALE", extra_meta={"stale_reason": "sleep_grafted_to_trunk"})  # noqa: E701
-    wits = [w for w in (lawbook.active("witness") if (lawbook is not None and hasattr(lawbook, "active")) else ()) if isinstance(w.get("spec"), Mapping) and "f_lo" in w["spec"]]
-    fails = [fc for fc in (lawbook.active("failure_region") if (lawbook is not None and hasattr(lawbook, "active")) else ()) if isinstance(fc.get("spec"), Mapping) and (fc.get("min_margin") is None or float(fc["min_margin"]) <= 0.0) and not any(dominates(w["spec"], float(w["worst_db"]), float(w["thickness"]), dict(fc["spec"])) for w in wits)]
+    wits = [w for w in (lawbook.active("witness") if (lawbook is not None and hasattr(lawbook, "active")) else ()) if isinstance(w.get("spec"), Mapping)]
+    fails = [fc for fc in (lawbook.active("failure_region") if (lawbook is not None and hasattr(lawbook, "active")) else ()) if isinstance(fc.get("spec"), Mapping) and (fc.get("min_margin") is None or float(fc["min_margin"]) <= 0.0) and not any((dominates(w["spec"], float(w["worst_db"]), float(w["thickness"]), dict(fc["spec"])) if ("f_lo" in w["spec"] and "worst_db" in w and "thickness" in w and "f_lo" in fc["spec"]) else poset_dominates(w, dict(fc["spec"]))) for w in wits)]
     fail_tr_sk = {tv.task_id: {p.parent.name for p in (tv.workspace_snapshot_dir / "skills").glob("*/SKILL.md")} for tv in archive.list_traces() if not bool(tv.read_certificate().get("passed", True)) and (tv.workspace_snapshot_dir / "skills").is_dir()}
     merged_sk, blocked_m = [], []
     for sk1, sk2 in _merge_pairs(list(cs.values()), st.checked_merge_pairs):
-        pk, wid = f"{min(sk1.skill_id, sk2.skill_id)}|{max(sk1.skill_id, sk2.skill_id)}", f"({sk1.when_expr}) or ({sk2.when_expr})"
-        try: validate_safe_expression(wid)  # noqa: E701
+        pk = f"{min(sk1.skill_id, s_b := sk2.skill_id)}|{max(sk1.skill_id, s_b)}"
+        rel_fails = [{**dict(fc), "falsified_skills": list(fl)} if (fl := set(fc.get("falsified_skills") or (fc.get("provenance") or {}).get("falsified_skills") or fail_tr_sk.get(str(fc.get("task_id") or ""), ()))) else dict(fc) for fc in fails if not (fl := set(fc.get("falsified_skills") or (fc.get("provenance") or {}).get("falsified_skills") or fail_tr_sk.get(str(fc.get("task_id") or ""), ()))) or bool({sk1.skill_id, sk2.skill_id} & fl)]
+        try: wid, m_info = merge_with_failure_carving(sk1.when_expr, sk2.when_expr, rel_fails, skill_ids=(sk1.skill_id, sk2.skill_id), enable_carving=cfg.enable_failure_carving); (validate_safe_expression(wid) if wid else None)  # noqa: E701
         except ValueError: st.checked_merge_pairs.append(pk); continue  # noqa: E701
-        if (hit := next((fc["id"] for fc in fails if (not (fl := set(fc.get("falsified_skills") or (fc.get("provenance") or {}).get("falsified_skills") or fail_tr_sk.get(str(fc.get("task_id") or ""), ()))) or bool({sk1.skill_id, sk2.skill_id} & fl)) and _ev_ok(wid, {**dict(fc), **dict(fc["spec"])})), None)) is not None:
-            blocked_m.append({"skills": [sk1.skill_id, sk2.skill_id], "blocked_by_failure_region": hit}); st.checked_merge_pairs.append(pk); continue
+        if wid is None:
+            blocked_m.append({"skills": [sk1.skill_id, sk2.skill_id], "blocked_by_failure_region": m_info.get("blocked_by")}); st.checked_merge_pairs.append(pk); continue
         mid = f"{_tstem(sk1)}_merged" if f"{_tstem(sk1)}_merged" not in cs else f"{sk1.skill_id}_{sk2.skill_id}_merged"
         prov, tls = ", ".join(dict.fromkeys([*sk1.provenance, *sk2.provenance])), ", ".join(dict.fromkeys([*sk1.tools_used, *sk2.tools_used]))
         mfals, mhyp = (sk1.falsify_if if sk1.falsify_if.strip() == sk2.falsify_if.strip() else f"({sk1.falsify_if}) and ({sk2.falsify_if})"), (sk1.hypothesis if sk1.hypothesis.strip() == sk2.hypothesis.strip() else f"{sk1.hypothesis.strip()}{_NL}{sk2.hypothesis.strip()}")
         msk, errs = parse_and_validate_skill_md(_NL.join(["---", f"skill_id: {mid}", f"title: {sk1.title} (Merged)", f"when: {wid}", f"falsify_if: {mfals}", f"provenance: [{prov}]", *([f"tools_used: [{tls}]"] if tls else []), "---", "## Hypothesis", mhyp]) + _NL, skill_id=mid)
-        if msk and not errs: stale_sk[sk1.skill_id], stale_sk[sk2.skill_id] = sk1.raw_markdown, sk2.raw_markdown; del cs[sk1.skill_id]; del cs[sk2.skill_id]; new_sk.pop(sk1.skill_id, None); new_sk.pop(sk2.skill_id, None); cs[mid] = new_sk[mid] = msk; merged_sk.append({"merged_skill_id": mid, "from": [sk1.skill_id, sk2.skill_id], "when": wid}); dirty = True  # noqa: E701,E702
-    meta_tl, rej_meta = [], {}
+        if msk and not errs: stale_sk[sk1.skill_id], stale_sk[sk2.skill_id] = sk1.raw_markdown, sk2.raw_markdown; del cs[sk1.skill_id]; del cs[sk2.skill_id]; new_sk.pop(sk1.skill_id, None); new_sk.pop(sk2.skill_id, None); cs[mid] = new_sk[mid] = msk; merged_sk.append({"merged_skill_id": mid, "from": [sk1.skill_id, sk2.skill_id], "when": wid, "carved": bool(m_info.get("carved"))}); dirty = True  # noqa: E701,E702
+    meta_tl, meta_sk, rej_meta = [], [], {}
     for tn, (tsrc, fams) in ((k, v) for k, v in sorted(_cf_tools(archive, bt).items()) if len(v[1]) >= cfg.meta_min_families):
         ok_m, m_errs = is_domain_agnostic_meta_asset(tsrc)
         if not ok_m: rej_meta[tn] = m_errs; continue  # noqa: E701
         (dp := base_dir / "tools" / tn).write_text(tsrc, encoding="utf-8")
         if run_asset_self_test(dp, timeout_sec=4.5).passed: meta_tl.append(f"tools/{tn}"); bt.add(tn); ct.pop(tn, None); new_tl.pop(tn, None); archive.record_lineage(LineageRecord("base_v0", "base_v0", "inner_harness", "*", v_dig or "*", None, 0.0, "ACTIVE", f"Sleep Step 4 Meta-promoted tools/{tn} across {sorted(fams)}", archive.rel_path(base_dir), metadata={"promoted_meta_tool": f"tools/{tn}", "domains": sorted(fams), "generation": eff_gen}))  # noqa: E701,E702
         else: dp.unlink(missing_ok=True); rej_meta[tn] = ["self_test_failed"]  # noqa: E701
+    for sid, (sk, fams) in ((k, v) for k, v in sorted(_cf_meta_skills(archive, bs).items()) if len(v[1]) >= cfg.meta_min_families):
+        ok_w, w_errs = is_universal_meta_when_predicate(sk.when_expr)
+        bad_dom = sorted(t for t in _DOMAIN_TOKENS if re.search(rf"(?<![a-z0-9]){re.escape(t)}(?![a-z0-9])", sk.raw_markdown.lower()))
+        if not ok_w or bad_dom: rej_meta[f"skills/{sid}"] = [*w_errs, *(f"domain_token:{t}" for t in bad_dom)]; continue  # noqa: E701
+        (sp_m := base_dir / "skills" / sid / "SKILL.md").parent.mkdir(parents=True, exist_ok=True); sp_m.write_text(sk.raw_markdown.rstrip() + _NL, encoding="utf-8")  # noqa: E702
+        meta_sk.append(f"skills/{sid}/SKILL.md"); bs.add(sid); cs.pop(sid, None); new_sk.pop(sid, None); archive.record_lineage(LineageRecord("base_v0", "base_v0", "inner_harness", "*", v_dig or "*", None, 0.0, "ACTIVE", f"Sleep Step 4 Meta-promoted skills/{sid} across {sorted(fams)}", archive.rel_path(base_dir), metadata={"promoted_meta_skill": f"skills/{sid}/SKILL.md", "domains": sorted(fams), "generation": eff_gen}))  # noqa: E702
     cons_id, cons_rej = src_id, None
     if dirty:
         dom = str(si.meta.get("domain_cluster") if si.meta.get("domain_cluster") not in (None, "", "*") else (hint_dom or "*")); cand_id = f"sleep_g{eff_gen}_{re.sub(r'[^A-Za-z0-9]+', '_', dom).strip('_')[:14] or 'trunk'}"  # noqa: E702
@@ -271,4 +259,4 @@ def run_sleep_consolidation(generation_index: int, archive: MetronArchive, lawbo
     for c in (r for r in cb_recs if r.get("kind") == "change"): b = probs.setdefault(str(c.get("recurring_problem", "unknown")), {"total": 0, "passed": 0, "falsified": 0}); b["total"] += 1; v = cb_outs.get(c["id"], ""); b["passed"] += int(v == "pass"); b["falsified"] += int(v in ("falsified", "not_met", "infra_failed"))  # noqa: E701,E702
     cb_sum = {"total_changes": sum(v["total"] for v in probs.values()), "recurring_problems": probs, "top_unresolved_problem": max(probs.items(), key=lambda kv: (kv[1]["falsified"] - kv[1]["passed"], kv[1]["total"]))[0] if probs else None}
     st.reset_after_sleep(eff_gen, pruned_skills=(list(stale_sk) if cons_id != src_id else ()), pruned_tools=([*stale_tl, *(Path(x).name for x in meta_tl)] if (cons_id != src_id or meta_tl) else ())); st.compacted_anchor_ids = comp_ids; st.save(archive)
-    return {"triggered": True, "reason": reason, "generation_index": int(generation_index), "cumulative_gen": eff_gen, "consolidated_branch_id": cons_id, "consolidation_rejected_reason": cons_rej, "active_outer_id": next_outer, "outer_evolution": outer_ev, "pruned_skills": pr_sk if cons_id != src_id else [], "pruned_tools": pr_tl if cons_id != src_id else [], "compacted_anchor_ids": comp_ids, "distilled_tools": dist_tl if cons_id != src_id else [], "slimmed_skills": slim_sk if cons_id != src_id else [], "grafted_tools": gr_tl if cons_id != src_id else [], "grafted_skills": gr_sk if cons_id != src_id else [], "merged_skills": merged_sk if cons_id != src_id else [], "blocked_merges": blocked_m, "promoted_meta_tools": meta_tl, "rejected_meta_assets": rej_meta, "casebook_meta_summary": cb_sum}
+    return {"triggered": True, "reason": reason, "generation_index": int(generation_index), "cumulative_gen": eff_gen, "consolidated_branch_id": cons_id, "consolidation_rejected_reason": cons_rej, "active_outer_id": next_outer, "outer_evolution": outer_ev, "pruned_skills": pr_sk if cons_id != src_id else [], "free_rider_skills": sorted(free_riders & set(pr_sk)) if cons_id != src_id else [], "pruned_tools": pr_tl if cons_id != src_id else [], "compacted_anchor_ids": comp_ids, "distilled_tools": dist_tl if cons_id != src_id else [], "slimmed_skills": slim_sk if cons_id != src_id else [], "grafted_tools": gr_tl if cons_id != src_id else [], "grafted_skills": gr_sk if cons_id != src_id else [], "merged_skills": merged_sk if cons_id != src_id else [], "blocked_merges": blocked_m, "promoted_meta_tools": meta_tl, "promoted_meta_skills": meta_sk, "rejected_meta_assets": rej_meta, "casebook_meta_summary": cb_sum}

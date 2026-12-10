@@ -73,7 +73,9 @@ def _quiet():
 
 @pytest.mark.parametrize("name", ["quad.py", "lawcourt.py"])
 def test_domain_neutral_court_files_identical_in_both_commons(name: str) -> None:
-    assert (EM / "scripts" / name).read_bytes() == (AC / "scripts" / name).read_bytes()
+    em_bytes = (EM / "scripts" / name).read_bytes()
+    assert em_bytes == (AC / "scripts" / name).read_bytes()
+    assert em_bytes == (PDE / "scripts" / name).read_bytes()
 
 
 def test_commons_whitebox_physics_and_rozanov_bound() -> None:

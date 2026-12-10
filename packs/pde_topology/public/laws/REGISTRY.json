@@ -1,0 +1,127 @@
+{
+ "laws": {
+  "L-0001": {
+   "anchor": true,
+   "assumptions": [
+    "linear",
+    "passive",
+    "variational_elliptic",
+    "bounded_constituents"
+   ],
+   "corroborations": [
+    {
+     "author": "Milton2002",
+     "side": "cited"
+    }
+   ],
+   "court": {
+    "court_admissible_share": 1.0,
+    "has_weight": true,
+    "kind": "sum_rule",
+    "kind_admitted": "sum_rule",
+    "median_ratio": 0.34905,
+    "n_admissible": 120,
+    "n_divergent": 0,
+    "n_samples": 120,
+    "name": "wiener_translation_bound",
+    "novelty": {
+     "dominates": [],
+     "equivalent_to": null,
+     "f_new": 1.0,
+     "f_tighter": 0.0,
+     "implied_by": [],
+     "vs": {}
+    },
+    "observable": "wiener_cloak_conductance",
+    "sup_ratio_sampled": 1.0,
+    "term_fns": {},
+    "unchecked_assumptions": [],
+    "verdict": "admitted",
+    "worst_ratio": 1.0
+   },
+   "id": "L-0001",
+   "kind": "sum_rule",
+   "module": "L-0001-wiener_translation_bound.py",
+   "name": "wiener_translation_bound",
+   "new_assumptions": {},
+   "observable": "wiener_cloak_conductance",
+   "origin": "cited",
+   "parents": [],
+   "provenance": [
+    {
+     "author": "Wiener1912_Schulgasser1976",
+     "claim": "L-0001-wiener",
+     "side": "cited"
+    }
+   ],
+   "setting_space": {
+    "temp_k": 300.0
+   },
+   "sha256": "5ad910becfa6af4d7c859969c4362ac43deec10c2e6626fd305b3c96e2028a3f",
+   "statement": "passive 2D composite in [k_min, k_max]: (k_theta + k_min*k_max / k_r) / k_bg <= (k_max + k_min) / k_bg",
+   "status": "established"
+  },
+  "L-0002": {
+   "anchor": true,
+   "assumptions": [
+    "linear",
+    "passive",
+    "variational_elliptic",
+    "isothermal_viscosity"
+   ],
+   "corroborations": [
+    {
+     "author": "KelvinDarcy",
+     "side": "cited"
+    }
+   ],
+   "court": {
+    "court_admissible_share": 1.0,
+    "has_weight": true,
+    "kind": "bound",
+    "kind_admitted": "bound",
+    "median_ratio": 0.11232,
+    "n_admissible": 120,
+    "n_divergent": 0,
+    "n_samples": 120,
+    "name": "hele_shaw_darcy_bound",
+    "novelty": {
+     "dominates": [],
+     "equivalent_to": null,
+     "f_new": 1.0,
+     "f_tighter": 0.0,
+     "implied_by": [],
+     "vs": {}
+    },
+    "observable": "hele_shaw_darcy_conductance",
+    "sup_ratio_sampled": 0.99977,
+    "term_fns": {},
+    "unchecked_assumptions": [],
+    "verdict": "admitted",
+    "worst_ratio": 1.0
+   },
+   "id": "L-0002",
+   "kind": "bound",
+   "module": "L-0002-hele_shaw_darcy_bound.py",
+   "name": "hele_shaw_darcy_bound",
+   "new_assumptions": {},
+   "observable": "hele_shaw_darcy_conductance",
+   "origin": "cited",
+   "parents": [],
+   "provenance": [
+    {
+     "author": "Borrvall2003",
+     "claim": "L-0002-hele_shaw",
+     "side": "cited"
+    }
+   ],
+   "setting_space": {
+    "temp_k": 300.0
+   },
+   "sha256": "9bc44352cd5dd5f03e9465de837f8aa222319c1ca1d8ea41a260f1592f1086f8",
+   "statement": "isothermal Hele-Shaw channel: kappa_eff * mu_ref / (H_z^2 / 12) <= 1 - gamma_solid + 1e-5 * gamma_solid",
+   "status": "established"
+  }
+ },
+ "schema": "metron.commons.laws/v1"
+}

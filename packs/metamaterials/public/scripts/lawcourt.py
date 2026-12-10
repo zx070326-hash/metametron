@@ -357,10 +357,28 @@ class Court:
                 return {"term": name, "verdict": v["verdict"], "law": v.get("law"), "worst_ratio": v.get("worst_ratio"), "tried": tried}
         return {"term": None, "tried": tried, "candidates": [n for _, n in cands]}
 
-    def _attack(self, mod: Any, claim: dict, setting: dict, design: list) -> tuple[float, tuple[dict, list]]:
+    @staticmethod
+    def _halton(index: int, dim: int) -> np.ndarray:
+        primes = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
+        out = np.zeros(dim, dtype=float)
+        for j in range(dim):
+            b = primes[j % len(primes)]
+            f, i, r = 1.0 / b, index + 1, 0.0
+            while i > 0:
+                r += f * (i % b)
+                i //= b
+                f /= b
+            out[j] = r
+        return out
+
+    def _attack(self, mod: Any, claim: dict, setting: dict, design: Any) -> tuple[float, tuple[dict, Any]]:
         from scipy.optimize import minimize
         x0, decode = self.A.encode(setting, design, claim.get("setting_space", {}))
-        best = [-math.inf, (setting, design)]
+        x_init = np.asarray(x0, float)
+        r0 = self._ratio(mod, claim, setting, design) if self._admissible(mod, claim, setting, design) else None
+        best: list[Any] = [float(r0) if r0 is not None else -math.inf, (setting, design), x_init]
+        if x_init.size == 0:
+            return float(best[0]), best[1]
 
         def neg(x: np.ndarray) -> float:
             s, d = decode(x)
@@ -370,10 +388,27 @@ class Court:
             if r is None:
                 return 0.0
             if r > best[0]:
-                best[0], best[1] = r, (s, d)
-            return -r
+                best[0], best[1], best[2] = float(r), (s, d), np.asarray(x, float).copy()
+            return -float(r)
+
+        # Phase A: Low-discrepancy Halton quasi-Monte-Carlo probes to escape flat valleys / local traps
+        n_qmc = min(8, max(2, self.max_iter // 8))
+        radii = (0.18, 0.55, 1.10)
+        for k in range(n_qmc):
+            u = 2.0 * self._halton(k + self.seed * 7, x_init.size) - 1.0
+            neg(x_init + radii[k % len(radii)] * u)
+
+        # Phase B1: Smooth finite-difference quasi-Newton L-BFGS-B ascent along differentiable ridges
+        bfgs_iter = max(4, self.max_iter // 3)
         try:
-            minimize(neg, np.asarray(x0, float), method="Nelder-Mead", options={"maxiter": self.max_iter, "xatol": 1e-4, "fatol": 1e-7})
+            minimize(neg, best[2], method="L-BFGS-B", options={"maxiter": bfgs_iter, "eps": 1e-3, "ftol": 1e-7})
+        except Exception:  # noqa: BLE001
+            pass
+
+        # Phase B2: Non-smooth Nelder-Mead simplex polish into admissibility boundaries and min/max kinks
+        nm_iter = max(8, self.max_iter - bfgs_iter)
+        try:
+            minimize(neg, best[2], method="Nelder-Mead", options={"maxiter": nm_iter, "xatol": 1e-4, "fatol": 1e-7})
         except Exception:  # noqa: BLE001
             pass
         return float(best[0]), best[1]
@@ -485,8 +520,8 @@ class Court:
     # ---------- anchors and coordinates ----------
     def record_attainment(self, setting: dict, design: Any, provenance: dict) -> list[dict]:
         """Independently compute observable and rhs across active applicable (k == 0) laws and advance s* when beaten."""
-        d = design.get("layers", design.get("design")) if isinstance(design, dict) else design
-        if not isinstance(d, list) or not d:
+        d = design.get("layers", design.get("design", design)) if isinstance(design, dict) else design
+        if not isinstance(d, (list, dict)) or not d:
             return []
         prov = dict(provenance or {})
         obs_cache: dict[str, float | None] = {}

@@ -64,6 +64,12 @@ from metron.actor.skill_contract import (
     parse_and_validate_skill_md,
     select_active_skill,
 )
+from metron.actor.solve_graph import load_solve_graph, render_solve_graph_prompt_section
+from metron.core.agent_runtime import (
+    AgentTurnRequest,
+    audit_workspace_symlinks,
+    route_test_time_compute,
+)
 from metron.core.harbor import HarborTaskSpec
 
 _STALE_WORKSPACE_FILES = ("warm_start.json", "candidate.json", ".metron_red_lines.json")
@@ -101,18 +107,22 @@ def _read_disabled_assets(root: Path, fallback_meta: Mapping[str, Any] | None = 
     return {str(x).strip().lstrip("./") for x in items if str(x).strip()}
 
 
-def _count_ledger_red_line_blocks(ledger_text: str) -> int:
+def _count_ledger_events(ledger_text: str, event_name: str) -> int:
     count = 0
     for raw in (ledger_text or "").splitlines():
         s = raw.strip()
         if s.startswith("{"):
             try:
                 rec = json.loads(s)
-                if rec.get("event") == "red_line_blocked":
+                if rec.get("event") == event_name:
                     count += 1
             except Exception:
                 pass
     return count
+
+
+def _count_ledger_red_line_blocks(ledger_text: str) -> int:
+    return _count_ledger_events(ledger_text, "red_line_blocked")
 
 
 def _detect_workspace_probe(work_dir: Path, skill: SkillContract | None, traj_text: str) -> bool:
@@ -368,6 +378,17 @@ class BaseInnerHarness:
         thin = self.read_thin_mem()
         if thin:
             sections.append(f"## Thin-Mem (<= {MAX_THIN_MEM_CHARS} chars)\n{thin}")
+        has_custom_graph = any(
+            (Path(d) / "policies" / fn).is_file()
+            for d in getattr(self, "chain_dirs", (self.branch_dir,))
+            for fn in ("solve_graph.py", "solve_graph.json")
+        )
+        if has_custom_graph:
+            sg_spec, sg_errs = load_solve_graph(self.branch_dir)
+            if not sg_errs:
+                sg_md = render_solve_graph_prompt_section(sg_spec).strip()
+                if sg_md:
+                    sections.append(sg_md)
         extra = self.extra_prompt_guidance(task_spec, wp, max_calls).strip()
         if extra:
             sections.append(f"## Specialized Branch Guidance (`{self.branch_id}`)\n{extra}")
@@ -381,6 +402,9 @@ class BaseInnerHarness:
         codex_bin: str | None = None, python_bin: str | None = None,
         lawbook: Any | None = None, rescale_verify_fn: Callable[..., dict[str, Any]] | None = None,
         allow_short_circuit: bool = True, eval_seed: int | None = None,
+        sandbox_policy: Any | None = None, agent_backend: Any | None = None,
+        conformal_state_path: str | Path | None = None,
+        enable_compute_routing: bool = False, fast_model: str | None = None,
     ) -> InnerSolveResult:
         wp, eff_py = Path(work_dir).resolve(), (python_bin or sys.executable)
         if wp.is_dir():
@@ -421,9 +445,20 @@ class BaseInnerHarness:
             manifest = self.prepare_workspace(task_spec, wp)
             if warm_text is not None:
                 (wp / "warm_start.json").write_text(warm_text, encoding="utf-8")
+            coords = compute_local_task_coordinates(task_spec, lawbook=lawbook) if lawbook is not None else {}
+            eff_model, eff_effort, eff_max_calls = codex_model, reasoning_effort, int(max_calls)
+            compute_route_meta: dict[str, Any] | None = None
+            if enable_compute_routing:
+                cr = route_test_time_compute(
+                    task_spec, coords,
+                    fast_model=(fast_model or "gpt-5.4-mini"), frontier_model=codex_model,
+                    frontier_effort=reasoning_effort, has_active_tool=bool(manifest.get("tools")),
+                    base_max_calls=int(max_calls),
+                )
+                eff_model, eff_effort, eff_max_calls = cr.model, cr.reasoning_effort, int(cr.max_calls)
+                compute_route_meta = cr.to_dict()
             rl_path: Path | None = None
             if lawbook is not None and hasattr(lawbook, "active") and (red_lines := lawbook.active("red_line")):
-                coords = compute_local_task_coordinates(task_spec, lawbook=lawbook)
                 raw_sp = (
                     task_spec.metadata.get("spec")
                     if isinstance(task_spec.metadata.get("spec"), Mapping)
@@ -442,19 +477,28 @@ class BaseInnerHarness:
             bp_kwargs: dict[str, Any] = {"timeout_sec": timeout_sec, "python_bin": eff_py, "manifest": manifest}
             if "eval_seed" in inspect.signature(self.build_prompt).parameters:
                 bp_kwargs["eval_seed"] = eval_seed
-            prompt = self.build_prompt(task_spec, wp, max_calls, **bp_kwargs)
+            prompt = self.build_prompt(task_spec, wp, eff_max_calls, **bp_kwargs)
             if eval_seed is not None and "METRON_EVAL_SEED" not in prompt:
                 prompt = prompt.rstrip() + f"\n\n- **Evaluation Seed (`METRON_EVAL_SEED`)**: `{int(eval_seed)}`\n"
             if runner_fn is not None:
                 raw = dict(runner_fn(
                     harness=self, task_spec=task_spec, work_dir=wp, prompt=prompt,
-                    max_calls=max_calls, manifest=manifest,
+                    max_calls=eff_max_calls, manifest=manifest,
                 ))
+            elif agent_backend is not None:
+                raw = dict(agent_backend.run_solve(AgentTurnRequest(
+                    task_spec=task_spec, work_dir=wp, prompt=prompt, max_calls=eff_max_calls,
+                    timeout_sec=timeout_sec, model=eff_model, reasoning_effort=eff_effort,
+                    python_bin=eff_py, eval_seed=eval_seed, red_lines_json=rl_path,
+                    sandbox_policy=sandbox_policy,
+                    extra={"codex_bin": codex_bin, "conformal_state_path": conformal_state_path},
+                )))
             else:
                 raw = run_codex_inner_solve(
-                    task_spec=task_spec, work_dir=wp, prompt=prompt, max_calls=max_calls,
-                    timeout_sec=timeout_sec, codex_model=codex_model, reasoning_effort=reasoning_effort,
+                    task_spec=task_spec, work_dir=wp, prompt=prompt, max_calls=eff_max_calls,
+                    timeout_sec=timeout_sec, codex_model=eff_model, reasoning_effort=eff_effort,
                     codex_bin=codex_bin, python_bin=eff_py, eval_seed=eval_seed, red_lines_json=rl_path,
+                    sandbox_policy=sandbox_policy, conformal_state_path=conformal_state_path,
                 )
             raw.setdefault("task_id", task_spec.task_id)
             active_sk = self.select_skill_for_task(task_spec, lawbook=lawbook) if manifest.get("skills") else None
@@ -468,6 +512,8 @@ class BaseInnerHarness:
                 falsified_early=bool(meta.get("falsified_early", False)),
                 passed=bool(raw.get("passed", False)),
             ))
+            if compute_route_meta is not None:
+                meta.setdefault("compute_route", compute_route_meta)
             if eval_seed is not None:
                 meta.setdefault("eval_seed", int(eval_seed))
             raw["metadata"] = meta
@@ -481,7 +527,8 @@ class BaseInnerHarness:
             str(p.relative_to(wp)) for p in wp.rglob("*")
             if p.is_file() and "__pycache__" not in p.parts
         )) if wp.is_dir() else ()
-        oob = int(raw_result.get("oob_count", 0) or 0)
+        symlink_escapes = audit_workspace_symlinks(wp) if wp.is_dir() else []
+        oob = int(raw_result.get("oob_count", 0) or 0) + len(symlink_escapes)
         passed = bool(raw_result.get("passed", False))
         err = raw_result.get("error")
         if oob > 0:
@@ -489,7 +536,11 @@ class BaseInnerHarness:
         ledger_txt = str(raw_result.get("mcp_ledger_jsonl") or "")
         meta = dict(raw_result.get("metadata") or {})
         rl_cnt = _count_ledger_red_line_blocks(ledger_txt)
+        lf_cnt = _count_ledger_events(ledger_txt, "lf_conformal_blocked")
         meta["red_line_blocks"] = max(int(meta.get("red_line_blocks", 0) or 0), rl_cnt)
+        meta["lf_calls_saved"] = max(int(meta.get("lf_calls_saved", 0) or 0), lf_cnt)
+        if symlink_escapes:
+            meta["symlink_escapes"] = list(symlink_escapes)
         return InnerSolveResult(
             task_id=str(raw_result.get("task_id") or ""), branch_id=self.branch_id,
             passed=passed, calls_used=int(raw_result.get("calls_used", 0) or 0),
@@ -512,6 +563,7 @@ class BaseInnerHarness:
 def _summarize_oracle_ledger(ledger_text: str) -> dict[str, Any]:
     evals: list[dict[str, Any]] = []
     red_line_blocks = 0
+    lf_calls_saved = 0
     for raw in ledger_text.splitlines():
         s = raw.strip()
         if s.startswith("{"):
@@ -521,6 +573,8 @@ def _summarize_oracle_ledger(ledger_text: str) -> dict[str, Any]:
                     evals.append(rec)
                 elif rec.get("event") == "red_line_blocked":
                     red_line_blocks += 1
+                elif rec.get("event") == "lf_conformal_blocked":
+                    lf_calls_saved += 1
             except json.JSONDecodeError:
                 pass
     passed_evals = [
@@ -542,7 +596,8 @@ def _summarize_oracle_ledger(ledger_text: str) -> dict[str, Any]:
             best_margin = float(m) if isinstance(m, (int, float)) and not isinstance(m, bool) else None
             best_cand, best_rep = e.get("candidate"), res
     return {
-        "calls_used": len(evals), "red_line_blocks": red_line_blocks, "passed": best_passed,
+        "calls_used": len(evals), "red_line_blocks": red_line_blocks, "lf_calls_saved": lf_calls_saved,
+        "passed": best_passed,
         "first_pass_call": int(passed_evals[0]["call_index"]) if passed_evals else None,
         "best_primary_score": best_primary, "best_min_margin": best_margin,
         "best_candidate": best_cand, "best_report": best_rep,
@@ -554,8 +609,18 @@ def run_codex_inner_solve(
     timeout_sec: float = 900.0, codex_model: str = "gpt-6.2-sol", reasoning_effort: str = "high",
     codex_bin: str | None = None, python_bin: str | None = None,
     eval_seed: int | None = None, red_lines_json: str | Path | None = None,
+    sandbox_policy: Any | None = None, conformal_state_path: str | Path | None = None,
+    install_io_probe: bool = True,
 ) -> dict[str, Any]:
     """Execute real `codex exec` paired with tamper-proof `blackbox_mcp.py` (`OOB == 0`)."""
+    from metron.actor.live_probes import PersistentConformalCalibrator, install_scratch_io_probe, merge_probe_env
+    from metron.core.agent_runtime import (
+        SandboxPolicy,
+        audit_command_for_escape,
+        audit_workspace_symlinks,
+        build_sandbox_command,
+    )
+
     eff_codex, eff_py = resolve_codex_bin(codex_bin), os.path.abspath(python_bin or sys.executable)
     oracle_source = extract_harbor_oracle_source(task_spec)
     mcp_script = Path(__file__).resolve().parents[1] / "generator" / "blackbox_mcp.py"
@@ -586,14 +651,35 @@ def run_codex_inner_solve(
             sealed_rl = sealed / "red_lines.json"
             shutil.copy2(rl_src, sealed_rl)
             mcp_args.extend(["--red-lines-json", str(sealed_rl)])
-        cmd = [
+        if task_spec.low_fidelity_script is not None and Path(task_spec.low_fidelity_script).is_file():
+            mcp_args.extend(["--low-fidelity-py", str(Path(task_spec.low_fidelity_script).resolve())])
+        sealed_cf: Path | None = None
+        calibrator: PersistentConformalCalibrator | None = None
+        if conformal_state_path is not None:
+            calibrator = PersistentConformalCalibrator(Path(conformal_state_path))
+            sealed_cf = calibrator.export_mcp_payload(sealed / "conformal_state.json")
+            mcp_args.extend(["--conformal-state-json", str(sealed_cf)])
+        raw_cmd = [
             eff_codex, "exec", "--approve-for-me", "--skip-git-repo-check", "--ephemeral", "--trust",
             "-m", str(codex_model), "-c", f'model_reasoning_effort="{reasoning_effort}"',
             "-C", str(work_dir.resolve()), "--json", "-o", str(out_msg),
             "-c", f'mcp_servers.open_world_oracle.command="{eff_py}"',
             "-c", f"mcp_servers.open_world_oracle.args={json.dumps(mcp_args)}", eff_prompt,
         ]
+        eff_sandbox = "host_strict"
+        cmd = raw_cmd
+        if sandbox_policy is not None:
+            pol = sandbox_policy if isinstance(sandbox_policy, SandboxPolicy) else SandboxPolicy(mode=str(sandbox_policy))
+            if pol.mode != "host_strict":
+                cmd, eff_sandbox, _ = build_sandbox_command(
+                    raw_cmd, work_dir.resolve(), pol, sealed_paths=[sealed], profile_out_dir=sealed
+                )
+        base_meta["sandbox_mode"] = eff_sandbox
         env = default_codex_env()
+        if install_io_probe:
+            probe_env = install_scratch_io_probe(work_dir.resolve())
+            env = merge_probe_env(env, probe_env)
+            base_meta["io_probe_installed"] = True
         if eval_seed is not None:
             env["METRON_EVAL_SEED"] = str(int(eval_seed))
             env.setdefault("PYTHONHASHSEED", str(abs(int(eval_seed)) % 4294967295))
@@ -617,7 +703,7 @@ def run_codex_inner_solve(
                 "best_primary_score": None, "best_candidate": None, "best_report": {}, "oob_count": 0,
                 "shell_command_count": 0, "wall_sec": round(time.monotonic() - t0, 2), "timed_out": False,
                 "trajectory_jsonl": "", "mcp_ledger_jsonl": "", "error": f"codex_launch_error: {exc}",
-                "metadata": {**base_meta, "red_line_blocks": 0},
+                "metadata": {**base_meta, "red_line_blocks": 0, "lf_calls_saved": 0},
             }
 
         def _drain(stream: Any, buf: list[str], watch_done: bool) -> None:
@@ -652,21 +738,38 @@ def run_codex_inner_solve(
         t_out.join(timeout=3.0)
         t_err.join(timeout=3.0)
 
+        if calibrator is not None and sealed_cf is not None and sealed_cf.is_file():
+            calibrator.sync_from_file(sealed_cf)
+
         traj_text = "".join(stdout_lines)
         ledger_text = ledger_file.read_text(encoding="utf-8") if ledger_file.is_file() else ""
         tel, summary = parse_codex_jsonl_events(traj_text), _summarize_oracle_ledger(ledger_text)
+        extra_oob = 0
+        for raw_ln in traj_text.splitlines():
+            s = raw_ln.strip()
+            if s.startswith("{") and '"command_execution"' in s:
+                try:
+                    ev = json.loads(s)
+                    cmd_s = str((ev.get("item") or {}).get("command") or "")
+                    if cmd_s and audit_command_for_escape(cmd_s, work_dir.resolve(), sealed_paths=[sealed]):
+                        extra_oob += 1
+                except json.JSONDecodeError:
+                    pass
+        sym_oob = len(audit_workspace_symlinks(work_dir.resolve())) if work_dir.is_dir() else 0
         rl_blocks = int(summary.pop("red_line_blocks", 0))
-        if summary["calls_used"] == 0 and rl_blocks == 0:
+        lf_saved = int(summary.pop("lf_calls_saved", 0))
+        if summary["calls_used"] == 0 and rl_blocks == 0 and lf_saved == 0:
             err_msg = f"MCP_ZERO_CALLS_INFRA_ERROR: {''.join(stderr_lines).strip()[-280:] or '0 oracle calls'}"
         if summary["best_candidate"] is not None and not (work_dir / "candidate.json").is_file():
             (work_dir / "candidate.json").write_text(
                 json.dumps(summary["best_candidate"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
             )
         return {
-            **summary, "oob_count": int(tel["oob_count"]), "shell_command_count": int(tel["shell_command_count"]),
+            **summary, "oob_count": max(int(tel["oob_count"]), extra_oob) + sym_oob,
+            "shell_command_count": int(tel["shell_command_count"]),
             "wall_sec": round(time.monotonic() - t0, 2), "timed_out": timed_out,
             "trajectory_jsonl": traj_text, "mcp_ledger_jsonl": ledger_text, "error": err_msg,
-            "metadata": {**base_meta, "red_line_blocks": rl_blocks},
+            "metadata": {**base_meta, "red_line_blocks": rl_blocks, "lf_calls_saved": lf_saved},
         }
 
 
